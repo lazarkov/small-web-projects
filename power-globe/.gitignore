@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Raw downloads are re-fetched by `npm run data`; the processed bundle in
+# public/data/ is committed so the site builds without network access.
+data/raw/
