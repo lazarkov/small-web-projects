@@ -1,0 +1,39 @@
+{
+  "name": "power-globe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D globe showing national power, 1700-2025",
+  "scripts": {
+    "data": "node scripts/build-data.mjs && node scripts/build-cities.mjs && node scripts/build-science.mjs && node scripts/build-events.mjs && node scripts/build-history.mjs && node scripts/build-borders.mjs",
+    "data:clean": "rm -rf data/raw && node scripts/build-data.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "og": "node scripts/build-og.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "d3-interpolate": "^3.0.1",
+    "d3-scale-chromatic": "^3.1.0",
+    "firebase": "^13.4.0",
+    "three": "^0.171.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/d3-scale-chromatic": "^3.0.3",
+    "@types/three": "^0.171.0",
+    "@types/topojson-client": "^3.1.4",
+    "@types/topojson-server": "^3.0.4",
+    "@types/topojson-simplify": "^3.0.3",
+    "flag-icons": "^7.6.0",
+    "playwright": "^1.65.1",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

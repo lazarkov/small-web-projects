@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- seo:base - the build adds a base element to each timeline page -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- A real file, not a data: URI - Google only shows favicons it can fetch.
+         The clock is Twemoji 1f570 (CC BY 4.0), the same on every device. -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <!-- seo:head - replaced per page by scripts/seo-pages.ts at build -->
+    <title>Timelines: Interactive History on a 3D Globe</title>
+    <meta
+      name="description"
+      content="Travel through history on a realistic 3D globe: world power since 1700, science and discovery, and the histories of the USA, Canada, the UK, China, Russia and Germany."
+    />
+    <!-- /seo:head -->
+  </head>
+  <body data-palette="#3987e5,#d95926,#199e70">
+    <div id="app" class="viz-root">
+      <div id="globe" class="globe" aria-hidden="true"></div>
+      <div id="city-labels" class="city-labels" aria-hidden="true"></div>
+      <div id="era-veil" class="era-veil" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <!-- One control: the site name and the current timeline, which opens the picker. -->
+          <button id="switch-timeline" class="timeline-switch" type="button" aria-haspopup="dialog">
+            <span class="switch-text">
+              <span class="switch-kicker">Timelines</span>
+              <span id="timeline-title" class="switch-title">Choose a timeline</span>
+            </span>
+            <span class="switch-caret" aria-hidden="true"></span>
+          </button>
+          <button
+            id="toggle-info"
+            class="info-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="controls"
+            aria-label="How this timeline works"
+            title="How this timeline works"
+          >i</button>
+        </div>
+        <div class="year-hero">
+          <output id="year-readout" class="year-value" aria-live="off"></output>
+          <p class="clock" aria-live="off">
+            <span id="clock-date" class="clock-date"></span>
+            <span id="clock-time" class="clock-time"></span>
+            <span id="clock-local" class="clock-local"></span>
+          </p>
+          <p id="year-note" class="year-note"></p>
+        </div>
+      </header>
+
+      <section class="panel panel-left" aria-labelledby="ranking-title">
+        <div class="panel-head">
+          <h2 id="ranking-title"></h2>
+          <button id="toggle-table" class="link-btn" type="button" aria-pressed="false">
+            Table view
+          </button>
+        </div>
+        <ol id="ranking" class="ranking"></ol>
+        <div id="table-view" class="table-view" hidden></div>
+      </section>
+
+      <section id="detail" class="panel panel-right" aria-labelledby="detail-title" hidden>
+        <div class="panel-head">
+          <h2 id="detail-title">Country</h2>
+          <button id="detail-close" class="link-btn" type="button" aria-label="Close details">
+            Close
+          </button>
+        </div>
+        <div id="detail-body"></div>
+      </section>
+
+      <footer class="timeline">
+        <div class="timeline-row">
+          <button id="play" class="play-btn" type="button" aria-label="Play the guided tour through time">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">Play</span>
+          </button>
+          <div class="slider-wrap">
+            <div id="event-ticks" class="event-ticks"></div>
+            <input id="year" class="year-slider" type="range" min="0" max="1000" step="1" aria-label="Year" />
+            <div id="slider-scale" class="slider-scale" aria-hidden="true"></div>
+          </div>
+        </div>
+      </footer>
+
+      <section id="controls" class="info-overlay" aria-label="How this timeline works" hidden>
+        <button id="info-close" class="link-btn info-close" type="button">Close</button>
+        <div class="controls-grid">
+          <section id="how" class="control-block"></section>
+          <section class="control-block">
+            <h3>Reading the globe</h3>
+            <div id="legend" class="legend"></div>
+            <div class="legend-scale"><span id="legend-low"></span><span id="legend-high"></span></div>
+            <ul id="key" class="key"></ul>
+            <label class="checkbox">
+              <input id="toggle-spin" type="checkbox" />
+              Auto-rotate
+            </label>
+            <p class="hint" id="caveats"></p>
+          </section>
+          <details class="control-block sources-block">
+            <summary><h3>Sources</h3></summary>
+            <ul id="sources" class="sources"></ul>
+          </details>
+        </div>
+        <!-- seo:article - each page's text: the timeline's events and people, as plain HTML -->
+      </section>
+
+      <article id="story" class="story" aria-live="polite" hidden>
+        <figure class="story-figure">
+          <img id="story-img" alt="" />
+          <figcaption id="story-credit" class="story-credit"></figcaption>
+        </figure>
+        <div class="story-body">
+          <p class="story-meta">
+            <span id="story-kind" class="story-kind"></span>
+            <span id="story-when"></span>
+          </p>
+          <h2 id="story-title"></h2>
+          <p id="story-by" class="story-by" hidden></p>
+          <p id="story-text"></p>
+          <div class="story-actions">
+            <button id="story-next" class="play-btn" type="button">Continue</button>
+            <button id="story-stop" class="link-btn" type="button">Stop tour</button>
+          </div>
+        </div>
+        <div id="story-countdown" class="story-countdown" aria-hidden="true" hidden><span></span></div>
+      </article>
+
+      <div id="picker" class="picker" role="dialog" aria-modal="true" aria-labelledby="picker-heading" hidden>
+        <div class="picker-card">
+          <div class="picker-head">
+            <h2 id="picker-heading">Timelines</h2>
+            <button id="picker-close" class="link-btn" type="button">Close</button>
+          </div>
+          <p class="picker-intro">Pick a story to travel through. Everything is stored with the site.</p>
+          <input
+            id="picker-search"
+            class="picker-search"
+            type="search"
+            placeholder="Search timelines - e.g. physics, empires, Greece"
+            aria-label="Search timelines"
+            autocomplete="off"
+          />
+          <ul id="picker-list" class="picker-list"></ul>
+          <p id="picker-empty" class="picker-empty" hidden>No timeline matches that search.</p>
+        </div>
+      </div>
+
+      <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        <div class="loading-card">
+          <p class="loading-kicker">Preparing timeline</p>
+          <h2 id="loading-title">Timelines</h2>
+          <div class="loading-track"><span id="loading-bar" class="loading-bar"></span></div>
+          <p id="loading-step" class="loading-step">Starting&hellip;</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/shell.ts"></script>
+  </body>
+</html>

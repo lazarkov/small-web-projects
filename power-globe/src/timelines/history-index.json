@@ -1,0 +1,323 @@
+[
+ {
+  "id": "usa",
+  "polities": [
+   "British American colonies",
+   "United States of America",
+   "United States",
+   "USA"
+  ],
+  "title": "History of America",
+  "iso": "USA",
+  "view": [
+   -98,
+   39
+  ],
+  "span": "c. 1050 – today",
+  "summary": "From Cahokia and the Haudenosaunee to independence, civil war, the American century and 9/11 - with every president in office.",
+  "keywords": "united states usa america american presidents colonies revolution civil war",
+  "scale": [
+   [
+    1000,
+    0
+   ],
+   [
+    1600,
+    0.15
+   ],
+   [
+    1776,
+    0.3
+   ],
+   [
+    1865,
+    0.5
+   ],
+   [
+    1945,
+    0.75
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1776
+ },
+ {
+  "id": "canada",
+  "polities": [
+   "New France",
+   "Rupert's Land",
+   "Quebec",
+   "Canada"
+  ],
+  "title": "History of Canada",
+  "iso": "CAN",
+  "view": [
+   -95,
+   56
+  ],
+  "span": "c. 1000 – today",
+  "summary": "From the Norse at L’Anse aux Meadows and New France to Confederation, Vimy Ridge, the Charter and Nunavut - with every prime minister.",
+  "keywords": "canada canadian new france quebec confederation prime ministers first nations",
+  "scale": [
+   [
+    1000,
+    0
+   ],
+   [
+    1600,
+    0.15
+   ],
+   [
+    1763,
+    0.3
+   ],
+   [
+    1867,
+    0.48
+   ],
+   [
+    1945,
+    0.75
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1867
+ },
+ {
+  "id": "uk",
+  "polities": [
+   "Anglo-Saxons",
+   "Wessex",
+   "Mercia",
+   "Northumbria",
+   "Scots",
+   "Welsh",
+   "England",
+   "Scotland",
+   "English territory",
+   "England and Ireland",
+   "United Kingdom",
+   "UK",
+   "Great Britain",
+   "United Kingdom of Great Britain and Ireland"
+  ],
+  "title": "History of the United Kingdom",
+  "iso": "GBR",
+  "view": [
+   -2.5,
+   54
+  ],
+  "span": "AD 43 – today",
+  "summary": "From Roman Britain and 1066 through Magna Carta, empire and industry to the NHS and Brexit - with its monarchs and prime ministers.",
+  "keywords": "britain british england scotland wales ireland uk monarchs kings queens prime ministers empire",
+  "scale": [
+   [
+    43,
+    0
+   ],
+   [
+    1066,
+    0.18
+   ],
+   [
+    1485,
+    0.33
+   ],
+   [
+    1707,
+    0.5
+   ],
+   [
+    1900,
+    0.75
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1066
+ },
+ {
+  "id": "china",
+  "polities": [
+   "Xia",
+   "Zhou states",
+   "Qin",
+   "Han",
+   "Han Empire",
+   "Jin",
+   "Jin Empire",
+   "Sui Empire",
+   "Tang Empire",
+   "Song Empire",
+   "Ming Empire",
+   "Ming Chinese Empire",
+   "Manchu Empire",
+   "Qing Empire",
+   "Chinese Warlords",
+   "Chinese warlords",
+   "China"
+  ],
+  "title": "History of China",
+  "iso": "CHN",
+  "view": [
+   104,
+   35
+  ],
+  "span": "c. 1600 BC – today",
+  "summary": "Three and a half thousand years: oracle bones, the first emperor, the Silk Road, the dynasties, the century of humiliation, Mao, and China’s rise.",
+  "keywords": "china chinese dynasties emperors qin han tang song ming qing mao communist",
+  "scale": [
+   [
+    -1600,
+    0
+   ],
+   [
+    -221,
+    0.15
+   ],
+   [
+    618,
+    0.3
+   ],
+   [
+    1368,
+    0.45
+   ],
+   [
+    1839,
+    0.65
+   ],
+   [
+    1949,
+    0.82
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": -221
+ },
+ {
+  "id": "russia",
+  "polities": [
+   "Rus' Khaganate",
+   "Kyivan Rus",
+   "Kievan Rus",
+   "Rus",
+   "Principality of Novgorod",
+   "Novgorod",
+   "Principality of Vladimir-Suzdal",
+   "Other Rus Principalities",
+   "Grand Duchy of Moscow",
+   "Tsardom of Muscovy",
+   "Russian Empire",
+   "USSR",
+   "Russia",
+   "White Russia",
+   "South Russia",
+   "Far Eastern SSR"
+  ],
+  "title": "History of Russia",
+  "iso": "RUS",
+  "view": [
+   60,
+   58
+  ],
+  "span": "AD 862 – today",
+  "summary": "From Rurik and Kievan Rus’ through the tsars, the revolution and the Soviet Union to today’s Russia - with its rulers from princes to presidents.",
+  "keywords": "russia russian soviet union ussr tsars romanov kievan rus stalin putin",
+  "scale": [
+   [
+    862,
+    0
+   ],
+   [
+    1480,
+    0.2
+   ],
+   [
+    1700,
+    0.38
+   ],
+   [
+    1917,
+    0.68
+   ],
+   [
+    1991,
+    0.88
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1703
+ },
+ {
+  "id": "germany",
+  "polities": [
+   "Germanic tribes",
+   "Franks",
+   "Frankish Kingdom",
+   "Carolingian Empire",
+   "Holy Roman Empire",
+   "Prussia",
+   "Bavaria",
+   "Saxony",
+   "German Empire",
+   "Germany",
+   "Germany (France)",
+   "Germany (Soviet)",
+   "Germany (UK)",
+   "Germany (USA)",
+   "West Germany",
+   "East Germany"
+  ],
+  "title": "History of Germany",
+  "iso": "DEU",
+  "view": [
+   10.4,
+   51.2
+  ],
+  "span": "AD 9 – today",
+  "summary": "From the Teutoburg Forest and Charlemagne through the Holy Roman Empire, Luther and Prussia to two world wars, division and reunification.",
+  "keywords": "germany german holy roman empire prussia reich weimar nazi berlin wall reunification",
+  "scale": [
+   [
+    9,
+    0
+   ],
+   [
+    800,
+    0.12
+   ],
+   [
+    1517,
+    0.3
+   ],
+   [
+    1806,
+    0.5
+   ],
+   [
+    1945,
+    0.8
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1871
+ }
+]

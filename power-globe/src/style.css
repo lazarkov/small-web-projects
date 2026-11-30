@@ -1,0 +1,1663 @@
+/* Dark-only by design: a globe in space has no meaningful light mode. Every
+   token below is a documented dark step from the reference palette. Declared on :root rather than
+   the app container because body (font, ink) sits outside that container. */
+:root {
+  color-scheme: dark;
+
+  --surface-page: #0d0d0d;
+  --surface-1: #1a1a19;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #898781;
+  --gridline: #2c2c2a;
+  --baseline: #383835;
+  --border: rgba(255, 255, 255, 0.1);
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+
+  --seq-0: #f9f9f7;
+  --seq-200: #f1aeaa;
+  --seq-400: #d75758;
+  --seq-500: #b13e41;
+  --highlight: #3987e5;
+
+  --no-data: #33322f;
+
+  --panel: rgba(26, 26, 25, 0.82);
+  --radius: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--surface-page);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+}
+
+.globe {
+  position: absolute;
+  inset: 0;
+}
+
+.globe canvas {
+  display: block;
+  /* The renderer sizes the drawing buffer in device pixels and leaves the
+     element alone, so on a 2x screen the canvas would display at twice the
+     window size and push the globe off to the bottom right. */
+  width: 100%;
+  height: 100%;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 24px;
+  pointer-events: none;
+  gap: 24px;
+}
+
+/* The timeline menu with the info button beside it. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The topbar ignores the pointer so the globe stays draggable beneath it. */
+.timeline-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px 9px 14px;
+  font: inherit;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-kicker {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.switch-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.timeline-switch:hover,
+.timeline-switch:focus-visible {
+  border-color: var(--seq-400);
+  outline: none;
+}
+
+.switch-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--text-secondary);
+}
+
+.no-timeline .panel,
+.no-timeline .timeline,
+.no-timeline .year-hero {
+  visibility: hidden;
+}
+
+/* ----------------------------------------------------------------- picker */
+
+.picker {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 4, 10, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.picker[hidden] {
+  display: none;
+}
+
+/* On the start screen the Earth turning behind is the point: lighter veil. */
+.picker.is-start {
+  background: rgba(3, 4, 10, 0.25);
+  backdrop-filter: none;
+}
+
+.picker-card {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 22px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.picker-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.picker-intro {
+  margin: 6px 0 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.picker-search {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-page);
+  border: 1px solid var(--baseline);
+  border-radius: 8px;
+}
+
+.picker-search:focus {
+  outline: 2px solid var(--seq-400);
+  outline-offset: 1px;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker-list li[hidden] {
+  display: none;
+}
+
+.picker-item {
+  width: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  text-align: left;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.picker-item:hover,
+.picker-item:focus-visible {
+  border-color: var(--seq-400);
+  background: rgba(215, 87, 88, 0.08);
+  outline: none;
+}
+
+.picker-item[aria-current='true'] {
+  border-color: var(--seq-200);
+}
+
+.picker-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.picker-span {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.picker-summary {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.picker-empty {
+  margin: 14px 0 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.year-hero {
+  text-align: right;
+}
+
+/* Hero figure: proportional figures, system sans, no display face. */
+.year-value {
+  display: block;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  max-width: 34ch;
+  margin-left: auto;
+}
+
+/* ----------------------------------------------------------------- panels */
+
+.panel {
+  position: absolute;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  width: 288px;
+}
+
+.panel-left {
+  left: 24px;
+  /* Clears the timeline menu above it. */
+  top: 124px;
+  max-height: calc(100vh - 124px - 180px);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-right {
+  right: 24px;
+  /* Clears the hero year, the clock and the note beneath them. */
+  top: 196px;
+  width: 320px;
+  max-height: calc(100vh - 196px - 190px);
+  overflow-y: auto;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link-btn:hover,
+.link-btn:focus-visible {
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- ranking */
+
+.ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* 2px surface gap between adjacent fills. */
+  gap: 2px;
+}
+
+.rank-row {
+  display: grid;
+  grid-template-columns: 1.6ch 18px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.rank-row:hover,
+.rank-row:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  border-color: var(--border);
+}
+
+.rank-row[aria-current='true'] {
+  border-color: var(--seq-400);
+  background: rgba(215, 87, 88, 0.12);
+}
+
+.rank-ord {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rank-main {
+  min-width: 0;
+}
+
+.rank-name {
+  font-size: 12px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thin magnitude bar, 4px rounded data-end, anchored to a zero baseline. */
+.rank-bar {
+  display: block;
+  height: 5px;
+  margin-top: 3px;
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}
+
+.rank-meta {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  /* Two lines, so contributions ("Principia in 3 yr") are not cut off. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rank-value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.rank-empire {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------- table view */
+
+.table-view {
+  overflow-y: auto;
+  font-size: 11px;
+}
+
+.table-view table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-view th,
+.table-view td {
+  text-align: right;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.table-view th:first-child,
+.table-view td:first-child {
+  text-align: left;
+}
+
+.table-view th {
+  color: var(--text-muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--surface-1);
+}
+
+/* ---------------------------------------------------------------- details */
+
+.detail-score {
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 2px 0 12px;
+}
+
+.detail-life {
+  font-size: 20px;
+}
+
+.detail-section {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.detail-discoveries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.detail-discoveries .link-btn,
+.detail-link {
+  font-size: 12px;
+  text-align: left;
+}
+
+.detail-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.detail-name {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.breakdown th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 3px 0;
+}
+
+.breakdown td {
+  text-align: right;
+  padding: 3px 0 3px 8px;
+  color: var(--text-secondary);
+}
+
+.breakdown .bd-basis {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: left;
+  padding-left: 12px;
+}
+
+.breakdown .bd-sub th {
+  padding-left: 12px;
+  font-size: 10px;
+}
+
+.breakdown .bd-sub td {
+  font-size: 10px;
+}
+
+.breakdown .bd-share {
+  color: var(--text-primary);
+}
+
+.breakdown tr.absent td,
+.breakdown tr.absent th {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.spark-wrap {
+  margin: 12px 0 4px;
+}
+
+.spark-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.spark {
+  display: block;
+  width: 100%;
+  height: 54px;
+  overflow: visible;
+}
+
+.note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--gridline);
+}
+
+/* --------------------------------------------------------------- timeline */
+
+.timeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 24px 18px;
+  background: linear-gradient(to top, rgba(13, 13, 13, 0.94), rgba(13, 13, 13, 0));
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px 7px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(14px);
+}
+
+.play-btn:hover {
+  border-color: var(--seq-400);
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-left: 8px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.play-btn[aria-pressed='true'] .play-icon {
+  border: 0;
+  width: 8px;
+  height: 9px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+
+.slider-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Lifelines strip (science timeline): drawn by science.ts on a canvas. */
+.lifelines {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-bottom: 4px;
+  /* A dark backing: drawn straight over the globe, the bars vanished into it. */
+  background: rgba(10, 10, 12, 0.78);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.key-life {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  margin-right: 2px;
+  vertical-align: 2px;
+}
+
+.key-dot.key-work {
+  background: var(--seq-500);
+}
+
+.story-by {
+  margin: -2px 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.story-person {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.detail-with {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.event-ticks {
+  position: relative;
+  height: 16px;
+}
+
+/* Tour stops on the timeline; a hit target larger than the dot it shows. */
+.event-tick {
+  position: absolute;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.event-tick::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.event-tick.event-crash::after {
+  background: none;
+  border: 1.5px solid var(--seq-400);
+  width: 5px;
+  height: 5px;
+}
+
+.event-tick {
+  pointer-events: none;
+}
+
+.event-tick.is-near::after,
+.event-tick:focus-visible::after {
+  transform: scale(1.7);
+  background: var(--text-primary);
+}
+
+.event-tick:focus-visible {
+  outline: 2px solid var(--highlight);
+  border-radius: 50%;
+}
+
+.year-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: none;
+  cursor: pointer;
+  display: block;
+}
+
+.year-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--baseline);
+}
+
+.year-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--baseline);
+}
+
+.year-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--seq-400);
+  border: 2px solid var(--surface-page);
+}
+
+.year-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--seq-400);
+  border: 2px solid var(--surface-page);
+}
+
+.year-slider:focus-visible {
+  outline: 2px solid var(--seq-400);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.slider-scale {
+  position: relative;
+  height: 12px;
+  font-size: 9px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Placed by year: the science scale is uneven, so labels cannot just be spaced out. */
+.slider-scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.slider-scale span:first-child {
+  transform: none;
+}
+
+.slider-scale span:last-child {
+  transform: translateX(-100%);
+}
+
+/* --------------------------------------------------------------- controls */
+
+/* Info: a see-through layer over the view. The blur behind the tint is what
+   keeps the text readable while the globe and panels still show through. */
+.info-overlay {
+  position: absolute;
+  top: 96px;
+  left: 24px;
+  right: 24px;
+  max-height: calc(100vh - 96px - 130px);
+  overflow-y: auto;
+  z-index: 25;
+  padding: 20px 24px 22px;
+  background: rgba(16, 16, 18, 0.62);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  animation: info-in 0.2s ease-out;
+}
+
+.info-overlay[hidden] {
+  display: none;
+}
+
+@keyframes info-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The timeline in words, below the controls: its events and people. The
+   same text search engines index and screen readers read. */
+.about {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  max-width: 78ch;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.about h1 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.about-span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.about h2 {
+  margin: 26px 0 10px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.about h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.about h3 time {
+  color: var(--seq-400);
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+}
+
+.about p {
+  margin: 0 0 8px;
+}
+
+.about-lede {
+  color: var(--text-primary);
+}
+
+.about-dim {
+  color: var(--text-muted);
+}
+
+.about-events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.about-events li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 14px;
+}
+
+.about-events li > :not(img) {
+  grid-column: 2;
+}
+
+.about-events img {
+  grid-row: span 4;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #000;
+}
+
+.about-people,
+.about-more ul {
+  padding-left: 18px;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.about a {
+  color: var(--text-primary);
+}
+
+.info-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+}
+
+/* Round "i" beside the timeline menu. */
+.info-btn {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  color: var(--text-secondary);
+  font: italic 600 15px/1 Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+
+.info-btn:hover,
+.info-btn:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--seq-400);
+  outline: none;
+}
+
+.info-btn[aria-expanded='true'] {
+  color: var(--text-primary);
+  border-color: var(--seq-400);
+  background: rgba(215, 87, 88, 0.22);
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.4fr) minmax(240px, 1fr) minmax(240px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.control-block h3 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+/* Read-only weights: a label, a bar for the weight, and the reason. */
+.weights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weight-row {
+  display: grid;
+  grid-template-columns: 15ch 1fr 4ch;
+  align-items: center;
+  column-gap: 10px;
+  font-size: 12px;
+}
+
+.weight-label {
+  color: var(--text-primary);
+}
+
+.weight-track {
+  height: 5px;
+  background: var(--gridline);
+  border-radius: 0 4px 4px 0;
+}
+
+.weight-bar {
+  display: block;
+  height: 100%;
+  background: var(--seq-400);
+  border-radius: 0 4px 4px 0;
+}
+
+.weight-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.weight-why {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.weights-nested {
+  grid-column: 1 / -1;
+  margin: 8px 0 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--baseline);
+  gap: 6px;
+}
+
+.weight-sub {
+  font-size: 11px;
+}
+
+.weight-sub .weight-bar {
+  background: var(--seq-200);
+}
+
+.weight-row.inactive > .weight-label,
+.weight-row.inactive > .weight-track,
+.weight-row.inactive > .weight-value {
+  opacity: 0.35;
+}
+
+.sources-block summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.sources-block summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources-block summary h3 {
+  display: inline;
+}
+
+.sources-block summary::after {
+  content: ' +';
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.sources-block[open] summary::after {
+  content: ' –';
+}
+
+.sources-block .sources {
+  margin-top: 10px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 4px;
+}
+
+.legend-swatch {
+  height: 10px;
+  flex: 1;
+}
+
+.legend-swatch:first-child {
+  border-radius: 3px 0 0 3px;
+}
+
+.legend-swatch:last-child {
+  border-radius: 0 3px 3px 0;
+}
+
+.legend-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.key {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.key-swatch {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.key-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  margin: 0 2px 0 4px;
+}
+
+.key-dot.key-crash {
+  background: none;
+  border: 1.5px solid var(--seq-400);
+  width: 5px;
+  height: 5px;
+}
+
+.key-nodata {
+  background: var(--no-data);
+}
+
+.key-hatch {
+  background: var(--seq-400);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(13, 13, 13, 0.75) 0 1.5px,
+    transparent 1.5px 4px
+  );
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.checkbox input {
+  accent-color: var(--seq-400);
+}
+
+.sources {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sources b {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------ time machine */
+
+.clock {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  font-size: 14px;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.clock-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.clock-local {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* The year counter rolls in while time is moving. */
+.year-value.rolling {
+  animation: roll 0.16s ease-out;
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(-0.18em);
+    filter: blur(2px);
+    opacity: 0.55;
+  }
+}
+
+/* Light streaks while travelling; drawn by fx.ts. */
+.warp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Era look outside the globe: a warm vignette and paper grain that fade out
+   toward the present. */
+.era-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(60, 38, 15, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: opacity 0.6s;
+}
+
+.city-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.city-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 10px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.city-label.is-night {
+  color: rgba(255, 228, 190, 0.92);
+}
+
+.city-pop {
+  margin-left: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.key-land {
+  background: linear-gradient(135deg, #4b6b3a, #8a7a55 60%, #2b4d7a);
+}
+
+/* ------------------------------------------------------------------ flags */
+
+.flag {
+  display: inline-block;
+  object-fit: cover;
+  border-radius: 2px;
+  /* Hairline so white flags (Japan, the Bourbon white) keep their edge. */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  vertical-align: -2px;
+  flex: none;
+}
+
+.flag-sm {
+  width: 18px;
+  height: 13px;
+}
+
+.flag-md {
+  width: 24px;
+  height: 17px;
+  margin-right: 8px;
+  vertical-align: -3px;
+}
+
+.flag-none {
+  box-shadow: inset 0 0 0 1px var(--baseline);
+}
+
+.tooltip .flag {
+  margin-right: 6px;
+}
+
+/* ------------------------------------------------------------- tour story */
+
+/* Bottom right, clear of the globe's centre - where the tour has just flown to -
+   and above the timeline, including the science lifelines. */
+.story {
+  position: absolute;
+  right: 24px;
+  bottom: 168px;
+  width: min(620px, calc(100vw - 48px));
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  z-index: 15;
+  animation: story-in 0.35s ease-out;
+}
+
+.story[hidden] {
+  display: none;
+}
+
+/* Time left on a tour card: drains from full red to nothing. */
+.story-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.story-countdown[hidden] {
+  display: none;
+}
+
+.story-countdown span {
+  display: block;
+  height: 100%;
+  background: var(--seq-400);
+  transform-origin: left center;
+}
+
+/* Fades out as the next leg begins, rather than vanishing. */
+.story.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease-in, transform 0.28s ease-in;
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.story.no-image {
+  grid-template-columns: 1fr;
+}
+
+.story.no-image .story-figure {
+  display: none;
+}
+
+.story-figure {
+  margin: 0;
+  position: relative;
+  background: #000;
+  min-height: 220px;
+}
+
+.story-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 8px 5px;
+  font-size: 9px;
+  line-height: 1.3;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.story-credit a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.story-credit a:hover {
+  text-decoration: underline;
+}
+
+.story-body {
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-meta {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Text tokens, not the series colour - the status rule. */
+.story-kind {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.story-kind.is-crash::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border: 1.5px solid var(--seq-400);
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.story-body h2 {
+  margin: 6px 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.story-body p:not(.story-meta) {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* The button styles set display, which would otherwise override [hidden]. */
+.story-actions [hidden] {
+  display: none;
+}
+
+.story-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .story-figure {
+    min-height: 160px;
+  }
+}
+
+/* ---------------------------------------------------------------- tooltip */
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 11px;
+  line-height: 1.45;
+  z-index: 10;
+  max-width: 220px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-name {
+  font-weight: 600;
+  display: block;
+}
+
+.tooltip-sub {
+  color: var(--text-muted);
+}
+
+.tooltip-value {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-page);
+  color: var(--text-muted);
+  z-index: 40;
+  transition: opacity 0.4s;
+}
+
+.loading-card {
+  width: min(380px, calc(100vw - 48px));
+  text-align: center;
+}
+
+.loading-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.loading-card h2 {
+  margin: 8px 0 18px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.loading-track {
+  height: 4px;
+  background: var(--gridline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--seq-400);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.35s ease-out;
+}
+
+.loading-step {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-height: 1.4em;
+}
+
+.loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .panel-left,
+  .panel-right {
+    width: calc(50vw - 32px);
+    max-height: 34vh;
+  }
+  .panel-right {
+    top: auto;
+    bottom: 150px;
+  }
+  .year-value {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    transition: none;
+  }
+  .story,
+  .info-overlay,
+  .year-value.rolling {
+    animation: none;
+  }
+  .story.is-leaving {
+    transition: none;
+  }
+}

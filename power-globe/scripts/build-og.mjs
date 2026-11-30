@@ -1,0 +1,105 @@
+#!/usr/bin/env node
+// Renders the images search engines and social sites show for the site:
+//
+//   public/icons/   favicon-48, apple-touch-icon (180), icon-192, icon-512 and a
+//                   maskable 512, from public/favicon.svg (Twemoji, CC BY 4.0)
+//   public/og/      one 1200x630 preview per page: a screenshot of the real
+//                   globe, used for og:image and twitter:image
+//
+// Needs a build (`npm run build`) and Chrome; run with `npm run og`, then
+// build again so the pages point at the new images.
+
+import { spawn } from 'node:child_process';
+import { mkdir, readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { chromium } from 'playwright';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = 4319;
+// The home page opens on the timeline picker, which hides the globe; its
+// preview is the Power of Nations globe instead.
+// [image, page, longitude to light]: the globe shows the time of day the
+// page is opened at, so each preview is taken at local noon over its region.
+const SLUGS = [
+  ['home', 'power-of-nations/', -70],
+  ['power-of-nations', 'power-of-nations/', -70],
+  ['science-and-discovery', 'science-and-discovery/', 25],
+  ['history-of-america', 'history-of-america/', -95],
+  ['history-of-canada', 'history-of-canada/', -95],
+  ['history-of-the-united-kingdom', 'history-of-the-united-kingdom/', 0],
+  ['history-of-china', 'history-of-china/', 105],
+  ['history-of-russia', 'history-of-russia/', 60],
+  ['history-of-germany', 'history-of-germany/', 10],
+];
+const BG = '#0d0d0d';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function icons(browser) {
+  const svg = await readFile(join(ROOT, 'public', 'favicon.svg'), 'utf8');
+  const dir = join(ROOT, 'public', 'icons');
+  await mkdir(dir, { recursive: true });
+  // [file, size, background, padding share]
+  const sets = [
+    ['favicon-48.png', 48, null, 0],
+    ['icon-192.png', 192, null, 0.04],
+    ['icon-512.png', 512, null, 0.04],
+    ['apple-touch-icon.png', 180, BG, 0.14],
+    // Maskable icons are cropped to a circle: keep the art in the middle 80%.
+    ['icon-512-maskable.png', 512, BG, 0.2],
+  ];
+  const page = await browser.newPage();
+  for (const [file, size, bg, pad] of sets) {
+    await page.setViewportSize({ width: size, height: size });
+    const inner = Math.round(size * (1 - 2 * pad));
+    const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+    const off = Math.round(size * pad);
+    await page.setContent(
+      `<html><body style="margin:0;overflow:hidden;background:${bg ?? 'transparent'}">
+        <img src="${src}" width="${inner}" height="${inner}" style="position:absolute;left:${off}px;top:${off}px" /></body></html>`
+    );
+    await page.screenshot({ path: join(dir, file), omitBackground: !bg, clip: { x: 0, y: 0, width: size, height: size } });
+  }
+  await page.close();
+  console.log(`  icons: ${sets.length} written`);
+}
+
+async function previews(browser) {
+  const dir = join(ROOT, 'public', 'og');
+  await mkdir(dir, { recursive: true });
+  for (const [slug, path, lon] of SLUGS) {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    const noon = new Date(Date.UTC(2025, 5, 21, 12) - (lon / 15) * 3600e3);
+    await page.clock.install({ time: noon });
+    await page.goto(`http://localhost:${PORT}/${path}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => !document.getElementById('loading'), { timeout: 60000 });
+    // Let the camera settle and the borders and clouds load.
+    await sleep(4500);
+    await page.screenshot({ path: join(dir, `${slug}.jpg`), type: 'jpeg', quality: 82 });
+    console.log(`  og: ${slug}.jpg`);
+    await page.close();
+  }
+}
+
+async function main() {
+  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
+    cwd: ROOT,
+    stdio: 'ignore',
+  });
+  try {
+    await sleep(2500);
+    const browser = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle', '--ignore-gpu-blocklist'] });
+    await icons(browser);
+    await previews(browser);
+    await browser.close();
+  } finally {
+    server.kill();
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
