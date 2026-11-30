@@ -10,6 +10,7 @@ import { formatYear, linearScale, type TimeScale } from './timescale';
 import { SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
+import { setupMobile } from './mobile';
 import { Tour } from './tour';
 import type { Topology } from 'topojson-specification';
 
@@ -209,6 +210,7 @@ async function main(): Promise<void> {
   if (!PAGE_TIMELINE) document.title = `${def.title} · Timelines`;
   $('timeline-title').textContent = def.title;
   await def.mount(ctx);
+  setupMobile(tour, globe);
   progress('Ready', 1);
   track('timeline_load', {
     load_ms: Math.round(performance.now() - started),

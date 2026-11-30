@@ -459,11 +459,28 @@ export class Globe {
     return HALO / Math.sin(half);
   }
 
+  /** Shares of the width and height to move the picture by: 0, 0 is centred. */
+  private viewShift = { x: 0, y: 0 };
+
+  /**
+   * Move the globe off-centre, for when a card covers part of the screen
+   * (phones): positive x moves it left, positive y moves it up. The canvas still fills the screen - only the camera's
+   * view is offset - so picking and labels stay aligned.
+   */
+  setViewShift(x: number, y: number): void {
+    if (x === this.viewShift.x && y === this.viewShift.y) return;
+    this.viewShift = { x, y };
+    this.resize();
+  }
+
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.container;
     this.renderer.setSize(w, h, false);
     const before = this.fitted;
     this.camera.aspect = w / Math.max(1, h);
+    const { x, y } = this.viewShift;
+    if (x || y) this.camera.setViewOffset(w, h, w * x, h * y, w, h);
+    else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
 
     // Keep the user's zoom level relative to the framed view across resizes.

@@ -65,6 +65,8 @@ export class Tour {
   private shown: TourStop | null = null;
   private shownAt = 0;
   private seen = 0;
+  /** A stop index to go to instead of the next one: set by next() and prev() mid-tour. */
+  private jump: number | null = null;
   /** The bar under a tour card, draining as its time runs out. */
   private countdown: Animation | null = null;
   /** Called when a person on a card is clicked. */
@@ -165,6 +167,50 @@ export class Tour {
     });
   }
 
+  private jumpTarget = 0;
+  /** On the tour: the stop being flown to or shown. */
+  private heading = -1;
+  private takeJump(): boolean {
+    if (this.jump === null) return false;
+    this.jumpTarget = Math.max(0, Math.min(this.stops.length - 1, this.jump));
+    this.jump = null;
+    return true;
+  }
+
+  /** The stop on screen, else the last one at or before the current year (-1 if none). */
+  private currentIndex(): number {
+    // Mid-tour, a skip already asked for, or the stop on the way.
+    if (this.touring) return this.jump ?? this.heading;
+    if (this.shown && !$('story').hidden) return this.stops.indexOf(this.shown);
+    const year = this.ctx.getYear();
+    let at = -1;
+    this.stops.forEach((s, i) => {
+      if (s.year <= year) at = i;
+    });
+    return at;
+  }
+
+  /**
+   * Skip to the next card (+1) or back to the previous one (-1). On the tour
+   * it keeps playing from there, cutting short a card or a flight; otherwise
+   * it opens that card on its own.
+   */
+  step(delta: 1 | -1): void {
+    if (!this.stops.length) return;
+    const from = this.currentIndex();
+    const to = Math.max(0, Math.min(this.stops.length - 1, from + delta));
+    if (to === from && !$('story').hidden) return;
+    track(delta > 0 ? 'tour_next' : 'tour_prev', { ...this.stopParams(this.stops[to], to), touring: this.touring });
+    if (this.touring) {
+      this.jump = to;
+      window.clearTimeout(this.stopTimer);
+      if (this.releaseStop) this.releaseStop();
+      else this.ctx.globe.cancelFlight();
+      return;
+    }
+    void this.visit(to);
+  }
+
   toggle(): void {
     if (this.touring) {
       track('tour_pause', { year: Math.round(this.ctx.getYear()), stops_seen: this.seen });
@@ -193,14 +239,20 @@ export class Tour {
     const { getYear, setYear, scale } = this.ctx;
     this.touring = true;
     this.seen = 0;
+    this.jump = null;
     this.setPlayButton(true);
     if (getYear() >= scale().max) setYear(scale().min);
     if (this.stops.length === 0) return this.glide();
     for (let i = this.stops.findIndex((s) => s.year >= getYear()); i >= 0 && i < this.stops.length; i++) {
       const s = this.stops[i];
+      this.heading = i;
       void this.hideStory();
       await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
       if (!this.touring) return;
+      if (this.takeJump()) {
+        i = this.jumpTarget - 1;
+        continue;
+      }
       this.fillStory(s);
       this.showStory(true);
       this.seen++;
@@ -213,6 +265,7 @@ export class Tour {
       this.releaseStop = null;
       this.endCountdown();
       if (!this.touring) return;
+      if (this.takeJump()) i = this.jumpTarget - 1;
     }
     // After the last stop, rise out to the whole globe and run on to the end.
     void this.hideStory();
@@ -322,8 +375,10 @@ export class Tour {
   }
 
   private setPlayButton(on: boolean): void {
-    $('play').setAttribute('aria-pressed', String(on));
+    for (const id of ['play', 'm-play']) $(id)?.setAttribute('aria-pressed', String(on));
     $('play-label').textContent = on ? 'Pause' : 'Play';
+    const m = $('m-play-label');
+    if (m) m.textContent = on ? 'Pause' : 'Play';
   }
 
   private fillStory(s: TourStop): void {
