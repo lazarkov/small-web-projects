@@ -1,17 +1,24 @@
-# Power Globe
+# Timelines
 
-An interactive 3D globe that shows each country's share of world power from
-1700 to 2025. Technology is part of the score.
-- **Explore:** drag the timeline, rotate and zoom the globe, and click a
-  country to see what its score is made of.
-- **Names and flags** follow the state of the time: the Mughal Empire in 1700,
-  the Soviet Union in 1950.
-- **Play** runs a guided tour. It travels through time and stops at 26
-  turning points and market crashes, flying to each place with a picture and
-  a short story. Click a dot on the timeline to open any stop directly.
+Timelines on a realistic 3D globe. Choose one from the searchable picker; it
+loads with a progress screen, then the browser caches it, so it reopens
+instantly. Everything is stored with the site, and nothing is fetched from the
+internet at runtime.
 
-Inspired by [planeteer](https://github.com/andreumassanet/planeteer). This
-version keeps only Earth and keeps it simple.
+| Timeline | Span | What it shows |
+|---|---|---|
+| **Power of Nations** (`/power-of-nations/`) | 1700–2025 | Each country's share of world power, with empires, flags and borders as they were |
+| **Science & Discovery** (`/science-and-discovery/`) | 3200 BC–today | 81 discoveries from Sumerian counting to AlphaFold, and the 102 people who made them: when they were born, when they lived, and what they found |
+| **History of America** (`/history-of-america/`) | c. 1050–today | Cahokia to 9/11, with every president |
+| **History of Canada** (`/history-of-canada/`) | c. 1000–today | L'Anse aux Meadows to Nunavut, with every prime minister |
+| **History of the United Kingdom** (`/history-of-the-united-kingdom/`) | AD 43–today | Roman Britain to Brexit, with monarchs and prime ministers |
+| **History of China** (`/history-of-china/`) | c. 1600 BC–today | Oracle bones to the Beijing Olympics, with dynasties and leaders |
+| **History of Russia** (`/history-of-russia/`) | 862–today | Rurik to the invasion of Ukraine, from princes to presidents |
+| **History of Germany** (`/history-of-germany/`) | AD 9–today | The Teutoburg Forest to reunification, with emperors, kings and chancellors |
+
+Drag the timeline, rotate and zoom the globe, and click anything to see more.
+Play runs the guided tour. A timeline with no stops would glide steadily
+through time instead.
 
 ```sh
 npm install
@@ -23,6 +30,61 @@ npm run data       # re-download sources and rebuild public/data/
 The processed data in `public/data/` is committed, so you only need
 `npm run data` to refresh or change the sources.
 
+## Science & Discovery
+
+- **Discoveries** (`scripts/lib/discoveries.mjs`): 81 milestones, each with a
+  place, a date or the conventional estimate, a story, a freely licensed
+  Commons image, and `by`, the people behind it. Unknown makers get a
+  `byLabel` such as "Sumerian scribes".
+- **People** (`scripts/build-science.mjs`): the 102 people named in `by`.
+  - Life dates and birthplaces come from the notable-people database
+    (Laouenan et al., 2022, CC BY-SA 4.0).
+  - Its gaps are filled by hand: ancient figures with no birth year (Euclid,
+    Pythagoras), people it does not list, and deaths after its 2018 cut-off
+    (Penzias, Higgs, Weiss, Watson).
+  - With a birth year but no death year, a person is treated as living if
+    born after 1925, and otherwise as living to 70.
+- **The screen.**
+  - *Lifelines:* above the slider, each person is a bar from birth to death,
+    with a red dot for each discovery. People alive in the chosen year are
+    bright.
+  - *The list:* who is alive in the chosen year, how far through their life
+    they are, and what they found or will find ("Principia in 3 yr").
+  - *Detail:* clicking a person shows their life and contributions, with
+    co-discoverers. Each discovery card names its makers, and the names link
+    back.
+  - *The globe:* living people glow at their birthplace, and each discovery
+    made so far keeps a light where it happened.
+- **The slider** compresses antiquity: 3200 BC to AD 1500 takes about 40% of
+  it. Where a discovery's day is known, the clock and sun show it; otherwise
+  the card says "c. 300 BC" rather than inventing a weekday.
+- **Limits.** This is a selection weighted toward what is most often taught,
+  and ancient life dates are estimates. The discovery images total about
+  22 MB; each loads only when its stop opens.
+
+## Country histories
+
+- **Source data.** All six are written in `scripts/lib/histories.mjs`. Each has
+  its leaders as `[name, role, from, to]`, and about 30 events, each with a
+  place, a story, a date where the day is known, and a Wikipedia article name.
+- **The build** (`scripts/build-history.mjs`) takes each article's lead image,
+  but only when it is on Wikimedia Commons with a free licence. Fair-use lead
+  images are skipped, so 171 of the 181 events have an image and the rest show
+  text only. It also writes `src/timelines/history-index.json`, the titles and
+  settings the picker needs before anything is loaded.
+- **The app** (`src/timelines/history.ts`) turns each entry into a timeline:
+  - *Lifelines:* above the slider, each ruler or leader is a bar over their
+    years in power, with dots for the events in that time.
+  - *The list:* who held power in the chosen year.
+  - *Event cards:* each names who was in power, and the name opens that
+    leader.
+  - *The globe:* the borders of the time, with the country's own historical
+    states tinted (Zhou states, the Han, ... the Qing), and the events glow
+    where they happened.
+- **Limits.** Each history is a selection, not a complete history. The UK and
+  Germany list their major prime ministers and chancellors rather than all of
+  them. Early dates are the conventional estimates.
+
 ## The power index
 
 The method is CINC-style, like the Correlates of War Composite Index of
@@ -30,8 +92,8 @@ National Capability. For each year:
 
 1. Each component becomes a country's **share of that year's world total**.
 2. A country's score is the **weighted average** of its shares, using the
-   realist weights below. They are fixed, and the app shows them under
-   **How it works**.
+   realist weights below. They are fixed, and the app shows them in the info
+   layer (the **i** beside the timeline menu).
 3. Scores are renormalised to sum to 100%, so a score reads as "share of
    world power".
 
@@ -187,10 +249,11 @@ wash.
   around-2010 figures, so Delhi shows 15.9 million rather than today's figure.
 - **The era look.** Colours age toward sepia, and a warm vignette and paper
   grain fade out toward the present.
-- **While travelling** there are light streaks and a rolling year counter. An
-  optional ambient hum (`src/fx.ts`) is synthesised with Web Audio, with no
-  audio files, and is off until **Sound** is clicked. Both respect
-  `prefers-reduced-motion`.
+- **While travelling** there are light streaks (`src/fx.ts`) and a rolling year
+  counter. Both respect `prefers-reduced-motion`.
+- **Info.** The **i** beside the timeline menu opens a see-through layer over
+  the view: how the timeline works, how to read the globe, and its sources.
+  Escape closes it.
 
 ## Names, flags and the tour
 
@@ -215,11 +278,19 @@ wash.
 
 ## Simplifications
 
-- **Borders are built from modern pieces.** Each year, the modern Natural Earth
-  countries a power held are merged into one region, and only the borders
-  between different powers are drawn. Empires form and break up as you move the
-  slider. Lines that never matched a modern border, like the partitions of
-  Poland or the 1914 Franco-German frontier, can't appear.
+- **Borders come in snapshots.** Every timeline draws the borders of the
+  [historical-basemaps](https://github.com/aourednik/historical-basemaps)
+  snapshot at or before the chosen year: 48 maps from 3000 BC to 2010, built by
+  `scripts/build-borders.mjs` into `public/data/borders/` (about 12.6 MB,
+  loaded one snapshot at a time and cached in the browser). The borders jump
+  at each snapshot rather than moving year by year. Until the first snapshot
+  loads, the modern Natural Earth countries stand in.
+- **Who ruled the ground is curated.** In Power of Nations a snapshot polygon
+  takes its colour from the modern country its name maps to, run through the
+  curated empire table, rather than from the snapshot's own controller field.
+  This corrects errors in the snapshots (1900 lists Brazil under Portugal).
+  Names that can't be mapped (most pre-modern polities) are left untinted.
+  The mapping is in `scripts/lib/border-names.mjs`.
 - **Empires are aggregated.** A colony's GDP, population and so on are added
   to its ruler's, and the colony is painted in the ruler's color. British
   India counts toward Britain in 1900 and is not ranked separately. The
@@ -232,10 +303,79 @@ wash.
   machine-readable historical dataset of them exists, so military personnel and
   military spending are used instead.
 
+## Search and sharing
+
+The app is one WebGL canvas, which crawlers can't read, so the build turns
+it into pages they can (`scripts/seo-pages.ts`, a Vite plugin):
+
+- **A page per timeline** at `/<slug>/` (the slugs are in
+  `src/timelines/meta.ts`), each with a title and meta description written for
+  search, a canonical URL, Open Graph and Twitter cards, and JSON-LD
+  (`BreadcrumbList`, plus a `WebPage` whose `about` links the subject's
+  Wikipedia article and whose `mainEntity` lists every event). The home page
+  carries `WebSite` and a `CollectionPage` of the timelines.
+- **The full text in the page**: every event with its year, place, story and
+  image, and every person in the timeline, as plain HTML in the info layer
+  ("i"). Screen readers get the same text, and without JavaScript it is shown
+  in place of the globe.
+- **Crawlable links**: the picker is a list of real links, and every page
+  links to all the others.
+- **`sitemap.xml` and `robots.txt`** (all crawlers allowed), a web manifest,
+  a favicon file and PNG icons, and a 1200x630 preview per page in `public/og/`.
+
+The pages are the same app: `<html data-timeline>` picks the timeline and
+`<base href="../">` keeps assets and data shared. `npm run dev` still uses
+`?timeline=<id>`, and in the built site old `?timeline=` links redirect to
+the page.
+
+**Deploying on Vercel**: set the project's Root Directory to `power-globe`;
+`vercel.json` does the rest (build, output, trailing slashes - the timeline
+pages need them - and long caching for hashed assets). The build picks up the
+production domain from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`; elsewhere,
+set `SITE_URL=https://your.domain npm run build`. Canonical links, the sitemap and the preview images use it.
+After a visual change, `npm run build && npm run og` re-renders the previews
+and icons (Playwright with Chrome), then build again.
+
+## Analytics
+
+Google Analytics 4 through Firebase (`src/analytics.ts`), loaded after the
+globe so it never slows the start. Nothing is sent from `npm run dev`; add
+`?analytics=debug` to the URL to send events flagged for Firebase DebugView.
+Every event carries `timeline_id`. If an ad blocker stops Firebase, the site
+works the same.
+
+| Event | When | Parameters |
+| --- | --- | --- |
+| `page_view` | each load (automatic) | |
+| `timeline_load` / `timeline_load_failed` | a timeline is ready / fails | `load_ms`, `start_year` |
+| `picker_landing`, `picker_open`, `picker_close` | the timeline picker | |
+| `search` | typing pauses in the picker | `search_term`, `results` |
+| `timeline_select` | a timeline is chosen | `selected_timeline`, `from_timeline`, `method`, `search_term` |
+| `year_change` | the slider settles, or arrow keys pause | `year`, `method` |
+| `tour_play`, `tour_pause`, `tour_complete`, `tour_end` | the tour | `year`, `stops_seen`, `reason` |
+| `tour_stop_view` | a card opens on the tour | `stop_title`, `stop_year`, `stop_kind`, `stop_index` |
+| `tour_continue`, `tour_stop_click`, `story_close` | card buttons | stop, `seconds_on_card` |
+| `event_open` | a stop is opened from the strip or a detail | stop, `method` |
+| `story_person_click`, `image_credit_click` | links on a card | `person`, `license` |
+| `country_select`, `person_select`, `leader_select`, `detail_close` | choosing in each timeline | name, `year`, `from` |
+| `info_open`, `info_close`, `table_view`, `auto_rotate`, `key_shortcut` | controls | |
+| `ui_click` | every button, link or input clicked | `control`, `link_url` |
+| `exception` | uncaught errors | `description` |
+
+Custom parameters only show in GA reports once registered as custom
+dimensions (Admin -> Custom definitions); until then they are visible in
+DebugView and in BigQuery exports.
+
 ## Code map
 
 | Path | What it does |
 |------|--------------|
+| `src/shell.ts` | Picker, loading screen, globe, slider, clock, keyboard |
+| `src/timelines/` | One module per kind of timeline (`power.ts`; `science.ts` with its `science-data.ts`; `history.ts` for every country), and the registry |
+| `src/lifelines.ts` | The strip of life, reign and term bars above the slider |
+| `scripts/lib/histories.mjs`, `scripts/build-history.mjs` | Country histories, and their images |
+| `src/tour.ts`, `src/clock.ts`, `src/labels.ts`, `src/timescale.ts`, `src/cache.ts` | Shared: tour flights, the time-machine clock, globe labels, BC/AD time scales, the IndexedDB cache |
+| `scripts/lib/discoveries.mjs`, `scripts/build-science.mjs` | Discoveries, and the people behind them |
 | `scripts/build-data.mjs` | Downloads, joins, densifies and splices the sources, then writes `public/data/` |
 | `scripts/lib/cow-iso.mjs` | Maps Correlates of War `ccode` to ISO3. It keys on the number because CoW abbreviations collide with ISO codes |
 | `scripts/lib/territories.mjs` | Colony and empire timeline |
@@ -249,7 +389,7 @@ wash.
 | `src/earth-shaders.ts` | Earth, cloud, atmosphere and city-light shaders |
 | `src/sky.ts` | Sun position and clock formatting |
 | `src/cities.ts`, `scripts/build-cities.mjs` | Historical city sizes and names |
-| `src/fx.ts` | Travel streaks and ambient sound |
+| `src/fx.ts` | Travel streaks |
 | `src/charts.ts` | Ranking, table view, detail panel, sparkline |
 | `src/main.ts` | Wiring, timeline, playback, weights |
 
@@ -261,6 +401,10 @@ Esc closes the open card or panel.
 Our World in Data series are CC BY 4.0. Correlates of War and CHAT data are
 free for research use with citation. The notable-people database is CC BY-SA
 4.0; only per-country counts derived from it ship with the site. Natural Earth
-is public domain. The Earth textures (Solar System Scope) and the Chandler city
+is public domain. The historical borders (historical-basemaps, A. Ourednik)
+are **GPL-3.0**: the derived files in `public/data/borders/` stay under that
+licence, so publishing the site means publishing them, with credit, under
+GPL-3.0. The clock icon is [Twemoji](https://github.com/jdecked/twemoji)
+1f570 (CC BY 4.0). The Earth textures (Solar System Scope) and the Chandler city
 data (Reba et al.) are CC BY 4.0. Full citations
 are shown in the app under **Weights & sources**.

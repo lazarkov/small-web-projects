@@ -1,6 +1,6 @@
-import { geoEquirectangular, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
+import { geoArea, geoContains, geoEquirectangular, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
 import { feature, merge, mesh } from 'topojson-client';
-import type { GeometryCollection, Polygon, MultiPolygon } from 'topojson-specification';
+import type { GeometryCollection, MultiPolygon, Polygon, Topology } from 'topojson-specification';
 
 import { HIGHLIGHT, NO_DATA, sequential } from './palette';
 import type { CountryFeature, WorldTopology } from './types';
@@ -71,6 +71,124 @@ export interface PaintInput {
   hatchFor: (ownerId: string) => boolean;
   /** Power whose whole region is outlined, if any. */
   highlight?: string | null;
+  /** Wash over unattributed land; 0 leaves it untouched. Default: a faint dark wash. */
+  noDataAlpha?: number;
+}
+
+/** Properties of a historical border polygon - see scripts/build-borders.mjs. */
+export interface StateInfo {
+  /** Name: "British Raj". */
+  n: string;
+  /** Controller: "United Kingdom of Great Britain and Ireland". */
+  r: string;
+  /** Larger state it is part of: "Holy Roman Empire". */
+  p: string;
+  /** Power-index entity of the controller, if known. */
+  i: string | null;
+  /** Modern country the polygon's own name matches, if any. */
+  m: string | null;
+}
+
+type AnyGeometry = CountryGeometry;
+
+/**
+ * One set of polygons the painter can draw and pick: today's countries, or a
+ * historical border snapshot.
+ */
+/**
+ * d3 reads a ring's winding as which side is inside. A few historical
+ * polygons come out of simplification wound backwards, and would then cover
+ * the whole globe except their own land; flip any that claim over a hemisphere.
+ */
+function rewind(geometry: GeoJSON.Geometry | null): void {
+  if (!geometry || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) return;
+  const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  for (const rings of polys) {
+    if (geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI) for (const r of rings) r.reverse();
+  }
+}
+
+/** The pick pixel first, then the ring around it. */
+const NEIGHBOURS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+
+class Layer {
+  readonly object: GeometryCollection;
+  readonly geometries: AnyGeometry[];
+  readonly features: GeoJSON.Feature[];
+  readonly pickIds: string[] = [];
+  readonly pickData: Uint16Array;
+  readonly byId = new Map<string, GeoJSON.GeoJsonProperties>();
+  /**
+   * Merged shapes, keyed by owner plus member list. Rule changes are rare from
+   * one year to the next, so dragging the slider almost always hits the cache.
+   */
+  readonly regionCache = new Map<string, GeoJSON.MultiPolygon>();
+  borderCache: { signature: string; lines: GeoJSON.MultiLineString } | null = null;
+
+  constructor(readonly topology: Topology, objectName: string) {
+    this.object = topology.objects[objectName] as GeometryCollection;
+    this.geometries = this.object.geometries as AnyGeometry[];
+    this.features = (feature(topology, this.object) as GeoJSON.FeatureCollection).features;
+    for (const f of this.features) rewind(f.geometry);
+    for (const f of this.features) this.byId.set(String(f.id), f.properties);
+    this.pickData = this.buildPickRaster();
+  }
+
+  /**
+   * Which polygon covers each pixel: fixed for a layer, so built once. Only the
+   * colours on top of it depend on the year.
+   */
+  private buildPickRaster(): Uint16Array {
+    const c = document.createElement('canvas');
+    c.width = PICK_W;
+    c.height = PICK_H;
+    const g = c.getContext('2d', { alpha: false, willReadFrequently: true })!;
+    const p = geoPath(equirect(PICK_W, PICK_H), g);
+    g.fillStyle = '#000000';
+    g.fillRect(0, 0, PICK_W, PICK_H);
+    this.features.forEach((f, i) => {
+      this.pickIds.push(String(f.id));
+      // Encode index+1 into the colour channels; 0 stays reserved for ocean.
+      const v = i + 1;
+      g.fillStyle = `rgb(${v & 255},${(v >> 8) & 255},0)`;
+      g.beginPath();
+      p(f.geometry as never);
+      g.fill();
+    });
+    const { data } = g.getImageData(0, 0, PICK_W, PICK_H);
+    const out = new Uint16Array(PICK_W * PICK_H);
+    for (let i = 0; i < out.length; i++) {
+      const v = data[i * 4] | (data[i * 4 + 1] << 8);
+      out[i] = v === 0 ? 0xffff : v - 1;
+    }
+    return out;
+  }
+
+  /**
+   * The polygon under a coordinate. The raster only proposes candidates:
+   * canvas fills are antialiased, so an edge pixel can blend two ids into an
+   * unrelated third. Each candidate from the pixel and its neighbours is
+   * checked against its real shape.
+   */
+  at(lon: number, lat: number): string | null {
+    const x = Math.floor(((lon + 180) / 360) * PICK_W);
+    const y = Math.floor(((90 - lat) / 180) * PICK_H);
+    if (x < 0 || y < 0 || x >= PICK_W || y >= PICK_H) return null;
+    const seen = new Set<number>();
+    for (const [dx, dy] of NEIGHBOURS) {
+      const px = (x + dx + PICK_W) % PICK_W;
+      const py = Math.min(PICK_H - 1, Math.max(0, y + dy));
+      const v = this.pickData[py * PICK_W + px];
+      if (v === 0xffff || v >= this.features.length || seen.has(v)) continue;
+      seen.add(v);
+      if (geoContains(this.features[v] as never, [lon, lat])) return this.pickIds[v];
+    }
+    // Land, but no nearby candidate holds the point: a sliver of a state
+    // thinner than a pick pixel. Test every shape (a few hundred; rare).
+    if (!seen.size) return null;
+    const i = this.features.findIndex((f) => geoContains(f as never, [lon, lat]));
+    return i < 0 ? null : this.pickIds[i];
+  }
 }
 
 interface Region {
@@ -85,26 +203,18 @@ export class SurfacePainter {
   private readonly path: GeoPath;
   private readonly hatch: CanvasPattern;
 
-  /** Lookup raster: territory index per pixel, 0xffff for ocean. */
-  private readonly pickData: Uint16Array;
-  private readonly pickIds: string[] = [];
+  /** Today's countries: for lookups that are about modern places. */
+  private readonly modern: Layer;
+  /** What is drawn and picked: a historical snapshot, or today's countries. */
+  private current: Layer;
 
+  /** Today's countries, as features. */
   readonly features: CountryFeature[];
-  private readonly object: GeometryCollection<CountryFeature['properties']>;
-  private readonly geometries: CountryGeometry[];
 
-  /**
-   * Merged shapes, keyed by owner plus member list. Rule changes are rare from
-   * one year to the next, so dragging the slider almost always hits the cache.
-   */
-  private readonly regionCache = new Map<string, GeoJSON.MultiPolygon>();
-  private borderCache: { signature: string; lines: GeoJSON.MultiLineString } | null = null;
-
-  constructor(private readonly topology: WorldTopology) {
-    this.object = topology.objects.countries;
-    this.geometries = this.object.geometries as CountryGeometry[];
-    this.features = (feature(topology, this.object) as GeoJSON.FeatureCollection)
-      .features as unknown as CountryFeature[];
+  constructor(topology: WorldTopology) {
+    this.modern = new Layer(topology as unknown as Topology, 'countries');
+    this.current = this.modern;
+    this.features = this.modern.features as unknown as CountryFeature[];
     this.canvas = document.createElement('canvas');
     this.canvas.width = TEX_W;
     this.canvas.height = TEX_H;
@@ -112,49 +222,32 @@ export class SurfacePainter {
     this.ctx = this.canvas.getContext('2d', { alpha: true })!;
     this.path = geoPath(equirect(TEX_W, TEX_H), this.ctx);
     this.hatch = makeHatch();
-    this.pickData = this.buildPickRaster();
   }
 
-  /**
-   * The picking raster never changes: which polygon covers a given lon/lat is
-   * fixed geography. Only the colours on top of it depend on the year.
-   */
-  private buildPickRaster(): Uint16Array {
-    const c = document.createElement('canvas');
-    c.width = PICK_W;
-    c.height = PICK_H;
-    const g = c.getContext('2d', { alpha: false, willReadFrequently: true })!;
-    const p = geoPath(equirect(PICK_W, PICK_H), g);
-
-    g.fillStyle = '#000000';
-    g.fillRect(0, 0, PICK_W, PICK_H);
-
-    this.features.forEach((f, i) => {
-      this.pickIds.push(f.id);
-      // Encode index+1 into the colour channels; 0 stays reserved for ocean.
-      const v = i + 1;
-      g.fillStyle = `rgb(${v & 255},${(v >> 8) & 255},0)`;
-      g.beginPath();
-      p(f.geometry as never);
-      g.fill();
-    });
-
-    const { data } = g.getImageData(0, 0, PICK_W, PICK_H);
-    const out = new Uint16Array(PICK_W * PICK_H);
-    for (let i = 0; i < out.length; i++) {
-      const v = data[i * 4] | (data[i * 4 + 1] << 8);
-      out[i] = v === 0 ? 0xffff : v - 1;
-    }
-    return out;
+  /** Draw and pick a historical border snapshot from now on. */
+  setBorders(topology: Topology): void {
+    this.current = new Layer(topology, 'states');
   }
 
-  /** Territory id at a geographic coordinate, or null over ocean. */
+  /** Polygon id under a coordinate in what is drawn, or null over ocean. */
   territoryAt(lon: number, lat: number): string | null {
-    const x = Math.floor(((lon + 180) / 360) * PICK_W);
-    const y = Math.floor(((90 - lat) / 180) * PICK_H);
-    if (x < 0 || y < 0 || x >= PICK_W || y >= PICK_H) return null;
-    const v = this.pickData[y * PICK_W + x];
-    return v === 0xffff ? null : this.pickIds[v];
+    return this.current.at(lon, lat);
+  }
+
+  /** Today's country under a coordinate: "born in today's Italy". */
+  modernAt(lon: number, lat: number): string | null {
+    return this.modern.at(lon, lat);
+  }
+
+  /** The historical state behind a drawn polygon id; null while today's countries are drawn. */
+  stateInfo(id: string): StateInfo | null {
+    if (this.current === this.modern) return null;
+    return (this.current.byId.get(id) as StateInfo | undefined) ?? null;
+  }
+
+  /** Ids of every polygon currently drawn. */
+  regionIds(): string[] {
+    return this.current.pickIds;
   }
 
   paint(input: PaintInput): void {
@@ -165,7 +258,7 @@ export class SurfacePainter {
     // its own id so it keeps its own outline instead of fusing with neighbours.
     const keyOf = new Map<string, string>();
     const members = new Map<string, { owner: string | null; geoms: CountryGeometry[] }>();
-    for (const g of this.geometries) {
+    for (const g of this.current.geometries) {
       const id = String(g.id);
       const owner = input.ownerOf(id);
       const key = owner ?? `\u0000${id}`;
@@ -188,7 +281,7 @@ export class SurfacePainter {
       this.path(r.shape);
       // Unmeasured ground gets a faint dark wash, so it is not mistaken for a
       // weak power - both would otherwise show as untinted land.
-      ctx.globalAlpha = color && r.owner ? input.alphaFor(r.owner) : NO_DATA_ALPHA;
+      ctx.globalAlpha = color && r.owner ? input.alphaFor(r.owner) : (input.noDataAlpha ?? NO_DATA_ALPHA);
       ctx.fillStyle = color ?? NO_DATA;
       ctx.fill();
       ctx.globalAlpha = 1;
@@ -226,26 +319,29 @@ export class SurfacePainter {
   }
 
   private regionShape(key: string, geoms: CountryGeometry[]): GeoJSON.MultiPolygon {
+    const layer = this.current;
     const cacheKey = `${key}|${geoms.map((g) => g.id).join(',')}`;
-    let shape = this.regionCache.get(cacheKey);
+    let shape = layer.regionCache.get(cacheKey);
     if (!shape) {
-      shape = merge(this.topology, geoms) as GeoJSON.MultiPolygon;
-      this.regionCache.set(cacheKey, shape);
+      shape = merge(layer.topology as never, geoms) as GeoJSON.MultiPolygon;
+      rewind(shape);
+      layer.regionCache.set(cacheKey, shape);
     }
     return shape;
   }
 
   private borders(keyOf: Map<string, string>): GeoJSON.MultiLineString {
-    const signature = this.geometries.map((g) => keyOf.get(String(g.id))).join('|');
-    if (this.borderCache?.signature !== signature) {
+    const layer = this.current;
+    const signature = layer.geometries.map((g) => keyOf.get(String(g.id))).join('|');
+    if (layer.borderCache?.signature !== signature) {
       const lines = mesh(
-        this.topology,
-        this.object,
+        layer.topology as never,
+        layer.object as never,
         (a, b) => a === b || keyOf.get(String(a.id)) !== keyOf.get(String(b.id))
       ) as GeoJSON.MultiLineString;
-      this.borderCache = { signature, lines };
+      layer.borderCache = { signature, lines };
     }
-    return this.borderCache.lines;
+    return layer.borderCache.lines;
   }
 
   /** Legend swatches for the ramp, low to high. */

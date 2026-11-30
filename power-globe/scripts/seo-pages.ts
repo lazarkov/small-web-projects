@@ -1,0 +1,308 @@
+/**
+ * Vite build plugin: makes every timeline a page search engines can index.
+ *
+ * The app draws its timelines on a WebGL canvas, which no crawler can read,
+ * and the dev server has a single page. At build time this writes:
+ *
+ *   dist/index.html             the home page: every timeline, linked
+ *   dist/<slug>/index.html      one page per timeline, with its own title,
+ *                               description, canonical URL, social card and
+ *                               structured data, and its full text - every
+ *                               event with its year, place and story, and the
+ *                               people in it - inside the info layer
+ *   dist/sitemap.xml, dist/robots.txt
+ *
+ * Each timeline page is the same app: <html data-timeline> tells it which
+ * timeline to open, and <base href="../"> keeps the shared assets and data
+ * where they are. The text is real content in the DOM, shown in the info
+ * layer and read by screen readers - not hidden keyword stuffing.
+ *
+ * SITE_URL sets the public address used in canonical links and the sitemap;
+ * on Vercel it defaults to the project's production domain.
+ */
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import type { Plugin } from 'vite';
+
+import { ALL_META, SEO, SITE, type TimelineMeta } from '../src/timelines/meta';
+
+const DEFAULT_SITE = 'https://timelines-e5e84.web.app';
+
+interface Credit {
+  artist: string;
+  license: string;
+  url: string;
+}
+interface Ev {
+  year: number;
+  title: string;
+  place: string;
+  story: string;
+  image?: string | null;
+  credit?: Credit | null;
+  by?: string[];
+  byLabel?: string;
+  field?: string;
+}
+interface Person {
+  key: string;
+  name: string;
+  field: string;
+  birth: number;
+  death: number | null;
+  works: number[];
+}
+type Leader = [string, string, number, number | null];
+
+const esc = (s: unknown): string =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+/** "300 BC", "AD 628", "1610" - as the app writes years. */
+const fmtYear = (y: number): string => (y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : String(y));
+/** ISO 8601 year for structured data: 1 BC is 0000, 500 BC is -0499. */
+const isoYear = (y: number): string => {
+  const a = y < 0 ? y + 1 : y;
+  return a < 0 ? `-${String(-a).padStart(4, '0')}` : String(a).padStart(4, '0');
+};
+
+interface Page {
+  meta: TimelineMeta | null;
+  url: string;
+  titleTag: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  jsonLd: object[];
+  article: string;
+}
+
+export function seoPages(): Plugin {
+  let root = '';
+  let outDir = '';
+  return {
+    name: 'seo-pages',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root;
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      // SITE_URL wins; on Vercel, the project's production domain; else the default.
+      const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+      const site = (process.env.SITE_URL || (vercel ? `https://${vercel}` : DEFAULT_SITE)).replace(/\/+$/, '');
+      const today = new Date().toISOString().slice(0, 10);
+      const pub = (p: string) => JSON.parse(readFileSync(join(root, 'public', p), 'utf8'));
+      const template = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const ogImage = (slug: string): string =>
+        existsSync(join(root, 'public', 'og', `${slug}.jpg`)) ? `${site}/og/${slug}.jpg` : `${site}/og/home.jpg`;
+
+      // ------------------------------------------------ each timeline's text
+      const content = (m: TimelineMeta): { events: Ev[]; people: string; peopleNoun: string } => {
+        if (m.id === 'power') return { events: pub('data/events.json'), people: '', peopleNoun: '' };
+        if (m.id === 'science') {
+          const events: Ev[] = pub('data/science/discoveries.json');
+          const people: Person[] = pub('data/science/people.json');
+          const byKey = new Map(people.map((p) => [p.key, p]));
+          for (const e of events) {
+            if (e.by?.length) e.byLabel = e.by.map((k) => byKey.get(k)?.name ?? k.replace(/_/g, ' ')).join(', ');
+          }
+          const rows = [...people]
+            .sort((a, b) => a.birth - b.birth)
+            .map((p) => {
+              const life = `${fmtYear(p.birth)} – ${p.death == null ? 'living' : fmtYear(p.death)}`;
+              const works = p.works.map((i) => events[i]?.title).filter(Boolean).join(', ');
+              return `<li><strong>${esc(p.name)}</strong> <span class="about-dim">(${esc(life)}), ${esc(p.field.toLowerCase())}</span> - ${esc(works)}</li>`;
+            });
+          return { events, people: rows.join('\n'), peopleNoun: `The ${people.length} scientists and mathematicians` };
+        }
+        const data: { leaders: Leader[]; events: Ev[] } = pub(`data/history/${m.id}.json`);
+        const rows = data.leaders.map(
+          ([name, role, from, to]) =>
+            `<li><strong>${esc(name)}</strong> <span class="about-dim">${esc(role)}, ${esc(fmtYear(from))} – ${to == null ? 'present' : esc(fmtYear(to))}</span></li>`
+        );
+        return { events: data.events, people: rows.join('\n'), peopleNoun: 'Rulers and leaders' };
+      };
+
+      const moreTimelines = (current: string | null): string => {
+        const items = ALL_META.filter((m) => m.id !== current).map(
+          (m) =>
+            `<li><a href="${SEO[m.id].slug}/">${esc(m.title)}</a> <span class="about-dim">${esc(m.span)}</span> - ${esc(SEO[m.id].description)}</li>`
+        );
+        return `<nav class="about-more" aria-labelledby="about-more-title">
+          <h2 id="about-more-title">${current ? 'More timelines' : 'All timelines'}</h2>
+          <ul>${items.join('\n')}</ul>
+          ${current ? '<p><a href="./">All timelines on the home page</a></p>' : ''}
+        </nav>`;
+      };
+
+      const howTo =
+        '<p>Drag the year slider, or use the arrow keys, to travel through time; the borders, the sunlight and the cities change with the year. Press <strong>Play</strong> for a guided tour that flies to each event and tells its story, or click any mark under the slider to open one event.</p>';
+
+      // ------------------------------------------------------------- pages
+      const pages: Page[] = [];
+      pages.push({
+        meta: null,
+        url: `${site}/`,
+        titleTag: SITE.titleTag,
+        description: SITE.description,
+        image: ogImage('home'),
+        imageAlt: 'A realistic 3D globe with timelines of history',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': `${site}/#website`,
+            name: SITE.name,
+            url: `${site}/`,
+            description: SITE.description,
+            inLanguage: 'en',
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: SITE.titleTag,
+            url: `${site}/`,
+            description: SITE.description,
+            isPartOf: { '@id': `${site}/#website` },
+            isAccessibleForFree: true,
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: ALL_META.map((m, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: m.title,
+                url: `${site}/${SEO[m.id].slug}/`,
+              })),
+            },
+          },
+        ],
+        article: `<article class="about" aria-labelledby="about-title">
+          <h1 id="about-title">Timelines <span class="about-span">interactive history on a 3D globe</span></h1>
+          <p class="about-lede">${esc(SITE.intro)}</p>
+          ${howTo}
+          ${moreTimelines(null)}
+        </article>`,
+      });
+
+      for (const m of ALL_META) {
+        const seo = SEO[m.id];
+        const url = `${site}/${seo.slug}/`;
+        const { events, people, peopleNoun } = content(m);
+        const first = Math.min(...events.map((e) => e.year));
+        const items = events.map((e) => {
+          const who = e.byLabel ? `<p class="about-dim">By ${esc(e.byLabel)}</p>` : '';
+          const img = e.image
+            ? `<img src="${esc(e.image)}" alt="${esc(`${e.title}, ${fmtYear(e.year)}`)}" loading="lazy" decoding="async" />`
+            : '';
+          return `<li>${img}<h3><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> ${esc(e.title)}</h3>
+            <p class="about-dim">${esc(e.place)}${e.field ? ` · ${esc(e.field)}` : ''}</p>${who}<p>${esc(e.story)}</p></li>`;
+        });
+        pages.push({
+          meta: m,
+          url,
+          titleTag: seo.titleTag,
+          description: seo.description,
+          image: ogImage(seo.slug),
+          imageAlt: `${m.title} on an interactive 3D globe`,
+          jsonLd: [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: SITE.name, item: `${site}/` },
+                { '@type': 'ListItem', position: 2, name: m.title, item: url },
+              ],
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'WebPage',
+              '@id': url,
+              url,
+              name: seo.titleTag,
+              headline: m.title,
+              description: seo.description,
+              inLanguage: 'en',
+              isPartOf: { '@type': 'WebSite', '@id': `${site}/#website`, name: SITE.name, url: `${site}/` },
+              about: { '@type': 'Thing', name: seo.about.name, sameAs: seo.about.wikipedia },
+              image: ogImage(seo.slug),
+              temporalCoverage: `${isoYear(first)}/2025`,
+              isAccessibleForFree: true,
+              dateModified: today,
+              mainEntity: {
+                '@type': 'ItemList',
+                name: `${m.title}: ${events.length} key events`,
+                numberOfItems: events.length,
+                itemListElement: events.map((e, i) => ({
+                  '@type': 'ListItem',
+                  position: i + 1,
+                  name: `${fmtYear(e.year)}: ${e.title}`,
+                  description: e.story,
+                })),
+              },
+            },
+          ],
+          article: `<article class="about" aria-labelledby="about-title">
+            <h1 id="about-title">${esc(m.title)} <span class="about-span">${esc(m.span)}</span></h1>
+            <p class="about-lede">${esc(seo.intro)}</p>
+            ${howTo}
+            <section aria-labelledby="about-events-title">
+              <h2 id="about-events-title">${events.length} events in the ${esc(m.title.replace(/^History of /, 'history of '))} timeline</h2>
+              <ol class="about-events">${items.join('\n')}</ol>
+            </section>
+            ${people ? `<section aria-labelledby="about-people-title"><h2 id="about-people-title">${esc(peopleNoun)}</h2><ul class="about-people">${people}</ul></section>` : ''}
+            ${moreTimelines(m.id)}
+          </article>`,
+        });
+      }
+
+      // ------------------------------------------------------------ write
+      for (const p of pages) {
+        const head = `<title>${esc(p.titleTag)}</title>
+    <meta name="description" content="${esc(p.description)}" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="${p.url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="${SITE.name}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="${esc(p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
+    <meta property="og:description" content="${esc(p.description)}" />
+    <meta property="og:url" content="${p.url}" />
+    <meta property="og:image" content="${p.image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(p.imageAlt)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
+    <meta name="twitter:description" content="${esc(p.description)}" />
+    <meta name="twitter:image" content="${p.image}" />
+    <meta name="twitter:image:alt" content="${esc(p.imageAlt)}" />
+    <!-- Without JavaScript the globe can't run; show the text instead. -->
+    <noscript><style>.info-overlay { display: block !important; position: static; max-height: none; } .loading { display: none; }</style></noscript>
+    ${p.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n    ')}`;
+        let html = template.replace(/<!-- seo:head[\s\S]*?<!-- \/seo:head -->/, head);
+        html = html.replace(/\s*<!-- seo:article[^>]*-->/, `\n        ${p.article}`);
+        if (p.meta) {
+          html = html.replace('<!-- seo:base', '<base href="../" />\n    <!-- seo:base');
+          html = html.replace('<html lang="en"', `<html lang="en" data-timeline="${p.meta.id}"`);
+        }
+        html = html.replace(/\s*<!-- seo:base[^>]*-->/, '');
+        if (html.includes('seo:')) throw new Error('seo-pages: a placeholder was left in the page');
+        const dir = p.meta ? join(outDir, SEO[p.meta.id].slug) : outDir;
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'index.html'), html);
+      }
+
+      const urls = pages.map(
+        (p) => `  <url>\n    <loc>${p.url}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
+      );
+      writeFileSync(
+        join(outDir, 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+      );
+      writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+      console.log(`  seo-pages: ${pages.length} pages for ${site}`);
+    },
+  };
+}

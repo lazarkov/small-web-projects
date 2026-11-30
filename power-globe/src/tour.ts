@@ -1,0 +1,402 @@
+import { track } from './analytics';
+import { Quaternion, Vector3 } from 'three';
+
+import type { Clock } from './clock';
+import type { TravelFx } from './fx';
+import { lonLatToVec3, type Globe } from './globe';
+import { formatDate, subsolarPoint } from './sky';
+import { formatYear, type TimeScale } from './timescale';
+
+/** One stop on a guided tour. */
+export interface TourStop {
+  year: number;
+  lon: number;
+  lat: number;
+  title: string;
+  place: string;
+  story: string;
+  image: string;
+  credit: { artist: string; license: string; url: string };
+  /** Shown above the title: "Turning point", "Physics". */
+  kind: string;
+  /** Hollow timeline mark (market crashes). */
+  alt?: boolean;
+  /** The moment the clock and the sun show at this stop. */
+  moment: Date;
+  /** Card date text when the exact day is unknown: "c. 300 BC". */
+  dateLabel?: string;
+  /** Who made it: names to link, or plain text when unknown. */
+  people?: { id: string; name: string; life: string }[];
+  peopleLabel?: string;
+  /** Words before the names: "By" (default), "In power:". */
+  peoplePrefix?: string;
+}
+
+/** Flight time between stops: a base, plus more for distance and years crossed. */
+const LEG_BASE_MS = 2200;
+const LEG_MS_PER_DEGREE = 12;
+const LEG_MS_PER_YEAR = 25;
+const LEG_MAX_MS = 6500;
+/** The light settles on the next stop's moment over the last part of the flight. */
+const SUN_SETTLE_FROM = 0.62;
+/** How long a stop stays up before the tour moves on by itself. */
+const STOP_MS = 11000;
+/** Camera distance at a stop, as a fraction of the whole-globe view. */
+const STOP_ZOOM = 0.62;
+/** With no stops, Play glides across the whole slider in this long. */
+const GLIDE_MS = 120_000;
+
+const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+
+/**
+ * Play flies from stop to stop in one continuous arc: the camera rises for
+ * long hops and descends onto the next place while the years run in step. A
+ * card tells each story, then fades as the next leg begins. A card can also
+ * be opened directly from its timeline mark.
+ */
+export class Tour {
+  private stops: TourStop[] = [];
+  private touring = false;
+  private stopTimer: number | undefined;
+  /** Resolves the wait at the current stop, early if Continue is pressed. */
+  private releaseStop: (() => void) | null = null;
+  private glideFrame = 0;
+  /** For analytics: the card on screen, when it opened, and cards seen this run. */
+  private shown: TourStop | null = null;
+  private shownAt = 0;
+  private seen = 0;
+  /** The bar under a tour card, draining as its time runs out. */
+  private countdown: Animation | null = null;
+  /** Called when a person on a card is clicked. */
+  onPerson: ((id: string) => void) | null = null;
+
+  constructor(
+    private readonly ctx: {
+      globe: Globe;
+      fx: TravelFx;
+      clock: Clock;
+      getYear: () => number;
+      setYear: (year: number) => void;
+      scale: () => TimeScale;
+    }
+  ) {
+    $('play').addEventListener('click', () => this.toggle());
+    $('story-next').addEventListener('click', () => {
+      track('tour_continue', { ...this.cardParams(), seconds_on_card: this.secondsOnCard() });
+      window.clearTimeout(this.stopTimer);
+      this.releaseStop?.();
+    });
+    $('story-stop').addEventListener('click', () => {
+      track(this.touring ? 'tour_stop_click' : 'story_close', this.cardParams());
+      this.stop('stop_button');
+      void this.hideStory();
+      void this.ctx.globe.zoomOut();
+    });
+    this.bindStrip();
+  }
+
+  get playing(): boolean {
+    return this.touring;
+  }
+
+  setStops(stops: TourStop[]): void {
+    this.stops = stops;
+    const scale = this.ctx.scale();
+    const host = $('event-ticks');
+    host.replaceChildren();
+    stops.forEach((s, i) => {
+      const mark = document.createElement('button');
+      mark.type = 'button';
+      mark.className = s.alt ? 'event-tick event-crash' : 'event-tick';
+      mark.style.left = `${scale.toPos(s.year) * 100}%`;
+      mark.title = `${formatYear(s.year)} · ${s.title}`;
+      mark.setAttribute('aria-label', `${formatYear(s.year)}: ${s.title}`);
+      // Keyboard and screen readers use each mark; the pointer uses the strip.
+      mark.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        e.stopPropagation();
+        this.stop('event_mark');
+        track('event_open', { ...this.stopParams(s, i), method: 'keyboard' });
+        void this.visit(i);
+      });
+      host.append(mark);
+    });
+  }
+
+  /**
+   * With 80 stops some marks are only a few pixels apart, so a pointer click
+   * anywhere on the strip opens the nearest mark - none is hidden under its
+   * neighbour - and hovering names it.
+   */
+  private bindStrip(): void {
+    const host = $('event-ticks');
+    const nearest = (e: PointerEvent): number => {
+      const rect = host.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const scale = this.ctx.scale();
+      let best = -1;
+      let dist = Infinity;
+      this.stops.forEach((s, i) => {
+        const d = Math.abs(scale.toPos(s.year) - x) * rect.width;
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      });
+      return dist <= 12 ? best : -1;
+    };
+    host.addEventListener('pointermove', (e) => {
+      const i = nearest(e);
+      const s = this.stops[i];
+      host.title = s ? `${formatYear(s.year)} · ${s.title}` : '';
+      host.style.cursor = s ? 'pointer' : '';
+      for (const [k, el] of [...host.children].entries()) el.classList.toggle('is-near', k === i);
+    });
+    host.addEventListener('pointerleave', () => {
+      for (const el of host.children) el.classList.remove('is-near');
+    });
+    host.addEventListener('click', (e) => {
+      const i = nearest(e as PointerEvent);
+      if (i < 0) return;
+      this.stop('event_mark');
+      track('event_open', { ...this.stopParams(this.stops[i], i), method: 'timeline_mark' });
+      void this.visit(i);
+    });
+  }
+
+  toggle(): void {
+    if (this.touring) {
+      track('tour_pause', { year: Math.round(this.ctx.getYear()), stops_seen: this.seen });
+      this.stop('pause');
+    } else {
+      track('tour_play', { year: Math.round(this.ctx.getYear()), stops: this.stops.length });
+      void this.start();
+    }
+  }
+
+  private stopParams(s: TourStop, index: number) {
+    return { stop_title: s.title, stop_year: s.year, stop_kind: s.kind, stop_index: index };
+  }
+
+  private cardParams() {
+    const s = this.shown;
+    return s ? this.stopParams(s, this.stops.indexOf(s)) : {};
+  }
+
+  private secondsOnCard(): number {
+    return Math.round((performance.now() - this.shownAt) / 100) / 10;
+  }
+
+  async start(): Promise<void> {
+    if (this.touring) return;
+    const { getYear, setYear, scale } = this.ctx;
+    this.touring = true;
+    this.seen = 0;
+    this.setPlayButton(true);
+    if (getYear() >= scale().max) setYear(scale().min);
+    if (this.stops.length === 0) return this.glide();
+    for (let i = this.stops.findIndex((s) => s.year >= getYear()); i >= 0 && i < this.stops.length; i++) {
+      const s = this.stops[i];
+      void this.hideStory();
+      await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+      if (!this.touring) return;
+      this.fillStory(s);
+      this.showStory(true);
+      this.seen++;
+      track('tour_stop_view', { ...this.stopParams(s, i), has_image: !!s.image });
+      await new Promise<void>((resolve) => {
+        this.releaseStop = resolve;
+        this.stopTimer = window.setTimeout(resolve, STOP_MS);
+        this.startCountdown(STOP_MS);
+      });
+      this.releaseStop = null;
+      this.endCountdown();
+      if (!this.touring) return;
+    }
+    // After the last stop, rise out to the whole globe and run on to the end.
+    void this.hideStory();
+    const [lon, lat] = this.ctx.globe.viewCentre();
+    await this.leg(lon, lat, 1, scale().max, null);
+    if (this.touring) track('tour_complete', { stops_seen: this.seen });
+    this.stop('complete');
+  }
+
+  /**
+   * A timeline without stops: drift steadily along the slider, holding the
+   * light still, until the end or until stopped.
+   */
+  private glide(): void {
+    const { fx, clock, getYear, setYear, scale } = this.ctx;
+    clock.travelling = true;
+    fx.setTravel(0.35);
+    let pos = scale().toPos(getYear());
+    let last = performance.now();
+    const frame = (now: number) => {
+      if (!this.touring) return;
+      pos = Math.min(1, pos + (now - last) / GLIDE_MS);
+      last = now;
+      setYear(scale().toYear(pos));
+      if (pos >= 1) {
+        track('tour_complete', { stops_seen: 0 });
+        return this.stop('complete');
+      }
+      this.glideFrame = requestAnimationFrame(frame);
+    };
+    this.glideFrame = requestAnimationFrame(frame);
+  }
+
+  /** `reason` is for analytics: anything else stopping the tour (the slider, a click) is an interruption. */
+  stop(reason = 'interrupted'): void {
+    if (!this.touring) return;
+    track('tour_end', { reason, stops_seen: this.seen, year: Math.round(this.ctx.getYear()) });
+    const { globe, fx, clock } = this.ctx;
+    this.touring = false;
+    cancelAnimationFrame(this.glideFrame);
+    window.clearTimeout(this.stopTimer);
+    this.releaseStop?.();
+    globe.cancelFlight();
+    clock.travelling = false;
+    this.endCountdown();
+    clock.sunOverride = null;
+    fx.setTravel(0);
+    this.setPlayButton(false);
+  }
+
+  /** Open one stop on its own. */
+  async visit(index: number): Promise<void> {
+    const s = this.stops[index];
+    void this.hideStory();
+    await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+    this.fillStory(s);
+    this.showStory(false);
+  }
+
+  /** Fade the card out, then hide it. */
+  async hideStory(): Promise<void> {
+    const story = $('story');
+    if (story.hidden) return;
+    story.classList.add('is-leaving');
+    await new Promise((r) => setTimeout(r, 280));
+    if (story.classList.contains('is-leaving')) story.hidden = true;
+  }
+
+  /**
+   * Fly to a place and year in one arc. The years advance with the flight's
+   * progress; the light holds still, then settles on `moment` as it lands.
+   */
+  private async leg(lon: number, lat: number, zoom: number, toYear: number, moment: Date | null) {
+    const { globe, fx, clock, getYear, setYear, scale } = this.ctx;
+    const fromYear = getYear();
+    const [viewLon, viewLat] = globe.viewCentre();
+    const degrees = (lonLatToVec3(viewLon, viewLat, 1).angleTo(lonLatToVec3(lon, lat, 1)) * 180) / Math.PI;
+    // Years crossed are counted along the slider, so a leg across compressed
+    // antiquity is not ten times longer than one across a crowded century.
+    const sliderYears = Math.abs(scale().toPos(toYear) - scale().toPos(fromYear)) * 325;
+    const duration = Math.min(
+      LEG_MAX_MS,
+      LEG_BASE_MS + degrees * LEG_MS_PER_DEGREE + sliderYears * LEG_MS_PER_YEAR
+    );
+    const sunAt = (t: Date): Vector3 => lonLatToVec3(...subsolarPoint(t), 1).normalize();
+    const sunFrom = sunAt(clock.date);
+    const sunTo = moment ? sunAt(moment) : sunFrom;
+    const turn = new Quaternion().setFromUnitVectors(sunFrom, sunTo);
+    const settle = new Quaternion();
+    const fromPos = scale().toPos(fromYear);
+    const toPos = scale().toPos(toYear);
+    clock.travelling = true;
+    await globe.flyArc(lon, lat, zoom, duration, (e) => {
+      // Move along the slider, not along raw years, so the counter's pace
+      // follows the scale the user sees.
+      setYear(scale().toYear(fromPos + (toPos - fromPos) * e));
+      fx.setTravel(Math.sin(Math.PI * e));
+      const s = Math.min(1, Math.max(0, (e - SUN_SETTLE_FROM) / (1 - SUN_SETTLE_FROM)));
+      const eased = s * s * (3 - 2 * s);
+      clock.sunOverride = sunFrom.clone().applyQuaternion(settle.identity().slerp(turn, eased));
+    });
+    setYear(toYear);
+    clock.travelling = false;
+    fx.setTravel(0);
+    if (moment) clock.set(moment);
+    clock.sunOverride = null;
+  }
+
+  private setPlayButton(on: boolean): void {
+    $('play').setAttribute('aria-pressed', String(on));
+    $('play-label').textContent = on ? 'Pause' : 'Play';
+  }
+
+  private fillStory(s: TourStop): void {
+    this.shown = s;
+    // Events without a freely licensed image show the text alone.
+    $('story').classList.toggle('no-image', !s.image);
+    $<HTMLImageElement>('story-img').src = s.image || '';
+    $<HTMLImageElement>('story-img').alt = s.title;
+    $('story-credit').hidden = !s.image;
+    $('story-kind').textContent = s.kind;
+    $('story-kind').classList.toggle('is-crash', !!s.alt);
+    $('story-when').textContent = `${s.dateLabel ?? formatDate(s.moment)} · ${s.place}`;
+    $('story-title').textContent = s.title;
+    $('story-text').textContent = s.story;
+    const by = $('story-by');
+    by.replaceChildren();
+    by.hidden = !s.people?.length && !s.peopleLabel;
+    if (s.people?.length) {
+      by.append(`${s.peoplePrefix ?? 'By'} `);
+      s.people.forEach((p, i) => {
+        if (i) by.append(i === s.people!.length - 1 ? ' and ' : ', ');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'link-btn story-person';
+        b.textContent = p.name;
+        b.title = p.life;
+        b.addEventListener('click', () => {
+          track('story_person_click', { ...this.stopParams(s, this.stops.indexOf(s)), person: p.name });
+          this.onPerson?.(p.id);
+        });
+        by.append(b);
+      });
+    } else if (s.peopleLabel) {
+      by.textContent = `By ${s.peopleLabel}`;
+    }
+    const credit = $('story-credit');
+    credit.replaceChildren();
+    const link = document.createElement('a');
+    link.href = s.credit.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = `${s.credit.artist} · ${s.credit.license}`;
+    link.addEventListener('click', () => track('image_credit_click', { stop_title: s.title, license: s.credit.license }));
+    credit.append(link);
+  }
+
+  /** Full and red as the card opens, empty and clear when it is time to move on. */
+  private startCountdown(ms: number): void {
+    this.endCountdown();
+    const host = $('story-countdown');
+    host.hidden = false;
+    this.countdown = host.firstElementChild!.animate(
+      [
+        { transform: 'scaleX(1)', opacity: 1 },
+        { transform: 'scaleX(0)', opacity: 0 },
+      ],
+      { duration: ms, easing: 'linear', fill: 'forwards' }
+    );
+  }
+
+  private endCountdown(): void {
+    this.countdown?.cancel();
+    this.countdown = null;
+    $('story-countdown').hidden = true;
+  }
+
+  private showStory(fromTour: boolean): void {
+    this.shownAt = performance.now();
+    if (!fromTour) this.endCountdown();
+    const story = $('story');
+    $('story-next').hidden = !fromTour;
+    $('story-stop').textContent = fromTour ? 'Stop tour' : 'Close';
+    story.classList.remove('is-leaving');
+    story.hidden = false;
+  }
+}

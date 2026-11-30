@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Writes public/data/events.json for the guided tour and saves one thumbnail
-// per event in public/events/, with the author and licence Commons records.
+// Writes the guided tours - public/data/events.json (power) and
+// public/data/science/discoveries.json - and saves one thumbnail per stop,
+// with the author and licence Commons records.
 //
 // Commons rate-limits aggressively, so files are resolved in one API call,
 // downloaded one at a time with a pause, and cached: a rerun only fetches
@@ -10,11 +11,14 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { DISCOVERIES } from './lib/discoveries.mjs';
 import { EVENTS } from './lib/events.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const IMG_DIR = join(ROOT, 'public', 'events');
-const OUT = join(ROOT, 'public', 'data', 'events.json');
+const TOURS = [
+  { list: EVENTS, out: join(ROOT, 'public', 'data', 'events.json'), dir: 'events' },
+  { list: DISCOVERIES, out: join(ROOT, 'public', 'data', 'science', 'discoveries.json'), dir: 'science' },
+];
 const CREDITS = join(ROOT, 'data', 'raw', 'event-credits.json');
 // Wikimedia asks automated clients to identify themselves with a contact.
 const UA = { 'User-Agent': 'power-globe-build/0.1 (https://github.com/lazarkov/small-web-projects)' };
@@ -41,12 +45,18 @@ async function get(url) {
 }
 
 async function main() {
-  await mkdir(IMG_DIR, { recursive: true });
   const credits = (await exists(CREDITS)) ? JSON.parse(await readFile(CREDITS, 'utf8')) : {};
+  for (const tour of TOURS) await buildTour(tour, credits);
+}
 
-  // One API call for every file still missing a credit.
-  const unresolved = EVENTS.map((e) => e.image).filter((f) => !credits[f]);
-  if (unresolved.length) {
+async function buildTour({ list, out: outFile, dir }, credits) {
+  const imgDir = join(ROOT, 'public', dir);
+  await mkdir(imgDir, { recursive: true });
+
+  // One API call per 50 files still missing a credit (the API's batch limit).
+  const missing = list.map((e) => e.image).filter((f) => !credits[f]);
+  for (let i = 0; i < missing.length; i += 50) {
+    const unresolved = missing.slice(i, i + 50);
     const q = new URLSearchParams({
       action: 'query', format: 'json', prop: 'imageinfo',
       iiprop: 'url|extmetadata', iiurlwidth: String(THUMB_WIDTH),
@@ -70,12 +80,14 @@ async function main() {
   }
 
   const out = [];
-  for (const e of EVENTS) {
+  for (const e of list) {
     const credit = credits[e.image];
     if (!credit) throw new Error(`Commons file not found: ${e.image}`);
-    const ext = credit.thumb.match(/\.(jpe?g|png)(\?|$)/i)?.[1]?.toLowerCase() ?? 'jpg';
-    const name = `${e.year}-${slug(e.title)}.${ext === 'jpeg' ? 'jpg' : ext}`;
-    const dest = join(IMG_DIR, name);
+    const ext = credit.thumb.match(/\.(jpe?g|png|gif|webp)(\?|$)/i)?.[1]?.toLowerCase() ?? 'jpg';
+    // BC years as "bc1650": a leading dash reads as an option to every CLI tool.
+    const stamp = e.year < 0 ? `bc${-e.year}` : String(e.year);
+    const name = `${stamp}-${slug(e.title)}.${ext === 'jpeg' ? 'jpg' : ext}`;
+    const dest = join(imgDir, name);
     if (!(await exists(dest))) {
       process.stdout.write(`  fetching ${name}\n`);
       await sleep(10000);
@@ -84,12 +96,13 @@ async function main() {
     const { image: _file, ...rest } = e;
     out.push({
       ...rest,
-      image: `events/${name}`,
+      image: `${dir}/${name}`,
       credit: { artist: credit.artist, license: credit.license, url: credit.page },
     });
   }
-  await writeFile(OUT, JSON.stringify(out));
-  console.log(`  wrote ${out.length} events`);
+  await mkdir(dirname(outFile), { recursive: true });
+  await writeFile(outFile, JSON.stringify(out));
+  console.log(`  wrote ${out.length} stops to ${outFile.slice(ROOT.length + 1)}`);
 }
 
 main().catch((e) => {

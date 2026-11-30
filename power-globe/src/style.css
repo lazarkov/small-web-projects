@@ -86,16 +86,199 @@ body {
   gap: 24px;
 }
 
-.brand h1 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* The timeline menu with the info button beside it. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.brand p {
-  margin: 4px 0 0;
+/* The topbar ignores the pointer so the globe stays draggable beneath it. */
+.timeline-switch {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px 9px 14px;
+  font: inherit;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+}
+
+.switch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-kicker {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.switch-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.timeline-switch:hover,
+.timeline-switch:focus-visible {
+  border-color: var(--seq-400);
+  outline: none;
+}
+
+.switch-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--text-secondary);
+}
+
+.no-timeline .panel,
+.no-timeline .timeline,
+.no-timeline .year-hero {
+  visibility: hidden;
+}
+
+/* ----------------------------------------------------------------- picker */
+
+.picker {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 4, 10, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.picker[hidden] {
+  display: none;
+}
+
+/* On the start screen the Earth turning behind is the point: lighter veil. */
+.picker.is-start {
+  background: rgba(3, 4, 10, 0.25);
+  backdrop-filter: none;
+}
+
+.picker-card {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 22px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.picker-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.picker-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.picker-intro {
+  margin: 6px 0 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.picker-search {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-page);
+  border: 1px solid var(--baseline);
+  border-radius: 8px;
+}
+
+.picker-search:focus {
+  outline: 2px solid var(--seq-400);
+  outline-offset: 1px;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.picker-list li[hidden] {
+  display: none;
+}
+
+.picker-item {
+  width: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  text-align: left;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.picker-item:hover,
+.picker-item:focus-visible {
+  border-color: var(--seq-400);
+  background: rgba(215, 87, 88, 0.08);
+  outline: none;
+}
+
+.picker-item[aria-current='true'] {
+  border-color: var(--seq-200);
+}
+
+.picker-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.picker-span {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.picker-summary {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.picker-empty {
+  margin: 14px 0 4px;
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -136,7 +319,7 @@ body {
 
 .panel-left {
   left: 24px;
-  /* Clears the brand block and its view switch. */
+  /* Clears the timeline menu above it. */
   top: 124px;
   max-height: calc(100vh - 124px - 180px);
   display: flex;
@@ -145,10 +328,10 @@ body {
 
 .panel-right {
   right: 24px;
-  /* Clears the hero year and its up-to-three-line note above it. */
-  top: 164px;
+  /* Clears the hero year, the clock and the note beneath them. */
+  top: 196px;
   width: 320px;
-  max-height: calc(100vh - 164px - 150px);
+  max-height: calc(100vh - 196px - 190px);
   overflow-y: auto;
 }
 
@@ -264,6 +447,18 @@ body {
   min-width: 2px;
 }
 
+.rank-meta {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  /* Two lines, so contributions ("Principia in 3 yr") are not cut off. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .rank-value {
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -321,6 +516,40 @@ body {
   font-size: 11px;
   color: var(--text-muted);
   margin: 2px 0 12px;
+}
+
+.detail-life {
+  font-size: 20px;
+}
+
+.detail-section {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.detail-discoveries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.detail-discoveries .link-btn,
+.detail-link {
+  font-size: 12px;
+  text-align: left;
+}
+
+.detail-link {
+  display: inline-block;
+  margin-top: 12px;
 }
 
 .detail-name {
@@ -463,6 +692,48 @@ body {
   min-width: 0;
 }
 
+/* Lifelines strip (science timeline): drawn by science.ts on a canvas. */
+.lifelines {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-bottom: 4px;
+  /* A dark backing: drawn straight over the globe, the bars vanished into it. */
+  background: rgba(10, 10, 12, 0.78);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.key-life {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  margin-right: 2px;
+  vertical-align: 2px;
+}
+
+.key-dot.key-work {
+  background: var(--seq-500);
+}
+
+.story-by {
+  margin: -2px 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.story-person {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.detail-with {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
 .event-ticks {
   position: relative;
   height: 16px;
@@ -499,9 +770,14 @@ body {
   height: 5px;
 }
 
-.event-tick:hover::after,
+.event-tick {
+  pointer-events: none;
+}
+
+.event-tick.is-near::after,
 .event-tick:focus-visible::after {
-  transform: scale(1.5);
+  transform: scale(1.7);
+  background: var(--text-primary);
 }
 
 .event-tick:focus-visible {
@@ -556,24 +832,186 @@ body {
 }
 
 .slider-scale {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 12px;
   font-size: 9px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
+/* Placed by year: the science scale is uneven, so labels cannot just be spaced out. */
+.slider-scale span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.slider-scale span:first-child {
+  transform: none;
+}
+
+.slider-scale span:last-child {
+  transform: translateX(-100%);
+}
+
 /* --------------------------------------------------------------- controls */
 
-/* A solid sheet, not a gradient over the globe: the text here is read, so it
-   needs the chart surface behind it. */
-.controls {
-  margin: 14px -24px -18px;
-  padding: 18px 24px 22px;
-  background: var(--surface-1);
-  border-top: 1px solid var(--border);
-  max-height: 46vh;
+/* Info: a see-through layer over the view. The blur behind the tint is what
+   keeps the text readable while the globe and panels still show through. */
+.info-overlay {
+  position: absolute;
+  top: 96px;
+  left: 24px;
+  right: 24px;
+  max-height: calc(100vh - 96px - 130px);
   overflow-y: auto;
+  z-index: 25;
+  padding: 20px 24px 22px;
+  background: rgba(16, 16, 18, 0.62);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  animation: info-in 0.2s ease-out;
+}
+
+.info-overlay[hidden] {
+  display: none;
+}
+
+@keyframes info-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The timeline in words, below the controls: its events and people. The
+   same text search engines index and screen readers read. */
+.about {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  max-width: 78ch;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.about h1 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.about-span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.about h2 {
+  margin: 26px 0 10px;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.about h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.about h3 time {
+  color: var(--seq-400);
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+}
+
+.about p {
+  margin: 0 0 8px;
+}
+
+.about-lede {
+  color: var(--text-primary);
+}
+
+.about-dim {
+  color: var(--text-muted);
+}
+
+.about-events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.about-events li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 14px;
+}
+
+.about-events li > :not(img) {
+  grid-column: 2;
+}
+
+.about-events img {
+  grid-row: span 4;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #000;
+}
+
+.about-people,
+.about-more ul {
+  padding-left: 18px;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.about a {
+  color: var(--text-primary);
+}
+
+.info-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+}
+
+/* Round "i" beside the timeline menu. */
+.info-btn {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  color: var(--text-secondary);
+  font: italic 600 15px/1 Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+
+.info-btn:hover,
+.info-btn:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--seq-400);
+  outline: none;
+}
+
+.info-btn[aria-expanded='true'] {
+  color: var(--text-primary);
+  border-color: var(--seq-400);
+  background: rgba(215, 87, 88, 0.22);
 }
 
 .controls-grid {
@@ -935,11 +1373,12 @@ body {
 
 /* ------------------------------------------------------------- tour story */
 
-/* Bottom right, clear of the globe's centre - where the tour has just flown to. */
+/* Bottom right, clear of the globe's centre - where the tour has just flown to -
+   and above the timeline, including the science lifelines. */
 .story {
   position: absolute;
   right: 24px;
-  bottom: 110px;
+  bottom: 168px;
   width: min(620px, calc(100vw - 48px));
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -956,6 +1395,28 @@ body {
   display: none;
 }
 
+/* Time left on a tour card: drains from full red to nothing. */
+.story-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.story-countdown[hidden] {
+  display: none;
+}
+
+.story-countdown span {
+  display: block;
+  height: 100%;
+  background: var(--seq-400);
+  transform-origin: left center;
+}
+
 /* Fades out as the next leg begins, rather than vanishing. */
 .story.is-leaving {
   opacity: 0;
@@ -968,6 +1429,14 @@ body {
     opacity: 0;
     transform: translateY(12px);
   }
+}
+
+.story.no-image {
+  grid-template-columns: 1fr;
+}
+
+.story.no-image .story-figure {
+  display: none;
 }
 
 .story-figure {
@@ -1112,9 +1581,51 @@ body {
   place-items: center;
   background: var(--surface-page);
   color: var(--text-muted);
-  font-size: 13px;
-  z-index: 20;
+  z-index: 40;
   transition: opacity 0.4s;
+}
+
+.loading-card {
+  width: min(380px, calc(100vw - 48px));
+  text-align: center;
+}
+
+.loading-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.loading-card h2 {
+  margin: 8px 0 18px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.loading-track {
+  height: 4px;
+  background: var(--gridline);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--seq-400);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.35s ease-out;
+}
+
+.loading-step {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  min-height: 1.4em;
 }
 
 .loading.done {
@@ -1142,6 +1653,7 @@ body {
     transition: none;
   }
   .story,
+  .info-overlay,
   .year-value.rolling {
     animation: none;
   }

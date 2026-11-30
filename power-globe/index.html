@@ -2,18 +2,22 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- seo:base - the build adds a base element to each timeline page -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Inline so there is no second request to resolve, and no 404 for the
-         implicit /favicon.ico the browser asks for otherwise. -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23621b1e'/%3E%3Cpath d='M2 16h28M16 2a20 14 0 0 1 0 28a20 14 0 0 1 0-28' fill='none' stroke='%23d75758' stroke-width='2'/%3E%3C/svg%3E"
-    />
-    <title>Power Globe &middot; national power and technology, 1700&ndash;2025</title>
+    <!-- A real file, not a data: URI - Google only shows favicons it can fetch.
+         The clock is Twemoji 1f570 (CC BY 4.0), the same on every device. -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <!-- seo:head - replaced per page by scripts/seo-pages.ts at build -->
+    <title>Timelines: Interactive History on a 3D Globe</title>
     <meta
       name="description"
-      content="An interactive globe showing the balance of national power and technology from 1700 to 2025, built from GDP, population, trade, nuclear warheads, the military, science, inventions and technology adoption."
+      content="Travel through history on a realistic 3D globe: world power since 1700, science and discovery, and the histories of the USA, Canada, the UK, China, Russia and Germany."
     />
+    <!-- /seo:head -->
   </head>
   <body data-palette="#3987e5,#d95926,#199e70">
     <div id="app" class="viz-root">
@@ -23,11 +27,26 @@
 
       <header class="topbar">
         <div class="brand">
-          <h1>Power&nbsp;Globe</h1>
-          <p>Share of world power, <span class="nowrap">1700&ndash;2025</span></p>
+          <!-- One control: the site name and the current timeline, which opens the picker. -->
+          <button id="switch-timeline" class="timeline-switch" type="button" aria-haspopup="dialog">
+            <span class="switch-text">
+              <span class="switch-kicker">Timelines</span>
+              <span id="timeline-title" class="switch-title">Choose a timeline</span>
+            </span>
+            <span class="switch-caret" aria-hidden="true"></span>
+          </button>
+          <button
+            id="toggle-info"
+            class="info-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="controls"
+            aria-label="How this timeline works"
+            title="How this timeline works"
+          >i</button>
         </div>
         <div class="year-hero">
-          <output id="year-readout" class="year-value" aria-live="off">1900</output>
+          <output id="year-readout" class="year-value" aria-live="off"></output>
           <p class="clock" aria-live="off">
             <span id="clock-date" class="clock-date"></span>
             <span id="clock-time" class="clock-time"></span>
@@ -39,7 +58,7 @@
 
       <section class="panel panel-left" aria-labelledby="ranking-title">
         <div class="panel-head">
-          <h2 id="ranking-title">Top powers</h2>
+          <h2 id="ranking-title"></h2>
           <button id="toggle-table" class="link-btn" type="button" aria-pressed="false">
             Table view
           </button>
@@ -66,59 +85,34 @@
           </button>
           <div class="slider-wrap">
             <div id="event-ticks" class="event-ticks"></div>
-            <input
-              id="year"
-              class="year-slider"
-              type="range"
-              min="1700"
-              max="2025"
-              step="1"
-              value="1900"
-              aria-label="Year"
-            />
-            <div class="slider-scale" aria-hidden="true">
-              <span>1700</span><span>1780</span><span>1860</span><span>1940</span><span>2025</span>
-            </div>
-          </div>
-          <button id="toggle-sound" class="link-btn" type="button" aria-pressed="false">Sound off</button>
-          <button id="toggle-controls" class="link-btn" type="button" aria-expanded="false">
-            How it works
-          </button>
-        </div>
-
-        <div id="controls" class="controls" hidden>
-          <div class="controls-grid">
-            <section class="control-block">
-              <h3>How the score is built</h3>
-              <p class="hint">
-                Each component is a country&rsquo;s share of that year&rsquo;s world total; the
-                score is their weighted average, so it reads as a share of world power. Weights
-                follow the realist view: wealth and military force first, trade last.
-              </p>
-              <ul id="weights" class="weights"></ul>
-            </section>
-            <section class="control-block">
-              <h3>Reading the globe</h3>
-              <div id="legend" class="legend"></div>
-              <ul class="key">
-                <li><span class="key-swatch key-land"></span> untinted land: weakest powers</li>
-                <li><span class="key-swatch key-nodata"></span> no attributable data</li>
-                <li><span class="key-swatch key-hatch"></span> interpolated or carried forward</li>
-                <li><span class="key-dot"></span> tour stop &nbsp;<span class="key-dot key-crash"></span> market crash</li>
-              </ul>
-              <label class="checkbox">
-                <input id="toggle-spin" type="checkbox" />
-                Auto-rotate
-              </label>
-              <p class="hint" id="caveats"></p>
-            </section>
-            <details class="control-block sources-block">
-              <summary><h3>Sources</h3></summary>
-              <ul id="sources" class="sources"></ul>
-            </details>
+            <input id="year" class="year-slider" type="range" min="0" max="1000" step="1" aria-label="Year" />
+            <div id="slider-scale" class="slider-scale" aria-hidden="true"></div>
           </div>
         </div>
       </footer>
+
+      <section id="controls" class="info-overlay" aria-label="How this timeline works" hidden>
+        <button id="info-close" class="link-btn info-close" type="button">Close</button>
+        <div class="controls-grid">
+          <section id="how" class="control-block"></section>
+          <section class="control-block">
+            <h3>Reading the globe</h3>
+            <div id="legend" class="legend"></div>
+            <div class="legend-scale"><span id="legend-low"></span><span id="legend-high"></span></div>
+            <ul id="key" class="key"></ul>
+            <label class="checkbox">
+              <input id="toggle-spin" type="checkbox" />
+              Auto-rotate
+            </label>
+            <p class="hint" id="caveats"></p>
+          </section>
+          <details class="control-block sources-block">
+            <summary><h3>Sources</h3></summary>
+            <ul id="sources" class="sources"></ul>
+          </details>
+        </div>
+        <!-- seo:article - each page's text: the timeline's events and people, as plain HTML -->
+      </section>
 
       <article id="story" class="story" aria-live="polite" hidden>
         <figure class="story-figure">
@@ -131,18 +125,47 @@
             <span id="story-when"></span>
           </p>
           <h2 id="story-title"></h2>
+          <p id="story-by" class="story-by" hidden></p>
           <p id="story-text"></p>
           <div class="story-actions">
             <button id="story-next" class="play-btn" type="button">Continue</button>
             <button id="story-stop" class="link-btn" type="button">Stop tour</button>
           </div>
         </div>
+        <div id="story-countdown" class="story-countdown" aria-hidden="true" hidden><span></span></div>
       </article>
 
+      <div id="picker" class="picker" role="dialog" aria-modal="true" aria-labelledby="picker-heading" hidden>
+        <div class="picker-card">
+          <div class="picker-head">
+            <h2 id="picker-heading">Timelines</h2>
+            <button id="picker-close" class="link-btn" type="button">Close</button>
+          </div>
+          <p class="picker-intro">Pick a story to travel through. Everything is stored with the site.</p>
+          <input
+            id="picker-search"
+            class="picker-search"
+            type="search"
+            placeholder="Search timelines - e.g. physics, empires, Greece"
+            aria-label="Search timelines"
+            autocomplete="off"
+          />
+          <ul id="picker-list" class="picker-list"></ul>
+          <p id="picker-empty" class="picker-empty" hidden>No timeline matches that search.</p>
+        </div>
+      </div>
+
       <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
-      <div id="loading" class="loading">Loading three centuries&hellip;</div>
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        <div class="loading-card">
+          <p class="loading-kicker">Preparing timeline</p>
+          <h2 id="loading-title">Timelines</h2>
+          <div class="loading-track"><span id="loading-bar" class="loading-bar"></span></div>
+          <p id="loading-step" class="loading-step">Starting&hellip;</p>
+        </div>
+      </div>
     </div>
 
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/shell.ts"></script>
   </body>
 </html>
