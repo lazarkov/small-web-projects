@@ -5,6 +5,9 @@
  * and the dev server has a single page. At build time this writes:
  *
  *   dist/index.html             the home page: every timeline, linked
+ *   dist/<slug>/<event>/index.html  one page per event - its own title, story,
+ *                               image as the social card - opening the
+ *                               timeline at that event's card
  *   dist/<slug>/index.html      one page per timeline, with its own title,
  *                               description, canonical URL, social card and
  *                               structured data, and its full text - every
@@ -26,7 +29,7 @@ import { join, resolve } from 'node:path';
 
 import type { Plugin } from 'vite';
 
-import { ALL_META, SEO, SITE, type TimelineMeta } from '../src/timelines/meta';
+import { ALL_META, eventSlugs, SEO, SITE, type TimelineMeta } from '../src/timelines/meta';
 
 /** The production address: timelines.my redirects here, so canonical links must use it. */
 const DEFAULT_SITE = 'https://www.timelines.my';
@@ -46,6 +49,10 @@ interface Ev {
   by?: string[];
   byLabel?: string;
   field?: string;
+  /** English Wikipedia article (history timelines). */
+  article?: string;
+  lon: number;
+  lat: number;
 }
 interface Person {
   key: string;
@@ -70,6 +77,9 @@ const isoYear = (y: number): string => {
 
 interface Page {
   meta: TimelineMeta | null;
+  /** An event page: its slug under the timeline's. */
+  event?: string;
+  ogType?: 'website' | 'article';
   url: string;
   titleTag: string;
   description: string;
@@ -139,7 +149,7 @@ export function seoPages(): Plugin {
       };
 
       const howTo =
-        '<p>Drag the year slider, or use the arrow keys, to travel through time; the borders, the sunlight and the cities change with the year. Press <strong>Play</strong> for a guided tour that flies to each event and tells its story, or click any mark under the slider to open one event.</p>';
+        '<p>Drag the year slider, or use the arrow keys, to travel through time; the borders, the sunlight and the cities change with the year. Press <strong>Play</strong> for a guided tour that flies to each event and tells its story, or click any mark under the slider to open one event. Or press <strong>Quiz</strong> to test yourself: ten questions, three lives, one 50:50 and one look at Wikipedia.</p>';
 
       // ------------------------------------------------------------- pages
       const pages: Page[] = [];
@@ -192,12 +202,14 @@ export function seoPages(): Plugin {
         const url = `${site}/${seo.slug}/`;
         const { events, people, peopleNoun } = content(m);
         const first = Math.min(...events.map((e) => e.year));
-        const items = events.map((e) => {
+        const slugs = eventSlugs(events);
+        const eventHref = (i: number) => `${seo.slug}/${slugs[i]}/`;
+        const items = events.map((e, i) => {
           const who = e.byLabel ? `<p class="about-dim">By ${esc(e.byLabel)}</p>` : '';
           const img = e.image
             ? `<img src="${esc(e.image)}" alt="${esc(`${e.title}, ${fmtYear(e.year)}`)}" loading="lazy" decoding="async" />`
             : '';
-          return `<li>${img}<h3><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> ${esc(e.title)}</h3>
+          return `<li>${img}<h3><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> <a href="${eventHref(i)}">${esc(e.title)}</a></h3>
             <p class="about-dim">${esc(e.place)}${e.field ? ` · ${esc(e.field)}` : ''}</p>${who}<p>${esc(e.story)}</p></li>`;
         });
         pages.push({
@@ -256,6 +268,80 @@ export function seoPages(): Plugin {
             ${moreTimelines(m.id)}
           </article>`,
         });
+
+        // ------------------------------------------- a page per event
+        const index = events
+          .map((e, i) => `<li><a href="${eventHref(i)}"><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> ${esc(e.title)}</a></li>`)
+          .join('\n');
+        events.forEach((e, i) => {
+          const eventPage = `${url}${slugs[i]}/`;
+          const when = fmtYear(e.year);
+          const fit = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+          const titleTag = [`${e.title} (${when}) · ${m.title}`, `${e.title} (${when}) · Timelines`, `${e.title} (${when})`]
+            .find((t) => t.length <= 65) ?? fit(`${e.title} (${when})`, 65);
+          const description = fit(
+            e.story.length >= 120 ? e.story : `${e.story} Part of the ${m.title} timeline on an interactive 3D globe.`,
+            160
+          );
+          const image = e.image ? `${site}/${e.image}` : ogImage(seo.slug);
+          const prev = i > 0 ? `<a href="${eventHref(i - 1)}">← ${esc(fmtYear(events[i - 1].year))} ${esc(events[i - 1].title)}</a>` : '';
+          const next = i < events.length - 1 ? `<a href="${eventHref(i + 1)}">${esc(fmtYear(events[i + 1].year))} ${esc(events[i + 1].title)} →</a>` : '';
+          const wiki = e.article ? `https://en.wikipedia.org/wiki/${encodeURIComponent(e.article.replace(/ /g, '_'))}` : undefined;
+          pages.push({
+            meta: m,
+            event: slugs[i],
+            ogType: 'article',
+            url: eventPage,
+            titleTag,
+            description,
+            image,
+            imageAlt: `${e.title}, ${when}`,
+            jsonLd: [
+              {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: SITE.name, item: `${site}/` },
+                  { '@type': 'ListItem', position: 2, name: m.title, item: url },
+                  { '@type': 'ListItem', position: 3, name: e.title, item: eventPage },
+                ],
+              },
+              {
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                '@id': eventPage,
+                url: eventPage,
+                name: titleTag,
+                headline: e.title,
+                description,
+                inLanguage: 'en',
+                isPartOf: { '@type': 'WebPage', '@id': url, name: m.title, url },
+                about: { '@type': 'Thing', name: e.title, ...(wiki ? { sameAs: wiki } : {}) },
+                image,
+                temporalCoverage: isoYear(e.year),
+                spatialCoverage: { '@type': 'Place', name: e.place, geo: { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lon } },
+                isAccessibleForFree: true,
+                dateModified: today,
+              },
+            ],
+            article: `<article class="about" aria-labelledby="about-title">
+              <p class="about-dim about-crumbs"><a href="./">Timelines</a> › <a href="${seo.slug}/">${esc(m.title)}</a></p>
+              <h1 id="about-title">${esc(e.title)} <span class="about-span">${esc(when)}</span></h1>
+              <p class="about-dim">${esc(e.place)}${e.field ? ` · ${esc(e.field)}` : ''}</p>
+              ${e.byLabel ? `<p class="about-dim">By ${esc(e.byLabel)}</p>` : ''}
+              ${e.image ? `<img class="about-hero" src="${esc(e.image)}" alt="${esc(`${e.title}, ${when}`)}" decoding="async" />` : ''}
+              <p class="about-lede">${esc(e.story)}</p>
+              ${e.credit?.artist ? `<p class="about-dim">Image: ${esc(e.credit.artist)} · ${esc(e.credit.license)}</p>` : ''}
+              <p>Part of the <a href="${seo.slug}/">${esc(m.title)}</a> timeline: ${esc(seo.description)}</p>
+              <p class="about-pager">${prev}${prev && next ? ' · ' : ''}${next}</p>
+              <section aria-labelledby="about-index-title">
+                <h2 id="about-index-title">All ${events.length} events in ${esc(m.title)}</h2>
+                <ol class="about-index">${index}</ol>
+              </section>
+              ${moreTimelines(m.id)}
+            </article>`,
+          });
+        });
       }
 
       // ------------------------------------------------------------ write
@@ -264,10 +350,10 @@ export function seoPages(): Plugin {
     <meta name="description" content="${esc(p.description)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="${p.url}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${p.ogType ?? 'website'}" />
     <meta property="og:site_name" content="${SITE.name}" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="${esc(p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
+    <meta property="og:title" content="${esc(p.event ? p.titleTag : p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
     <meta property="og:description" content="${esc(p.description)}" />
     <meta property="og:url" content="${p.url}" />
     <meta property="og:image" content="${p.image}" />
@@ -275,7 +361,7 @@ export function seoPages(): Plugin {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${esc(p.imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${esc(p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
+    <meta name="twitter:title" content="${esc(p.event ? p.titleTag : p.meta ? `${p.meta.title} · ${SITE.name}` : SITE.titleTag)}" />
     <meta name="twitter:description" content="${esc(p.description)}" />
     <meta name="twitter:image" content="${p.image}" />
     <meta name="twitter:image:alt" content="${esc(p.imageAlt)}" />
@@ -285,12 +371,14 @@ export function seoPages(): Plugin {
         let html = template.replace(/<!-- seo:head[\s\S]*?<!-- \/seo:head -->/, head);
         html = html.replace(/\s*<!-- seo:article[^>]*-->/, `\n        ${p.article}`);
         if (p.meta) {
-          html = html.replace('<!-- seo:base', '<base href="../" />\n    <!-- seo:base');
-          html = html.replace('<html lang="en"', `<html lang="en" data-timeline="${p.meta.id}"`);
+          const base = p.event ? '../../' : '../';
+          html = html.replace('<!-- seo:base', `<base href="${base}" />\n    <!-- seo:base`);
+          const event = p.event ? ` data-event="${p.event}"` : '';
+          html = html.replace('<html lang="en"', `<html lang="en" data-timeline="${p.meta.id}"${event}`);
         }
         html = html.replace(/\s*<!-- seo:base[^>]*-->/, '');
         if (html.includes('seo:')) throw new Error('seo-pages: a placeholder was left in the page');
-        const dir = p.meta ? join(outDir, SEO[p.meta.id].slug) : outDir;
+        const dir = p.meta ? join(outDir, SEO[p.meta.id].slug, p.event ?? '') : outDir;
         mkdirSync(dir, { recursive: true });
         writeFileSync(join(dir, 'index.html'), html);
       }

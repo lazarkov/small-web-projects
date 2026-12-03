@@ -300,7 +300,9 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             kind: e.abroad ? `${country} abroad` : country,
             moment: momentIn(e.year, m, day, h),
             dateLabel: e.when ? undefined : e.year < 1500 ? `c. ${formatYear(e.year)}` : formatYear(e.year),
-            people: inPower(e.year).map((l) => ({ id: l.id, name: l.name, life: `${l.role}, ${term(l)}` })),
+            people: inPower(e.year).map((l) => ({
+              id: l.id, name: l.name, life: `${l.role}, ${term(l)}`, from: l.from, to: l.to ?? NOW,
+            })),
             peoplePrefix: words.prefix,
           };
         })

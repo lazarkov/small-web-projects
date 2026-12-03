@@ -321,6 +321,59 @@ wash.
   machine-readable historical dataset of them exists, so military personnel and
   military spending are used instead.
 
+## Quiz mode
+
+Any timeline can be played as a quiz (`src/quiz.ts`): press **Quiz**, or
+open a page with `?quiz` (e.g. `/world-war-2/?quiz`) to start straight in.
+
+- A round is 10 of the timeline's events, asked in time order. The globe
+  flies to each one's place and moment, and each question gives context from
+  the event's own story with the answer blanked out (`____`):
+  - **Which event is this?** - year, place and story; four events.
+  - **When did this happen?** - the event, place and story, dates blanked;
+    four years.
+  - **Who was it?** - when the story names someone from the timeline's
+    people ("____ was arrested for refusing to give up her seat"); otherwise
+    **Who was behind it?** (science) or **Which of these leaders was in power
+    at the time?**. Wrong people are ones not in power at that time, so there
+    is one right answer.
+  Wrong answers come from the six events nearest in time, so they are
+  plausible.
+- Three lives; a wrong answer costs one, and losing all three ends the game.
+- Two helps, once a game each: **50:50** removes two wrong answers, and
+  **Look it up on Wikipedia** opens the question's source article in a new
+  tab (the event's `article`; Power of Nations and Science, which have none,
+  use Wikipedia's go-to-title search).
+- After each answer the real story, place and image are shown. The best
+  score per timeline is kept in the browser (`localStorage`).
+- While a quiz runs, everything that would give an answer away - event
+  labels, the marks and lifelines under the slider, the side lists, the story
+  card - is hidden (`body.quiz-mode`). Keys: 1-4 or A-D to answer, Enter for
+  next, Escape to quit.
+- Analytics: `quiz_start`, `quiz_answer`, `quiz_help`, `quiz_end`,
+  `quiz_quit`, `quiz_back`.
+
+## Sharing
+
+The share button beside the "i" (`src/share.ts`) uses the system share
+sheet where there is one (phones, Safari, Edge) and otherwise copies the
+link with a "Link copied" note. Links are the page's canonical address
+(`https://www.timelines.my/world-war-2/`); during a quiz, and from the quiz's
+**Share your score** ("I scored 8/10 on the World War II quiz on Timelines.
+Can you beat it?"), they add `?quiz`, which opens straight into the quiz.
+Every tour card has its own **Share** too. Each event has a page of its
+own - `/world-war-2/1941-pearl-harbor/` - which opens the timeline at that
+card; its title, description and social image are the event's, and its text
+is the story with links to the events either side and the whole timeline.
+The build writes one per event (`eventSlugs()` in `src/timelines/meta.ts`
+names them, the same way in the build and the app), about 740 in all, and
+lists them in the sitemap. On the dev server the same link is
+`?timeline=ww2&event=1941-pearl-harbor`.
+
+Analytics: `share` with `method` (native, copy) and `content` (timeline,
+quiz, quiz_score, event, site); arriving on an event page logs `event_open`
+with `method: link`.
+
 ## Search and sharing
 
 The app is one WebGL canvas, which crawlers can't read, so the build turns

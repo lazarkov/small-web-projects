@@ -301,7 +301,7 @@ export const SCIENCE: TimelineDef = {
         people: (d.by ?? [])
           .map((k) => byKey.get(k))
           .filter((p): p is Discoverer => !!p)
-          .map((p) => ({ id: p.key, name: p.name, life: life(p) })),
+          .map((p) => ({ id: p.key, name: p.name, life: life(p), from: p.birth, to: p.death ?? 2025 })),
         peopleLabel: d.byLabel,
       }))
     );
