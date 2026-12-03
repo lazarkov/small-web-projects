@@ -12,6 +12,7 @@ import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
 import { setupMobile } from './mobile';
 import { setupQuiz } from './quiz';
+import { setupSpace } from './space';
 import { setupCardShare, setupShare } from './share';
 import { Tour } from './tour';
 import type { Topology } from 'topojson-specification';
@@ -217,6 +218,7 @@ async function main(): Promise<void> {
   $('timeline-title').textContent = def.title;
   await def.mount(ctx);
   setupMobile(tour, globe);
+  setupSpace({ globe, clock, tour, year: () => year });
   setupQuiz(tour, def);
   // A quiz link (?quiz) wins over an event page's card.
   setupCardShare(tour, def, document.body.classList.contains('quiz-mode') ? null : PAGE_EVENT);

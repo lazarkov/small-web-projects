@@ -33,6 +33,8 @@ export interface TourStop {
   peoplePrefix?: string;
   /** The English Wikipedia article it comes from, where known (the quiz's look-up help). */
   article?: string;
+  /** How close to fly (1 = the whole globe): cards about the Moon or Mars pull back to show it. */
+  zoom?: number;
 }
 
 /** Flight time between stops: a base, plus more for distance and years crossed. */
@@ -250,7 +252,7 @@ export class Tour {
       const s = this.stops[i];
       this.heading = i;
       void this.hideStory();
-      await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+      await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
       if (!this.touring) return;
       if (this.takeJump()) {
         i = this.jumpTarget - 1;
@@ -333,7 +335,7 @@ export class Tour {
   async travel(s: TourStop): Promise<void> {
     this.stop('quiz');
     void this.hideStory();
-    await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
   }
 
   /** Cut short a flight started by travel(), leaving the controls to the user. */
@@ -349,7 +351,7 @@ export class Tour {
   async visit(index: number): Promise<void> {
     const s = this.stops[index];
     void this.hideStory();
-    await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
     this.fillStory(s);
     this.showStory(false);
   }

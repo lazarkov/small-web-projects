@@ -353,6 +353,28 @@ open a page with `?quiz` (e.g. `/world-war-2/?quiz`) to start straight in.
 - Analytics: `quiz_start`, `quiz_answer`, `quiz_help`, `quiz_end`,
   `quiz_quit`, `quiz_back`.
 
+## The Moon and spacecraft
+
+`src/space.ts` and `src/lunar.ts` put what is above the globe in the scene:
+
+- **The Moon** at its real bearing for the clock's moment (low-precision
+  lunar ephemeris, about a degree), lit by the same sun so its phase is right,
+  drawn about 4 Earth radii out rather than 60 so it fits the view.
+- **Satellites** from 1957: points that grow in number with the year, and the
+  famous craft as small models while they flew (Sputnik, Skylab, Mir, Hubble,
+  the ISS, Tiangong).
+- **What a card names** - the Moon, Mars, Sputnik, a station, a telescope, a
+  capsule, a shuttle - moves into view beside the globe with a label, in any
+  timeline (U.S. History's Apollo 11 as much as Space Exploration's).
+- **Moon journeys**: a card about an Apollo mission (or Artemis, Chang'e,
+  Chandrayaan) launches its spacecraft from the card's place - Kennedy Space
+  Center - along an arc to the Moon, into orbit (passing behind it), and on a
+  landing mission the Lunar Module sets down on the surface. Leaving the card
+  flies the ship home. The Apollo model follows the real craft: Command
+  Module and heat shield, Service Module with radiators, RCS quads, SPS engine
+  and high-gain antenna, and the Lunar Module docked nose to nose. Sizes are
+  drawn for the eye, not to scale.
+
 ## Sharing
 
 The share button beside the "i" (`src/share.ts`) uses the system share
