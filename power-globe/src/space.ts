@@ -24,6 +24,7 @@ import {
 import type { Clock } from './clock';
 import { lonLatToVec3, type Globe } from './globe';
 import { apolloModel, LunarFlight, lunarMission } from './lunar';
+import { OrbitFlight, orbitalMission } from './orbits';
 import type { Tour, TourStop } from './tour';
 
 /**
@@ -305,14 +306,19 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
 
   // A card about a Moon journey launches its ship; leaving the card brings it home.
   const flight = new LunarFlight(scene, camera, labelHost);
+  const orbiter = new OrbitFlight(scene, camera, labelHost);
   // Dev only: lets tests and the console read the flight's state.
-  if (import.meta.env.DEV) (window as unknown as { __flight: LunarFlight }).__flight = flight;
+  if (import.meta.env.DEV) Object.assign(window, { __flight: flight, __orbiter: orbiter });
 
   function setFocus(stop: TourStop | null): void {
     focusFor = stop;
     const mission = stop ? lunarMission(stop) : null;
     if (mission) flight.launch(mission);
     else flight.recall();
+    // Gagarin, Glenn, Sputnik...: a flight around the Earth.
+    const orbital = !mission && stop ? orbitalMission(stop) : null;
+    if (orbital) orbiter.launch(orbital);
+    else orbiter.recall();
     for (const f of focus) {
       f.el.remove();
       if (f.kind === 'craft') f.obj.visible = false;
@@ -322,7 +328,7 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
     let slot = 0;
     for (const m of mentions(stop)) {
       // The flying ship replaces a static model of the same craft.
-      if (mission && m.kind === 'craft') continue;
+      if ((mission || orbital) && m.kind === 'craft') continue;
       let obj: Object3D;
       if (m.kind === 'moon') obj = moon;
       else if (m.kind === 'mars') {
@@ -350,7 +356,8 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
   // Cards about the Moon or Mars pull the camera back to the whole globe.
   const widen = (): void => {
     for (const s of tour.allStops) {
-      if (mentions(s).some((m) => m.kind !== 'craft')) s.zoom = 1;
+      // ...and so do flights around the Earth, to show the whole orbit.
+      if (mentions(s).some((m) => m.kind !== 'craft') || orbitalMission(s)) s.zoom = 1;
     }
   };
   widen();
@@ -407,6 +414,7 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
     else mars.visible = false;
 
     flight.update(dt, moon, globe.renderer.domElement.clientWidth, globe.renderer.domElement.clientHeight);
+    orbiter.update(dt, globe.renderer.domElement.clientWidth, globe.renderer.domElement.clientHeight);
 
     // Crafts a card names: small, in front of the globe, near the top.
     const crafts = focus.filter((f) => f.kind === 'craft');
@@ -414,8 +422,8 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
       const spot = inView(crafts.length > 1 ? (i ? 0.42 : -0.3) : 0.32, 0.42, low, target);
       if (f.obj.position.lengthSq() < 1e-6) f.obj.position.copy(spot);
       else lerpTo(f.obj.position, spot, k);
-      // About a tenth of the screen's height, whatever the zoom.
-      f.obj.scale.setScalar(low * Math.tan((camera.fov * DEG) / 2) * 0.2);
+      // About a fiftieth of the screen's height, whatever the zoom.
+      f.obj.scale.setScalar(low * Math.tan((camera.fov * DEG) / 2) * 0.04);
       f.obj.rotation.y += 0.006;
       f.obj.rotation.x = 0.35;
     });
