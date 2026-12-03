@@ -348,9 +348,9 @@ the page.
 
 **Deploying on Vercel**: set the project's Root Directory to `power-globe`;
 `vercel.json` does the rest (build, output, trailing slashes - the timeline
-pages need them - and long caching for hashed assets). The build picks up the
-production domain from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`; elsewhere,
-set `SITE_URL=https://your.domain npm run build`. Canonical links, the sitemap and the preview images use it.
+pages need them - and long caching for hashed assets). Canonical links and
+the sitemap use `https://www.timelines.my` (the apex redirects there); set
+`SITE_URL` to build for another address. Production deploys from `main`. Canonical links, the sitemap and the preview images use it.
 After a visual change, `npm run build && npm run og` re-renders the previews
 and icons (Playwright with Chrome), then build again.
 
