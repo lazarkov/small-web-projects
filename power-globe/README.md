@@ -9,12 +9,25 @@ internet at runtime.
 |---|---|---|
 | **Power of Nations** (`/power-of-nations/`) | 1700–2025 | Each country's share of world power, with empires, flags and borders as they were |
 | **Science & Discovery** (`/science-and-discovery/`) | 3200 BC–today | 81 discoveries from Sumerian counting to AlphaFold, and the 102 people who made them: when they were born, when they lived, and what they found |
-| **History of America** (`/history-of-america/`) | c. 1050–today | Cahokia to 9/11, with every president |
+| **U.S. History** (`/us-history/`, was `/history-of-america/`) | c. 1050–today | Cahokia to 9/11, with every president |
 | **History of Canada** (`/history-of-canada/`) | c. 1000–today | L'Anse aux Meadows to Nunavut, with every prime minister |
 | **History of the United Kingdom** (`/history-of-the-united-kingdom/`) | AD 43–today | Roman Britain to Brexit, with monarchs and prime ministers |
 | **History of China** (`/history-of-china/`) | c. 1600 BC–today | Oracle bones to the Beijing Olympics, with dynasties and leaders |
 | **History of Russia** (`/history-of-russia/`) | 862–today | Rurik to the invasion of Ukraine, from princes to presidents |
 | **History of Germany** (`/history-of-germany/`) | AD 9–today | The Teutoburg Forest to reunification, with emperors, kings and chancellors |
+| **World War II** (`/world-war-2/`) | 1937–1945 | Every theater, from the Marco Polo Bridge to the USS Missouri |
+| **World War I** (`/world-war-1/`) | 1914–1919 | Sarajevo to Versailles, with the Central Powers on the map |
+| **The Roman Empire** (`/roman-empire/`) | 753 BC–AD 1453 | Republic, Empire, the fall of the West and of Constantinople |
+| **Ancient Egypt** (`/ancient-egypt/`) | 3100 BC–30 BC | Narmer to Cleopatra, with the pharaohs |
+| **U.S. Presidents** (`/us-presidents/`) | 1789–today | One defining moment for each of the 47 presidencies |
+| **How the U.S. Got Its Shape** (`/how-the-us-got-its-shape/`) | 1607–1959 | Colonies, purchases, treaties and statehood |
+| **The American Civil War** (`/american-civil-war/`) | 1820–1877 | The road to war, the battles, emancipation and Reconstruction |
+| **Civil Rights & Black History** (`/civil-rights-movement/`) | 1619–today | From 1619 through the movement to today |
+| **Space Exploration** (`/space-exploration/`) | 1926–today | Goddard to Artemis, the space race and beyond |
+| **The Cold War** (`/cold-war/`) | 1945–1991 | Yalta to the end of the Soviet Union |
+| **The Age of Exploration** (`/age-of-exploration/`) | 1405–1911 | Zheng He and Columbus to Amundsen at the South Pole |
+| **The Greatest Empires** (`/greatest-empires/`) | 2334 BC–1997 | The largest empires in history, at their peaks and falls |
+| **Native American History** (`/native-american-history/`) | c. 11,000 BC–today | The nations of North America, from Clovis to McGirt |
 
 Drag the timeline, rotate and zoom the globe, and click anything to see more.
 Play runs the guided tour. A timeline with no stops would glide steadily
@@ -78,6 +91,11 @@ The processed data in `public/data/` is committed, so you only need
   - *The list:* who held power in the chosen year.
   - *Event cards:* each names who was in power, and the name opens that
     leader.
+  Each thematic timeline is one file in `scripts/lib/histories/` (the same
+format plus an `seo` block); `people` renames "In power" for timelines whose
+people are not rulers. The picker's order is `PICKER_ORDER` in
+`src/timelines/meta.ts`, most popular in the US first.
+
   - *The globe:* the borders of the time, with the country's own historical
     states tinted (Zhou states, the Han, ... the Qing), and the events glow
     where they happened.
@@ -330,9 +348,9 @@ the page.
 
 **Deploying on Vercel**: set the project's Root Directory to `power-globe`;
 `vercel.json` does the rest (build, output, trailing slashes - the timeline
-pages need them - and long caching for hashed assets). The build picks up the
-production domain from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`; elsewhere,
-set `SITE_URL=https://your.domain npm run build`. Canonical links, the sitemap and the preview images use it.
+pages need them - and long caching for hashed assets). Canonical links and
+the sitemap use `https://www.timelines.my` (the apex redirects there); set
+`SITE_URL` to build for another address. Production deploys from `main`. Canonical links, the sitemap and the preview images use it.
 After a visual change, `npm run build && npm run og` re-renders the previews
 and icons (Playwright with Chrome), then build again.
 

@@ -5,13 +5,14 @@
   "type": "module",
   "description": "Interactive 3D globe showing national power, 1700-2025",
   "scripts": {
-    "data": "node scripts/build-data.mjs && node scripts/build-cities.mjs && node scripts/build-science.mjs && node scripts/build-events.mjs && node scripts/build-history.mjs && node scripts/build-borders.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-cities.mjs && node scripts/build-science.mjs && node scripts/build-events.mjs && node scripts/build-history.mjs && node scripts/build-borders.mjs && node scripts/optimize-images.mjs",
     "data:clean": "rm -rf data/raw && node scripts/build-data.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",
@@ -31,6 +32,7 @@
     "@types/topojson-simplify": "^3.0.3",
     "flag-icons": "^7.6.0",
     "playwright": "^1.65.1",
+    "sharp": "^0.35.6",
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3",
     "typescript": "^5.7.2",

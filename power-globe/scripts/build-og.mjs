@@ -18,21 +18,23 @@ import { chromium } from 'playwright';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4319;
-// The home page opens on the timeline picker, which hides the globe; its
-// preview is the Power of Nations globe instead.
 // [image, page, longitude to light]: the globe shows the time of day the
 // page is opened at, so each preview is taken at local noon over its region.
-const SLUGS = [
-  ['home', 'power-of-nations/', -70],
-  ['power-of-nations', 'power-of-nations/', -70],
-  ['science-and-discovery', 'science-and-discovery/', 25],
-  ['history-of-america', 'history-of-america/', -95],
-  ['history-of-canada', 'history-of-canada/', -95],
-  ['history-of-the-united-kingdom', 'history-of-the-united-kingdom/', 0],
-  ['history-of-china', 'history-of-china/', 105],
-  ['history-of-russia', 'history-of-russia/', 60],
-  ['history-of-germany', 'history-of-germany/', 10],
-];
+// Every page in the built sitemap gets one; the home page, which opens on the
+// picker, borrows the Power of Nations globe.
+const VIEW_LON = {
+  'power-of-nations': -70, 'science-and-discovery': 25, 'us-history': -95, 'history-of-canada': -95,
+  'history-of-the-united-kingdom': 0, 'history-of-china': 105, 'history-of-russia': 60, 'history-of-germany': 10,
+};
+async function slugs() {
+  const sitemap = await readFile(join(ROOT, 'dist', 'sitemap.xml'), 'utf8');
+  const index = JSON.parse(await readFile(join(ROOT, 'src', 'timelines', 'history-index.json'), 'utf8'));
+  for (const h of index) if (h.seo) VIEW_LON[h.seo.slug] = h.view[0];
+  const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => new URL(m[1]).pathname.split('/').filter(Boolean)[0])
+    .filter(Boolean);
+  return [['home', 'power-of-nations/', -70], ...pages.map((s) => [s, `${s}/`, VIEW_LON[s] ?? 0])];
+}
 const BG = '#0d0d0d';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -69,12 +71,19 @@ async function icons(browser) {
 async function previews(browser) {
   const dir = join(ROOT, 'public', 'og');
   await mkdir(dir, { recursive: true });
-  for (const [slug, path, lon] of SLUGS) {
+  for (const [slug, path, lon] of await slugs()) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     const noon = new Date(Date.UTC(2025, 5, 21, 12) - (lon / 15) * 3600e3);
     await page.clock.install({ time: noon });
     await page.goto(`http://localhost:${PORT}/${path}`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => !document.getElementById('loading'), { timeout: 60000 });
+    try {
+      await page.waitForFunction(() => !document.getElementById('loading'), { timeout: 60000 });
+    } catch {
+      // A page that will not load is reported, not fatal: the rest still render.
+      console.warn(`  og: ${path} did not finish loading - skipped`);
+      await page.close();
+      continue;
+    }
     // Let the camera settle and the borders and clouds load.
     await sleep(4500);
     await page.screenshot({ path: join(dir, `${slug}.jpg`), type: 'jpeg', quality: 82 });

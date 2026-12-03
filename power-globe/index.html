@@ -91,6 +91,27 @@
         </div>
       </footer>
 
+      <!-- Phones only (src/mobile.ts): one card at the bottom with the year's
+           top three, the current tour stop, a slider and big tour buttons. -->
+      <section id="m-card" class="m-card" aria-label="Timeline" hidden>
+        <h2 id="m-title" class="m-title"></h2>
+        <ol id="m-top" class="m-top"></ol>
+        <div id="m-story-slot" class="m-story-slot"></div>
+        <div id="m-slider-slot" class="m-slider-slot"></div>
+        <div class="m-controls">
+          <button id="m-prev" class="m-btn" type="button" aria-label="Previous event">
+            <span aria-hidden="true">‹</span> Prev
+          </button>
+          <button id="m-play" class="m-btn m-play" type="button" aria-pressed="false" aria-label="Play or pause the guided tour">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="m-play-label">Play</span>
+          </button>
+          <button id="m-next" class="m-btn" type="button" aria-label="Next event">
+            Next <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </section>
+
       <section id="controls" class="info-overlay" aria-label="How this timeline works" hidden>
         <button id="info-close" class="link-btn info-close" type="button">Close</button>
         <div class="controls-grid">
@@ -141,17 +162,18 @@
             <h2 id="picker-heading">Timelines</h2>
             <button id="picker-close" class="link-btn" type="button">Close</button>
           </div>
-          <p class="picker-intro">Pick a story to travel through. Everything is stored with the site.</p>
+          <p class="picker-intro">Pick a story to travel through, or search for more.</p>
           <input
             id="picker-search"
             class="picker-search"
             type="search"
-            placeholder="Search timelines - e.g. physics, empires, Greece"
+            placeholder="Search all timelines - e.g. Civil War, Egypt, space"
             aria-label="Search timelines"
             autocomplete="off"
           />
           <ul id="picker-list" class="picker-list"></ul>
           <p id="picker-empty" class="picker-empty" hidden>No timeline matches that search.</p>
+          <p id="picker-more" class="picker-more"></p>
         </div>
       </div>
 

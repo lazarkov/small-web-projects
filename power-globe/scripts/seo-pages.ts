@@ -17,8 +17,8 @@
  * where they are. The text is real content in the DOM, shown in the info
  * layer and read by screen readers - not hidden keyword stuffing.
  *
- * SITE_URL sets the public address used in canonical links and the sitemap;
- * on Vercel it defaults to the project's production domain.
+ * SITE_URL overrides the public address (https://www.timelines.my) used in
+ * canonical links and the sitemap.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,7 +28,8 @@ import type { Plugin } from 'vite';
 
 import { ALL_META, SEO, SITE, type TimelineMeta } from '../src/timelines/meta';
 
-const DEFAULT_SITE = 'https://timelines-e5e84.web.app';
+/** The production address: timelines.my redirects here, so canonical links must use it. */
+const DEFAULT_SITE = 'https://www.timelines.my';
 
 interface Credit {
   artist: string;
@@ -89,9 +90,9 @@ export function seoPages(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      // SITE_URL wins; on Vercel, the project's production domain; else the default.
-      const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-      const site = (process.env.SITE_URL || (vercel ? `https://${vercel}` : DEFAULT_SITE)).replace(/\/+$/, '');
+      // SITE_URL overrides. Previews use the production address too, so a
+      // preview copy points search engines back at the real page.
+      const site = (process.env.SITE_URL || DEFAULT_SITE).replace(/\/+$/, '');
       const today = new Date().toISOString().slice(0, 10);
       const pub = (p: string) => JSON.parse(readFileSync(join(root, 'public', p), 'utf8'));
       const template = readFileSync(join(outDir, 'index.html'), 'utf8');

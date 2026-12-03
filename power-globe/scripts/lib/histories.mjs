@@ -12,7 +12,7 @@ export const HISTORIES = [
     id: 'usa',
     // Polities that are this country in the historical border snapshots (by name or 'part of').
     polities: ['British American colonies', 'United States of America', 'United States', 'USA'],
-    title: 'History of America',
+    title: 'U.S. History',
     iso: 'USA',
     view: [-98, 39],
     span: 'c. 1050 – today',
@@ -21,6 +21,7 @@ export const HISTORIES = [
     scale: [[1000, 0], [1600, 0.15], [1776, 0.3], [1865, 0.5], [1945, 0.75], [2025, 1]],
     start: 1776,
     leaders: [
+      ['George Washington', 'Commander-in-Chief of the Continental Army', 1775, 1783],
       ['George Washington', 'President', 1789, 1797], ['John Adams', 'President', 1797, 1801],
       ['Thomas Jefferson', 'President', 1801, 1809], ['James Madison', 'President', 1809, 1817],
       ['James Monroe', 'President', 1817, 1825], ['John Quincy Adams', 'President', 1825, 1829],
@@ -433,3 +434,12 @@ export const HISTORIES = [
     ],
   },
 ];
+
+// Thematic timelines (World War II, the Roman Empire, ...): one file each in
+// ./histories/, in the same format plus an `seo` block for their page.
+import { readdirSync } from 'node:fs';
+
+const THEMES = new URL('./histories/', import.meta.url);
+for (const file of readdirSync(THEMES).filter((f) => f.endsWith('.mjs')).sort()) {
+  HISTORIES.push((await import(new URL(file, THEMES))).default);
+}
