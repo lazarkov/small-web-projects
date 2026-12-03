@@ -134,8 +134,8 @@ async function main() {
       } else {
         missing.push(`${e.title} (${img?.none ?? 'unresolved'})`);
       }
-      const { article: _a, ...rest } = e;
-      events.push({ ...rest, image, credit });
+      // `article` stays: the quiz's "look it up" help opens it.
+      events.push({ ...e, image, credit });
     }
     await mkdir(join(ROOT, 'public', 'data', 'history'), { recursive: true });
     await writeFile(

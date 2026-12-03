@@ -173,3 +173,27 @@ export const SEO: Record<string, TimelineSeo> = {
 
 // Thematic timelines bring their own search fields.
 for (const m of HISTORY_META) if (m.seo) SEO[m.id] = m.seo;
+
+/**
+ * Each event's path under its timeline: /world-war-2/1941-attack-on-pearl-harbor/.
+ * The build writes a page per event and the app opens the card a page names,
+ * so both must slug the same list the same way: in data order, a repeat gets
+ * -2, -3.
+ */
+export function eventSlugs(events: readonly { year: number; title: string }[]): string[] {
+  const seen = new Map<string, number>();
+  return events.map((e) => {
+    const year = e.year < 0 ? `${-e.year}-bc` : String(e.year);
+    const words = e.title
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[’']/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const base = `${year}-${words}`.slice(0, 80).replace(/-$/, '');
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  });
+}

@@ -11,6 +11,8 @@ import { FEATURED, SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
 import { setupMobile } from './mobile';
+import { setupQuiz } from './quiz';
+import { setupCardShare, setupShare } from './share';
 import { Tour } from './tour';
 import type { Topology } from 'topojson-specification';
 
@@ -35,6 +37,8 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
  * timeline pages set <base href="../">, so they resolve from the site root.
  */
 const PAGE_TIMELINE = document.documentElement.dataset.timeline;
+/** An event's page (/world-war-2/1941-attack-on-pearl-harbor/) opens at its card. */
+const PAGE_EVENT = document.documentElement.dataset.event ?? new URLSearchParams(location.search).get('event');
 function timelineHref(t: TimelineDef | null): string {
   if (import.meta.env.DEV) return t ? `?timeline=${t.id}` : './';
   return t ? `${SEO[t.id]?.slug ?? t.id}/` : './';
@@ -179,7 +183,8 @@ async function main(): Promise<void> {
     track('auto_rotate', { enabled: on });
   });
   window.addEventListener('keydown', (e) => {
-    if (!def || isPickerOpen()) return;
+    // The quiz has its own keys (1-4, Enter, Escape).
+    if (!def || isPickerOpen() || document.body.classList.contains('quiz-mode')) return;
     if (e.target instanceof HTMLInputElement) return;
     if (e.key === 'ArrowLeft') { tour.stop(); setYear(year - (e.shiftKey ? 10 : 1)); keyedYear(); }
     else if (e.key === 'ArrowRight') { tour.stop(); setYear(year + (e.shiftKey ? 10 : 1)); keyedYear(); }
@@ -193,6 +198,7 @@ async function main(): Promise<void> {
   });
 
   globe.start();
+  setupShare(def);
 
   if (!def) {
     // No timeline yet: a slowly turning Earth behind the picker.
@@ -211,6 +217,9 @@ async function main(): Promise<void> {
   $('timeline-title').textContent = def.title;
   await def.mount(ctx);
   setupMobile(tour, globe);
+  setupQuiz(tour, def);
+  // A quiz link (?quiz) wins over an event page's card.
+  setupCardShare(tour, def, document.body.classList.contains('quiz-mode') ? null : PAGE_EVENT);
   progress('Ready', 1);
   track('timeline_load', {
     load_ms: Math.round(performance.now() - started),

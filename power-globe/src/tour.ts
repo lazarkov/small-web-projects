@@ -26,10 +26,13 @@ export interface TourStop {
   /** Card date text when the exact day is unknown: "c. 300 BC". */
   dateLabel?: string;
   /** Who made it: names to link, or plain text when unknown. */
-  people?: { id: string; name: string; life: string }[];
+  /** `from`/`to`: their years in power, or alive - the quiz keeps them out of wrong answers for their own time. */
+  people?: { id: string; name: string; life: string; from?: number; to?: number }[];
   peopleLabel?: string;
   /** Words before the names: "By" (default), "In power:". */
   peoplePrefix?: string;
+  /** The English Wikipedia article it comes from, where known (the quiz's look-up help). */
+  article?: string;
 }
 
 /** Flight time between stops: a base, plus more for distance and years crossed. */
@@ -314,6 +317,32 @@ export class Tour {
     clock.sunOverride = null;
     fx.setTravel(0);
     this.setPlayButton(false);
+  }
+
+  /** The card on screen, if any (its Share button). */
+  get openStop(): TourStop | null {
+    return this.shown && !$('story').hidden ? this.shown : null;
+  }
+
+  /** Every stop, in order: the quiz asks about them. */
+  get allStops(): readonly TourStop[] {
+    return this.stops;
+  }
+
+  /** Fly to a stop and its moment without opening its card (the quiz). */
+  async travel(s: TourStop): Promise<void> {
+    this.stop('quiz');
+    void this.hideStory();
+    await this.leg(s.lon, s.lat, STOP_ZOOM, s.year, s.moment);
+  }
+
+  /** Cut short a flight started by travel(), leaving the controls to the user. */
+  cancelTravel(): void {
+    const { globe, fx, clock } = this.ctx;
+    globe.cancelFlight();
+    clock.travelling = false;
+    clock.sunOverride = null;
+    fx.setTravel(0);
   }
 
   /** Open one stop on its own. */
