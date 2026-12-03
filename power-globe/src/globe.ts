@@ -429,6 +429,11 @@ export class Globe {
     this.flight++;
   }
 
+  /** Where the sunlight comes from: a world-space unit vector (the Moon's phase follows it). */
+  get sunDirection(): Vector3 {
+    return this.sunDir;
+  }
+
   /** Point the sunlight along a world-space unit vector. */
   setSunVector(v: Vector3): void {
     this.sunDir.copy(v).normalize();

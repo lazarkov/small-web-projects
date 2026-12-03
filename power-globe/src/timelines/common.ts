@@ -46,7 +46,8 @@ export function renderSources(rows: { label: string; cite: string }[]): void {
 
 /** Shared by every timeline: the imagery, flags and tour pictures. */
 export const SHARED_SOURCES = [
-  { label: 'Earth imagery', cite: 'Solar System Scope textures, based on NASA imagery (CC BY 4.0), via three.js' },
+  { label: 'Earth, Moon and Mars imagery', cite: 'Solar System Scope textures, based on NASA imagery (CC BY 4.0)' },
+  { label: 'Moon position', cite: 'Low-precision lunar ephemeris (about a degree); drawn about 4 Earth radii out, not 60, to fit the view' },
   { label: 'Historical borders', cite: 'historical-basemaps, A. Ourednik (GPL-3.0), 48 snapshots from 3000 BC to 2010' },
   { label: 'Modern borders', cite: 'Natural Earth 1:50m Admin 0 Countries (public domain), shown until a snapshot loads and used to place people' },
   { label: 'Site icon', cite: 'Twemoji mantel clock, © Twitter and contributors (CC BY 4.0)' },
