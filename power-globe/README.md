@@ -374,6 +374,17 @@ open a page with `?quiz` (e.g. `/world-war-2/?quiz`) to start straight in.
   Module and heat shield, Service Module with radiators, RCS quads, SPS engine
   and high-gain antenna, and the Lunar Module docked nose to nose. Sizes are
   drawn for the eye, not to scale.
+- **Flights around the Earth** (`src/orbits.ts`): Gagarin's Vostok 1,
+  Tereshkova's Vostok 6, Glenn's Friendship 7, Shenzhou 5, Crew Dragon,
+  Sputnik and Explorer 1 launch from the card's real site on their launch
+  azimuth, climb into orbit and circle the globe (behind it, too) with the
+  orbit drawn faintly. Leaving the card brings them down at the real landing
+  site - Vostok sheds its instrument module and the sphere comes down under
+  its parachute near Saratov - while Sputnik and Explorer burn up. Freedom 7
+  flies Shepard's suborbital arc to its Atlantic splashdown. Models: Vostok's
+  2.3 m sphere and double-cone instrument module with its gas bottles, the
+  black Mercury capsule, Soyuz/Shenzhou, Dragon, and Sputnik's swept
+  antennas - drawn at about 2% of the screen.
 
 ## Sharing
 
