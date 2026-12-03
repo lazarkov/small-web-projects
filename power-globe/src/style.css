@@ -50,6 +50,8 @@ body {
 #app {
   position: relative;
   height: 100vh;
+  /* The visible screen: on phones 100vh runs under the browser's toolbar. */
+  height: 100dvh;
   width: 100vw;
 }
 
@@ -1724,35 +1726,6 @@ body {
     box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
   }
 
-  .m-title {
-    margin: 0;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-
-  .m-top {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2px;
-  }
-  .m-top[hidden] {
-    display: none;
-  }
-  .m-top .rank-row {
-    min-height: 36px;
-    font-size: 14px;
-  }
-  .m-top .rank-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   /* The story card, moved in: a thumbnail beside the text, credit beneath. */
   .m-story-slot:empty {
     display: none;
@@ -1820,16 +1793,6 @@ body {
   .m-card:has(#m-play[aria-pressed='true']) #story-stop {
     display: none;
   }
-  /* With a story open, the top three shrink to one line each. */
-  .m-card:has(#story:not([hidden])) .m-top .rank-row {
-    min-height: 26px;
-    padding-block: 1px;
-    font-size: 13px;
-  }
-  .m-card:has(#story:not([hidden])) .m-top .rank-bar,
-  .m-card:has(#story:not([hidden])) .m-top .rank-meta {
-    display: none;
-  }
   .m-story-slot #story-text {
     font-size: 13px;
     margin: 0;
@@ -1853,20 +1816,6 @@ body {
     left: 0;
     right: 0;
     border-radius: 2px;
-  }
-
-  .m-slider-slot .year-slider {
-    width: 100%;
-    height: 30px;
-    margin: 0;
-  }
-  .m-slider-slot .year-slider::-webkit-slider-thumb {
-    width: 22px;
-    height: 22px;
-  }
-  .m-slider-slot .year-slider::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
   }
 
   /* Pinned to the card's bottom edge, so the buttons stay in reach when the
@@ -2300,24 +2249,6 @@ body.quiz-mode #tooltip {
   margin-top: 6px;
 }
 
-.m-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.m-quiz {
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 12px;
-  color: var(--text-primary);
-  background: rgba(215, 87, 88, 0.18);
-  border: 1px solid var(--seq-400);
-  border-radius: 999px;
-  cursor: pointer;
-}
 
 @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
   .quiz {
@@ -2465,4 +2396,98 @@ body.quiz-mode #tooltip {
   align-items: center;
   gap: 4px;
   margin-left: auto;
+}
+
+/* ------------------------------------------- phones: buttons and the card
+   One row of buttons, with the open stop's card above it - nothing else
+   (src/mobile.ts). Sized to the visible screen (dvh), clear of the home bar. */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .m-card {
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    gap: 0;
+    padding: 8px;
+    max-height: calc(100dvh - 90px - env(safe-area-inset-top));
+    border-radius: 16px;
+  }
+  .m-controls {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background: none;
+    grid-template-columns: 48px 1fr 48px auto;
+    gap: 6px;
+  }
+  .m-btn {
+    min-height: 48px;
+  }
+  .m-icon {
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+    padding-bottom: 3px;
+  }
+  .m-quiz {
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* The card: thumbnail, title, three lines of story, then Close and Share. */
+  .m-story-slot .story {
+    grid-template-columns: 64px 1fr;
+    gap: 2px 10px;
+    padding: 2px 2px 10px;
+    margin-bottom: 8px;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .m-story-slot .story-figure img {
+    width: 64px;
+    height: 64px;
+  }
+  .m-story-slot .story-meta {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .m-story-slot .story-body h2 {
+    font-size: 15px;
+    margin: 1px 0 3px;
+  }
+  /* Who was in power: the desktop card's line; the globe and card are enough here. */
+  .m-story-slot .story-by {
+    display: none;
+  }
+  .m-story-slot #story-text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .m-story-slot .story-actions {
+    margin-top: 4px;
+    gap: 14px;
+    font-size: 12px;
+  }
+  .m-story-slot .story-credit {
+    font-size: 9px;
+  }
+  .panel-right {
+    max-height: 46dvh;
+  }
+  .info-overlay {
+    max-height: calc(100dvh - 80px);
+  }
+  .quiz {
+    max-height: calc(100dvh - 90px - env(safe-area-inset-top));
+  }
+}
+
+/* Sideways: the card hugs the bottom right, as tall as it needs. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .m-card {
+    left: auto;
+    top: auto;
+    max-height: calc(100dvh - 16px);
+  }
 }
