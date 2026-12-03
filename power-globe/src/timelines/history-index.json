@@ -7,7 +7,7 @@
    "United States",
    "USA"
   ],
-  "title": "History of America",
+  "title": "U.S. History",
   "iso": "USA",
   "view": [
    -98,
@@ -319,5 +319,1707 @@
    ]
   ],
   "start": 1871
+ },
+ {
+  "id": "civil-rights",
+  "polities": [
+   "British American colonies",
+   "United States of America",
+   "United States"
+  ],
+  "title": "The Civil Rights Movement & Black History",
+  "iso": "USA",
+  "view": [
+   -86,
+   35
+  ],
+  "span": "1619 – today",
+  "summary": "From 1619 and slavery through emancipation and Jim Crow to Brown v. Board, Montgomery, Selma, the Voting Rights Act and Obama.",
+  "keywords": "civil rights movement black history african american slavery mlk martin luther king rosa parks selma jim crow segregation naacp",
+  "scale": [
+   [
+    1619,
+    0
+   ],
+   [
+    1850,
+    0.12
+   ],
+   [
+    1880,
+    0.2
+   ],
+   [
+    1945,
+    0.35
+   ],
+   [
+    1954,
+    0.4
+   ],
+   [
+    1968,
+    0.85
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1955,
+  "people": {
+   "heading": "Active in",
+   "prefix": "Leaders of the time:",
+   "active": "active"
+  },
+  "seo": {
+   "slug": "civil-rights-movement",
+   "titleTag": "Civil Rights Movement Timeline: Black History Interactive Map",
+   "description": "Black history and the civil rights movement on an interactive 3D globe: slavery, emancipation, Jim Crow, Brown v. Board, Montgomery, Selma, MLK and Obama.",
+   "about": {
+    "name": "Civil rights movement",
+    "wikipedia": "https://en.wikipedia.org/wiki/Civil_rights_movement"
+   },
+   "intro": "A civil rights movement timeline and Black history timeline on an interactive map. Start in 1619 with slavery, then follow the Underground Railroad, emancipation and Juneteenth, Reconstruction, Jim Crow and Plessy v. Ferguson, the Great Migration and the Harlem Renaissance. The modern movement follows: Brown v. Board of Education, Rosa Parks and the Montgomery bus boycott, the Little Rock Nine, sit-ins, Freedom Rides, the March on Washington, the Civil Rights Act, Selma and the Voting Rights Act, Martin Luther King Jr.’s assassination, and Barack Obama’s election."
+  }
+ },
+ {
+  "id": "civil-war",
+  "polities": [
+   "United States",
+   "United States of America"
+  ],
+  "title": "The American Civil War",
+  "iso": "USA",
+  "view": [
+   -82,
+   36
+  ],
+  "span": "1820 – 1877",
+  "summary": "From the Missouri Compromise and secession to Fort Sumter, Gettysburg, Appomattox and the rise and fall of Reconstruction.",
+  "keywords": "civil war american union confederacy lincoln lee grant gettysburg slavery secession emancipation reconstruction battles",
+  "scale": [
+   [
+    1820,
+    0
+   ],
+   [
+    1860,
+    0.12
+   ],
+   [
+    1861,
+    0.15
+   ],
+   [
+    1865,
+    0.85
+   ],
+   [
+    1877,
+    1
+   ]
+  ],
+  "start": 1861,
+  "seo": {
+   "slug": "american-civil-war",
+   "titleTag": "Civil War Timeline: Interactive Map of the American Civil War",
+   "description": "Explore the American Civil War on an interactive globe: secession, Fort Sumter, Antietam, Gettysburg, Vicksburg, Sherman’s March, Appomattox and Reconstruction.",
+   "about": {
+    "name": "American Civil War",
+    "wikipedia": "https://en.wikipedia.org/wiki/American_Civil_War"
+   },
+   "intro": "A Civil War timeline on an interactive map, from the Missouri Compromise, Dred Scott and John Brown’s raid to Lincoln’s election and secession. Follow the major battles of the Civil War - Fort Sumter, Bull Run, Shiloh, Antietam, Gettysburg, Vicksburg and Sherman’s March to the Sea - and the Emancipation Proclamation, Lee’s surrender at Appomattox and Lincoln’s assassination, through Reconstruction, the 13th, 14th and 15th Amendments and its end in 1877."
+  }
+ },
+ {
+  "id": "cold-war",
+  "polities": [
+   "USSR",
+   "Germany (Soviet)",
+   "East Germany",
+   "Poland",
+   "Czechoslovakia",
+   "Hungary",
+   "Romania",
+   "Bulgaria",
+   "Albania"
+  ],
+  "title": "The Cold War",
+  "iso": "RUS",
+  "view": [
+   20,
+   45
+  ],
+  "span": "1945 – 1991",
+  "summary": "From Yalta and the Iron Curtain to Berlin, Cuba, Vietnam and Afghanistan - and the fall of the Wall and the end of the Soviet Union.",
+  "keywords": "cold war soviet union ussr usa america communism iron curtain berlin wall cuban missile crisis nuclear arms race nato warsaw pact korea vietnam reagan gorbachev",
+  "scale": [
+   [
+    1945,
+    0
+   ],
+   [
+    1950,
+    0.17
+   ],
+   [
+    1962,
+    0.42
+   ],
+   [
+    1975,
+    0.64
+   ],
+   [
+    1985,
+    0.8
+   ],
+   [
+    1991,
+    1
+   ]
+  ],
+  "start": 1947,
+  "seo": {
+   "slug": "cold-war",
+   "titleTag": "Cold War Timeline: Interactive Map of the US vs the Soviet Union",
+   "description": "Interactive Cold War timeline on a 3D globe, 1945-1991: the Iron Curtain, the Berlin Wall, the Cuban Missile Crisis, Korea, Vietnam, and the fall of the USSR.",
+   "about": {
+    "name": "Cold War",
+    "wikipedia": "https://en.wikipedia.org/wiki/Cold_War"
+   },
+   "intro": "A timeline of the Cold War between the United States and the Soviet Union on an interactive map, from the Yalta Conference and the Iron Curtain to the Truman Doctrine, the Marshall Plan, the Berlin Airlift and NATO; the nuclear arms race, the Korean War and the Vietnam War; the Berlin Wall and the Cuban Missile Crisis; détente, the Soviet war in Afghanistan, Reagan and Gorbachev; and the fall of the Berlin Wall in 1989 and the collapse of the Soviet Union in 1991. Every US president and Soviet leader is listed."
+  }
+ },
+ {
+  "id": "egypt",
+  "polities": [
+   "Egypt",
+   "Ptolemaic Kingdom"
+  ],
+  "title": "Ancient Egypt",
+  "iso": "EGY",
+  "view": [
+   31,
+   27
+  ],
+  "span": "c. 3100 BC – 30 BC",
+  "summary": "Three thousand years of pharaohs on the Nile: the pyramids, Hatshepsut, Akhenaten, Tutankhamun, Ramesses II and Cleopatra.",
+  "keywords": "egypt egyptian ancient pharaohs pyramids giza sphinx nile hieroglyphs mummies tutankhamun king tut ramesses cleopatra hatshepsut akhenaten nefertiti kingdom dynasty ptolemaic alexandria",
+  "scale": [
+   [
+    -3100,
+    0
+   ],
+   [
+    -2181,
+    0.22
+   ],
+   [
+    -1550,
+    0.4
+   ],
+   [
+    -1069,
+    0.6
+   ],
+   [
+    -332,
+    0.82
+   ],
+   [
+    -30,
+    1
+   ]
+  ],
+  "start": -1279,
+  "seo": {
+   "slug": "ancient-egypt",
+   "titleTag": "Ancient Egypt Timeline: Pharaohs, Pyramids and Dynasties Map",
+   "description": "Explore ancient Egypt on an interactive 3D globe: the pyramids of Giza, the Old, Middle and New Kingdoms, Tutankhamun, Ramesses II and Cleopatra, 3100-30 BC.",
+   "about": {
+    "name": "Ancient Egypt",
+    "wikipedia": "https://en.wikipedia.org/wiki/Ancient_Egypt"
+   },
+   "intro": "A timeline of ancient Egypt on a 3D globe, from the unification of Upper and Lower Egypt c. 3100 BC to the death of Cleopatra in 30 BC. Follow the Old Kingdom pyramid builders at Giza and Saqqara, the Middle Kingdom, and the New Kingdom pharaohs - Hatshepsut, Thutmose III, Akhenaten and Nefertiti, King Tut and Ramesses II - then the Persian conquest, Alexander the Great and the Ptolemaic dynasty, with a list of the major pharaohs and their dates."
+  }
+ },
+ {
+  "id": "empires",
+  "polities": [
+   "Achaemenid Empire",
+   "Empire of Alexander",
+   "Mauryan Empire",
+   "Han Empire",
+   "Han",
+   "Roman Empire",
+   "Western Roman Empire",
+   "Umayyad Caliphate",
+   "Abbasid Caliphate",
+   "Tang Empire",
+   "Mongol Empire",
+   "Great Khanate",
+   "Golden Horde",
+   "Ilkhanate",
+   "Chagatai Khanate",
+   "Ottoman Empire",
+   "Ottoman Sultanate",
+   "Ming Empire",
+   "Ming Chinese Empire",
+   "Spain",
+   "Spanish Habsburg",
+   "Viceroyalty of New Spain",
+   "Vice Royalty of New Spain",
+   "Vice-Royalty of New Spain",
+   "Viceroyalty of Peru",
+   "Vice Royalty of Peru",
+   "Vice-Royalty of Peru",
+   "Viceroyalty of New Granada",
+   "Vice-Royalty of New Granada",
+   "Viceroyalty of the Río de la Plata",
+   "Mughal Empire",
+   "Qing Empire",
+   "Manchu Empire",
+   "Tsardom of Muscovy",
+   "Russian Empire",
+   "British Empire",
+   "United Kingdom of Great Britain and Ireland",
+   "British Raj"
+  ],
+  "title": "The Greatest Empires",
+  "iso": "MNG",
+  "view": [
+   60,
+   35
+  ],
+  "span": "2334 BC – 1997",
+  "summary": "From Sargon’s Akkad and Persia to Rome, the Mongols, the Ottomans, Qing China and the British Empire - the largest empires in history, rise and fall.",
+  "keywords": "empires largest empire history roman mongol persian ottoman british spanish russian qing ming mughal caliphate alexander",
+  "scale": [
+   [
+    -2334,
+    0
+   ],
+   [
+    -600,
+    0.06
+   ],
+   [
+    -300,
+    0.16
+   ],
+   [
+    1,
+    0.25
+   ],
+   [
+    500,
+    0.33
+   ],
+   [
+    800,
+    0.4
+   ],
+   [
+    1200,
+    0.46
+   ],
+   [
+    1300,
+    0.53
+   ],
+   [
+    1500,
+    0.6
+   ],
+   [
+    1700,
+    0.7
+   ],
+   [
+    1800,
+    0.78
+   ],
+   [
+    1925,
+    0.93
+   ],
+   [
+    1997,
+    1
+   ]
+  ],
+  "start": 1279,
+  "seo": {
+   "slug": "greatest-empires",
+   "titleTag": "Largest Empires in History: Interactive Map Timeline",
+   "description": "See the largest empires in history on an interactive 3D map: Persia, Rome, the Mongols, the Ottomans, Ming and Qing China, Spain, Russia and the British Empire.",
+   "about": {
+    "name": "Empire",
+    "wikipedia": "https://en.wikipedia.org/wiki/List_of_largest_empires"
+   },
+   "intro": "Which was the largest empire in history? Watch the greatest empires rise and fall on a 3D globe, from Sargon’s Akkad around 2334 BC to the Hong Kong handover in 1997. Compare the Persian Empire, Alexander the Great, the Roman Empire at its peak, the Islamic caliphates, the Mongol Empire - the largest contiguous empire ever - the Ottoman, Spanish, Mughal, Qing and Russian empires, and the British Empire, the biggest of all at its height around 1920."
+  }
+ },
+ {
+  "id": "exploration",
+  "polities": [
+   "Portugal",
+   "Castille",
+   "Castile",
+   "Spain",
+   "Spanish Habsburg",
+   "Portuguese Brazil",
+   "Viceroyalty of Brazil",
+   "Vice-Royalty of Brazil",
+   "Portuguese East Africa",
+   "Portuguese Guinea",
+   "Viceroyalty of New Spain",
+   "Vice Royalty of New Spain",
+   "Vice-Royalty of New Spain",
+   "Viceroyalty of Peru",
+   "Vice Royalty of Peru",
+   "Vice-Royalty of Peru",
+   "Viceroyalty of New Granada",
+   "Vice-Royalty of New Granada",
+   "Viceroyalty of the Río de la Plata",
+   "Cuba (Spain)",
+   "Hispaniola (Spain)",
+   "Santo Domingo (Spain)",
+   "Florida (Spain)"
+  ],
+  "title": "The Age of Exploration",
+  "iso": "PRT",
+  "view": [
+   -30,
+   20
+  ],
+  "span": "1405 – 1911",
+  "summary": "From Zheng He’s treasure fleets and Columbus to Magellan, Cook, Lewis and Clark and the race to the poles - the voyages that mapped the world.",
+  "keywords": "age of exploration discovery explorers voyages columbus magellan da gama cook conquistadors circumnavigation poles",
+  "scale": [
+   [
+    1405,
+    0
+   ],
+   [
+    1485,
+    0.1
+   ],
+   [
+    1500,
+    0.22
+   ],
+   [
+    1523,
+    0.42
+   ],
+   [
+    1545,
+    0.5
+   ],
+   [
+    1600,
+    0.56
+   ],
+   [
+    1650,
+    0.64
+   ],
+   [
+    1765,
+    0.71
+   ],
+   [
+    1840,
+    0.85
+   ],
+   [
+    1900,
+    0.93
+   ],
+   [
+    1911,
+    1
+   ]
+  ],
+  "start": 1492,
+  "people": {
+   "heading": "At sea in",
+   "prefix": "Explorers of the time:",
+   "active": "exploring"
+  },
+  "seo": {
+   "slug": "age-of-exploration",
+   "titleTag": "Age of Exploration Timeline: Explorers and Voyages on a Map",
+   "description": "Interactive map timeline of the Age of Exploration: Columbus, Vasco da Gama, Magellan, the conquistadors, Captain Cook, Lewis and Clark and the polar race.",
+   "about": {
+    "name": "Age of Discovery",
+    "wikipedia": "https://en.wikipedia.org/wiki/Age_of_Discovery"
+   },
+   "intro": "Follow the Age of Exploration on a 3D globe, from Zheng He’s treasure fleets in 1405 to Amundsen at the South Pole in 1911. See where Columbus landed in 1492, how Vasco da Gama reached India, the route of Magellan’s circumnavigation, the Spanish conquest of the Aztec and Inca empires, Jamestown and the Mayflower, Captain Cook in the Pacific, and Lewis and Clark’s journey west - a timeline of explorers and voyages for students and history fans."
+  }
+ },
+ {
+  "id": "native-nations",
+  "polities": [
+   "Archaic Amerindian hunter-gatherers",
+   "'Amuwu",
+   "Aaniiih",
+   "Abenaki / Abénaquis",
+   "Abitibiwinni Aki",
+   "Abnaki",
+   "Acaxea",
+   "Accomack",
+   "Achires",
+   "Acho Dene Koe",
+   "Achumawi",
+   "Acjachemen (Juaneño)",
+   "Adena Culture",
+   "Adena",
+   "Ahantchuyuk",
+   "Ahtna Nenn’",
+   "Ais",
+   "Akaitcho",
+   "Akimel O'odham (Upper Pima)",
+   "Akokisa",
+   "Alabama",
+   "Alazapas",
+   "Algonquin",
+   "Alutiiq (Sugpiaq)",
+   "Anasazi",
+   "Anishinabewaki ᐊᓂᔑᓈᐯᐗᑭ",
+   "Apache",
+   "Apalachee",
+   "Apalachees",
+   "Appamattuck",
+   "Apsaalooké (Crow)",
+   "Arapaho",
+   "Arctic marine mammal hunters",
+   "Arikara",
+   "Arosaguntacook",
+   "Arrohatec",
+   "Aseniwuche Winewak (Rocky Mountain)",
+   "Assiniboin",
+   "Assiniboine",
+   "Atakapa Ishak Chawasha",
+   "Atakapa",
+   "Atakapa-Ishak",
+   "Atfalati",
+   "Athabascan",
+   "Athabaskan",
+   "Atsugewi",
+   "Attiwonderonk (Neutral)",
+   "Aucocisco",
+   "Awaswas",
+   "Beaver Lake Cree",
+   "Beaver",
+   "Bella",
+   "Beothuk",
+   "Bidai",
+   "Big Stone Cree",
+   "Biloxi",
+   "Blackfoot",
+   "Bodéwadmiakiwen (Potawatomi)",
+   "Boethuk",
+   "Brothertown",
+   "Caddo",
+   "Cahita",
+   "Cahitas",
+   "Cahto",
+   "Cahuilla",
+   "Cahulia",
+   "Caldwell",
+   "Calicuas",
+   "Caloosahatchee culture",
+   "Calusa",
+   "Cape Fear",
+   "Carcross/Tagish First Nation (BC)",
+   "Carcross/Tagish First Nation (Yukon)",
+   "Cascades",
+   "Catawba",
+   "Cayuse, Umatilla and Walla Walla",
+   "Cayuse",
+   "Central Pomo",
+   "Chafan",
+   "Chahta Yakni (Choctaw)",
+   "ChalAt’i’lo t’sikAti (Chalat’)",
+   "Chalon",
+   "Champagne & Aishihik",
+   "Chatot",
+   "Chehalis",
+   "Chelamela",
+   "Chelan",
+   "Chemapho",
+   "Chepenefa",
+   "Cheraw",
+   "Cheroenhaka (Nottoway)",
+   "Cherokee (Oklahoma)",
+   "Cherokee",
+   "Chesapeake",
+   "Cheyenne",
+   "Cheyenne-Arapaho (Oklahoma)",
+   "Chickahominy",
+   "Chickasaw (Oklahoma)",
+   "Chickasaw",
+   "Chicora",
+   "Chikashsha Yaki (Chickasaw)",
+   "Chilula",
+   "Chimacum",
+   "Chimariko (territory)",
+   "Chinook",
+   "Chiricahua Apache",
+   "Chiricahua",
+   "Chiso",
+   "Chisos",
+   "Chit-dee-ni (Chetco)",
+   "Chitimacha",
+   "Chochenyo",
+   "Choctaw (Oklahoma)",
+   "Choctaw",
+   "Chowanoke",
+   "Chtimacha",
+   "Chukchansi",
+   "Chumash",
+   "Clackamas",
+   "Clatskanie",
+   "Clatsop",
+   "Coahuiltec",
+   "Coahuiltecan",
+   "Coast Salish",
+   "Coast Yuki",
+   "Cochimí",
+   "Coharie",
+   "Colville",
+   "Comanche",
+   "Comca’ac (Seri)",
+   "Confederated Tribes of Grand Ronde",
+   "Confederated Tribes of Siletz Indians",
+   "Confederated Tribes of Warm Springs",
+   "Confederated Villages of Lisjan",
+   "Congaree",
+   "Conoy",
+   "Coos, Lower Umpqua, Siuslaw",
+   "Copena",
+   "Coqs",
+   "Coquille",
+   "Coree",
+   "Costanoan",
+   "Couture Complex",
+   "Cow Creek Umpqua",
+   "Cowlitz",
+   "Cree",
+   "Croatan",
+   "Crow",
+   "Cupeño",
+   "Cusabo",
+   "Cuttatawomen",
+   "Dakeł Keyoh (ᑕᗸᒡ ᗲᘏᑋ)",
+   "Dau Nom Wintu",
+   "Dau Pom Wintu",
+   "Da’naxda’xw Awaetlatla",
+   "Deg Xit'an Ngan' (Deg Xit'an)",
+   "Dehcho Dene",
+   "Delaware",
+   "Dena'ina Ełnena",
+   "Dene Tha'",
+   "Denendeh (Dënësųłinë́ Nëné)",
+   "Desert hunter-gatherers",
+   "Diné Bikéyah",
+   "Ditidaht",
+   "Doeg",
+   "Dorset",
+   "Duwamish",
+   "Dënéndeh",
+   "Eastern Mono/Monache",
+   "Eastern Nehântick",
+   "Eastern North American hunter-gatherers",
+   "Eastern Pomo",
+   "Eastern Shawnee (Oklahoma)",
+   "Eastern Shoshone",
+   "Eeyou Istchee",
+   "El Pom Wintu",
+   "Eno",
+   "Entiat",
+   "Erie",
+   "Esketemculeucw (Esk'etemc)",
+   "Esselen",
+   "Eyak",
+   "Eyaq",
+   "Fernandeño Tataviam",
+   "Flathead",
+   "Fourche Maline Culture",
+   "Fox",
+   "Gitanyow Lax’yip",
+   "Gitga’at Lax Yuup",
+   "Gitga’at",
+   "Gitxaała",
+   "Gitx̱san Lax̱yip",
+   "Glades Culture",
+   "Goodall Focus",
+   "Goshute",
+   "Graton Rancheria",
+   "Gros Ventre",
+   "Guacata",
+   "Guachichiles",
+   "Guachimis",
+   "Guarijío/Guarijó",
+   "Guasaves/Tamazulas",
+   "Guaycura",
+   "Gwa’Sala-‘Nakwaxda’xw",
+   "Gwich'in Nành",
+   "Gwitch'in Settlement Region",
+   "Haida Gwaii",
+   "Halalt",
+   "Hammonassets",
+   "Hanis Coos",
+   "Hatteras",
+   "Havasu Baaja (Havasupai)",
+   "Havasupai",
+   "Heiltsuk",
+   "Hesquiaht",
+   "Hia-Ced O'odham",
+   "Hitchiti",
+   "Ho-de-no-sau-nee-ga (Haudenosaunee)",
+   "Hohokam",
+   "Holikachuk",
+   "Homalco",
+   "Hoocąk (Ho-Chunk)",
+   "Hoopa (Reservation)",
+   "Hoopa",
+   "Hopewell Culture",
+   "Hopewell",
+   "Hopi",
+   "Hopie",
+   "Hopitutskwa",
+   "Houma",
+   "Hualapai",
+   "Hul Kuhk’u",
+   "Hul'qumi'num Treaty Group",
+   "Hunkpapa",
+   "Hupacasath",
+   "Huron",
+   "Huu-ay-aht",
+   "Hän",
+   "Illinois",
+   "In-SHUCK-ch",
+   "Ineseño",
+   "Innu",
+   "Inuit",
+   "Inupiaq",
+   "Inupiat",
+   "Inuvialuit",
+   "Iowa (Oklahoma)",
+   "Iowa",
+   "Iroquois",
+   "Irritilas",
+   "Irritilas/Lagunero",
+   "Isle de Jean Charles Biloxi-Chitimacha-Choctaw",
+   "Itazipco",
+   "Janabres",
+   "Janos",
+   "Jeaga",
+   "Jicarilla Apache",
+   "Jicarilla",
+   "Jiwere",
+   "Jococobas",
+   "Julimes",
+   "Jumanos",
+   "Ka:’yu:’k’t’h’/Che:k’tles7et’h’",
+   "Kalapuya",
+   "Kalispel",
+   "Kamia",
+   "Kanienʼkehá꞉ka (Mohawk)",
+   "Kansa",
+   "Karankawa",
+   "Karkin",
+   "Karuk",
+   "Kashaya",
+   "Kashtik ",
+   "Kaska Dena Kayeh",
+   "Kaskaskia",
+   "Kathlamet",
+   "Kauwets'a:ka",
+   "Kaw (Oklahoma)",
+   "Kawahsu",
+   "Kawaiisu",
+   "Kecoughtan",
+   "Kelly Lake Metis Settlement Society",
+   "Keyauwee",
+   "KiKiallus",
+   "Kickapoo (Oklahoma)",
+   "Kiikaapoi (Kickapoo)",
+   "Kijkitat",
+   "Kiliwa",
+   "Kiowa",
+   "Kiowa-Comanche-Apache (Oklahoma)",
+   "Kiskiack",
+   "Kitanemuk",
+   "Kitasoo/Xai'xais",
+   "Kitselas",
+   "Kitsumkalum",
+   "Kizh",
+   "Kl'bal Pom Wintu",
+   "Klahoose",
+   "Klamath",
+   "Kluane",
+   "Knucati",
+   "Koasati (Coushatta)",
+   "Kojomk'awi (Konkow)",
+   "Konnaack",
+   "Konomihu",
+   "Koyukon",
+   "Ktunaxa ɁamakɁis",
+   "Kumeyaay",
+   "Kusso",
+   "Kuuvuan KaNianiq",
+   "Kuyam",
+   "Kwakwaka'wakw",
+   "Kwakwaka’wakw",
+   "Kwanlin Dün",
+   "Kwantlen",
+   "Kwikwetlem",
+   "K’asho Got’ine",
+   "K’áálǫ Got’ine",
+   "K’ómoks",
+   "Lagunero",
+   "Lassik",
+   "Laurel complex",
+   "Lemhi-Shoshone",
+   "Lhaq’temish (Lummi)",
+   "Lheidli T'enneh",
+   "Lil'wat",
+   "Lingít Aaní (Tlingit)",
+   "Lipan",
+   "Lower Chinook",
+   "Lower Tohono O’odham (Lower Pima)",
+   "Luckiamute",
+   "Luiseno",
+   "Lumbee",
+   "Lənape Haki-nk (Lenni-Lenape)",
+   "Mahican",
+   "Maiou",
+   "Makah",
+   "Manahoac",
+   "Mandan, Hidatsa, and Arikara",
+   "Mandan",
+   "Marksville Culture",
+   "Massa-adchu-es-et (Massachusett)",
+   "Massachusett",
+   "Massacoes",
+   "Massawomeck",
+   "Matecumbe",
+   "Mattamuskeet",
+   "Mattaponi",
+   "Mattole",
+   "Mayaimi",
+   "Mdewakanton",
+   "Me-Wuk (Bay Miwok)",
+   "Me-Wuk (Central Sierra Miwok)",
+   "Me-Wuk (Coast Miwok)",
+   "Me-Wuk (Lake Miwok)",
+   "Me-Wuk (Northern Sierra Miwok)",
+   "Me-Wuk (Southern Sierra Miwok)",
+   "Mechoopda",
+   "Meherrin",
+   "Menominee",
+   "Menomini",
+   "Mescalero Apache",
+   "Mescalero",
+   "Methow",
+   "Meškwahki·aša·hina (Fox)",
+   "Mi'kma'ki",
+   "Miami (Oklahoma)",
+   "Miami",
+   "Miccosukee",
+   "Michif Piyii (Métis)",
+   "Micqanaqa’n",
+   "Mill Creek Culture",
+   "Miller",
+   "Miluk Coos",
+   "Mississauga",
+   "Mississaugas of the Credit First Nation",
+   "Missouri",
+   "Miwkoʔ Waaliʔ",
+   "Miwok",
+   "Mnicoujou",
+   "Modoc (Oklahoma)",
+   "Modoc",
+   "Mogollon",
+   "Mohawk (Kalapuya)",
+   "Mohegan",
+   "Mohican",
+   "Molalla",
+   "Monacan",
+   "Moneton",
+   "Monqui",
+   "Montagnais Innu",
+   "Montana",
+   "Moose Cree",
+   "Moratok",
+   "Moraughtacund",
+   "Moses/Columbia",
+   "Mount Tabor Indian Community",
+   "Mountain Maidu",
+   "Mountain Métis",
+   "Muckleshoot",
+   "Multnomah",
+   "Munsee Lenape",
+   "Muscogee (Oklahoma)",
+   "Musgamagw Dzawada'enuxw",
+   "Muskogee",
+   "Muwekma",
+   "Mvskoke (Muscogee / Creek)",
+   "Myaamia",
+   "NWT Métis Nation",
+   "Na-cho Nyak Dun",
+   "Nacotchtank (Anacostan)",
+   "Nadleh Whut'en",
+   "Nandtaughtacund",
+   "Naniaho",
+   "Nanrantsouak",
+   "Nansemond",
+   "Narragansett",
+   "Naskapi Innu",
+   "Natchez",
+   "Natchitoches",
+   "Nauset",
+   "Navaho",
+   "Navajo",
+   "Ndee/Nnēē: (Western Apache)",
+   "Ndé Kónitsąąíí Gokíyaa (Lipan Apache)",
+   "Nehalem",
+   "Nentego (Nanticoke)",
+   "Nespelem",
+   "Nestucca",
+   "Neusiok",
+   "New River Shasta",
+   "Newe (Western Shoshone)",
+   "Nez Perce",
+   "Niitsítpiis-stahkoii ᖹᐟᒧᐧᐨᑯᐧ ᓴᐦᖾᐟ (Blackfoot / Niitsítapi ᖹᐟᒧᐧᒣᑯ)",
+   "Nimiipuu (Nez Perce)",
+   "Ninticoy",
+   "Nipmuc",
+   "Nisenan",
+   "Nisg̱a'a",
+   "Nisqually",
+   "Nitaskinan (Atikamekw / Nehirowisi Aski)",
+   "Nitassinan (Innu)",
+   "Niúachi",
+   "Nom Sus Wintu",
+   "Nom Ti Pom Wintu",
+   "Nomlaki",
+   "Nongatl",
+   "Nor Rel Muk Wintu",
+   "North American Pacific foraging, hunting and fishing peoples",
+   "Northeastern Pomo",
+   "Northern Paiute",
+   "Northern Pomo",
+   "Northern Yuki",
+   "Numu (Northern Paiute)",
+   "Nunatsiavut",
+   "NunatuKavut",
+   "Nunavik",
+   "Nuwhaha",
+   "Nuwuvi (Southern Paiute)",
+   "Nuxalk",
+   "Nuxwsa'7aq (Nooksack)",
+   "Núu-agha-tʉvʉ-pʉ̱ (Ute)",
+   "Nüwüwü (Chemehuevi)",
+   "Nłeʔkepmx Tmíxʷ (Nlaka'pamux)",
+   "Nʉmʉnʉʉ (Comanche)",
+   "O'odham Jeweḍ",
+   "O-ga-xpa Ma-zhoⁿ (O-ga-xpa)",
+   "Obispeño",
+   "Obiwa",
+   "Occaneechi",
+   "Occohannock",
+   "Odawa",
+   "Odǫhwęja:deˀ (Cayuga)",
+   "Oglala",
+   "Ohlone",
+   "Okanagan",
+   "Okwanuchu",
+   "Omaha",
+   "Omàmìwininìwag (Algonquin)",
+   "Onawmanient",
+   "Onundagaonoga (Onondaga)",
+   "Onöndowa'ga:' (Seneca)",
+   "Onʌyote'a•ka (Oneida)",
+   "Oohenumpa",
+   "Opelousas",
+   "Opiscopank",
+   "Osage (Oklahoma)",
+   "Osage",
+   "Oto",
+   "Otoe-Missouri (Oklahoma)",
+   "Otoe-Missouria (Oklahoma)",
+   "Ottawa (Oklahoma)",
+   "Očhéthi Šakówiŋ",
+   "Pacaxes",
+   "Pacheedaht",
+   "Paipai (Akwa'ala)",
+   "Paleo-Inuit",
+   "Palouse",
+   "Pamlico (Pomouik)",
+   "Pamunkey",
+   "Papago",
+   "Pascua Yaqui",
+   "Paspahegh",
+   "Passamaquoddy",
+   "Patawomeck",
+   "Patwin",
+   "Paugussett",
+   "Pawnee (Oklahoma)",
+   "Pawnee",
+   "Pawtucket",
+   "Payómkawichum (Luiseño)",
+   "Pee Dee",
+   "Pennacook",
+   "Penobscot",
+   "Pentucket",
+   "Peoria (Oklahoma)",
+   "Peoria",
+   "Pequawket",
+   "Pequonnock",
+   "Pequot",
+   "Perquimans",
+   "Pescado",
+   "Petun",
+   "Pewa",
+   "Piipaash (Maricopa)",
+   "Pima",
+   "Pipa Aha Macav (Mojave)",
+   "Piscataway",
+   "Pissaseck",
+   "Pit River",
+   "Plain bison hunters",
+   "Plains Miwok",
+   "Plateau fichers and hunter gatherers",
+   "Pocomoke",
+   "Pocumtuc",
+   "Pocumtuk",
+   "Podunks",
+   "Point Peninsula",
+   "Pokanoket",
+   "Pomo",
+   "Ponca (Oklahoma)",
+   "Ponca",
+   "Popeloutchom (Amah Mutsun)",
+   "Poquonook",
+   "Porter",
+   "Potawatomi",
+   "Potawatomi-Shawnee (Oklahoma)",
+   "Poteskeet",
+   "Poverty point culture",
+   "Powhatan",
+   "Pueblos",
+   "Puyallup",
+   "Pâri (Pawnee)",
+   "Qayqayt",
+   "Quapaw",
+   "Quatsino",
+   "Quechan (Kwatsáan)",
+   "Queets",
+   "Quileute",
+   "Quinault",
+   "Quinnipiac",
+   "Quiyoughcohannock",
+   "Quuiich (Lower Umpqua)",
+   "Quw'utsun",
+   "Qwû'lh-hwai-pûm (Klickitat)",
+   "Ramaytush",
+   "Rappahannock",
+   "Rarámuri (Tarahumara-Guarijio)",
+   "Rayados (Borrados)",
+   "Resighini Rancheria (Yurok)",
+   "Riro",
+   "Roanoke",
+   "Rumsen",
+   "S'Klallam",
+   "Sac and Fox (Oklahoma)",
+   "Sahtu Dene and Metis",
+   "Sahtu",
+   "Sahtú Got’ine",
+   "Salinan",
+   "Salish & Kootenai Tribes",
+   "Salish Kootenai (Flathead)",
+   "Salmon River",
+   "Saluda",
+   "Samish",
+   "San Carlos Apache",
+   "San Poil",
+   "Sana",
+   "Santee",
+   "Santiam",
+   "Sappony",
+   "Saugeen Complex",
+   "Sauk Suiattle",
+   "Sauk and Meskwaki",
+   "Saunan",
+   "Saura",
+   "Schitsu’umsh (Coeur d’Alene)",
+   "Secotan",
+   "Secwepemcúl'ecw (Secwépemc)",
+   "Sekakawon",
+   "Selkirk",
+   "Semiahmoo",
+   "Seminole (Oklahoma)",
+   "Seminole Tribe of Florida (Big Cypress Reservation)",
+   "Seminole Tribe of Florida (Brighton Reservation)",
+   "Seminole Tribe of Florida (Hollywood Reservation)",
+   "Seminole Tribe of Florida (Immokalee Reservation)",
+   "Seminole Tribe of Florida (Tampa Reservation)",
+   "Seminole",
+   "Seneca-Cayuga (Oklahoma)",
+   "Serano",
+   "Sewee",
+   "Shakori",
+   "Shasta",
+   "Shawandasse Tula (Shawanwaki/Shawnee)",
+   "Shawnee",
+   "Shigom",
+   "Shita Got’ine",
+   "Shiwinna (Zuni)",
+   "Shmuwich (Barbareño)",
+   "Shoalwater Bay",
+   "Shoshone-Bannock",
+   "Shoshoni",
+   "Shíshálh",
+   "Sicangu",
+   "Sicaog (Saukiog)",
+   "Sihapsa",
+   "Siletz",
+   "Sinkyone",
+   "Sisseton",
+   "Sissipahaw",
+   "Siuslaw",
+   "Skagit",
+   "Skaruhreh/Tuscarora (North Carolina)",
+   "Skilloot",
+   "Skwxwú7mesh-ulh Temíx̱w (Squamish)",
+   "Skykomish",
+   "Snohomish",
+   "Snuneymuxw",
+   "Sobaipuri",
+   "Somi Se'k (Esto’k Gna)",
+   "Southeastern Pomo",
+   "Southern Paiute",
+   "Southern Pomo",
+   "Spokane",
+   "Squaxin",
+   "Steilacoom",
+   "Stellat'en",
+   "Stillaguamish",
+   "Stoney",
+   "Sturgeon Lake Cree",
+   "Stz'uminus",
+   "St̓át̓imc Tmicw (St'at'imc)",
+   "Subarctic forest hunter-gatherers",
+   "Sugaree",
+   "Sumas",
+   "Suquamish",
+   "Suspiaq",
+   "Susquehanna",
+   "Susquehannock",
+   "Swift Creek Culture",
+   "Swinomish",
+   "Syilx tmixʷ (Okanagan)",
+   "S’atsoyaha (Yuchi)",
+   "S’ólh Téméxw (Stó:lō)",
+   "T'atsaot'ine",
+   "Ta'an Kwäch'än",
+   "Tagish",
+   "Tagé Cho Hudän (Little Salmon/Carmacks)",
+   "Tahues",
+   "Takelma",
+   "Takla",
+   "Taku River Tlingit",
+   "Tamalipueca",
+   "Tamaulipeco tribes",
+   "Tamien Nation",
+   "Tampachoa (Mansos)",
+   "Tanacross",
+   "Tanana",
+   "Tancalba",
+   "Tano",
+   "Taos Pueblo",
+   "Tawakoni",
+   "Tenimo",
+   "Tenino",
+   "Tepehuane",
+   "Tepehuán",
+   "Tequesta",
+   "Teslin Tlingit Council (BC)",
+   "Teslin Tlingit Council (Yukon)",
+   "Tetlit Gwich’in",
+   "Teton",
+   "Te’mexw Treaty Association",
+   "Thompson",
+   "Thule",
+   "Tigua",
+   "Tillamook",
+   "Timucua",
+   "Tlinoit",
+   "Toboso",
+   "Tobosos",
+   "Tocobaga",
+   "Tohono O'odham",
+   "Tolowa Dee-ni’",
+   "Tongva",
+   "Tonkawa (Oklahoma)",
+   "Tonkawa",
+   "Toquaht",
+   "Tr’ondëk Hwëch’in",
+   "Ts'msyen La̱xyuup (Tsimshian)",
+   "Tsankupi",
+   "Tseshaht",
+   "Tse’khene",
+   "Tsnungwe",
+   "Tsuu T'ina",
+   "Tŝilhqot’in Nen",
+   "Ts’uubaa-asatx",
+   "Tulalip",
+   "Tunica",
+   "Tunxis",
+   "Tuscarora",
+   "Tutelo",
+   "Tututni",
+   "Twana/Skokomish",
+   "Tübatulabal",
+   "Tāłtān Konelīne (Tahltan)",
+   "Tłı̨chǫ Ndè",
+   "Uchucklesaht",
+   "Ucluelet",
+   "Umatilla",
+   "Umoⁿhoⁿ (Omaha)",
+   "Unangam Tanangin (Unangax̂ /Aleut)",
+   "Upper Kuskokwim",
+   "Upper Tanana",
+   "Ute",
+   "Vanyumé",
+   "Vuntut Gwitchin",
+   "Wabanaki (Dawnland Confederacy)",
+   "Waccamaw (Woccon)",
+   "Waco",
+   "Wahkiakum",
+   "Wahpekute",
+   "Wahpeton",
+   "Wailaki",
+   "Walapai",
+   "Wanapum",
+   "Wangunks",
+   "Wappinger",
+   "Wappo",
+   "Wappynger",
+   "Warraskoyack",
+   "Wasco and Wishram",
+   "Washtáge Moⁿzháⁿ (Kaw / Kansa)",
+   "Wateree",
+   "Waxhaw",
+   "Waymaq",
+   "Wašišiw Ɂítdeʔ (Washoe)",
+   "We Wai Kai",
+   "We Wai Kum",
+   "Wendake-Nionwentsïo",
+   "Wenrohronon",
+   "Werowocomoco",
+   "Western Mono/Monache",
+   "Western Nehântick",
+   "Westo",
+   "Wet'suwet'en Yintikh",
+   "Weyanock",
+   "Whilkut",
+   "White Mountain Apache",
+   "White River-Kluane",
+   "WiYaPeMiAk (Weapemeoc-Yeopim)",
+   "Wichita",
+   "Wichita-Caddo-Delaware (Oklahoma)",
+   "Wicocomico",
+   "Willapa",
+   "Winebago",
+   "Winefelly",
+   "Winnimem Wintu",
+   "Wintʰu• Po•m (Northern Wintu)",
+   "Winyah",
+   "Wiyot",
+   "Wolastoqiyik Wahsipekuk (Maliseet)",
+   "Woodland Cree",
+   "Wuikinuxv (Oweekeno)",
+   "Wyandot (Anderdon)",
+   "Wyandotte (Oklahoma)",
+   "Wôpanâak (Wampanoag)",
+   "Xawiƚƚ kwñchawaay (Cocopah)",
+   "Yahooskin",
+   "Yakama",
+   "Yakima",
+   "Yakina",
+   "Yamassee",
+   "Yamhill",
+   "Yana",
+   "Yankontai",
+   "Yankton",
+   "Yanktonai",
+   "Yavapai",
+   "Yavapaiv Apache",
+   "Yekooche",
+   "Yeopim",
+   "Yoeme (Yaqui)",
+   "Yokuts",
+   "Yoli (Concho)",
+   "Yoncalla",
+   "Yoreme (Mayo)",
+   "Youghtanund",
+   "Yuchi",
+   "Yuhaviatam/Maarenga’yam (Serrano)",
+   "Yuma",
+   "Yup'ik & Cup'ik",
+   "Yup’ik/Cup’ik",
+   "Yurok",
+   "Zuni",
+   "[Gáuigú (Kiowa)",
+   "ditidaqiic̓aq disib̓aʔk (Ditidaht)",
+   "np̓əšqʷáw̓səxʷ (Wenatchi)",
+   "nuučaan̓uuɫɁatḥ nism̓a (Nuu-chah-nulth)",
+   "oθaakiiwaki‧hina‧ki (Sauk)",
+   "sc̓əwaθenaɁɬ təməxʷ (Tsawwassen)",
+   "sdukʷalbixʷ (Snoqualmie)",
+   "snʕickstx tmxʷúlaʔxʷ (Sinixt)",
+   "sq̓əc̓iy̓aɁɬ təməxʷ (Katzie)",
+   "səl̓ilwətaɁɬ təməxʷ (Tsleil-Waututh)",
+   "x̣àʼisla w̓áwís (Haisla)",
+   "Á,LEṈENEȻ ȽTE (W̱SÁNEĆ)",
+   "Älsé (Alsea)",
+   "Ópata (Tegüima-Eudebe-Hoba)",
+   "šxʷməθkʷəy̓əmaɁɬ təməxʷ (Musqueam)",
+   "ƛaʔuukʷiʔatḥ (Tla-o-qui-aht)",
+   "ɬaʔamɩn gɩǰɛ (Tla'amin/Sliammon)",
+   "ᏣᎳᎫᏪᏘᏱ Tsalaguwetiyi (Cherokee, East)",
+   "ᒋᑦ ᐊᔅᒋᓄᐤ St'aschinuw (Naskapi)",
+   "ᓀᐦᐃᔭᐤ ᐊᐢᑭᕀ Nêhiyaw-Askiy (Plains Cree)",
+   "𐓏𐒰𐓓𐒰𐓓𐒷  𐒼𐓂𐓊𐒻  𐓆𐒻𐒿𐒷  𐓀𐒰^𐓓𐒰^(Osage)"
+  ],
+  "title": "Native American History",
+  "iso": "USA",
+  "view": [
+   -100,
+   40
+  ],
+  "span": "c. 11,000 BC – today",
+  "summary": "From Clovis hunters, Cahokia and the Haudenosaunee to the Trail of Tears, Wounded Knee, Alcatraz and tribal sovereignty today.",
+  "keywords": "native american indian indigenous first nations tribes tribal sovereignty reservation cherokee lakota sioux dakota diné navajo haudenosaunee iroquois apache comanche cheyenne arapaho shawnee seminole muscogee creek choctaw chickasaw pueblo hopi wampanoag nez perce ojibwe cahokia chaco clovis trail of tears wounded knee little bighorn sitting bull crazy horse geronimo tecumseh sequoyah standing rock",
+  "scale": [
+   [
+    -11000,
+    0
+   ],
+   [
+    -1600,
+    0.05
+   ],
+   [
+    1000,
+    0.12
+   ],
+   [
+    1500,
+    0.2
+   ],
+   [
+    1700,
+    0.3
+   ],
+   [
+    1830,
+    0.45
+   ],
+   [
+    1890,
+    0.6
+   ],
+   [
+    1950,
+    0.78
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1680,
+  "people": {
+   "heading": "Leaders active in",
+   "prefix": "Leaders of the time:",
+   "active": "active"
+  },
+  "seo": {
+   "slug": "native-american-history",
+   "titleTag": "Native American History Timeline: Interactive Map of Nations",
+   "description": "Native American history on an interactive 3D globe: Cahokia, the Haudenosaunee, the Trail of Tears, Little Bighorn, Wounded Knee and tribal nations today.",
+   "about": {
+    "name": "History of Native Americans in the United States",
+    "wikipedia": "https://en.wikipedia.org/wiki/History_of_Native_Americans_in_the_United_States"
+   },
+   "intro": "A Native American history timeline on an interactive map, from the Clovis hunters and the mound builders of Poverty Point and Cahokia to the tribal nations of today. Follow the Haudenosaunee Confederacy, the Pueblo Revolt, Tecumseh, the Indian Removal Act and the Trail of Tears, the Plains wars from Sand Creek to Little Bighorn and Wounded Knee, boarding schools, the Navajo Code Talkers, Alcatraz, Standing Rock and McGirt v. Oklahoma - with Native leaders from Pontiac and Sitting Bull to Wilma Mankiller."
+  }
+ },
+ {
+  "id": "presidents",
+  "polities": [
+   "United States of America",
+   "United States",
+   "Puerto Rico",
+   "United States Virgin Islands",
+   "American Samoa",
+   "Guam"
+  ],
+  "title": "U.S. Presidents",
+  "iso": "USA",
+  "view": [
+   -98,
+   39
+  ],
+  "span": "1789 – today",
+  "summary": "All 47 presidencies from George Washington to Donald Trump - the defining moment of each term, from the Louisiana Purchase to the New Deal.",
+  "keywords": "us u.s. united states american presidents president presidency white house commander in chief washington lincoln roosevelt fdr jfk kennedy reagan obama trump biden list in order",
+  "scale": [
+   [
+    1789,
+    0
+   ],
+   [
+    1861,
+    0.33
+   ],
+   [
+    1933,
+    0.66
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1789,
+  "seo": {
+   "slug": "us-presidents",
+   "titleTag": "U.S. Presidents in Order: Interactive Timeline & Map",
+   "description": "Every U.S. president in order, from George Washington to Donald Trump, on an interactive 3D globe - with the defining moment of each of the 47 presidencies.",
+   "about": {
+    "name": "President of the United States",
+    "wikipedia": "https://en.wikipedia.org/wiki/List_of_presidents_of_the_United_States"
+   },
+   "intro": "A list of U.S. presidents in order, from George Washington in 1789 to Donald Trump today, set on an interactive globe. Each of the 47 presidencies - Grover Cleveland and Donald Trump each served two non-consecutive terms - is tied to the defining moment of its term: the Louisiana Purchase, the Emancipation Proclamation, the New Deal, the Civil Rights Act, September 11 and more. Slide through the years to see who was president and where history happened."
+  }
+ },
+ {
+  "id": "rome",
+  "polities": [
+   "Rome",
+   "Roman Republic",
+   "Roman Empire",
+   "Rome (Diocletianus)",
+   "Rome (Maximian)",
+   "Rome (Galerius)",
+   "Rome (Constantinus)",
+   "Western Roman Empire",
+   "Eastern Roman Empire",
+   "Byzantine Empire"
+  ],
+  "title": "The Roman Empire",
+  "iso": "ITA",
+  "view": [
+   15,
+   40
+  ],
+  "span": "753 BC – AD 1453",
+  "summary": "From a city on seven hills to an empire around the Mediterranean - Caesar, Augustus, Constantine, the fall of the West and of Constantinople.",
+  "keywords": "rome roman empire republic ancient emperors caesar augustus nero constantine byzantine byzantium constantinople italy latin legion senate punic wars carthage hannibal colosseum pompeii fall of rome",
+  "scale": [
+   [
+    -753,
+    0
+   ],
+   [
+    -509,
+    0.06
+   ],
+   [
+    -264,
+    0.15
+   ],
+   [
+    -44,
+    0.32
+   ],
+   [
+    180,
+    0.52
+   ],
+   [
+    476,
+    0.78
+   ],
+   [
+    1453,
+    1
+   ]
+  ],
+  "start": -27,
+  "seo": {
+   "slug": "roman-empire",
+   "titleTag": "Roman Empire Timeline: Interactive Map of Rome’s Rise and Fall",
+   "description": "Explore the Roman Empire on an interactive 3D globe: the Republic, Julius Caesar, Augustus and the major emperors, the fall of Rome in 476 and Constantinople.",
+   "about": {
+    "name": "Roman Empire",
+    "wikipedia": "https://en.wikipedia.org/wiki/Roman_Empire"
+   },
+   "intro": "A timeline of ancient Rome on a 3D globe, from the founding of the city in 753 BC through the Roman Republic, the Punic Wars and Hannibal, Julius Caesar and the Ides of March, to Augustus and the emperors who followed - Nero, Trajan, Hadrian, Marcus Aurelius and Constantine. Watch the borders of the Roman Empire grow to their greatest extent, split into East and West, and see why Rome fell in 476 while the Byzantine Empire lasted until 1453."
+  }
+ },
+ {
+  "id": "space",
+  "polities": [
+   "United States",
+   "United States of America",
+   "USSR",
+   "Russia"
+  ],
+  "title": "Space Exploration",
+  "iso": "USA",
+  "view": [
+   -30,
+   35
+  ],
+  "span": "1926 – today",
+  "summary": "From Goddard’s first rocket and Sputnik to Gagarin, the Apollo Moon landings, the Shuttle, the ISS, SpaceX and Artemis.",
+  "keywords": "space exploration space race nasa apollo moon landing sputnik gagarin soviet shuttle iss hubble mars rover spacex artemis jwst rocket astronaut cosmonaut",
+  "scale": [
+   [
+    1926,
+    0
+   ],
+   [
+    1957,
+    0.2
+   ],
+   [
+    1969,
+    0.45
+   ],
+   [
+    1990,
+    0.68
+   ],
+   [
+    2025,
+    1
+   ]
+  ],
+  "start": 1957,
+  "people": {
+   "heading": "Active in",
+   "prefix": "Leading the way:",
+   "active": "active"
+  },
+  "seo": {
+   "slug": "space-exploration",
+   "titleTag": "Space Race Timeline: From Sputnik to the Moon Landing and Mars",
+   "description": "Interactive space exploration timeline on a 3D globe: Sputnik, Gagarin, the Apollo 11 Moon landing, the Space Shuttle, the ISS, Mars rovers, SpaceX and Artemis.",
+   "about": {
+    "name": "Space exploration",
+    "wikipedia": "https://en.wikipedia.org/wiki/Space_exploration"
+   },
+   "intro": "A timeline of space exploration on an interactive globe, from Robert Goddard’s first liquid-fuel rocket in 1926 to the Space Race between the United States and the Soviet Union - Sputnik, Yuri Gagarin, John Glenn and the Apollo 11 Moon landing - and on to the Space Shuttle, the Challenger and Columbia disasters, the Hubble Space Telescope, the International Space Station, Mars rovers, SpaceX’s reusable rockets, the James Webb Space Telescope and NASA’s Artemis missions. Every event is pinned to the launch site or mission control where it happened."
+  }
+ },
+ {
+  "id": "us-expansion",
+  "polities": [
+   "Virginia",
+   "Massachusetts Bay",
+   "South Carolina",
+   "British American colonies",
+   "United States of America",
+   "United States",
+   "Puerto Rico",
+   "United States Virgin Islands",
+   "American Samoa",
+   "Guam"
+  ],
+  "title": "How the U.S. Got Its Shape",
+  "iso": "USA",
+  "view": [
+   -98,
+   39
+  ],
+  "span": "1607 – 1959",
+  "summary": "From thirteen colonies to fifty states - the treaties, purchases, wars and removals that drew the map, from Jamestown to Hawaii.",
+  "keywords": "us u.s. united states territorial expansion growth map borders states statehood louisiana purchase manifest destiny west frontier alaska hawaii texas oregon mexican cession gadsden territories puerto rico guam colonies thirteen",
+  "scale": [
+   [
+    1607,
+    0
+   ],
+   [
+    1776,
+    0.25
+   ],
+   [
+    1803,
+    0.38
+   ],
+   [
+    1853,
+    0.62
+   ],
+   [
+    1900,
+    0.82
+   ],
+   [
+    1959,
+    1
+   ]
+  ],
+  "start": 1803,
+  "seo": {
+   "slug": "how-the-us-got-its-shape",
+   "titleTag": "How the U.S. Got Its Shape: Territorial Expansion Map Timeline",
+   "description": "How the United States grew from thirteen colonies to fifty states - the Louisiana Purchase, Texas, Oregon, the Mexican Cession, Alaska and Hawaii on a 3D map.",
+   "about": {
+    "name": "Territorial evolution of the United States",
+    "wikipedia": "https://en.wikipedia.org/wiki/Territorial_evolution_of_the_United_States"
+   },
+   "intro": "How did the United States get its shape? This interactive map timeline traces U.S. territorial expansion from the Thirteen Colonies and the Treaty of Paris to the Louisiana Purchase, Florida, Texas annexation, the Oregon Treaty, the Mexican Cession and the Gadsden Purchase - then Alaska, Hawaii, Puerto Rico, Guam and the other territories. It also marks the cost of Manifest Destiny for Native nations, from the Trail of Tears to Wounded Knee, and when each milestone state joined the Union."
+  }
+ },
+ {
+  "id": "ww1",
+  "polities": [
+   "German Empire",
+   "Austro-Hungarian Empire",
+   "Ottoman Empire",
+   "Bulgaria",
+   "German E. Africa (Tanganyika)",
+   "German South-West Africa",
+   "Kamerun",
+   "Togoland",
+   "Germany",
+   "Austria",
+   "Hungary",
+   "Ottoman Sultanate"
+  ],
+  "title": "World War I",
+  "iso": "DEU",
+  "view": [
+   12,
+   47
+  ],
+  "span": "1914 – 1918",
+  "summary": "From the shots at Sarajevo through the trenches of Verdun and the Somme, America’s entry and the Russian Revolution to the Armistice.",
+  "keywords": "ww1 wwi world war 1 one first world war great war central powers allies trenches western front somme verdun gallipoli kaiser wilson armistice versailles",
+  "scale": [
+   [
+    1914,
+    0
+   ],
+   [
+    1915,
+    0.2
+   ],
+   [
+    1916,
+    0.38
+   ],
+   [
+    1917,
+    0.56
+   ],
+   [
+    1918,
+    0.76
+   ],
+   [
+    1919,
+    1
+   ]
+  ],
+  "start": 1914,
+  "seo": {
+   "slug": "world-war-1",
+   "titleTag": "WW1 Timeline: Interactive Map of World War I (1914–1918)",
+   "description": "Explore World War I on an interactive 3D globe: Sarajevo, the Marne, Gallipoli, Verdun, the Somme, US entry and the Armistice, with key dates and leaders.",
+   "about": {
+    "name": "World War I",
+    "wikipedia": "https://en.wikipedia.org/wiki/World_War_I"
+   },
+   "intro": "Follow World War I, the Great War, on a 3D globe from the assassination of Archduke Franz Ferdinand in 1914 to the Armistice of November 11, 1918 and the Treaty of Versailles. See trench warfare on the Western Front at the Marne, Verdun, the Somme and Passchendaele, Gallipoli and Tannenberg, the sinking of the Lusitania, the Russian Revolution, the US entry into the war and the Meuse-Argonne offensive - with the leaders of the Allies and the Central Powers, from Wilson and Lloyd George to Kaiser Wilhelm II."
+  }
+ },
+ {
+  "id": "ww2",
+  "polities": [
+   "Germany",
+   "Italy",
+   "Empire of Japan",
+   "Saipan",
+   "Libya",
+   "Eritrea (Italy)",
+   "Ethiopia (Italy)",
+   "Italian Somaliland",
+   "Germany (France)",
+   "Germany (Soviet)",
+   "Germany (UK)",
+   "Germany (USA)",
+   "Japan (USA)"
+  ],
+  "title": "World War II",
+  "iso": "DEU",
+  "view": [
+   20,
+   42
+  ],
+  "span": "1939 – 1945",
+  "summary": "From the war in China and the invasion of Poland to Pearl Harbor, D-Day, Stalingrad, the atomic bombs and the surrender of Japan.",
+  "keywords": "ww2 wwii world war 2 two second world war axis allies hitler churchill roosevelt stalin pearl harbor d-day normandy midway stalingrad holocaust hiroshima",
+  "scale": [
+   [
+    1937,
+    0
+   ],
+   [
+    1939,
+    0.14
+   ],
+   [
+    1941,
+    0.38
+   ],
+   [
+    1942,
+    0.52
+   ],
+   [
+    1944,
+    0.78
+   ],
+   [
+    1945,
+    1
+   ]
+  ],
+  "start": 1939,
+  "seo": {
+   "slug": "world-war-2",
+   "titleTag": "WW2 Timeline: Interactive Map of World War II (1939–1945)",
+   "description": "Explore World War II on an interactive 3D globe: Pearl Harbor, D-Day, Midway, Stalingrad, Iwo Jima and Hiroshima, with key dates, leaders and maps, 1937–1945.",
+   "about": {
+    "name": "World War II",
+    "wikipedia": "https://en.wikipedia.org/wiki/World_War_II"
+   },
+   "intro": "Follow World War II battle by battle on a 3D globe, from the Japanese invasion of China and Hitler’s invasion of Poland in 1939 to the surrender of Japan in 1945. See the attack on Pearl Harbor, Dunkirk, the Battle of Britain, Operation Barbarossa, Midway, Stalingrad, D-Day, the Battle of the Bulge, Iwo Jima, Okinawa and the atomic bombings of Hiroshima and Nagasaki, alongside the Holocaust and the home front - and the leaders who fought the war, from Roosevelt, Churchill and Stalin to Hitler and Tojo."
+  }
  }
 ]

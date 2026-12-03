@@ -86,7 +86,10 @@ async function buildTour({ list, out: outFile, dir }, credits) {
     const ext = credit.thumb.match(/\.(jpe?g|png|gif|webp)(\?|$)/i)?.[1]?.toLowerCase() ?? 'jpg';
     // BC years as "bc1650": a leading dash reads as an option to every CLI tool.
     const stamp = e.year < 0 ? `bc${-e.year}` : String(e.year);
-    const name = `${stamp}-${slug(e.title)}.${ext === 'jpeg' ? 'jpg' : ext}`;
+    let name = `${stamp}-${slug(e.title)}.${ext === 'jpeg' ? 'jpg' : ext}`;
+    // optimize-images.mjs turns PNG and GIF thumbnails into JPEG: keep that copy.
+    const optimised = name.replace(/\.\w+$/, '.jpg');
+    if (await exists(join(imgDir, optimised))) name = optimised;
     const dest = join(imgDir, name);
     if (!(await exists(dest))) {
       process.stdout.write(`  fetching ${name}\n`);

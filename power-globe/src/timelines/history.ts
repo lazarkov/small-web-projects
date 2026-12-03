@@ -23,7 +23,14 @@ interface HistoryMeta {
   start: number;
   /** Names of the polities that are this country in the border snapshots. */
   polities: string[];
+  /**
+   * How to speak of the people on the lifelines, for timelines whose people
+   * are not rulers (explorers, activists): "In power in 1867" by default.
+   */
+  people?: { heading: string; prefix: string; active: string };
 }
+
+const RULERS = { heading: 'In power in', prefix: 'In power:', active: 'in power' };
 
 type Leader = [name: string, role: string, from: number, to: number | null];
 
@@ -54,6 +61,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
     keywords: `history ${meta.keywords}`,
 
     async mount(ctx) {
+      const words = meta.people ?? RULERS;
       const { globe, painter, labels, tour } = ctx;
       ctx.progress(`Loading ${meta.title.replace('History of ', '')}`, 0.35);
       let cached = false;
@@ -101,7 +109,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       function renderList(year: number): void {
         const now = inPower(year);
-        $('ranking-title').textContent = `In power in ${formatYear(year)}`;
+        $('ranking-title').textContent = `${words.heading} ${formatYear(year)}`;
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
         if (now.length === 0) {
@@ -128,7 +136,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           const meta2 = document.createElement('span');
           meta2.className = 'rank-meta';
           const yearIn = year - l.from + 1;
-          meta2.textContent = `${l.role} · year ${yearIn} in power`;
+          meta2.textContent = `${l.role} · year ${yearIn} ${words.active}`;
           // How far through their time in power.
           const bar = document.createElement('span');
           bar.className = 'rank-bar';
@@ -149,7 +157,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       function renderTable(): void {
         const table = document.createElement('table');
-        table.innerHTML = '<thead><tr><th scope="col">Leader</th><th scope="col">Role</th><th scope="col">In power</th></tr></thead>';
+        table.innerHTML = '<thead><tr><th scope="col">Leader</th><th scope="col">Role</th><th scope="col">Years</th></tr></thead>';
         const tbody = document.createElement('tbody');
         for (const l of [...leaders].sort((a, b) => a.from - b.from)) {
           const tr = document.createElement('tr');
@@ -186,7 +194,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         const sub = document.createElement('p');
         sub.className = 'detail-sub';
         const years = end(l) - l.from;
-        sub.textContent = years < 1 ? 'less than a year in power' : `${years} year${years === 1 ? '' : 's'} in power`;
+        sub.textContent = years < 1 ? `less than a year ${words.active}` : `${years} year${years === 1 ? '' : 's'} ${words.active}`;
         body.append(name, t, sub);
         const list = during(l);
         if (list.length) {
@@ -257,10 +265,10 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         ...SHARED_SOURCES,
       ]);
       $('caveats').textContent =
-        'A selection of about thirty events and the leading figures in power - not a complete ' +
+        'A selection of events and the leading figures of the time - not a complete ' +
         'history. Borders are the historical-basemaps snapshot at or before the year, so they jump at ' +
         'each snapshot (about every century in antiquity, every few decades lately), and the ' +
-        'country’s own states of the time are tinted. Where two leaders share a year ' +
+        'states at the heart of this timeline are tinted. Where two leaders share a year ' +
         '(one leaves office, one arrives), both are listed.';
 
       $('toggle-table').addEventListener('click', () => {
@@ -279,7 +287,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       ctx.onYear(update);
       ctx.setScale(scale, meta.start);
-      const country = meta.title.replace('History of ', '').replace(/^the /, '');
+      const country = meta.title.replace('History of ', '').replace(/^the /i, '');
       tour.setStops(
         events.map((e) => {
           const [m, day, h] = e.when ?? [6, 21, (((12 - e.lon / 15) % 24) + 24) % 24];
@@ -293,7 +301,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             moment: momentIn(e.year, m, day, h),
             dateLabel: e.when ? undefined : e.year < 1500 ? `c. ${formatYear(e.year)}` : formatYear(e.year),
             people: inPower(e.year).map((l) => ({ id: l.id, name: l.name, life: `${l.role}, ${term(l)}` })),
-            peoplePrefix: 'In power:',
+            peoplePrefix: words.prefix,
           };
         })
       );

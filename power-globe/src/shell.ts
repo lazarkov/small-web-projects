@@ -7,7 +7,7 @@ import { Globe } from './globe';
 import { LabelLayer } from './labels';
 import { SurfacePainter } from './texture';
 import { formatYear, linearScale, type TimeScale } from './timescale';
-import { SEO } from './timelines/meta';
+import { FEATURED, SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
 import { setupMobile } from './mobile';
@@ -307,15 +307,28 @@ function setupPicker(current: TimelineDef | null): void {
     if (term) track('search', { search_term: term, results });
   }, 1200);
 
+  // Under the featured list: how many more there are, and a few to try.
+  const more = $('picker-more');
+  const hidden = TIMELINES.filter((t) => !FEATURED.includes(t.id));
+  more.textContent = `${hidden.length} more timelines - search for them, e.g. ${hidden
+    .slice(0, 3)
+    .map((t) => t.title.replace(/^The /, ''))
+    .join(', ')}.`;
+
   search.addEventListener('input', () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const it of items) {
-      const match = words.every((w) => it.haystack.includes(w));
+      // Before typing, only the featured few (and the open timeline); a
+      // search looks through all of them.
+      const match = words.length
+        ? words.every((w) => it.haystack.includes(w))
+        : FEATURED.includes(it.t.id) || it.t.id === current?.id;
       it.li.hidden = !match;
       if (match) shown++;
     }
     $('picker-empty').hidden = shown > 0;
+    $('picker-more').hidden = words.length > 0;
     reportSearch(shown);
   });
 

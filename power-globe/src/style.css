@@ -277,7 +277,12 @@ body {
   color: var(--text-muted);
 }
 
-.picker-empty {
+.picker-more[hidden] {
+  display: none;
+}
+
+.picker-empty,
+.picker-more {
   margin: 14px 0 4px;
   font-size: 12px;
   color: var(--text-muted);

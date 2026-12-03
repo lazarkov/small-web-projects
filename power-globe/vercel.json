@@ -7,7 +7,24 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/history-of-america/",
+      "destination": "/us-history/",
+      "permanent": true
+    },
+    {
+      "source": "/history-of-america",
+      "destination": "/us-history/",
+      "permanent": true
     }
   ]
 }

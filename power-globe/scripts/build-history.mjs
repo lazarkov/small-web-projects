@@ -119,7 +119,10 @@ async function main() {
         const ext = img.thumb.match(/\.(jpe?g|png|gif|webp|svg)(\.png)?(\?|$)/i);
         const type = img.thumb.toLowerCase().includes('.svg.png') ? 'png' : (ext?.[1] ?? 'jpg').toLowerCase().replace('jpeg', 'jpg');
         const stamp = e.year < 0 ? `bc${-e.year}` : String(e.year);
-        const name = `${stamp}-${slug(e.title)}.${type}`;
+        let name = `${stamp}-${slug(e.title)}.${type}`;
+        // optimize-images.mjs turns PNG and GIF thumbnails into JPEG: keep that copy.
+        const optimised = name.replace(/\.\w+$/, '.jpg');
+        if (await exists(join(dir, optimised))) name = optimised;
         const dest = join(dir, name);
         if (!(await exists(dest))) {
           process.stdout.write(`  fetching ${h.id}/${name}\n`);
