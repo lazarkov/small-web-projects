@@ -13,3 +13,10 @@ export interface EventScene {
 }
 
 export type SceneBuilder = (aspect: number) => EventScene;
+
+/** One scene in the registry: which card titles it plays for, and its caption. */
+export interface SceneDef {
+  test: RegExp;
+  build: SceneBuilder;
+  caption: string;
+}
