@@ -386,6 +386,46 @@ open a page with `?quiz` (e.g. `/world-war-2/?quiz`) to start straight in.
   black Mercury capsule, Soyuz/Shenzhou, Dragon, and Sputnik's swept
   antennas - drawn at about 2% of the screen.
 
+## Event scenes
+
+A few events have a short illustrated scene (`src/scenes/`). When the card
+opens, the camera dives toward the place and the scene fades up through a
+soft blur, plays for six to eight seconds with a caption ("Griffin's Wharf,
+Boston · 16 December 1773 · Illustration"), and fades back to the globe. The
+card's **X** (or Escape) ends a scene early and returns to the globe, the
+card still open for **Continue**; outside a scene the X closes the card.
+Scenes do not play for people who prefer reduced motion, and never run in a
+quiz.
+
+| Event | Scene |
+|---|---|
+| Jamestown (1607) | the three ships at anchor in the James River as colonists raise the triangular log fort |
+| The Mayflower (1620) | the ship rolling through grey swells until the coast comes out of the haze |
+| The Boston Tea Party (1773) | night at Griffin's Wharf, lanterns, chests heaved over the side and splashing |
+| The Declaration of Independence (1776) | the red-brick State House, the Declaration read to the crowd, the bell swinging, hats in the air |
+| The California Gold Rush (1848) | Sutter's Mill and its waterwheel; Marshall finds gold in the tailrace; prospectors and tents follow |
+| The Civil War begins (Fort Sumter, 1861) | dawn in Charleston Harbor: shells arc from the shore batteries onto the fort, its flag still flying |
+| The transcontinental railroad (1869) | *Jupiter* and No. 119 steam together at Promontory Summit; the golden spike |
+| The first powered flight (1903) | a toy-brick Wright Flyer leaves its rail on a sand baseplate at Kitty Hawk, Wilbur running at the wingtip |
+| The atomic age (Trinity, 1945) | the test tower before dawn, the flash, the fireball and the mushroom cloud |
+| September 11 (2001) | a memorial: the towers on that clear morning with smoke rising, then night and the Tribute in Light - no aircraft, impacts or collapse |
+
+Colours come from a small pastel set of standard LEGO colours (names and
+values from Rebrickable's colour list: White, Tan, Light Nougat, Medium
+Nougat, Light and Dark Bluish Gray, Bright Light Blue, Medium Azure, Light
+Aqua, Yellowish Green, Sand Green, Lavender, Medium Lavender, Bright Pink,
+Coral, Bright Light Orange, Sand Blue, and Yellow for minifigure skin). Every
+brick material is snapped to the palette colour of its family by `pastel()`
+in `kit.ts`, so a new scene can name any colour and still match. All but Trinity are built like toy-brick models (`kit.ts`): studded
+baseplates and water, brick-stacked ships, forts, buildings and mountains,
+minifigures and a brick Wright Flyer. Trinity keeps a plain, smooth style.
+While a scene plays the card steps aside - no picture, a slim translucent
+panel on the right - so the scene has the screen and the story stays
+readable. Scenes are matched on the card's title (`src/scenes/index.ts`), so the same
+event in another timeline gets its scene too. Everything is built in code -
+no outside images - and each play gets its own small WebGL renderer, freed
+afterwards. Analytics: `scene_play` and `scene_skip`.
+
 ## Sharing
 
 The share button beside the "i" (`src/share.ts`) uses the system share

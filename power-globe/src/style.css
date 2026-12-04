@@ -1789,10 +1789,6 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  /* While the tour plays, Pause stops it; the card's own link would repeat it. */
-  .m-card:has(#m-play[aria-pressed='true']) #story-stop {
-    display: none;
-  }
   .m-story-slot #story-text {
     font-size: 13px;
     margin: 0;
@@ -1804,10 +1800,6 @@ body {
   }
   .m-story-slot #story-text.is-open {
     display: block;
-  }
-  /* Continue is the card's Next button. */
-  .m-story-slot #story-next {
-    display: none;
   }
   .m-story-slot .story-actions {
     margin-top: 6px;
@@ -2523,4 +2515,148 @@ body.quiz-mode #tooltip {
 
 body.quiz-mode .space-labels {
   display: none;
+}
+
+/* ------------------------------------------- event scenes (src/scenes/) */
+
+.scene-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(1.5);
+  filter: blur(14px) brightness(1.6);
+  transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease-out;
+  pointer-events: none;
+}
+
+.scene-stage[hidden] {
+  display: none;
+}
+
+/* Zooming in through the haze to the moment... */
+.scene-stage.is-in {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+  pointer-events: auto;
+}
+
+/* ...and back out to the globe. */
+.scene-stage.is-out {
+  opacity: 0;
+  transform: scale(1.12);
+  filter: blur(8px);
+  transition-duration: 0.8s;
+}
+
+.scene-canvas,
+.scene-canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene-caption {
+  position: absolute;
+  left: 50%;
+  top: calc(84px + env(safe-area-inset-top));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  max-width: min(90vw, 640px);
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: rgba(8, 10, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.scene-note {
+  margin-left: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+
+
+body.quiz-mode .scene-stage {
+  display: none;
+}
+
+/* While a scene plays, the card steps aside: no picture, a slim translucent
+   panel on the right - the story still there to read. */
+body.scene-playing .story {
+  width: min(340px, calc(100vw - 48px));
+  grid-template-columns: 1fr;
+  background: rgba(14, 15, 18, 0.72);
+  backdrop-filter: blur(12px);
+  transition: width 0.4s ease;
+}
+
+body.scene-playing .story-figure {
+  display: none;
+}
+
+body.scene-playing .story-body {
+  padding: 14px 16px 12px;
+}
+
+body.scene-playing .story-body h2 {
+  font-size: 17px;
+}
+
+/* On a phone the card is already compact: just the picture goes. */
+body.scene-playing .m-story-slot .story {
+  grid-template-areas: 'body body' 'credit credit';
+  background: none;
+  backdrop-filter: none;
+  width: auto;
+}
+
+body.scene-playing .m-story-slot .story-credit {
+  display: none;
+}
+
+/* The card's X: top right, always there. */
+.story-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text-primary);
+  background: rgba(10, 12, 18, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.story-close:hover,
+.story-close:focus-visible {
+  border-color: var(--seq-400);
+  outline: none;
+}
+
+/* Keep the card's text clear of the X. */
+.story-meta {
+  padding-right: 34px;
+}
+
+.m-story-slot .story-close {
+  top: 4px;
+  right: 0;
+  width: 28px;
+  height: 28px;
 }

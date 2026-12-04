@@ -109,6 +109,12 @@
       <!-- "Link copied" and other short notes (src/share.ts). -->
       <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+      <!-- Event scenes (src/scenes/): a few seconds of the moment, over the globe. -->
+      <section id="scene-stage" class="scene-stage" aria-label="Event scene" hidden>
+        <div id="scene-canvas" class="scene-canvas" aria-hidden="true"></div>
+        <p class="scene-caption"><span id="scene-caption"></span> <span class="scene-note">Illustration</span></p>
+      </section>
+
       <!-- Quiz mode (src/quiz.ts): questions about this timeline's events. -->
       <section id="quiz" class="quiz" aria-label="Quiz" aria-live="polite" hidden>
         <header class="quiz-head">
@@ -158,6 +164,12 @@
       </section>
 
       <article id="story" class="story" aria-live="polite" hidden>
+        <!-- Closes the card; during an event scene, ends the scene and returns to the globe. -->
+        <button id="story-stop" class="story-close" type="button" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
         <figure class="story-figure">
           <img id="story-img" alt="" />
           <figcaption id="story-credit" class="story-credit"></figcaption>
@@ -172,7 +184,6 @@
           <p id="story-text"></p>
           <div class="story-actions">
             <button id="story-next" class="play-btn" type="button">Continue</button>
-            <button id="story-stop" class="link-btn" type="button">Stop tour</button>
             <button id="story-share" class="link-btn story-share" type="button" aria-label="Share this event">
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12" /><path d="M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
