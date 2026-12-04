@@ -47,7 +47,8 @@ const SUN_SETTLE_FROM = 0.62;
 /** How long a stop stays up before the tour moves on by itself. */
 const STOP_MS = 11000;
 /** Camera distance at a stop, as a fraction of the whole-globe view. */
-const STOP_ZOOM = 0.62;
+/** How close a tour stop flies (1 = the whole globe). */
+export const STOP_ZOOM = 0.62;
 /** With no stops, Play glides across the whole slider in this long. */
 const GLIDE_MS = 120_000;
 
@@ -89,9 +90,15 @@ export class Tour {
   ) {
     $('play').addEventListener('click', () => this.toggle());
     $('story-next').addEventListener('click', () => {
-      track('tour_continue', { ...this.cardParams(), seconds_on_card: this.secondsOnCard() });
-      window.clearTimeout(this.stopTimer);
-      this.releaseStop?.();
+      track('tour_continue', { ...this.cardParams(), seconds_on_card: this.secondsOnCard(), touring: this.touring });
+      if (this.touring) {
+        window.clearTimeout(this.stopTimer);
+        this.releaseStop?.();
+        return;
+      }
+      // Paused, or a card opened on its own: play on from the next card.
+      const at = this.shown ? this.stops.indexOf(this.shown) : -1;
+      void this.start(at + 1);
     });
     $('story-stop').addEventListener('click', () => {
       track(this.touring ? 'tour_stop_click' : 'story_close', this.cardParams());
@@ -239,16 +246,19 @@ export class Tour {
     return Math.round((performance.now() - this.shownAt) / 100) / 10;
   }
 
-  async start(): Promise<void> {
+  /** Play the tour - from `from` (a stop index) when given, else from the current year on. */
+  async start(from?: number): Promise<void> {
     if (this.touring) return;
     const { getYear, setYear, scale } = this.ctx;
     this.touring = true;
     this.seen = 0;
     this.jump = null;
     this.setPlayButton(true);
-    if (getYear() >= scale().max) setYear(scale().min);
+    if (from === undefined && getYear() >= scale().max) setYear(scale().min);
     if (this.stops.length === 0) return this.glide();
-    for (let i = this.stops.findIndex((s) => s.year >= getYear()); i >= 0 && i < this.stops.length; i++) {
+    // Past the last card, the loop is skipped and the tour flies out to the end.
+    const first = from !== undefined ? from : this.stops.findIndex((s) => s.year >= getYear());
+    for (let i = first; i >= 0 && i < this.stops.length; i++) {
       const s = this.stops[i];
       this.heading = i;
       void this.hideStory();
@@ -480,8 +490,8 @@ export class Tour {
     this.shownAt = performance.now();
     if (!fromTour) this.endCountdown();
     const story = $('story');
-    $('story-next').hidden = !fromTour;
-    $('story-stop').textContent = fromTour ? 'Stop tour' : 'Close';
+    // Every card offers Continue (on to the next card) and its X (close).
+    $('story-next').hidden = false;
     story.classList.remove('is-leaving');
     story.hidden = false;
   }

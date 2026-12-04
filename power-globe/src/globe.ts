@@ -429,6 +429,11 @@ export class Globe {
     this.flight++;
   }
 
+  /** Dive right down toward a place, as close as the controls allow (event scenes). */
+  diveTo(lon: number, lat: number, duration = 900): Promise<void> {
+    return this.flyTo(lon, lat, (this.controls.minDistance * 1.01) / this.fitted, duration);
+  }
+
   /** Where the sunlight comes from: a world-space unit vector (the Moon's phase follows it). */
   get sunDirection(): Vector3 {
     return this.sunDir;
