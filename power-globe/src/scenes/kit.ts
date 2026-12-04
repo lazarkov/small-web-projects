@@ -1,5 +1,6 @@
 import {
   AdditiveBlending,
+  NormalBlending,
   InstancedMesh,
   Matrix4,
   RepeatWrapping,
@@ -160,7 +161,11 @@ const hsl = { h: 0, s: 0, l: 0 };
  * Medium Azure or Sand Blue, greys Light or Dark Bluish Gray, and so on - so
  * every brick in the scenes comes from the same small pastel set.
  */
+const PALETTE = new Set<string>(Object.values(LEGO).map((c) => c.toLowerCase()));
 export function pastel(color: ColorRepresentation): string {
+  // A palette colour is already right: Medium Lavender stays Medium Lavender.
+  const hex = `#${new Color(color).getHexString(SRGBColorSpace)}`;
+  if (PALETTE.has(hex)) return hex.toUpperCase();
   new Color(color).getHSL(hsl, SRGBColorSpace);
   const { s, l } = hsl;
   const h = hsl.h * 360;
@@ -168,8 +173,10 @@ export function pastel(color: ColorRepresentation): string {
   if (h < 14 || h >= 345) return LEGO.coral;
   if (h >= 300) return LEGO.brightPink;
   if (h < 45) {
+    // Very light warm colours are Light Nougat, before any test for orange.
+    if (l > 0.76) return LEGO.lightNougat;
     if (s > 0.6 && l > 0.45) return LEGO.brightLightOrange;
-    return l > 0.72 ? LEGO.lightNougat : l > 0.55 ? LEGO.tan : LEGO.mediumNougat;
+    return l > 0.55 ? LEGO.tan : LEGO.mediumNougat;
   }
   if (h < 68) return s > 0.55 && l > 0.45 ? LEGO.yellow : l > 0.5 ? LEGO.tan : LEGO.mediumNougat;
   if (h < 170) return l > 0.45 ? LEGO.yellowishGreen : LEGO.sandGreen;
@@ -430,7 +437,7 @@ export function spray(count: number, color: string, size = 0.12, additive = fals
   geo.setAttribute('position', new BufferAttribute(pos, 3));
   const points = new Points(
     geo,
-    new PointsMaterial({ color, size, map: softDot(), transparent: true, opacity: 0.95, depthWrite: false, blending: additive ? AdditiveBlending : undefined })
+    new PointsMaterial({ color, size, map: softDot(), transparent: true, opacity: 0.95, depthWrite: false, blending: additive ? AdditiveBlending : NormalBlending })
   );
   points.frustumCulled = false;
   const vel: Vector3[] = Array.from({ length: count }, () => new Vector3());
