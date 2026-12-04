@@ -425,7 +425,8 @@ it into pages they can (`scripts/seo-pages.ts`, a Vite plugin):
 - **Crawlable links**: the picker is a list of real links, and every page
   links to all the others.
 - **`sitemap.xml` and `robots.txt`** (all crawlers allowed), a web manifest,
-  a favicon file and PNG icons, and a 1200x630 preview per page in `public/og/`.
+  a favicon (SVG, a 16/32/48 px `favicon.ico` from `scripts/build-favicon.mjs`,
+  and PNG icons), and a 1200x630 preview per page in `public/og/`.
 
 The pages are the same app: `<html data-timeline>` picks the timeline and
 `<base href="../">` keeps assets and data shared. `npm run dev` still uses
