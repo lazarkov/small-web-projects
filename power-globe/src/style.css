@@ -2660,3 +2660,36 @@ body.scene-playing .m-story-slot .story-credit {
   width: 28px;
   height: 28px;
 }
+
+/* WW2's territory panel: the note under the list. */
+.territory-note {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* The dot of the card being read: bigger, Coral, with a soft glow that breathes. */
+.event-tick.is-active::after {
+  transform: scale(1.9);
+  background: var(--seq-400);
+  box-shadow: 0 0 0 2px rgba(255, 105, 143, 0.35), 0 0 8px 3px rgba(255, 105, 143, 0.55);
+  animation: tick-glow 1.6s ease-in-out infinite;
+}
+
+.event-tick.event-crash.is-active::after {
+  border-color: var(--seq-400);
+  background: rgba(255, 105, 143, 0.35);
+}
+
+@keyframes tick-glow {
+  50% {
+    box-shadow: 0 0 0 3px rgba(255, 105, 143, 0.25), 0 0 12px 5px rgba(255, 105, 143, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-tick.is-active::after {
+    animation: none;
+  }
+}

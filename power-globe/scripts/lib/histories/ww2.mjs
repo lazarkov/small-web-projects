@@ -14,17 +14,32 @@ export default {
   span: '1939 – 1945',
   summary: 'From the war in China and the invasion of Poland to Pearl Harbor, D-Day, Stalingrad, the atomic bombs and the surrender of Japan.',
   keywords: 'ww2 wwii world war 2 two second world war axis allies hitler churchill roosevelt stalin pearl harbor d-day normandy midway stalingrad holocaust hiroshima',
-  scale: [[1937, 0], [1939, 0.14], [1941, 0.38], [1942, 0.52], [1944, 0.78], [1945, 1]],
+  // To the end of 1945, so that year's events (January to September) spread out.
+  scale: [[1937, 0], [1939, 0.13], [1941, 0.35], [1942, 0.48], [1944, 0.71], [1945, 0.86], [1945.99, 1]],
   start: 1939,
+  // The strip below shows the states that rose or fell during the war, each
+  // over its months - so the bars start and stop at different points. (The
+  // great powers that lasted throughout are in the territory panel.)
+  // [name, kind, from, to] in fractional years; to null = still exists.
+  people: { heading: 'States in', prefix: 'States:', active: 'in existence' },
   leaders: [
-    ['Franklin D. Roosevelt', 'President of the US', 1937, 1945], ['Harry S. Truman', 'President of the US', 1945, 1945],
-    ['Neville Chamberlain', 'Prime Minister of the UK', 1937, 1940], ['Winston Churchill', 'Prime Minister of the UK', 1940, 1945],
-    ['Clement Attlee', 'Prime Minister of the UK', 1945, 1945], ['Joseph Stalin', 'Leader of the Soviet Union', 1937, 1945],
-    ['Chiang Kai-shek', 'Leader of Nationalist China', 1937, 1945], ['Charles de Gaulle', 'Leader of Free France', 1940, 1945],
-    ['Adolf Hitler', 'Führer of Germany', 1937, 1945], ['Benito Mussolini', 'Dictator of Italy', 1937, 1943],
-    ['Hirohito', 'Emperor of Japan', 1937, 1945], ['Hideki Tojo', 'Prime Minister of Japan', 1941, 1944],
-    ['Dwight D. Eisenhower', 'Supreme Allied Commander in Europe', 1943, 1945], ['Douglas MacArthur', 'Allied Commander, Southwest Pacific', 1942, 1945],
-    ['Chester W. Nimitz', 'Commander of the US Pacific Fleet', 1941, 1945], ['Georgy Zhukov', 'Deputy Supreme Commander of the Soviet Army', 1942, 1945],
+    ['Fascist Italy', 'Axis power, until Mussolini fell', 1937, 1943.56],
+    ['Nazi Germany', 'Axis power, until its surrender', 1937, 1945.35],
+    ['Empire of Japan', 'Axis power, until its surrender', 1937, 1945.67],
+    ['Slovak State', 'German client state', 1939.2, 1945.32],
+    ['Protectorate of Bohemia and Moravia', 'German protectorate', 1939.21, 1945.35],
+    ['Mengjiang', 'Japanese puppet state', 1939.67, 1945.63],
+    ['Wang Jingwei regime', 'Japanese puppet state', 1940.25, 1945.63],
+    ['Vichy France', 'Collaborationist regime', 1940.52, 1944.65],
+    ['Free France', 'Government in exile', 1940.47, 1944.65],
+    ['Independent State of Croatia', 'Axis puppet state', 1941.27, 1945.35],
+    ['State of Burma', 'Japanese puppet state', 1943.58, 1945.24],
+    ['Italian Social Republic', 'German puppet state', 1943.72, 1945.32],
+    ['Second Philippine Republic', 'Japanese puppet state', 1943.79, 1945.63],
+    ['Lebanon', 'New independent state', 1943.89, null],
+    ['Republic of Iceland', 'New republic', 1944.46, null],
+    ['Indonesia', 'Declared independence', 1945.62, null],
+    ['Democratic Republic of Vietnam', 'Declared independence', 1945.67, null],
   ],
   events: [
     { year: 1937, title: 'The Marco Polo Bridge', place: 'Near Beijing', lon: 116.21, lat: 39.85, article: 'Marco Polo Bridge incident', story: 'A night clash between Chinese and Japanese troops outside Beijing escalated into full-scale war between Japan and China - for many historians, the true start of World War II in Asia.', when: [7, 7, 15] },
@@ -61,7 +76,40 @@ export default {
     { year: 1945, title: 'Hiroshima', place: 'Hiroshima', lon: 132.45, lat: 34.39, article: 'Atomic bombings of Hiroshima and Nagasaki', story: 'A single American B-29 dropped the first atomic bomb used in war, the product of the Manhattan Project. Around 70,000 people died at once, and many more by the end of the year.', when: [8, 6, 0] },
     { year: 1945, title: 'Nagasaki', place: 'Nagasaki', lon: 129.87, lat: 32.77, article: 'Fat Man', story: 'A second atomic bomb destroyed much of Nagasaki, a day after the Soviet Union declared war on Japan and invaded Manchuria.', when: [8, 9, 2] },
     { year: 1945, title: 'Japan surrenders', place: 'Tokyo Bay', lon: 139.75, lat: 35.35, article: 'Surrender of Japan', story: 'Japan’s envoys signed the instrument of surrender aboard the USS Missouri, with General MacArthur presiding. The deadliest war in history was over.', when: [9, 2, 0] },
+    // New states formed during the war.
+    { year: 1939, title: 'The Slovak State', place: 'Bratislava', lon: 17.11, lat: 48.15, article: 'Slovak Republic (1939–1945)', story: 'As Germany dismantled Czechoslovakia, Slovakia declared itself a separate state under Jozef Tiso - nominally independent, in practice a German client allied with the Reich.', when: [3, 14, 11] },
+    { year: 1939, title: 'The Protectorate of Bohemia and Moravia', place: 'Prague', lon: 14.42, lat: 50.09, article: 'Protectorate of Bohemia and Moravia', story: 'A day after Slovakia broke away, German troops occupied the Czech lands and Hitler proclaimed them a protectorate of the Reich from Prague Castle.', when: [3, 16, 11] },
+    { year: 1940, title: 'Vichy France', place: 'Vichy', lon: 3.43, lat: 46.13, article: 'Vichy France', story: 'After France’s defeat, its parliament voted full powers to Marshal Pétain. His regime, based in the spa town of Vichy, ruled the unoccupied south and collaborated with Germany.', when: [7, 10, 12] },
+    { year: 1941, title: 'The Independent State of Croatia', place: 'Zagreb', lon: 15.98, lat: 45.81, article: 'Independent State of Croatia', story: 'As the Axis invaded Yugoslavia, the fascist Ustaše proclaimed a Croatian state in Zagreb - an Axis puppet that persecuted Serbs, Jews and Roma.', when: [4, 10, 11] },
+    { year: 1943, title: 'Lebanon’s independence', place: 'Beirut', lon: 35.5, lat: 33.89, article: 'Lebanese Independence Day', story: 'Free French authorities arrested Lebanon’s new government for ending the French mandate; protests forced their release on 22 November, now Lebanon’s Independence Day.', when: [11, 22, 10] },
+    { year: 1944, title: 'The Republic of Iceland', place: 'Þingvellir', lon: -21.12, lat: 64.26, article: 'Icelandic National Day', story: 'With Denmark under German occupation, Iceland ended its union with the Danish crown and declared a republic at Þingvellir, site of its ancient parliament.', when: [6, 17, 13] },
+    { year: 1945, title: 'Indonesia declares independence', place: 'Jakarta', lon: 106.83, lat: -6.2, article: 'Proclamation of Indonesian Independence', story: 'Two days after Japan’s surrender, Sukarno and Mohammad Hatta proclaimed Indonesia’s independence in Jakarta; four years of war with the Dutch followed.', when: [8, 17, 3] },
+    { year: 1945, title: 'Vietnam declares independence', place: 'Hanoi', lon: 105.83, lat: 21.04, article: 'Declaration of independence of the Democratic Republic of Vietnam', story: 'On the day Japan signed its surrender, Ho Chi Minh read the declaration of the Democratic Republic of Vietnam to a vast crowd in Hanoi’s Ba Đình Square.', when: [9, 2, 7] },
   ],
+  sortByDate: true,
+  /**
+   * The side panel shows territory instead of leaders: the area each major
+   * power controlled around mid-year, in square miles, including colonies and
+   * occupied land. Sourced points: the Empire of Japan 766,000 (1938) and
+   * 2,900,000 (1942); the German Reich 244,706 (1939) and 317,957 (1940)
+   * (Wikipedia infoboxes). Other values are estimates from the annexations,
+   * occupations and losses of each year.
+   */
+  territory: {
+    unit: 'sq mi',
+    note: 'Approximate area under each power’s control, including colonies and occupied territory, at the date of the card (mid-year when browsing), read between yearly figures. Estimates between sourced figures.',
+    years: [1937, 1938, 1939, 1940, 1941, 1942, 1943, 1944, 1945],
+    powers: [
+      { name: 'British Empire', values: [13000000, 13000000, 13000000, 13000000, 13000000, 12600000, 12600000, 12700000, 13000000] },
+      { name: 'Soviet Union', values: [8190000, 8190000, 8190000, 8600000, 8500000, 7900000, 8000000, 8500000, 8600000] },
+      { name: 'United States', values: [3740000, 3740000, 3740000, 3740000, 3740000, 3620000, 3620000, 3630000, 3740000] },
+      { name: 'Free China', values: [3300000, 2900000, 2800000, 2800000, 2800000, 2800000, 2800000, 2600000, 2700000] },
+      // `surrendered`: the date (fractional year) its territory goes to nothing.
+      { name: 'Empire of Japan', values: [690000, 766000, 840000, 870000, 980000, 2900000, 2800000, 2600000, 2000000], surrendered: [1945, 9, 2] },
+      { name: 'Nazi Germany', values: [181000, 207000, 230000, 720000, 950000, 1400000, 1350000, 1000000, 300000], surrendered: [1945, 5, 7] }, // signed at Reims; in force on the 8th
+      { name: 'Fascist Italy', values: [1450000, 1450000, 1460000, 1530000, 950000, 950000, 150000, 0, 0], surrendered: [1943, 9, 8] },
+    ],
+  },
   seo: {
     slug: 'world-war-2',
     titleTag: 'WW2 Timeline: Interactive Map of World War II (1939–1945)',

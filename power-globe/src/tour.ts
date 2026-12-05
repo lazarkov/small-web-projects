@@ -75,6 +75,8 @@ export class Tour {
   private jump: number | null = null;
   /** The bar under a tour card, draining as its time runs out. */
   private countdown: Animation | null = null;
+  /** Called when the open card changes (or closes): panels that follow the card's date. */
+  onCard: ((stop: TourStop | null) => void) | null = null;
   /** Called when a person on a card is clicked. */
   onPerson: ((id: string) => void) | null = null;
 
@@ -113,16 +115,51 @@ export class Tour {
     return this.touring;
   }
 
+  /** Where each stop's mark sits on the strip, 0..1. */
+  private markPos: number[] = [];
+
+  /**
+   * Each mark at its event's date, not just its year - in World War II four
+   * or more events share a year - and nudged apart where events are only days
+   * apart (Hiroshima, Nagasaki), so every mark is its own, clickable dot.
+   */
+  private layoutMarks(): void {
+    const scale = this.ctx.scale();
+    const MIN_GAP = 0.009; // of the strip's width: about a dot and a half
+    const pos = this.stops.map((s) => {
+      const into = (s.moment.getUTCMonth() * 30.44 + s.moment.getUTCDate() - 1) / 365.25; // 0..1 through the year
+      const a = scale.toPos(s.year);
+      const b = scale.toPos(s.year + 1);
+      return a + (b - a) * Math.min(0.999, Math.max(0, into));
+    });
+    // Spread close marks apart, keeping their order, then pull everything back inside the strip.
+    const order = pos.map((p, i) => [p, i] as const).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+    for (let k = 1; k < order.length; k++) {
+      const prev = pos[order[k - 1][1]];
+      const i = order[k][1];
+      if (pos[i] < prev + MIN_GAP) pos[i] = prev + MIN_GAP;
+    }
+    // Keep every dot inside the strip - one centred on its very edge is half
+    // outside, and a click on it misses.
+    const END = 0.994;
+    for (let k = order.length - 1; k >= 0; k--) {
+      const i = order[k][1];
+      const next = k < order.length - 1 ? pos[order[k + 1][1]] : END + MIN_GAP;
+      pos[i] = Math.min(pos[i], next - MIN_GAP);
+    }
+    this.markPos = pos;
+  }
+
   setStops(stops: TourStop[]): void {
     this.stops = stops;
-    const scale = this.ctx.scale();
+    this.layoutMarks();
     const host = $('event-ticks');
     host.replaceChildren();
     stops.forEach((s, i) => {
       const mark = document.createElement('button');
       mark.type = 'button';
       mark.className = s.alt ? 'event-tick event-crash' : 'event-tick';
-      mark.style.left = `${scale.toPos(s.year) * 100}%`;
+      mark.style.left = `${this.markPos[i] * 100}%`;
       mark.title = `${formatYear(s.year)} · ${s.title}`;
       mark.setAttribute('aria-label', `${formatYear(s.year)}: ${s.title}`);
       // Keyboard and screen readers use each mark; the pointer uses the strip.
@@ -148,11 +185,10 @@ export class Tour {
     const nearest = (e: PointerEvent): number => {
       const rect = host.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
-      const scale = this.ctx.scale();
       let best = -1;
       let dist = Infinity;
-      this.stops.forEach((s, i) => {
-        const d = Math.abs(scale.toPos(s.year) - x) * rect.width;
+      this.stops.forEach((_, i) => {
+        const d = Math.abs(this.markPos[i] - x) * rect.width;
         if (d < dist) {
           dist = d;
           best = i;
@@ -372,7 +408,10 @@ export class Tour {
     if (story.hidden) return;
     story.classList.add('is-leaving');
     await new Promise((r) => setTimeout(r, 280));
-    if (story.classList.contains('is-leaving')) story.hidden = true;
+    if (story.classList.contains('is-leaving')) {
+      story.hidden = true;
+      this.markActive(null);
+    }
   }
 
   /**
@@ -422,8 +461,16 @@ export class Tour {
     if (m) m.textContent = on ? 'Pause' : 'Play';
   }
 
+  /** The open card's dot on the strip glows, so you can see where you are. */
+  private markActive(s: TourStop | null): void {
+    if (!s) this.onCard?.(null);
+    const i = s ? this.stops.indexOf(s) : -1;
+    [...$('event-ticks').children].forEach((el, k) => el.classList.toggle('is-active', k === i));
+  }
+
   private fillStory(s: TourStop): void {
     this.shown = s;
+    this.markActive(s);
     // Events without a freely licensed image show the text alone.
     $('story').classList.toggle('no-image', !s.image);
     $<HTMLImageElement>('story-img').src = s.image || '';
@@ -494,5 +541,6 @@ export class Tour {
     $('story-next').hidden = false;
     story.classList.remove('is-leaving');
     story.hidden = false;
+    this.onCard?.(this.shown);
   }
 }

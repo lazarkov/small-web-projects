@@ -1991,26 +1991,165 @@
    ],
    [
     1939,
-    0.14
+    0.13
    ],
    [
     1941,
-    0.38
+    0.35
    ],
    [
     1942,
-    0.52
+    0.48
    ],
    [
     1944,
-    0.78
+    0.71
    ],
    [
     1945,
+    0.86
+   ],
+   [
+    1945.99,
     1
    ]
   ],
   "start": 1939,
+  "people": {
+   "heading": "States in",
+   "prefix": "States:",
+   "active": "in existence"
+  },
+  "territory": {
+   "unit": "sq mi",
+   "note": "Approximate area under each power’s control, including colonies and occupied territory, at the date of the card (mid-year when browsing), read between yearly figures. Estimates between sourced figures.",
+   "years": [
+    1937,
+    1938,
+    1939,
+    1940,
+    1941,
+    1942,
+    1943,
+    1944,
+    1945
+   ],
+   "powers": [
+    {
+     "name": "British Empire",
+     "values": [
+      13000000,
+      13000000,
+      13000000,
+      13000000,
+      13000000,
+      12600000,
+      12600000,
+      12700000,
+      13000000
+     ]
+    },
+    {
+     "name": "Soviet Union",
+     "values": [
+      8190000,
+      8190000,
+      8190000,
+      8600000,
+      8500000,
+      7900000,
+      8000000,
+      8500000,
+      8600000
+     ]
+    },
+    {
+     "name": "United States",
+     "values": [
+      3740000,
+      3740000,
+      3740000,
+      3740000,
+      3740000,
+      3620000,
+      3620000,
+      3630000,
+      3740000
+     ]
+    },
+    {
+     "name": "Free China",
+     "values": [
+      3300000,
+      2900000,
+      2800000,
+      2800000,
+      2800000,
+      2800000,
+      2800000,
+      2600000,
+      2700000
+     ]
+    },
+    {
+     "name": "Empire of Japan",
+     "values": [
+      690000,
+      766000,
+      840000,
+      870000,
+      980000,
+      2900000,
+      2800000,
+      2600000,
+      2000000
+     ],
+     "surrendered": [
+      1945,
+      9,
+      2
+     ]
+    },
+    {
+     "name": "Nazi Germany",
+     "values": [
+      181000,
+      207000,
+      230000,
+      720000,
+      950000,
+      1400000,
+      1350000,
+      1000000,
+      300000
+     ],
+     "surrendered": [
+      1945,
+      5,
+      7
+     ]
+    },
+    {
+     "name": "Fascist Italy",
+     "values": [
+      1450000,
+      1450000,
+      1460000,
+      1530000,
+      950000,
+      950000,
+      150000,
+      0,
+      0
+     ],
+     "surrendered": [
+      1943,
+      9,
+      8
+     ]
+    }
+   ]
+  },
   "seo": {
    "slug": "world-war-2",
    "titleTag": "WW2 Timeline: Interactive Map of World War II (1939–1945)",

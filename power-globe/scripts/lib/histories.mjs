@@ -441,5 +441,14 @@ import { readdirSync } from 'node:fs';
 
 const THEMES = new URL('./histories/', import.meta.url);
 for (const file of readdirSync(THEMES).filter((f) => f.endsWith('.mjs')).sort()) {
-  HISTORIES.push((await import(new URL(file, THEMES))).default);
+  const h = (await import(new URL(file, THEMES))).default;
+  // `sortByDate`: put the events in date order (WW2's new states are listed
+  // at the end). Only for files whose every event has an exact `when`;
+  // the rest keep the order their authors chose.
+  if (h.sortByDate) {
+    const key = (e) => e.year * 10000 + e.when[0] * 100 + e.when[1];
+    h.events.sort((a, b) => key(a) - key(b));
+    delete h.sortByDate;
+  }
+  HISTORIES.push(h);
 }

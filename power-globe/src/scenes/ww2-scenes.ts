@@ -1,0 +1,2199 @@
+import {
+  BoxGeometry,
+  BufferAttribute,
+  BufferGeometry,
+  CanvasTexture,
+  Color,
+  ConeGeometry,
+  CylinderGeometry,
+  DirectionalLight,
+  DoubleSide,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  Fog,
+  Group,
+  HemisphereLight,
+  InstancedMesh,
+  LineBasicMaterial,
+  LineSegments,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  Object3D,
+  PerspectiveCamera,
+  PointLight,
+  Points,
+  PointsMaterial,
+  Scene,
+  Shape,
+  SphereGeometry,
+  SRGBColorSpace,
+  Vector3,
+} from 'three';
+
+import { baseplate, brick, figure, LEGO, mesh, PLATE, plastic, sky, smoke, smooth, softDot, spray, STUD, studTexture, water } from './kit';
+import type { EventScene, SceneDef } from './types';
+
+/**
+ * World War II as toy bricks: Dunkirk's little ships, the Battle of Britain,
+ * Pearl Harbor, Midway, El Alamein, Kursk, D-Day, the liberation of Paris,
+ * the Bulge, the flag on Suribachi and the surrender in Tokyo Bay. Machines,
+ * movement, smoke, splashes and flags - never the wounded or the dead.
+ */
+
+/**
+ * The palette, as colours that `plastic()` snaps to the LEGO colour of the
+ * same name (some palette values themselves snap to a neighbour: Coral to
+ * Bright Pink, Sand Green to Yellowish Green...).
+ */
+const C = {
+  ...LEGO,
+  coral: '#c8102e',
+  sandGreen: '#3a5a40',
+  tan: '#c9b07e',
+  sandBlue: '#1f3a6a',
+  lightNougat: '#E4CD9E',
+  mediumLavender: '#6a4a8a',
+};
+
+/** A stepped brick hill or mountain. */
+function hill(w: number, d: number, steps: number, color: string, top?: string, plates = 6): Group {
+  const g = new Group();
+  for (let k = 0; k < steps; k++) {
+    const f = 1 - k / steps;
+    put(g, brick(Math.max(2, Math.round(w * f)), Math.max(2, Math.round(d * f)), plates, k >= steps - 1 && top ? top : color), 0, k * plates * PLATE);
+  }
+  return g;
+}
+
+// ================================================================ helpers
+
+function light(scene: Scene, skyC: string, groundC: string, hemi: number, sun: number, at: [number, number, number], color = '#fff4e2') {
+  const h = new HemisphereLight(skyC, groundC, hemi);
+  scene.add(h);
+  const d = new DirectionalLight(color, sun);
+  d.position.set(...at);
+  d.castShadow = true;
+  d.shadow.mapSize.set(1024, 1024);
+  const c = d.shadow.camera;
+  c.left = c.bottom = -45;
+  c.right = c.top = 45;
+  c.far = 300;
+  scene.add(d, d.target);
+  return { hemi: h, sun: d };
+}
+
+function put<T extends Object3D>(parent: Object3D, o: T, x = 0, y = 0, z = 0): T {
+  o.position.set(x, y, z);
+  parent.add(o);
+  return o;
+}
+
+/** A round brick or plate, axis up. */
+const cyl = (r: number, h: number, color: string, seg = 16, r2 = r) => mesh(new CylinderGeometry(r, r2, h, seg), plastic(color));
+/** Lay a cylinder along +X (a barrel, a boiler, a fuselage). */
+function alongX<T extends Object3D>(o: T): T {
+  o.rotation.z = -Math.PI / 2;
+  return o;
+}
+function alongZ<T extends Object3D>(o: T): T {
+  o.rotation.x = Math.PI / 2;
+  return o;
+}
+const box = (w: number, h: number, d: number, color: string) => mesh(new BoxGeometry(w, h, d), plastic(color));
+const glass = () => new MeshStandardMaterial({ color: C.brightLightBlue, roughness: 0.1, transparent: true, opacity: 0.7 });
+
+/**
+ * A slope brick or a roof: a box, base at y = 0, whose top edge is pulled
+ * back to the -X face (a slope facing +X) or to the centre line (a ridge).
+ */
+function prism(lx: number, h: number, wz: number, color: string, mode: 'ridge' | 'slope' = 'slope'): Mesh {
+  const geo = new BoxGeometry(lx, h, wz);
+  geo.translate(0, h / 2, 0);
+  const p = geo.attributes.position as BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    if (p.getY(i) < h / 2) continue;
+    if (mode === 'ridge') p.setZ(i, 0);
+    else if (p.getX(i) > 0) p.setX(i, -lx / 2);
+  }
+  geo.computeVertexNormals();
+  return mesh(geo, plastic(color));
+}
+
+/** A big studded slab (islands, roads, decks) - too big for brick()'s studs, so a stud texture on top. */
+function slab(w: number, d: number, h: number, color: string): Mesh {
+  const top = new MeshStandardMaterial({ map: studTexture(color, w / STUD, d / STUD), roughness: 0.4 });
+  const side = plastic(color);
+  const m = new Mesh(new BoxGeometry(w, h, d), [side, side, top, side, side, side]);
+  m.position.y = h / 2;
+  m.castShadow = m.receiveShadow = true;
+  const g = new Group();
+  g.add(m);
+  return m as unknown as Mesh;
+}
+
+/** A five-pointed star, flat in the XY plane, facing +Z. */
+function star(r: number, color: string): Mesh {
+  const s = new Shape();
+  for (let k = 0; k < 10; k++) {
+    const a = Math.PI / 2 + (k * Math.PI) / 5;
+    const rr = k % 2 ? r * 0.42 : r;
+    if (k) s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    else s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  s.closePath();
+  return mesh(new ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: false }), plastic(color));
+}
+
+/** Concentric round tiles, facing +Z. */
+function rings(colors: string[], radii: number[]): Group {
+  const g = new Group();
+  colors.forEach((c, k) => {
+    const d = alongZ(cyl(radii[k], 0.03, c, 24));
+    d.position.z = k * 0.012;
+    g.add(d);
+  });
+  return g;
+}
+
+type Mark = 'raf' | 'raf-side' | 'us' | 'jp' | 'de' | 'su' | 'fr';
+/** National markings, as printed tiles facing +Z. */
+function insignia(kind: Mark, r: number): Group {
+  if (kind === 'raf') return rings([C.sandBlue, C.white, C.coral], [r, r * 0.66, r * 0.36]);
+  if (kind === 'raf-side') return rings([C.brightLightOrange, C.sandBlue, C.white, C.coral], [r, r * 0.82, r * 0.56, r * 0.3]);
+  if (kind === 'jp') return rings([C.white, C.coral], [r, r * 0.82]);
+  if (kind === 'fr') return rings([C.sandBlue, C.white, C.coral], [r, r * 0.66, r * 0.33]);
+  const g = new Group();
+  if (kind === 'us') {
+    g.add(rings([C.sandBlue], [r]));
+    put(g, star(r * 0.92, C.white), 0, 0, 0.01);
+  } else if (kind === 'su') {
+    g.add(star(r, C.coral));
+  } else {
+    // A plain cross, white edged.
+    g.add(box(r * 2, r * 0.62, 0.03, C.white), box(r * 0.62, r * 2, 0.03, C.white));
+    g.add(put(new Group(), box(r * 1.7, r * 0.32, 0.03, C.darkBluishGray), 0, 0, 0.012));
+    g.add(put(new Group(), box(r * 0.32, r * 1.7, 0.03, C.darkBluishGray), 0, 0, 0.012));
+  }
+  return g;
+}
+
+/** A flag of plates in stripes, hung from its top-left corner, facing +Z. */
+function bands(colors: string[], w: number, h: number, vertical: boolean): Group {
+  const g = new Group();
+  const n = colors.length;
+  colors.forEach((c, k) => {
+    if (vertical) put(g, box(w / n, h, 0.05, c), (k + 0.5) * (w / n), -h / 2, 0);
+    else put(g, box(w, h / n, 0.05, c), w / 2, -(k + 0.5) * (h / n), 0);
+  });
+  return g;
+}
+const tricolour = (w = 1.5, h = 1) => bands([C.sandBlue, C.white, C.coral], w, h, true);
+/** The Stars and Stripes (48 stars then), facing +Z, from its top-left corner. */
+function usFlag(w = 2.4): Group {
+  const h = w * 0.55;
+  const stripes = Array.from({ length: 13 }, (_, k) => (k % 2 ? C.white : C.coral));
+  const g = bands(stripes, w, h, false);
+  const cw = w * 0.4;
+  const ch = (h * 7) / 13;
+  put(g, box(cw, ch, 0.07, C.sandBlue), cw / 2, -ch / 2, 0.01);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) put(g, box(0.045, 0.045, 0.03, C.white), cw * (0.12 + i * 0.152), -ch * (0.15 + j * 0.23), 0.06);
+  return g;
+}
+
+/** A minifigure soldier: torso, helmet, legs; arms hanging. */
+function soldier(torso: string, helmet: string | null, legs = torso) {
+  return figure(torso, helmet, legs);
+}
+
+/** A brick pine, optionally snow-capped. */
+function pine(height = 1, snow = false): Group {
+  const g = new Group();
+  put(g, cyl(0.18, 1.0 * height, C.mediumNougat, 10), 0, 0.5 * height);
+  const greens = [C.sandGreen, C.sandGreen, C.sandGreen, C.sandGreen];
+  greens.forEach((c, k) => {
+    const n = 5 - k;
+    put(g, brick(n, n, 3, c), 0, 0.9 * height + k * 3 * PLATE * 1.2);
+    if (snow) put(g, brick(Math.max(1, n - 1), Math.max(1, n - 1), 1, C.white), 0.1, 0.9 * height + k * 3 * PLATE * 1.2 + 3 * PLATE);
+  });
+  return g;
+}
+
+/** A brick tree with a round green crown. */
+function leafyTree(scale = 1): Group {
+  const g = new Group();
+  put(g, cyl(0.16, 1.4 * scale, C.mediumNougat, 10), 0, 0.7 * scale);
+  put(g, brick(4, 4, 3, C.yellowishGreen), 0, 1.3 * scale);
+  put(g, brick(3, 3, 3, C.yellowishGreen), 0, 1.3 * scale + 0.48);
+  put(g, brick(4, 2, 3, C.sandGreen), 0, 1.3 * scale + 0.24, 0);
+  return g;
+}
+
+/** A town house of bricks: walls, rows of windows, a pitched roof. */
+function house(w: number, d: number, plates: number, wall: string, roof: string, windows = true): Group {
+  const g = new Group();
+  g.add(brick(w, d, plates, wall, false));
+  const H = plates * PLATE;
+  if (windows) {
+    // Windows front and back, as one instanced mesh.
+    const rows = Math.max(1, Math.floor(H / 0.9));
+    const cols = Math.max(1, Math.floor(w / 2));
+    const inst = new InstancedMesh(new BoxGeometry(0.34, 0.44, 0.04), plastic(C.darkBluishGray), rows * cols * 2);
+    const m = new Matrix4();
+    let k = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        for (const s of [-1, 1]) inst.setMatrixAt(k++, m.makeTranslation((c - (cols - 1) / 2) * 0.8, 0.5 + r * 0.9, s * ((d * STUD) / 2 + 0.01)));
+      }
+    }
+    g.add(inst);
+  }
+  put(g, prism(w * STUD + 0.1, Math.min(1.2, d * STUD * 0.45), d * STUD + 0.2, roof, 'ridge'), 0, H);
+  return g;
+}
+
+// ---------------------------------------------------------------- aircraft
+
+interface Plane {
+  group: Group;
+  props: Group[];
+}
+
+/**
+ * A brick aeroplane: a studded fuselage brick, plate wings and tailplane, a
+ * fin, a glass canopy, round engine cowls with spinning plate propellers,
+ * and national markings on wings and fuselage. Nose toward +X, span along Z.
+ * Its rotation order is YZX, so `aim()` can set yaw, pitch and bank.
+ */
+function plane(
+  kind: 'fighter' | 'bomber' | 'transport',
+  body: string,
+  mark: Mark,
+  o: { wing?: string; nose?: string; engines?: number; stripes?: boolean; glassNose?: boolean; under?: string } = {}
+): Plane {
+  const g = new Group();
+  g.rotation.order = 'YZX';
+  const props: Group[] = [];
+  const wingC = o.wing ?? body;
+  const propeller = (x: number, y: number, z: number, r: number) => {
+    const hub = new Group();
+    hub.position.set(x, y, z);
+    hub.add(alongX(mesh(new ConeGeometry(r * 0.2, 0.32, 12), plastic(o.nose ?? C.lightBluishGray))));
+    const n = Math.max(3, Math.round((r * 2) / STUD));
+    const blade = brick(1, n, 1, C.darkBluishGray, false);
+    blade.position.set(-0.08, -PLATE / 2, 0);
+    hub.add(blade);
+    const blade2 = brick(1, n, 1, C.darkBluishGray, false);
+    blade2.rotation.x = Math.PI / 2;
+    blade2.position.set(-0.08, 0, -PLATE / 2);
+    hub.add(blade2);
+    props.push(hub);
+    g.add(hub);
+  };
+  const wingMark = (x: number, y: number, z: number, r: number) => {
+    const m = insignia(mark, r);
+    m.rotation.x = -Math.PI / 2;
+    put(g, m, x, y, z);
+  };
+  const sideMark = (x: number, y: number, z: number, r: number) => {
+    const kind2: Mark = mark === 'raf' ? 'raf-side' : mark;
+    put(g, insignia(kind2, r), x, y, z);
+    const m2 = put(g, insignia(kind2, r), x, y, -z);
+    m2.rotation.y = Math.PI;
+  };
+  if (kind === 'fighter') {
+    put(g, brick(8, 2, 4, body), 0, 0, 0);
+    if (o.under) put(g, box(3.2, 0.06, 0.8, o.under), 0, -0.03, 0);
+    put(g, brick(3, 1, 3, body), -2.2, 0.16, 0);
+    put(g, alongX(cyl(0.36, 0.5, o.nose ?? body, 16, 0.4)), 1.85, 0.32, 0);
+    propeller(2.15, 0.32, 0, 0.8);
+    put(g, brick(4, 14, 1, wingC), 0.45, 0.04, 0);
+    // Rounded wing tips.
+    for (const z of [-2.9, 2.9]) put(g, alongZ(cyl(0.6, 0.16, wingC, 16)), 0.45, 0.12, z).scale.set(1, 1, 0.6);
+    put(g, brick(2, 6, 1, wingC), -2.7, 0.32, 0);
+    put(g, brick(2, 1, 4, body, false), -2.7, 0.48, 0);
+    const canopy = mesh(new BoxGeometry(0.8, 0.34, 0.5), glass(), 0.15, 0.82, 0);
+    g.add(canopy);
+    wingMark(0.45, 0.22, 2.0, 0.34);
+    wingMark(0.45, 0.22, -2.0, 0.34);
+    sideMark(-1.0, 0.34, 0.41, 0.24);
+    if (o.stripes) for (let k = 0; k < 5; k++) put(g, box(0.14, 0.68, 0.84, k % 2 ? C.darkBluishGray : C.white), -1.45 + k * 0.14, 0.32, 0).position.y = 0.32;
+  } else {
+    const len = kind === 'bomber' ? 14 : 14;
+    const L = len * STUD;
+    const hgt = kind === 'transport' ? 6 : 5;
+    put(g, brick(len, 3, hgt, body), 0, 0, 0);
+    if (o.under) put(g, box(L, 0.06, 1.2, o.under), 0, -0.03, 0);
+    put(g, brick(5, 2, hgt - 1, body), -L / 2 - 0.9, 0.16, 0);
+    const H = hgt * PLATE;
+    if (o.glassNose) {
+      put(g, alongX(mesh(new SphereGeometry(0.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), glass())), L / 2, H / 2, 0);
+    } else {
+      put(g, alongX(cyl(0.58, 0.5, body, 16)), L / 2 + 0.25, H / 2, 0);
+      put(g, alongX(mesh(new SphereGeometry(0.58, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), plastic(body))), L / 2 + 0.5, H / 2, 0);
+      put(g, mesh(new BoxGeometry(0.7, 0.3, 1.0), glass()), L / 2 - 0.1, H + 0.05, 0);
+    }
+    if (kind === 'transport') {
+      // A row of cabin windows down each side.
+      for (let k = 0; k < 6; k++) for (const z of [-0.61, 0.61]) put(g, box(0.28, 0.24, 0.03, C.darkBluishGray), -1.8 + k * 0.6, H * 0.62, z);
+    }
+    const span = kind === 'transport' ? 32 : 30;
+    const wingY = kind === 'transport' ? 0.04 : 0.3;
+    put(g, brick(5, span, 1, wingC), 0.7, wingY, 0);
+    const n = o.engines ?? 2;
+    const zs = n === 2 ? [-2.3, 2.3] : [-1.9, 1.9, -3.9, 3.9];
+    for (const z of zs) {
+      put(g, alongX(cyl(0.32, 1.5, o.nose ?? body, 14)), 1.6, wingY + 0.2, z);
+      propeller(2.45, wingY + 0.2, z, 0.75);
+    }
+    put(g, brick(3, 11, 1, wingC), -L / 2 - 1.5, 0.48, 0);
+    put(g, brick(3, 1, kind === 'transport' ? 8 : 6, body, false), -L / 2 - 1.5, 0.64, 0);
+    wingMark(0.7, wingY + 0.18, 4.6, 0.45);
+    wingMark(0.7, wingY + 0.18, -4.6, 0.45);
+    sideMark(-1.9, H * 0.5, 0.61, 0.32);
+    if (o.stripes) for (let k = 0; k < 5; k++) put(g, box(0.2, H + 0.04, 1.24, k % 2 ? C.darkBluishGray : C.white), -2.9 + k * 0.2, -0.02, 0);
+  }
+  return { group: g, props };
+}
+
+/** Point a YZX-ordered object along a velocity, with a bank. */
+function aim(g: Object3D, v: Vector3, bank = 0): void {
+  g.rotation.set(bank, Math.atan2(-v.z, v.x), Math.atan2(v.y, Math.hypot(v.x, v.z)));
+}
+/** Fly along a path p(t): place, aim and (by turn rate) bank. */
+function flyPath(g: Object3D, p: (t: number) => Vector3, t: number, bankK = 0.6): void {
+  const a = p(t);
+  const b = p(t + 0.06);
+  const c = p(t + 0.12);
+  const v1 = b.clone().sub(a);
+  const v2 = c.clone().sub(b);
+  const turn = Math.atan2(v1.x * v2.z - v1.z * v2.x, v1.x * v2.x + v1.z * v2.z);
+  g.position.copy(a);
+  aim(g, v1, Math.max(-1.1, Math.min(1.1, -turn * bankK * 30)));
+}
+
+// -------------------------------------------------------------------- tanks
+
+interface Tank {
+  group: Group;
+  turret: Group;
+  gun: Group;
+  /** Muzzle, in the gun's frame. */
+  muzzle: Vector3;
+}
+
+/**
+ * A brick tank: tracks with grey road wheels, a studded fender plate, the
+ * hull with a sloped glacis, a turret with its hatch and a commander peeking
+ * out, the gun, and markings. Nose toward +X.
+ */
+function tank(kind: 'sherman' | 't34' | 'tiger' | 'crusader', o: { color?: string; commander?: string; mark?: Mark } = {}): Tank {
+  const commander = o.commander ?? null;
+  const color = o.color;
+  const g = new Group();
+  const spec = {
+    sherman: { len: 10, w: 6, hull: 4, col: C.sandGreen, bl: 1.6, mark: 'us' as Mark },
+    t34: { len: 10, w: 6, hull: 3, col: C.sandGreen, bl: 2.1, mark: 'su' as Mark },
+    tiger: { len: 12, w: 7, hull: 4, col: C.tan, bl: 2.8, mark: 'de' as Mark },
+    crusader: { len: 12, w: 6, hull: 3, col: C.tan, bl: 1.5, mark: 'raf' as Mark },
+  }[kind];
+  const col = color ?? spec.col;
+  const L = spec.len * STUD;
+  const W = spec.w * STUD;
+  // Tracks and wheels.
+  for (const s of [-1, 1]) {
+    put(g, box(L + 0.2, 0.55, 0.5, C.darkBluishGray), 0, 0.28, s * (W / 2 - 0.25));
+    const n = kind === 'tiger' ? 6 : 5;
+    for (let k = 0; k < n; k++) {
+      put(g, alongZ(cyl(kind === 'tiger' ? 0.25 : 0.2, 0.06, C.lightBluishGray, 12)), -L / 2 + 0.35 + (k * (L - 0.7)) / (n - 1), 0.27, s * (W / 2 + 0.01));
+    }
+  }
+  put(g, brick(spec.len + 1, spec.w, 1, col), 0, 0.55, 0);
+  const hullY = 0.55 + PLATE;
+  const hullL = spec.len - 3;
+  put(g, brick(hullL, spec.w - 2, spec.hull, col), -0.4, hullY, 0);
+  const hullTop = hullY + spec.hull * PLATE;
+  put(g, prism(0.9, spec.hull * PLATE, (spec.w - 2) * STUD, col), -0.4 + (hullL * STUD) / 2 + 0.45, hullY, 0);
+  // Engine deck grille and exhausts at the back.
+  put(g, box(0.8, 0.04, (spec.w - 3) * STUD, C.darkBluishGray), -0.4 - (hullL * STUD) / 2 + 0.6, hullTop + 0.12, 0);
+  // The turret.
+  const turret = new Group();
+  turret.position.set(kind === 't34' ? 0.3 : -0.2, hullTop, 0);
+  g.add(turret);
+  let th = 0.6;
+  let tf = 0.8;
+  if (kind === 'sherman') {
+    put(turret, cyl(0.8, 0.62, col, 12, 0.9), 0, 0.31);
+    put(turret, alongX(cyl(0.3, 0.3, col, 12)), 0.85, 0.32);
+    th = 0.62;
+    tf = 0.95;
+  } else if (kind === 't34') {
+    put(turret, cyl(0.72, 0.55, col, 6, 0.85), 0, 0.28);
+    th = 0.55;
+    tf = 0.75;
+  } else if (kind === 'tiger') {
+    put(turret, brick(5, 5, 4, col), 0, 0);
+    put(turret, box(0.3, 0.5, 0.9, col), 1.1, 0.35);
+    th = 0.64;
+    tf = 1.2;
+  } else {
+    put(turret, brick(4, 4, 3, col), 0, 0);
+    put(turret, prism(0.4, 0.48, 1.6, col), 1.0, 0);
+    th = 0.48;
+    tf = 1.1;
+  }
+  put(turret, cyl(0.22, 0.1, C.darkBluishGray, 12), -0.2, th + 0.05, 0.2);
+  if (commander) {
+    const f = figure(commander, C.darkBluishGray, commander);
+    f.group.position.set(-0.2, th - 0.95, 0.2);
+    f.left.rotation.x = -0.4;
+    turret.add(f.group);
+  }
+  // Antenna.
+  put(turret, cyl(0.025, 1.8, C.darkBluishGray, 6), -0.6, th + 0.9, -0.4);
+  const gun = new Group();
+  gun.position.set(tf, th * 0.5, 0);
+  put(gun, alongX(cyl(0.07, spec.bl, C.darkBluishGray, 10)), spec.bl / 2, 0);
+  if (kind === 'tiger' || kind === 't34') put(gun, alongX(cyl(0.12, 0.22, C.darkBluishGray, 10)), spec.bl, 0);
+  turret.add(gun);
+  // Markings on the turret sides (the Tiger's on the hull).
+  for (const s of [-1, 1]) {
+    if (kind === 'crusader') {
+      // The 8th Army's white-red-white recognition flash.
+      const flash = bands([C.white, C.coral, C.white], 0.9, 0.3, true);
+      flash.rotation.y = s > 0 ? 0 : Math.PI;
+      put(g, flash, s > 0 ? -1.2 : -0.3, hullY + 0.38, s * ((spec.w - 2) * STUD * 0.5 + 0.02));
+      continue;
+    }
+    const m = insignia(o.mark ?? spec.mark, kind === 'tiger' ? 0.22 : 0.25);
+    m.rotation.y = s > 0 ? 0 : Math.PI;
+    if (kind === 'tiger') put(g, m, -1.2, hullY + 0.32, s * ((spec.w - 2) * STUD * 0.5 + 0.02));
+    else if (kind === 'sherman') put(turret, m, 0, 0.32, s * 0.86);
+    else put(turret, m, 0, 0.28, s * 0.82);
+  }
+  return { group: g, turret, gun, muzzle: new Vector3(spec.bl + 0.15, 0, 0) };
+}
+
+// --------------------------------------------------------------------- ships
+
+/** A hull of bricks, in slices that narrow to a pointed bow at +X. */
+function hull(len: number, beam: number, layers: { plates: number; color: string; studs?: boolean }[], slice = 4, y0 = 0) {
+  const g = new Group();
+  const n = Math.round(len / slice);
+  const bowN = Math.max(2, Math.round(n * 0.3));
+  let y = y0;
+  for (const layer of layers) {
+    for (let k = 0; k < n; k++) {
+      const x = (k - (n - 1) / 2) * slice * STUD;
+      const bow = Math.max(0, (k - (n - 1 - bowN)) / bowN);
+      const stern = k === 0 ? 0.8 : 1;
+      const b = Math.max(2, Math.round(beam * stern * (1 - 0.78 * bow * bow)));
+      put(g, brick(slice, b, layer.plates, layer.color, layer.studs ?? false), x, y, 0);
+    }
+    y += layer.plates * PLATE;
+  }
+  return { group: g, top: y };
+}
+
+/** A gun turret: a studded brick, a sloped face, and barrels toward +X. */
+function gunTurret(barrels: number, w: number, d: number, plates: number, blen: number, r: number, color: string): Group {
+  const g = new Group();
+  g.add(brick(w, d, plates, color));
+  const h = plates * PLATE;
+  put(g, prism(0.4, h, d * STUD, color), (w * STUD) / 2 + 0.2, 0);
+  for (let b = 0; b < barrels; b++) put(g, alongX(cyl(r, blen, color, 10)), (w * STUD) / 2 + blen / 2, h * 0.45, (b - (barrels - 1) / 2) * (r * 3.2));
+  return g;
+}
+
+interface Ship {
+  group: Group;
+  turrets: Group[];
+  /** Height of the main deck. */
+  deck: number;
+  /** Funnel tops, in the ship's frame. */
+  funnels: Vector3[];
+}
+
+/**
+ * A grey warship of bricks, bow toward +X: a red boot-topping, grey hull
+ * courses, a studded deck, turrets, bridge, funnels and masts - or, for a
+ * carrier, a smooth flight deck with its island.
+ */
+function warship(kind: 'battleship' | 'destroyer' | 'carrier', o: { hull?: string; deck?: string; jp?: boolean; flag?: 'us' | 'jp' | 'uk' } = {}): Ship {
+  const g = new Group();
+  const grey = o.hull ?? C.lightBluishGray;
+  const dark = C.darkBluishGray;
+  const turrets: Group[] = [];
+  const funnels: Vector3[] = [];
+  const windows = (parent: Group, x: number, y: number, w: number, d: number) => {
+    put(parent, box(w + 0.02, 0.14, d + 0.02, dark), x, y, 0);
+  };
+  let deck: number;
+  if (kind === 'carrier') {
+    const len = 72;
+    const beam = 12;
+    const h = hull(len, beam, [{ plates: 2, color: C.coral }, { plates: 8, color: grey }], 4, -0.32);
+    g.add(h.group);
+    put(g, brick(len - 10, beam - 2, 5, dark, false), -1.2, h.top, 0); // the hangar deck, open sides
+    for (let k = 0; k < 10; k++) for (const z of [-1, 1]) put(g, box(0.2, 0.8, 0.2, grey), -12 + k * 2.6, h.top + 0.4, z * ((beam - 2) * STUD * 0.5 + 0.05));
+    const deckY = h.top + 5 * PLATE;
+    const deckC = o.deck ?? (o.jp ? C.tan : C.darkBluishGray);
+    put(g, brick(len + 4, beam + 6, 1, deckC, false), -0.6, deckY);
+    deck = deckY + PLATE;
+    // Deck markings: the centre line, and the bow tiles.
+    put(g, box(len * STUD, 0.02, 0.08, C.white), -0.6, deck + 0.01, 0);
+    for (let k = 0; k < 6; k++) put(g, box(0.08, 0.02, 2.6, C.white), -12 + k * 4.4, deck + 0.01, 0);
+    if (o.jp) put(g, cyl(1.0, 0.03, C.coral, 24), 11, deck + 0.02, 0);
+    else {
+      // The hull number at the bow.
+      put(g, box(1.8, 0.02, 0.9, C.white), 12.5, deck + 0.01, 0);
+      put(g, box(1.6, 0.03, 0.7, C.darkBluishGray), 12.5, deck + 0.02, 0);
+    }
+    // The island, starboard for the Americans, port for Akagi.
+    const side = o.jp ? -1 : 1;
+    const island = new Group();
+    island.position.set(o.jp ? 3 : 1.5, deck, side * ((beam + 6) * STUD * 0.5 - 0.6));
+    g.add(island);
+    put(island, brick(8, 3, 8, grey), 0, 0);
+    put(island, brick(5, 3, 4, grey), 0.6, 8 * PLATE);
+    windows(island, 0.6, 8 * PLATE + 0.35, 2.0, 1.2);
+    put(island, cyl(0.42, 1.4, grey, 14), -1.0, 8 * PLATE + 0.7);
+    put(island, cyl(0.44, 0.12, dark, 14), -1.0, 8 * PLATE + 1.42);
+    funnels.push(new Vector3(island.position.x - 1.0, deck + 8 * PLATE + 1.5, island.position.z));
+    put(island, cyl(0.06, 3.0, dark, 6), 1.2, 12 * PLATE + 1.5);
+    put(island, box(0.06, 0.06, 1.4, dark), 1.2, 12 * PLATE + 2.5);
+    const fl = o.jp ? bands([C.white], 0.8, 0.55, true) : usFlag(0.9);
+    if (o.jp) put(fl, cyl(0.16, 0.03, C.coral, 16).rotateX(Math.PI / 2), 0.4, -0.27, 0.04);
+    put(island, fl, 1.2, 12 * PLATE + 2.9, 0);
+  } else if (kind === 'battleship') {
+    const h = hull(64, 12, [{ plates: 2, color: C.coral }, { plates: 6, color: grey }, { plates: 1, color: o.deck ?? C.tan, studs: true }], 4, -0.32);
+    g.add(h.group);
+    deck = h.top;
+    const t1 = put(g, gunTurret(3, 5, 6, 3, 2.6, 0.1, grey), 7.6, deck);
+    const barb = put(g, brick(5, 5, 3, grey), 4.9, deck);
+    barb.scale.set(1, 1, 1);
+    const t2 = put(g, gunTurret(3, 5, 6, 3, 2.6, 0.1, grey), 4.9, deck + 3 * PLATE);
+    const t3 = put(g, gunTurret(3, 5, 6, 3, 2.6, 0.1, grey), -8.0, deck);
+    t3.rotation.y = Math.PI;
+    turrets.push(t1, t2, t3);
+    put(g, brick(14, 8, 6, grey), 0.2, deck);
+    put(g, brick(7, 6, 6, grey), 1.6, deck + 0.96);
+    put(g, brick(5, 5, 4, grey), 2.4, deck + 1.92);
+    windows(g, 2.4, deck + 2.3, 2.0, 2.0);
+    put(g, cyl(0.7, 2.4, grey, 14), -1.4, deck + 2.1);
+    put(g, cyl(0.72, 0.14, dark, 14), -1.4, deck + 3.3);
+    funnels.push(new Vector3(-1.4, deck + 3.4, 0));
+    // The tripod foremast and its fighting top.
+    for (const [dx, dz] of [[0.4, 0], [-0.3, 0.45], [-0.3, -0.45]]) {
+      const leg = put(g, cyl(0.07, 5.0, grey, 8), 3.2 + dx * 0.5, deck + 2.6 + 2.5, dz * 0.5);
+      leg.rotation.set(dz * 0.08, 0, -dx * 0.08);
+    }
+    put(g, brick(3, 3, 3, grey), 3.2, deck + 7.4);
+    windows(g, 3.2, deck + 7.65, 1.0, 1.0);
+    put(g, cyl(0.05, 2.0, dark, 6), -3.4, deck + 3.0); // mainmast
+    // Secondary guns along the sides.
+    for (const x of [-2.6, 0.2, 2.6]) {
+      for (const s of [-1, 1]) {
+        const sg = put(g, gunTurret(2, 2, 2, 2, 1.0, 0.05, grey), x, deck, s * 1.9);
+        sg.rotation.y = -s * Math.PI / 2;
+      }
+    }
+    if (o.flag === 'us') put(g, usFlag(1.1), -12.4, deck + 1.9);
+    put(g, cyl(0.04, 1.6, dark, 6), -12.4, deck + 1.1);
+  } else {
+    const h = hull(40, 8, [{ plates: 2, color: C.coral }, { plates: 5, color: grey }, { plates: 1, color: dark, studs: true }], 4, -0.32);
+    g.add(h.group);
+    deck = h.top;
+    const t1 = put(g, gunTurret(1, 2, 3, 3, 1.2, 0.07, grey), 5.6, deck);
+    put(g, brick(3, 3, 3, grey), 4.2, deck);
+    const t2 = put(g, gunTurret(1, 2, 3, 3, 1.2, 0.07, grey), 4.2, deck + 0.48);
+    const t3 = put(g, gunTurret(1, 2, 3, 3, 1.2, 0.07, grey), -5.8, deck);
+    t3.rotation.y = Math.PI;
+    turrets.push(t1, t2, t3);
+    put(g, brick(4, 5, 7, grey), 2.6, deck);
+    windows(g, 2.6, deck + 0.9, 1.6, 2.0);
+    put(g, brick(10, 4, 3, grey), -0.8, deck);
+    for (const x of [0.6, -1.6]) {
+      put(g, cyl(0.38, 1.6, grey, 14), x, deck + 1.2);
+      put(g, cyl(0.4, 0.12, dark, 14), x, deck + 2.0);
+      funnels.push(new Vector3(x, deck + 2.1, 0));
+    }
+    put(g, cyl(0.05, 3.4, dark, 6), 1.9, deck + 2.6);
+    put(g, box(0.05, 0.05, 1.2, dark), 1.9, deck + 3.6);
+    if (o.flag === 'uk') {
+      // The White Ensign at the stern.
+      const ens = bands([C.white], 1.0, 0.55, true);
+      put(ens, box(1.0, 0.1, 0.07, C.coral), 0.5, -0.27, 0.01);
+      put(ens, box(0.1, 0.55, 0.07, C.coral), 0.5, -0.27, 0.01);
+      put(ens, box(0.4, 0.22, 0.08, C.sandBlue), 0.2, -0.11, 0.02);
+      put(g, ens, -7.9, deck + 1.6);
+      put(g, cyl(0.04, 1.6, dark, 6), -7.9, deck + 0.8);
+    }
+  }
+  return { group: g, turrets, deck, funnels };
+}
+
+/**
+ * One of the little ships: a fishing boat, a motor yacht, a sailing yacht or
+ * a lifeboat, in bricks. Bow toward +X. `seats` are positions in the boat's
+ * frame for soldiers to sit.
+ */
+function littleShip(kind: 'fishing' | 'motor' | 'sail' | 'lifeboat', hullC: string): { group: Group; seats: Vector3[] } {
+  const g = new Group();
+  const len = kind === 'lifeboat' ? 10 : 14;
+  const beam = kind === 'lifeboat' ? 4 : 5;
+  const h = hull(len, beam, [{ plates: 3, color: hullC }, { plates: 1, color: kind === 'lifeboat' ? C.white : C.tan, studs: true }], 2, -0.2);
+  g.add(h.group);
+  const top = h.top;
+  const seats: Vector3[] = [];
+  if (kind === 'fishing') {
+    put(g, house(3, 3, 6, C.white, C.coral, false), -1.0, top);
+    put(g, box(1.0, 0.25, 0.03, C.brightLightBlue), -1.0, top + 0.7, 0.62);
+    put(g, cyl(0.06, 3.2, C.mediumNougat, 8), 1.0, top + 1.6);
+    put(g, prism(0.9, 1.4, 0.04, C.coral), 0.6, top + 0.6).rotation.y = Math.PI;
+    seats.push(new Vector3(1.6, top, 0.3), new Vector3(1.9, top, -0.3), new Vector3(0.3, top, 0.45));
+  } else if (kind === 'motor') {
+    put(g, brick(5, 4, 3, C.white), -0.4, top);
+    put(g, brick(4, 4, 1, C.mediumNougat), -0.2, top + 0.48);
+    put(g, mesh(new BoxGeometry(0.6, 0.3, 1.3), glass()), 0.5, top + 0.72);
+    put(g, cyl(0.14, 0.5, C.coral, 12), -0.9, top + 0.9);
+    seats.push(new Vector3(1.7, top, 0.3), new Vector3(1.9, top, -0.3), new Vector3(-2.0, top, 0.3), new Vector3(-2.2, top, -0.3));
+  } else if (kind === 'sail') {
+    put(g, cyl(0.06, 5.0, C.white, 8), 0.4, top + 2.5);
+    const sail = new Shape();
+    sail.moveTo(0, 0);
+    sail.lineTo(-2.4, 0);
+    sail.lineTo(0, 4.4);
+    sail.closePath();
+    put(g, mesh(new ExtrudeGeometry(sail, { depth: 0.04, bevelEnabled: false }), plastic(C.white)), 0.32, top + 0.5, 0.0);
+    put(g, brick(3, 3, 2, C.mediumNougat), -1.3, top);
+    seats.push(new Vector3(1.7, top, 0), new Vector3(-0.4, top, 0.4), new Vector3(-0.4, top, -0.4));
+  } else {
+    seats.push(new Vector3(1.0, top - 0.1, 0.3), new Vector3(0.2, top - 0.1, -0.3), new Vector3(-0.6, top - 0.1, 0.3));
+  }
+  // The red ensign of the little ships.
+  const ens = bands([C.coral], 0.6, 0.35, true);
+  put(ens, box(0.24, 0.14, 0.07, C.sandBlue), 0.12, -0.07, 0.01);
+  put(g, ens, -len * STUD * 0.5, top + 1.1);
+  put(g, cyl(0.03, 1.1, C.mediumNougat, 6), -len * STUD * 0.5, top + 0.55);
+  return { group: g, seats };
+}
+
+/** Seat a minifigure (legs forward, arms down) in a boat or a foxhole. */
+function sit(f: ReturnType<typeof figure>): void {
+  const legs = f.group.children.slice(0, 2);
+  for (const leg of legs) {
+    leg.rotation.x = -Math.PI / 2;
+    leg.position.set(leg.position.x, 0.5, 0.2);
+  }
+  f.group.position.y -= 0.4;
+}
+
+/** A barrage balloon: a fat silver body, three fins, and its cable. */
+function balloon(cable: number): Group {
+  const g = new Group();
+  const body = put(g, alongX(mesh(new SphereGeometry(1, 18, 12), plastic(C.lightBluishGray))), 0, 0);
+  body.scale.set(0.9, 2.2, 0.9);
+  for (const a of [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3]) {
+    const fin = put(g, box(1.1, 0.06, 0.9, C.lightBluishGray), -1.9, Math.cos(a) * 0.55, Math.sin(a) * 0.55);
+    fin.rotation.x = a + Math.PI / 2;
+  }
+  const lg = new BufferGeometry();
+  lg.setAttribute('position', new Float32BufferAttribute([0, -0.9, 0, 0, -cable, 0], 3));
+  g.add(new LineSegments(lg, new LineBasicMaterial({ color: '#5a5c60' })));
+  return g;
+}
+
+/** A sky that fades between two gradients (night to dawn, cloud to clear). */
+function fadingSky(scene: Scene, a: [string, string], b: [string, string], fogNear: number, fogFar: number) {
+  const c = document.createElement('canvas');
+  c.width = 4;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = SRGBColorSpace;
+  scene.background = tex;
+  const fog = new Fog(new Color(a[1]), fogNear, fogFar);
+  scene.fog = fog;
+  const ca = a.map((x) => new Color(x));
+  const cb = b.map((x) => new Color(x));
+  const top = new Color();
+  const hor = new Color();
+  let last = -1;
+  const set = (u: number) => {
+    if (Math.abs(u - last) < 0.004) return;
+    last = u;
+    top.copy(ca[0]).lerp(cb[0], u);
+    hor.copy(ca[1]).lerp(cb[1], u);
+    const grad = g.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#' + top.getHexString());
+    grad.addColorStop(1, '#' + hor.getHexString());
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 4, 256);
+    tex.needsUpdate = true;
+    fog.color.copy(hor);
+  };
+  set(0);
+  return set;
+}
+
+/** Muzzle flashes: a pool of bright little spheres and point lights. */
+function flashes(scene: Scene, n: number, color = '#ffd27a', size = 0.35, lightPower = 30) {
+  const mat = new MeshBasicMaterial({ color, transparent: true, opacity: 0.9, fog: false, toneMapped: false });
+  const pool = Array.from({ length: n }, () => {
+    const m = new Mesh(new SphereGeometry(size, 10, 8), mat);
+    m.visible = false;
+    scene.add(m);
+    return { m, life: 0 };
+  });
+  const lights = Array.from({ length: Math.min(3, n) }, () => {
+    const l = new PointLight(color, 0, 30, 1.5);
+    scene.add(l);
+    return l;
+  });
+  let next = 0;
+  return {
+    fire(at: Vector3, scale = 1) {
+      const p = pool[next % n];
+      const l = lights[next % lights.length];
+      next++;
+      p.m.position.copy(at);
+      p.m.scale.setScalar(scale);
+      p.m.visible = true;
+      p.life = 0.12;
+      l.position.copy(at);
+      l.intensity = lightPower * scale;
+    },
+    update(dt: number) {
+      for (const p of pool) {
+        if (!p.m.visible) continue;
+        p.life -= dt;
+        p.m.scale.multiplyScalar(1 + dt * 3);
+        if (p.life <= 0) p.m.visible = false;
+      }
+      for (const l of lights) l.intensity *= 0.82;
+    },
+  };
+}
+
+/** Instanced wheat stalks or grass over a rectangle. */
+function stalks(n: number, w: number, d: number, color: string, h = 0.5, at = new Vector3(), avoid?: (x: number, z: number) => boolean): InstancedMesh {
+  const geo = new BoxGeometry(0.08, h, 0.08);
+  geo.translate(0, h / 2, 0);
+  const inst = new InstancedMesh(geo, plastic(color), n);
+  const m = new Matrix4();
+  let k = 0;
+  let tries = 0;
+  while (k < n && tries < n * 4) {
+    tries++;
+    const x = at.x + (Math.random() - 0.5) * w;
+    const z = at.z + (Math.random() - 0.5) * d;
+    if (avoid?.(x, z)) continue;
+    m.makeTranslation(x, at.y, z);
+    inst.setMatrixAt(k++, m);
+  }
+  inst.count = k;
+  inst.receiveShadow = true;
+  return inst;
+}
+
+// ================================================================== Dunkirk
+
+/**
+ * The little ships at Dunkirk: soldiers queue on the sand and wade out to
+ * fishing boats, yachts and lifeboats; more file along the East Mole onto a
+ * destroyer; the town burns behind under a long plume of smoke.
+ */
+function dunkirk(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, C.lightNougat, 60, 240);
+  light(scene, '#eaf2ff', '#8a7a5a', 1.05, 2.0, [30, 50, 30]);
+  const sea = water(300, C.mediumAzure, 0.12, 60, true);
+  scene.add(sea.mesh);
+  const beach = baseplate(200, C.tan);
+  beach.position.set(0, 0.3, -102);
+  scene.add(beach);
+  // Dunes and the town behind.
+  for (let k = 0; k < 14; k++) put(scene, brick(8 + (k % 3) * 4, 6, 3 + (k % 2) * 3, C.tan), -40 + k * 6, 0.1, -16 - (k % 3) * 1.5);
+  const town = [C.white, C.lightNougat, C.tan, C.lightBluishGray];
+  for (let k = 0; k < 18; k++) {
+    const hh = house(5 + (k % 3), 6, 12 + ((k * 7) % 4) * 6, town[k % 4], k % 3 ? C.coral : C.darkBluishGray);
+    put(scene, hh, -34 + k * 4.2, 0.1, -24 - (k % 2) * 3);
+  }
+  // A church tower.
+  put(scene, brick(4, 4, 36, C.lightBluishGray, false), 2, 0.1, -28);
+  put(scene, mesh(new ConeGeometry(1.2, 2.6, 4), plastic(C.darkBluishGray)), 2, 0.1 + 36 * PLATE + 1.3, -28).rotation.y = Math.PI / 4;
+  const plume = smoke(700, '#6c6e72', 5.0);
+  scene.add(plume.points);
+  // The East Mole: a long stone pier with a plank walk, out into the sea.
+  put(scene, brick(4, 80, 6, C.lightBluishGray, false), 12, -0.2, 12);
+  put(scene, brick(3, 80, 1, C.mediumNougat), 12, 0.76, 12);
+  for (let k = 0; k < 9; k++) put(scene, cyl(0.12, 0.9, C.darkBluishGray, 8), 13.0, 1.2, -2 + k * 3.4);
+  const destroyer = warship('destroyer', { flag: 'uk' });
+  destroyer.group.rotation.y = -Math.PI / 2;
+  destroyer.group.position.set(9.5, 0, 16);
+  scene.add(destroyer.group);
+  const funnelSmoke = smoke(200, '#a0a5a9', 1.4);
+  scene.add(funnelSmoke.points);
+  // Soldiers in khaki and tin hats.
+  const khaki = C.mediumNougat;
+  const helmet = C.sandGreen;
+  const mole = Array.from({ length: 9 }, (_, k) => {
+    const f = soldier(khaki, helmet);
+    f.group.position.set(12, 0.92, -2 + k * 1.5);
+    scene.add(f.group);
+    return f;
+  });
+  // Queues on the sand, walking down into the water.
+  const queues: { f: ReturnType<typeof figure>; x: number; z0: number }[] = [];
+  for (const [qi, x] of [-15, -10.5, -6, -1.5].entries()) {
+    for (let k = 0; k < 7; k++) {
+      const f = soldier(khaki, helmet);
+      const z0 = -9 + k * 1.25 + (qi % 2) * 0.4;
+      f.group.position.set(x + Math.sin(k * 2 + qi) * 0.15, 0.1, z0);
+      scene.add(f.group);
+      queues.push({ f, x, z0 });
+    }
+  }
+  // The little ships: coming in empty, going out laden.
+  const kinds: ['fishing' | 'motor' | 'sail' | 'lifeboat', string][] = [
+    ['fishing', C.sandBlue],
+    ['motor', C.white],
+    ['sail', C.mediumAzure],
+    ['lifeboat', C.brightLightOrange],
+    ['fishing', C.coral],
+    ['motor', C.sandGreen],
+  ];
+  const boats = kinds.map(([kind, colr], k) => {
+    const b = littleShip(kind, colr);
+    const out = k % 2 === 0;
+    const x = [-14, -9, -3.5, -18, -6.5, 1.5][k];
+    if (out) {
+      for (const s of b.seats) {
+        const f = soldier(khaki, helmet);
+        f.group.position.copy(s);
+        sit(f);
+        f.group.rotation.y = Math.PI / 2;
+        b.group.add(f.group);
+      }
+    }
+    b.group.rotation.y = out ? -Math.PI / 2 : Math.PI / 2;
+    scene.add(b.group);
+    return { b, out, x, z0: out ? 3 + k * 0.6 : 22 - k * 1.5, speed: out ? 1.3 + k * 0.1 : -1.4 - k * 0.1 };
+  });
+  // Ships waiting offshore.
+  for (const [x, z] of [[-30, 60], [10, 70], [36, 55]]) {
+    const s = warship('destroyer');
+    s.group.position.set(x, 0, z);
+    s.group.rotation.y = 0.3;
+    scene.add(s.group);
+  }
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 700);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t, dt) {
+      sea.update(t);
+      for (const p of [new Vector3(-20, 3, -26), new Vector3(-4, 3, -27), new Vector3(14, 3, -25)]) {
+        if (Math.random() < 0.6) plume.emit(p, 1, new Vector3(2.2, 2.6, 0.4), 2.5);
+      }
+      plume.update(dt, 9);
+      for (const f of destroyer.funnels) {
+        if (Math.random() < 0.3) {
+          const w = f.clone().applyMatrix4(destroyer.group.matrixWorld);
+          funnelSmoke.emit(w, 1, new Vector3(0.8, 1.6, 0), 0.2);
+        }
+      }
+      funnelSmoke.update(dt, 3);
+      destroyer.group.position.y = sea.height(9.5, 16, t) * 0.4;
+      for (const [k, { b, out, x, z0, speed }] of boats.entries()) {
+        const z = z0 + speed * t;
+        b.group.position.set(x, sea.height(x, z, t) * 0.6 + 0.05, z);
+        b.group.rotation.z = Math.sin(t * 1.5 + k) * 0.04;
+        if (!out && z < 6) b.group.position.z = 6; // waits at the end of the queue
+      }
+      // The queues shuffle forward and wade in.
+      for (const [k, q] of queues.entries()) {
+        const z = q.z0 + smooth(0, 7.5, t) * 2.2;
+        const wet = Math.max(0, Math.min(0.75, (z + 1) * 0.25));
+        q.f.group.position.z = z;
+        q.f.group.position.y = 0.1 - wet;
+        const stride = Math.sin(t * 5 + k) * 0.35;
+        q.f.left.rotation.x = stride;
+        q.f.right.rotation.x = wet > 0.3 ? -2.6 : -stride; // rifles held up out of the water
+      }
+      for (const [k, f] of mole.entries()) {
+        f.group.position.z = -2 + k * 1.5 + t * 0.6;
+        f.left.rotation.x = Math.sin(t * 7 + k) * 0.4;
+        f.right.rotation.x = -Math.sin(t * 7 + k) * 0.4;
+      }
+      const c = smooth(0, 7.5, t);
+      camera.position.set(-20 + 10 * c, 8.5 - 1.5 * c, 30 - 4 * c);
+      camera.lookAt(-3 + 5 * c, 1.5, -2);
+    },
+  };
+}
+
+// ==================================================== the Battle of Britain
+
+/** Spitfires and Hurricanes climb to meet a bomber formation over the Thames, St Paul's below. */
+function battleOfBritain(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, '#6F9FD8', C.white, 80, 300);
+  light(scene, '#eaf2ff', '#6a7a52', 1.1, 2.1, [-30, 60, 40]);
+  scene.add(baseplate(320, C.yellowishGreen));
+  // The Thames.
+  const river = water(300, C.mediumAzure, 0.03, 30, true);
+  river.mesh.scale.set(1, 1, 0.034);
+  river.mesh.position.set(0, 0.05, -4);
+  scene.add(river.mesh);
+  // The City: blocks of houses either side.
+  const walls = [C.white, C.lightNougat, C.tan, C.lightBluishGray];
+  for (let i = -9; i <= 9; i++) {
+    for (const row of [-2, -1, 1, 2, 3]) {
+      if (row < 0 && Math.abs(i) < 1) continue;
+      const z = row > 0 ? -4 - row * 5.5 - 2 : -4 - row * 5.5 + 2;
+      if (row >= 1 && row <= 2 && Math.abs(i) <= 1) continue; // room for St Paul's
+      const hh = house(6 + (Math.abs(i * 7 + row) % 3) * 2, 6, 9 + (Math.abs(i * 13 + row * 5) % 4) * 4, walls[(i + row + 20) % 4], (i + row) % 2 ? C.coral : C.darkBluishGray);
+      put(scene, hh, i * 4.2 + Math.sin(i * row) * 0.4, 0, z);
+    }
+  }
+  // St Paul's: the nave, the drum and its colonnade, the dome, lantern and cross.
+  const sp = new Group();
+  sp.position.set(0, 0, -13);
+  scene.add(sp);
+  put(sp, brick(20, 8, 9, C.white), 0, 0);
+  put(sp, brick(8, 16, 9, C.white), 0, 0);
+  put(sp, cyl(2.2, 1.0, C.white, 24), 0, 1.44 + 0.5);
+  for (let k = 0; k < 20; k++) {
+    const a = (k / 20) * Math.PI * 2;
+    put(sp, cyl(0.1, 1.2, C.white, 8), Math.cos(a) * 2.1, 2.94 + 0.6, Math.sin(a) * 2.1);
+  }
+  put(sp, cyl(2.25, 0.16, C.white, 24), 0, 4.22);
+  put(sp, cyl(1.7, 0.6, C.white, 24), 0, 4.6);
+  put(sp, mesh(new SphereGeometry(1.75, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), plastic(C.lightBluishGray)), 0, 4.9);
+  put(sp, cyl(0.35, 0.9, C.white, 12), 0, 7.0);
+  put(sp, mesh(new SphereGeometry(0.2, 10, 8), plastic(C.brightLightOrange)), 0, 7.6);
+  put(sp, box(0.06, 0.6, 0.06, C.brightLightOrange), 0, 8.0);
+  put(sp, box(0.3, 0.06, 0.06, C.brightLightOrange), 0, 8.05);
+  for (const z of [-1.2, 1.2]) {
+    put(sp, brick(3, 3, 14, C.white), 4.6, 0, z);
+    put(sp, mesh(new ConeGeometry(0.6, 1.2, 8), plastic(C.lightBluishGray)), 4.6, 2.24 + 0.6, z);
+  }
+  // Tower Bridge, downstream.
+  for (const x of [26, 32]) {
+    put(scene, brick(3, 4, 22, C.tan), x, 0, -4);
+    for (const dx of [-0.5, 0.5]) for (const dz of [-0.6, 0.6]) put(scene, mesh(new ConeGeometry(0.3, 0.8, 4), plastic(C.sandBlue)), x + dx, 3.52 + 0.4, -4 + dz);
+  }
+  put(scene, brick(14, 2, 2, C.sandBlue), 29, 2.8, -4);
+  put(scene, brick(14, 3, 1, C.lightBluishGray), 29, 0.6, -4);
+  // Barrage balloons over the city.
+  const balloons = [[-14, 14, -18], [-4, 16, -24], [8, 15, -20], [18, 13, -14], [-22, 12, -10], [12, 17, -30]].map(([x, y, z]) => {
+    const b = balloon(y);
+    b.position.set(x, y, z);
+    b.rotation.y = 0.4;
+    scene.add(b);
+    return { b, y };
+  });
+  // The bombers, in their formation; the fighters climbing.
+  const bombers = Array.from({ length: 7 }, (_, k) => {
+    const p = plane('bomber', C.sandGreen, 'de', { glassNose: true, under: C.lightAqua });
+    p.group.scale.setScalar(0.8);
+    scene.add(p.group);
+    const row = [0, 1, 1, 2, 2, 3, 3][k];
+    const side = [0, -1, 1, -2, 2, -1, 1][k];
+    return { p, off: new Vector3(row * 4.5, row * 0.3, side * 4.5) };
+  });
+  const fighters = Array.from({ length: 6 }, (_, k) => {
+    const spit = k % 3 !== 2;
+    const p = plane('fighter', spit ? C.sandGreen : C.mediumNougat, 'raf', { wing: spit ? C.sandGreen : C.sandGreen, nose: spit ? C.sandGreen : C.mediumNougat, under: C.lightAqua });
+    p.group.scale.setScalar(1.25);
+    scene.add(p.group);
+    return { p, k };
+  });
+  const trails = smoke(5000, '#ffffff', 0.55);
+  trails.points.material.opacity = 0.85;
+  const flak = smoke(200, '#6c6e72', 2.4);
+  scene.add(trails.points, flak.points);
+  const tip = new Vector3();
+  const fighterPath = (k: number) => (t: number) => {
+    // A climbing, curling turn across the front of the bombers.
+    const u = t + 0.6 - (k % 3) * 0.25;
+    const a = 2.5 - 0.48 * u - Math.floor(k / 3) * 0.25;
+    const r = 17 + (k % 3) * 1.8 + Math.floor(k / 3) * 3;
+    return new Vector3(2 + Math.cos(a) * r, 5 + u * 3.0 + (k % 3) * 0.6, -6 + Math.sin(a) * r);
+  };
+  const camera = new PerspectiveCamera(42, aspect, 0.1, 800);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t, dt) {
+      river.update(t);
+      for (const [k, { b, y }] of balloons.entries()) b.position.y = y + Math.sin(t * 0.8 + k) * 0.3;
+      const lead = new Vector3(34 - 6.2 * t, 17.5, -6 + t * 0.6);
+      for (const { p, off } of bombers) {
+        p.group.position.copy(lead).add(off);
+        aim(p.group, new Vector3(-1, 0, 0.1), 0);
+        for (const pr of p.props) pr.rotation.x += dt * 30;
+      }
+      if (t > 1.5 && Math.random() < 0.08) flak.emit(lead.clone().add(new Vector3(Math.random() * 10 - 2, 2 + Math.random() * 3, Math.random() * 12 - 6)), 3, new Vector3(0, 0.2, 0), 0.6);
+      flak.update(dt, 4);
+      for (const { p, k } of fighters) {
+        flyPath(p.group, fighterPath(k), t, 0.8);
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+        p.group.updateMatrixWorld();
+        if (p.group.position.y > 12.5) for (const z of [-2.9, 2.9]) {
+          tip.set(0.4, 0.1, z).applyMatrix4(p.group.matrixWorld);
+          trails.emit(tip, 1, new Vector3(0, 0, 0), 0.02);
+        }
+      }
+      trails.update(dt, 7.5);
+      const c = smooth(0, 7.5, t);
+      camera.position.set(-32 + 10 * c, 21 + 2 * c, 38 - 4 * c);
+      camera.lookAt(2 + 4 * c, 12 + 1 * c, -6);
+    },
+  };
+}
+
+// ============================================================ Pearl Harbor
+
+/** Battleship Row, 7:55 a.m.: planes overhead, splashes and smoke along the moored ships. */
+function pearlHarbor(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, '#F2F6FA', 80, 300);
+  light(scene, '#eef4ff', '#5a6a3a', 1.05, 2.0, [40, 40, 50], '#fff0d8');
+  const harbor = water(320, C.mediumAzure, 0.08, 60, true);
+  scene.add(harbor.mesh);
+  // Ford Island, with its hangars and palms.
+  const island = slab(70, 18, 0.5, C.yellowishGreen);
+  island.position.set(0, 0.25 - 0.25, -18);
+  scene.add(island);
+  for (const x of [-18, -10, 6, 14]) {
+    put(scene, brick(12, 8, 6, C.lightBluishGray, false), x, 0.5, -20);
+    put(scene, alongX(mesh(new CylinderGeometry(1.6, 1.6, 4.8, 16, 1, false, 0, Math.PI), plastic(C.lightBluishGray))), x, 1.46, -20).rotation.set(0, 0, -Math.PI / 2);
+  }
+  put(scene, brick(3, 3, 24, C.white), -2, 0.5, -16);
+  put(scene, brick(4, 4, 3, C.coral), -2, 0.5 + 24 * PLATE, -16);
+  for (let k = 0; k < 14; k++) {
+    const palm = new Group();
+    put(palm, cyl(0.14, 2.6, C.mediumNougat, 8), 0, 1.3);
+    for (let a = 0; a < 5; a++) {
+      const leaf = put(palm, box(1.4, 0.08, 0.4, C.yellowishGreen), Math.cos((a * 2 * Math.PI) / 5) * 0.6, 2.6, Math.sin((a * 2 * Math.PI) / 5) * 0.6);
+      leaf.rotation.y = (-a * 2 * Math.PI) / 5;
+      leaf.rotation.z = -0.35;
+    }
+    put(scene, palm, -32 + k * 4.7, 0.5, -11.5 - (k % 2) * 1.5);
+  }
+  // The hills of Oahu behind, on the far shore.
+  const oahu = baseplate(500, C.yellowishGreen);
+  oahu.position.set(0, 0.2, -310);
+  scene.add(oahu);
+  for (let k = 0; k < 12; k++) put(scene, hill(40 + (k % 3) * 12, 26, 4 + (k % 3), k % 2 ? C.sandGreen : C.yellowishGreen, C.sandGreen), -100 + k * 18, 0, -80 - (k % 3) * 10);
+  // Battleship Row: pairs moored along the island.
+  const ships = [
+    [-20, -6.6], [-20, -2.2], [6, -6.6], [6, -2.2], [32, -6.6],
+  ].map(([x, z]) => {
+    const s = warship('battleship', { flag: 'us' });
+    s.group.position.set(x, 0, z);
+    s.group.rotation.y = Math.PI; // bows toward the harbor entrance
+    scene.add(s.group);
+    return s;
+  });
+  const planes = Array.from({ length: 9 }, (_, k) => {
+    const p = plane('fighter', k % 3 ? C.lightBluishGray : C.sandGreen, 'jp', { wing: k % 3 ? C.lightBluishGray : C.sandGreen, nose: C.darkBluishGray });
+    scene.add(p.group);
+    return p;
+  });
+  const splash = spray(1500, '#ffffff', 0.45);
+  const mist = smoke(500, '#ffffff', 2.6);
+  scene.add(mist.points);
+  const fire = spray(300, '#ffb35a', 0.3, true);
+  const plume = smoke(900, '#6c6e72', 4.2);
+  scene.add(splash.points, fire.points, plume.points);
+  const boom = flashes(scene, 6, '#ff9a40', 0.5, 50);
+  const hits = [1.6, 2.4, 3.1, 3.6, 4.2, 4.9, 5.5, 6.1].map((at, k) => ({ at, x: -26 + ((k * 13) % 60), z: k % 2 ? 0.8 : -4.4 + (k % 3), done: false, fire: k === 2 || k === 5 }));
+  const burning: Vector3[] = [];
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 800);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    exposure: () => 1.05,
+    update(t, dt) {
+      harbor.update(t);
+      for (const [k, s] of ships.entries()) s.group.position.y = harbor.height(s.group.position.x, s.group.position.z, t) * 0.3 + Math.sin(t + k) * 0.01;
+      for (const [k, p] of planes.entries()) {
+        const wave = Math.floor(k / 3);
+        const lane = k % 3;
+        flyPath(
+          p.group,
+          (u) => {
+            const v = u - wave * 1.7;
+            return new Vector3(-46 + v * 12 + lane * 3, 10 + lane * 1.5 + wave * 1.5 + Math.sin(u * 0.8 + k) * 0.5, -34 + v * 6 - lane * 3 + wave * 4);
+          },
+          t,
+          0.4
+        );
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+      }
+      for (const h of hits) {
+        if (t > h.at && !h.done) {
+          h.done = true;
+          const at = new Vector3(h.x, 0.3, h.z + 4.5);
+          splash.burst(at, 220, 9);
+          mist.emit(at, 14, new Vector3(0, 3.2, 0), 1.2);
+          splash.burst(at.clone().add(new Vector3(1.2, 0, 0.6)), 120, 6);
+          if (h.fire) {
+            boom.fire(new Vector3(h.x, 2.2, h.z), 1.3);
+            fire.burst(new Vector3(h.x, 2.2, h.z), 60, 4);
+            burning.push(new Vector3(h.x, 2.6, h.z));
+          }
+        }
+      }
+      for (const b of burning) if (Math.random() < 0.5) plume.emit(b, 1, new Vector3(-1.2, 3.0, 0.4), 1.2);
+      splash.update(dt, 0);
+      mist.update(dt, 1.6);
+      fire.update(dt, 0);
+      plume.update(dt, 6);
+      boom.update(dt);
+      const c = smooth(0, 7.5, t);
+      camera.position.set(-30 + 18 * c, 11 + 1 * c, 36 - 3 * c);
+      camera.lookAt(-6 + 10 * c, 4, -6);
+    },
+  };
+}
+
+// ======================================================== the Battle of Midway
+
+/** 4 June 1942: Dauntlesses dive on a Japanese carrier, which burns; the Enterprise steams on, planes on deck. */
+function midway(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, '#6F9FD8', C.white, 80, 320);
+  light(scene, '#eaf2ff', '#3a5a7a', 1.1, 2.1, [30, 60, 40]);
+  const sea = water(360, '#2f5f9a', 0.3, 70, true);
+  scene.add(sea.mesh);
+  const us = warship('carrier');
+  us.group.position.set(-6, 0, 8);
+  us.group.rotation.y = 0.15;
+  scene.add(us.group);
+  // Planes ranged on the Enterprise's deck, props turning.
+  const parked = Array.from({ length: 6 }, (_, k) => {
+    const p = plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
+    p.group.scale.setScalar(0.55);
+    p.group.position.set(-11 + (k >> 1) * 3.2, us.deck + 0.2, (k % 2 ? 1 : -1) * 1.5);
+    p.group.rotation.z = 0.08;
+    us.group.add(p.group);
+    return p;
+  });
+  // Deck crew.
+  for (let k = 0; k < 5; k++) {
+    const f = soldier([C.brightLightOrange, C.coral, C.white, C.sandBlue, C.brightLightOrange][k], [C.brightLightOrange, C.coral, C.white, C.sandBlue, C.yellow][k], C.sandBlue);
+    f.group.position.set(-4 + k * 1.6, us.deck, (k % 2 ? -2.5 : 2.2));
+    f.group.rotation.y = -Math.PI / 2;
+    us.group.add(f.group);
+  }
+  const jp = warship('carrier', { jp: true });
+  jp.group.position.set(27, 0, -30);
+  jp.group.rotation.y = -0.6;
+  scene.add(jp.group);
+  // A second American carrier on the horizon.
+  const yorktown = warship('carrier');
+  yorktown.group.position.set(-60, 0, -70);
+  yorktown.group.rotation.y = 0.2;
+  scene.add(yorktown.group);
+  const divers = Array.from({ length: 4 }, (_, k) => {
+    const p = plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
+    p.group.scale.setScalar(1.2);
+    scene.add(p.group);
+    return { p, k };
+  });
+  const bombs = divers.map(() => {
+    const m = put(scene, mesh(new SphereGeometry(0.22, 10, 8), plastic(C.darkBluishGray)), 0, -50, 0);
+    m.scale.set(1.8, 1, 1);
+    return { m, at: new Vector3(), vel: new Vector3(), live: false, done: false };
+  });
+  const target = new Vector3(27, 2.4, -30);
+  const diverPath = (k: number) => (t: number) => {
+    const u = t - k * 0.45;
+    // In high from the west, nose down in a steep dive, release, pull out low over the sea.
+    const a = new Vector3(target.x - 16 + k * 2, 30 + k * 1.5, target.z + 6 - k * 2);
+    const pull = new Vector3(target.x - 2 + k * 1.5, 7 + k * 0.4, target.z + 4);
+    if (u < 1.0) return a.clone().add(new Vector3((u - 1) * 8, 0, 0));
+    const v = Math.min(1, (u - 1.0) / 1.9);
+    // Rolling over into the dive: level at first, then nearly straight down.
+    const p = new Vector3(a.x + (pull.x - a.x) * Math.sin((v * Math.PI) / 2), a.y + (pull.y - a.y) * v * v, a.z + (pull.z - a.z) * v);
+    if (u > 2.9) p.add(new Vector3((u - 2.9) * 12, (u - 2.9) * 5, (u - 2.9) * 4));
+    return p;
+  };
+  const splash = spray(900, '#ffffff', 0.35);
+  const fire = spray(400, '#ffb35a', 0.3, true);
+  const plume = smoke(1600, '#5a5c60', 6);
+  const wake = smoke(300, '#ffffff', 1.4);
+  scene.add(splash.points, fire.points, plume.points, wake.points);
+  const boom = flashes(scene, 4, '#ffc46a', 0.8, 120);
+  const burning: Mesh[] = [];
+  const flameMat = new MeshBasicMaterial({ color: '#ff7a2a', transparent: true, opacity: 0.95 });
+  const fpos = new Vector3();
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 900);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t, dt) {
+      sea.update(t);
+      us.group.position.y = sea.height(-6, 8, t) * 0.25;
+      us.group.rotation.x = Math.sin(t * 0.8) * 0.01;
+      jp.group.position.y = sea.height(27, -30, t) * 0.25;
+      us.group.position.x = -6 + t * 0.4;
+      jp.group.position.x = 27 + t * 0.3;
+      target.x = jp.group.position.x;
+      for (const p of parked) for (const pr of p.props) pr.rotation.x += dt * 35;
+      if (Math.random() < 0.5) wake.emit(new Vector3(us.group.position.x + 14, 0.2, 10.5), 1, new Vector3(-1, 0.1, 0.6), 1.5);
+      wake.update(dt, 2.5);
+      for (const { p, k } of divers) {
+        const u = t - k * 0.45;
+        flyPath(p.group, diverPath(k), t, 0);
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+        const b = bombs[k];
+        if (u > 2.5 && !b.live && !b.done) {
+          b.live = true;
+          b.at.copy(p.group.position);
+          b.vel.copy(target).sub(b.at).normalize().multiplyScalar(22);
+        }
+        if (b.live) {
+          b.at.addScaledVector(b.vel, dt);
+          b.m.position.copy(b.at);
+          b.m.lookAt(target);
+          if (b.at.y < 2.6) {
+            b.live = false;
+            b.done = true;
+            b.m.position.y = -50;
+            const hit = k !== 1; // one near miss, a column of water
+            if (hit) {
+              const at = new Vector3(target.x - 4 + k * 3, target.y + 0.6, target.z + k);
+              boom.fire(at, 1.4);
+              fire.burst(at, 90, 6);
+              // Flames that stay on the deck, flickering.
+              const flame = new Mesh(new ConeGeometry(0.7, 1.8, 8), flameMat);
+              flame.position.copy(jp.group.worldToLocal(at.clone().setY(jp.deck + 0.9)));
+              jp.group.add(flame);
+              burning.push(flame);
+            } else splash.burst(new Vector3(target.x + 6, 0.3, target.z + 6), 220, 9);
+          }
+        }
+      }
+      for (const [k, f] of burning.entries()) {
+        f.scale.set(1, 0.8 + 0.4 * Math.sin(t * 17 + k * 3), 1);
+        f.getWorldPosition(fpos);
+        plume.emit(fpos.setY(fpos.y + 0.6), 2, new Vector3(1.5, 3.6, 0.6), 1.6);
+      }
+      splash.update(dt, 0);
+      fire.update(dt, 0);
+      plume.update(dt, 7);
+      boom.update(dt);
+      const c = smooth(0, 7.5, t);
+      camera.position.set(-24 + 6 * c, 9 + 1 * c, 26 - 2 * c);
+      camera.lookAt(14 + 3 * c, 11 - 3 * c, -20);
+    },
+  };
+}
+
+// ============================================================== El Alamein
+
+/** A 25-pounder field gun: trail, wheels, shield and barrel, pointing +X, raised. */
+function fieldGun(color: string): { group: Group; barrel: Group } {
+  const g = new Group();
+  put(g, brick(5, 1, 1, color, false), -0.9, 0.1, 0).rotation.z = 0.15;
+  for (const z of [-0.5, 0.5]) put(g, alongZ(cyl(0.38, 0.14, C.darkBluishGray, 14)), 0, 0.38, z);
+  put(g, alongZ(cyl(0.16, 0.16, C.lightBluishGray, 10)), 0, 0.38, 0.58);
+  put(g, alongZ(cyl(0.16, 0.16, C.lightBluishGray, 10)), 0, 0.38, -0.58);
+  put(g, brick(1, 3, 4, color, false), 0.25, 0.3, 0);
+  const barrel = new Group();
+  barrel.position.set(0.1, 0.62, 0);
+  barrel.rotation.z = 0.35;
+  put(barrel, alongX(cyl(0.07, 1.5, C.darkBluishGray, 10)), 0.75, 0);
+  put(barrel, box(0.5, 0.2, 0.24, color), 0.1, 0);
+  g.add(barrel);
+  return { group: g, barrel };
+}
+
+/** 23 October 1942: the barrage at night, and Allied tanks through the minefield lanes as dawn comes up. */
+function alamein(aspect: number): EventScene {
+  const scene = new Scene();
+  const setSky = fadingSky(scene, ['#26325a', '#6074A1'], ['#6074A1', '#FF698F'], 40, 210);
+  const lit = light(scene, '#8a9ac8', '#4a3a2a', 0.8, 0.3, [-60, 22, 10], '#ffb98a');
+  scene.add(baseplate(320, C.tan));
+  // Low dunes and scrub, clear of the lanes.
+  for (let k = 0; k < 26; k++) {
+    const x = ((k * 37) % 60) - 30;
+    if (Math.abs(Math.abs(x) - 4.5) < 4) continue;
+    put(scene, brick(4 + (k % 3) * 3, 3 + (k % 2) * 2, 1 + (k % 3), C.tan), x, 0, -50 + ((k * 23) % 64));
+    if (k % 3 === 0) put(scene, brick(1, 1, 2, C.sandGreen), x + 1.5, 0, -48 + ((k * 23) % 64));
+  }
+  // The minefield lanes: white tape along each side, lamps on posts every few yards.
+  const lanes = [-4.5, 4.5];
+  const posts = new InstancedMesh(new CylinderGeometry(0.05, 0.05, 0.6, 6), plastic(C.darkBluishGray), 140);
+  const lampMat = new MeshBasicMaterial({ color: '#ff8a20', fog: false, toneMapped: false });
+  const lamps = new InstancedMesh(new SphereGeometry(0.1, 8, 6), lampMat, 140);
+  const m4 = new Matrix4();
+  let n = 0;
+  for (const x of lanes) {
+    for (const s of [-1, 1]) {
+      put(scene, box(0.08, 0.04, 80, C.white), x + s * 2.1, 0.03, -26);
+      for (let z = -64; z <= 14 && n < 140; z += 2.4) {
+        posts.setMatrixAt(n, m4.makeTranslation(x + s * 2.2, 0.3, z));
+        lamps.setMatrixAt(n++, m4.makeTranslation(x + s * 2.2, 0.66, z));
+      }
+    }
+  }
+  posts.count = lamps.count = n;
+  scene.add(posts, lamps);
+  // A few lamps in green at the gaps' mouths.
+  for (const x of lanes) for (const s of [-1, 1]) put(scene, new Mesh(new SphereGeometry(0.16, 8, 6), new MeshBasicMaterial({ color: '#9fe39a', fog: false })), x + s * 2.2, 0.68, 14.4);
+  // Shermans and Crusaders, nose to tail down the lanes.
+  const order: ('sherman' | 'crusader')[][] = [
+    ['crusader', 'sherman', 'crusader', 'sherman'],
+    ['sherman', 'crusader', 'sherman', 'crusader'],
+  ];
+  const tanks = lanes.flatMap((x, li) =>
+    order[li].map((kind, k) => {
+      const tk = tank(kind, { commander: C.tan, color: kind === 'sherman' ? C.tan : C.lightNougat });
+      tk.group.rotation.y = -Math.PI / 2;
+      scene.add(tk.group);
+      return { tk, x, z0: -8 - k * 8 - li * 3 };
+    })
+  );
+  const dust = smoke(600, '#d9c79f', 2.2);
+  scene.add(dust.points);
+  // 25-pounders in their pits, firing over the lanes.
+  const guns = [[-14, -26], [-11, -30], [13, -28], [16, -24]].map(([x, z]) => {
+    const fg = fieldGun(C.tan);
+    fg.group.rotation.y = -Math.PI / 2;
+    fg.group.position.set(x, 0, z);
+    scene.add(fg.group);
+    for (const dx of [-1.0, 1.0]) {
+      const f = soldier(C.tan, C.sandGreen);
+      f.group.position.set(x + dx, 0, z - 0.8);
+      scene.add(f.group);
+    }
+    put(scene, brick(6, 1, 2, C.tan), x, 0, z + 1.6);
+    return fg;
+  });
+  // The line of guns on the horizon: a barrage of flashes.
+  const flash = flashes(scene, 16, '#ffb060', 0.5, 25);
+  // Searchlights pointed at the sky, to guide the way.
+  const beamMat = new MeshBasicMaterial({ color: '#eef4ff', transparent: true, opacity: 0.12, depthWrite: false, side: DoubleSide, fog: false });
+  const beams = [[-34, -60, 0.35], [30, -70, -0.3], [-8, -90, 0.12]].map(([x, z, tilt]) => {
+    const b = new Mesh(new CylinderGeometry(2.6, 0.3, 90, 16, 1, true), beamMat);
+    b.geometry.translate(0, 45, 0);
+    b.position.set(x, 0, z);
+    b.rotation.z = tilt;
+    b.rotation.x = 0.25;
+    scene.add(b);
+    return b;
+  });
+  const camera = new PerspectiveCamera(42, aspect, 0.1, 700);
+  let dawn = 0;
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    exposure: () => 1.45 - 0.35 * dawn,
+    update(t, dt) {
+      dawn = smooth(2.2, 7.0, t);
+      setSky(dawn);
+      lit.hemi.intensity = 0.65 + 0.6 * dawn;
+      lit.sun.intensity = 0.2 + 1.6 * dawn;
+      lampMat.color.setRGB(1.0, 0.3 + 0.1 * dawn, 0.04 + 0.04 * dawn);
+      beamMat.opacity = 0.12 * (1 - dawn);
+      for (const [k, b] of beams.entries()) b.rotation.z += Math.sin(t * 0.7 + k) * 0.0015;
+      // The barrage: flashes along the horizon, thinning as the light comes.
+      if (Math.random() < 0.7 - 0.45 * dawn) flash.fire(new Vector3(-70 + Math.random() * 140, 1 + Math.random(), -110 - Math.random() * 30), 4);
+      for (const [k, fg] of guns.entries()) {
+        const beat = (t + k * 0.55) % 1.8;
+        fg.barrel.position.x = 0.1 - 0.25 * Math.max(0, 1 - beat * 5);
+        if (beat < dt) {
+          const at = new Vector3(1.9, 0.75, 0).applyMatrix4(fg.group.matrixWorld);
+          flash.fire(at, 1.2);
+          dust.emit(at, 4, new Vector3(0, 0.8, 1.2), 0.5);
+        }
+      }
+      flash.update(dt);
+      for (const [k, { tk, x, z0 }] of tanks.entries()) {
+        const z = z0 + t * 1.7;
+        tk.group.position.set(x, Math.abs(Math.sin(t * 8 + k)) * 0.03, z);
+        if (Math.random() < 0.35) dust.emit(new Vector3(x + (Math.random() - 0.5) * 2, 0.3, z - 2.2), 1, new Vector3(0, 0.6, -0.8), 1.2);
+      }
+      dust.update(dt, 3.5);
+      const c = smooth(0, 7.5, t);
+      camera.position.set(7 - 4 * c, 2.6 + 0.6 * c, 16 - 3 * c);
+      camera.lookAt(-1 + c, 1.4 + 0.6 * c, -12);
+    },
+  };
+}
+
+// =================================================================== Kursk
+
+/** July 1943: T-34s charge across the wheat at the Tigers; Sturmoviks overhead, dust and gun flashes. */
+function kursk(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, C.white, 70, 260);
+  light(scene, '#eaf2ff', '#7a6a3a', 1.05, 2.1, [-30, 55, 35]);
+  scene.add(baseplate(320, C.yellowishGreen));
+  const field = baseplate(70, C.tan);
+  field.position.y = 0.02;
+  scene.add(field);
+  scene.add(stalks(10000, 68, 44, C.brightLightOrange, 0.34, new Vector3(0, 0.02, 2)));
+  for (let k = 0; k < 22; k++) put(scene, leafyTree(1.3 + (k % 3) * 0.3), -80 + k * 7.5 + Math.sin(k * 5) * 2, 0, -48 - (k % 3) * 3);
+  // Birches, a village of log houses, a road of tan plates behind.
+  for (let k = 0; k < 16; k++) {
+    const b = new Group();
+    put(b, cyl(0.15, 2.4, C.white, 8), 0, 1.2);
+    put(b, box(0.32, 0.08, 0.32, C.darkBluishGray), 0, 0.8 + (k % 3) * 0.4);
+    put(b, brick(3, 3, 3, C.yellowishGreen), 0, 2.2);
+    put(b, brick(2, 2, 3, C.yellowishGreen), 0, 2.68);
+    put(scene, b, -44 + k * 5.8 + Math.sin(k * 3) * 1.4, 0, -28 - (k % 3) * 2);
+  }
+  for (let k = 0; k < 5; k++) put(scene, house(6, 5, 9, C.mediumNougat, C.tan, false), 10 + k * 5.4, 0, -36 - (k % 2) * 2);
+  // T-34s from the left, Tigers from the right.
+  const t34s = Array.from({ length: 5 }, (_, k) => {
+    const tk = tank('t34', { commander: k === 0 ? C.sandGreen : undefined });
+    scene.add(tk.group);
+    tk.group.scale.setScalar(1.25);
+    return { tk, x0: -14 - (k % 2) * 3, z: -9 + k * 4.2, v: 1.3 + (k % 3) * 0.12, beat: 1.6 + k * 0.23 };
+  });
+  const tigers = Array.from({ length: 3 }, (_, k) => {
+    const tk = tank('tiger', { commander: k === 1 ? C.lightBluishGray : undefined });
+    tk.group.rotation.y = Math.PI;
+    scene.add(tk.group);
+    tk.group.scale.setScalar(1.25);
+    return { tk, x0: 12 + (k % 2) * 2, z: -7 + k * 6, v: -0.6, beat: 2.1 + k * 0.4 };
+  });
+  const all = [...t34s, ...tigers];
+  const flash = flashes(scene, 10, '#ffd27a', 0.3, 30);
+  const dust = smoke(900, '#d9c79f', 2.4);
+  const dirt = spray(600, '#AA7D55', 0.2);
+  scene.add(dust.points, dirt.points);
+  const planes = Array.from({ length: 3 }, () => {
+    const p = plane('fighter', C.sandGreen, 'su', { wing: C.sandGreen, under: C.lightAqua });
+    p.group.scale.setScalar(1.1);
+    scene.add(p.group);
+    return p;
+  });
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 700);
+  const tmp = new Vector3();
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t, dt) {
+      for (const [k, a] of all.entries()) {
+        const x = a.x0 + a.v * t;
+        a.tk.group.position.set(x, Math.abs(Math.sin(t * 9 + k)) * 0.025, a.z);
+        a.tk.group.updateMatrixWorld();
+        // Turn the turret on the nearest of the other side.
+        const foes = a.v > 0 ? tigers : t34s;
+        let best = foes[0];
+        for (const f of foes) if (Math.abs(f.z - a.z) < Math.abs(best.z - a.z)) best = f;
+        const dx = best.tk.group.position.x - x;
+        const dz = best.z - a.z;
+        const yaw = Math.atan2(-dz, dx) - a.tk.group.rotation.y;
+        a.tk.turret.rotation.y = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+        const phase = (t + k * 0.37) % a.beat;
+        a.tk.gun.position.x = (a.tk.gun.userData.x0 ??= a.tk.gun.position.x) - 0.25 * Math.max(0, 1 - phase * 5);
+        if (t > 0.8 && phase < dt) {
+          a.tk.gun.updateMatrixWorld();
+          tmp.copy(a.tk.muzzle).applyMatrix4(a.tk.gun.matrixWorld);
+          flash.fire(tmp.clone(), 1);
+          dust.emit(tmp, 4, new Vector3(0, 0.6, 0), 0.4);
+          // The shot falls short in the wheat: a spray of earth, a puff of dust.
+          const miss = best.tk.group.position.clone().lerp(new Vector3(x, 0, a.z), 0.25 + Math.random() * 0.2);
+          miss.z += (Math.random() - 0.5) * 4;
+          dirt.burst(miss.setY(0.2), 50, 5);
+          dust.emit(miss, 6, new Vector3(0.3, 1.0, 0), 1.2);
+        }
+        if (Math.random() < 0.3) dust.emit(new Vector3(x - Math.sign(a.v) * 2.2, 0.4, a.z + (Math.random() - 0.5) * 2), 1, new Vector3(-Math.sign(a.v) * 0.6, 0.6, 0), 1);
+      }
+      flash.update(dt);
+      dust.update(dt, 4);
+      dirt.update(dt, 0);
+      for (const [k, p] of planes.entries()) {
+        flyPath(p.group, (u) => new Vector3(-40 + u * 12 - k * 3, 5.5 + k * 0.8 + Math.sin(u * 0.6) * 0.5, -24 - k * 3 + u * 0.8), t, 0.4);
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+      }
+      const c = smooth(0, 7.5, t);
+      camera.position.set(-5 + 7 * c, 11 - 1.5 * c, 23 - 2 * c);
+      camera.lookAt(0 + 1 * c, 0.8 + 0.6 * c, -2);
+    },
+  };
+}
+
+// =================================================================== D-Day
+
+/** A Higgins boat (LCVP): open grey hull, a bow ramp that drops, a coxswain aft. Bow toward +X. */
+function higgins(): { group: Group; ramp: Group; troops: ReturnType<typeof figure>[] } {
+  const g = new Group();
+  const grey = C.lightBluishGray;
+  put(g, brick(10, 5, 1, C.darkBluishGray), 0, 0);
+  for (const z of [-0.8, 0.8]) {
+    put(g, brick(10, 1, 5, grey), 0, 0.16, z);
+    put(g, box(3.6, 0.12, 0.03, C.sandBlue), -0.1, 0.6, z * 1.27);
+  }
+  put(g, brick(2, 5, 6, grey), -1.8, 0.16);
+  put(g, box(0.5, 0.3, 0.6, C.darkBluishGray), -1.6, 1.25);
+  const ramp = new Group();
+  ramp.position.set(2.0, 0.16, 0);
+  put(ramp, box(0.16, 0.9, 2.0, grey), -0.08, 0.45);
+  g.add(ramp);
+  const cox = soldier(C.sandBlue, C.lightBluishGray);
+  cox.group.position.set(-1.6, 0.16, 0.45);
+  cox.group.rotation.y = -Math.PI / 2;
+  g.add(cox.group);
+  const troops = Array.from({ length: 6 }, (_, k) => {
+    const f = soldier(C.sandGreen, C.sandGreen);
+    f.group.position.set(1.2 - (k >> 1) * 0.75, 0.16, k % 2 ? 0.32 : -0.32);
+    f.group.rotation.y = -Math.PI / 2;
+    g.add(f.group);
+    return f;
+  });
+  return { group: g, ramp, troops };
+}
+
+/** A Czech hedgehog: three crossed steel beams. */
+function hedgehog(): Group {
+  const g = new Group();
+  const mat = plastic(C.darkBluishGray);
+  const geo = new BoxGeometry(1.5, 0.14, 0.14);
+  const a = put(g, new Mesh(geo, mat), 0, 0.5);
+  a.rotation.z = 0.7;
+  const b = put(g, new Mesh(geo, mat), 0, 0.5);
+  b.rotation.set(0, Math.PI / 2, 0.7);
+  const c = put(g, new Mesh(geo, mat), 0, 0.5);
+  c.rotation.set(0, Math.PI / 4, -0.7);
+  for (const m of [a, b, c]) m.castShadow = true;
+  return g;
+}
+
+/** Omaha Beach, 6 June 1944: the ramps go down, the troops wade ashore past the obstacles; the battleships fire from offshore. */
+function dDay(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, C.lightAqua, 60, 260);
+  light(scene, '#e6eef6', '#6a6a52', 1.05, 1.8, [-40, 45, 30]);
+  const sea = water(320, '#4f8fa8', 0.14, 60, true);
+  scene.add(sea.mesh);
+  const beach = baseplate(200, C.tan);
+  beach.position.set(0, 0.2, -104);
+  scene.add(beach);
+  // The bluffs behind, green on top, with concrete bunkers.
+  for (let k = 0; k < 4; k++) put(scene, brick(400, 14 - k * 3, 9, k >= 2 ? C.yellowishGreen : C.tan, false), 0, 0.2 + k * 1.44, -22 - k * 1.2);
+  const shell = smoke(400, '#8a8d91', 3.2);
+  scene.add(shell.points);
+  // Obstacles along the tide line.
+  for (let k = 0; k < 22; k++) {
+    const h = hedgehog();
+    const x = -30 + k * 2.9 + Math.sin(k * 7) * 0.8;
+    const z = -1 + (k % 3) * 2.2;
+    put(scene, h, x, z < 0 ? 0.2 : -0.1, z);
+    h.rotation.y = k;
+  }
+  // The landing craft coming in.
+  const boats = [-12, -5, 2, 9].map((x, k) => {
+    const b = higgins();
+    b.group.rotation.y = Math.PI / 2; // bow toward the beach (-Z)
+    scene.add(b.group);
+    return { b, x, z0: 26 + k * 2.5, stop: 6.5 + (k % 2) * 0.8, ashore: [] as { f: ReturnType<typeof figure>; z: number; x: number }[] };
+  });
+  // Offshore: a battleship firing, destroyers, balloons over the transports.
+  const bb = warship('battleship', { flag: 'us' });
+  bb.group.position.set(8, 0, 46);
+  bb.group.rotation.y = Math.PI;
+  for (const tu of bb.turrets) tu.rotation.y = tu.rotation.y === Math.PI ? -Math.PI / 2 - 0.3 : -Math.PI / 2 + 0.3;
+  scene.add(bb.group);
+  for (const [x, z] of [[-30, 60], [-12, 74], [34, 62]]) {
+    const s = warship('destroyer');
+    s.group.position.set(x, 0, z);
+    s.group.rotation.y = Math.PI + 0.2;
+    scene.add(s.group);
+  }
+  const balloons = [[-22, 11, 40], [-4, 13, 50], [24, 12, 36], [-38, 11, 56]].map(([x, y, z]) => {
+    const b = balloon(y);
+    b.position.set(x, y, z);
+    b.rotation.y = Math.PI / 2;
+    scene.add(b);
+    return { b, y };
+  });
+  const muzzle = flashes(scene, 6, '#ffd27a', 0.7, 60);
+  const gunSmoke = smoke(300, '#d6d6d6', 3.4);
+  const spray1 = spray(500, '#ffffff', 0.28);
+  scene.add(gunSmoke.points, spray1.points);
+  const planes = Array.from({ length: 4 }, () => {
+    const p = plane('fighter', C.lightBluishGray, 'us', { wing: C.lightBluishGray, stripes: true });
+    scene.add(p.group);
+    return p;
+  });
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 800);
+  return {
+    scene,
+    camera,
+    duration: 8,
+    update(t, dt) {
+      sea.update(t);
+      for (const [k, { b, y }] of balloons.entries()) b.position.y = y + Math.sin(t * 0.7 + k) * 0.3;
+      bb.group.position.y = sea.height(8, 46, t) * 0.3;
+      // A broadside every two seconds.
+      if (Math.floor(t / 2.1) !== Math.floor((t - dt) / 2.1)) {
+        bb.group.updateMatrixWorld();
+        for (const tu of bb.turrets) {
+          const at = new Vector3(3.8, 0.3, 0).applyMatrix4(tu.matrixWorld);
+          muzzle.fire(at, 1.5);
+          gunSmoke.emit(at, 8, new Vector3(0.6, 0.6, -1.2), 1.2);
+        }
+      }
+      // Shells landing on the bluff tops - dust, not people.
+      if (Math.random() < 0.03) shell.emit(new Vector3(-30 + Math.random() * 60, 4.6, -22 - Math.random() * 4), 10, new Vector3(0.6, 1.6, 0), 2.2);
+      shell.update(dt, 4);
+      gunSmoke.update(dt, 4);
+      muzzle.update(dt);
+      for (const [k, bt] of boats.entries()) {
+        const run = smooth(0, 2.4 + k * 0.2, t);
+        const z = bt.z0 + (bt.stop - bt.z0) * run;
+        bt.b.group.position.set(bt.x, sea.height(bt.x, z, t) * 0.6 - 0.15, z);
+        bt.b.group.rotation.z = Math.sin(t * 1.4 + k) * 0.03;
+        if (run < 0.98 && Math.random() < 0.4) spray1.burst(new Vector3(bt.x + (Math.random() - 0.5) * 1.6, 0.3, z - 2.1), 3, 2.5);
+        const drop = smooth(2.5 + k * 0.2, 3.0 + k * 0.2, t);
+        bt.b.ramp.rotation.z = -1.45 * drop;
+        // The troops step off and wade in, rifles held high.
+        for (const [i, f] of bt.b.troops.entries()) {
+          const go = Math.max(0, t - (3.0 + k * 0.2 + i * 0.22));
+          if (go <= 0) continue;
+          const lx = 1.2 - (i >> 1) * 0.75 + go * 1.8;
+          f.group.position.x = lx;
+          const wz = bt.b.group.position.z - lx; // this soldier's z on the beach
+          const depth = wz < -4 ? -0.2 : Math.max(0, Math.min(0.8, wz * 0.12 + 0.3));
+          f.group.position.y = lx > 2.1 ? -depth - bt.b.group.position.y : 0.16;
+          const stride = Math.sin(go * 8 + i) * 0.5;
+          f.left.rotation.x = stride;
+          f.right.rotation.x = -2.5;
+        }
+      }
+      for (const [k, p] of planes.entries()) {
+        flyPath(p.group, (u) => new Vector3(-24 + k * 5 + u * 1.5, 12 + (k % 2) * 1.5, 70 - u * 13 - k * 2.5), t, 0.3);
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+      }
+      spray1.update(dt, 0);
+      const c = smooth(0, 8, t);
+      camera.position.set(-12 + 6 * c, 7.5 - 1 * c, -17 + 2 * c);
+      camera.lookAt(0 + 2 * c, 1.6, 14);
+    },
+  };
+}
+
+// ==================================================== the liberation of Paris
+
+/** The Arc de Triomphe: a brick arch, cornice, attic and a great tricolour hanging in the vault. */
+function arcDeTriomphe(): Group {
+  const g = new Group();
+  const stone = C.lightNougat;
+  const s = new Shape();
+  s.moveTo(-5, 0);
+  s.lineTo(5, 0);
+  s.lineTo(5, 8.6);
+  s.lineTo(-5, 8.6);
+  s.closePath();
+  const hole = new Shape();
+  hole.moveTo(-1.8, 0.6);
+  hole.lineTo(1.8, 0.6);
+  hole.lineTo(1.8, 4.8);
+  hole.absarc(0, 4.8, 1.8, 0, Math.PI, false);
+  hole.lineTo(-1.8, 0.6);
+  s.holes.push(hole);
+  const body = mesh(new ExtrudeGeometry(s, { depth: 4.4, bevelEnabled: false }), plastic(stone), 0, 0, -2.2);
+  g.add(body);
+  put(g, box(3.6, 0.6, 4.4, C.lightBluishGray), 0, 0.3); // the floor through the arch
+  put(g, brick(27, 12, 2, C.white), 0, 8.6);
+  put(g, brick(25, 11, 6, stone), 0, 8.92);
+  put(g, brick(26, 12, 1, C.white), 0, 9.88);
+  // Reliefs on the piers and the frieze.
+  for (const x of [-3.4, 3.4]) {
+    put(g, box(1.6, 2.4, 0.06, C.white), x, 3.6, 2.22);
+    put(g, box(1.6, 2.4, 0.06, C.white), x, 3.6, -2.22);
+  }
+  put(g, box(10, 0.4, 0.06, C.tan), 0, 7.8, 2.22);
+  // The tricolour, hung in the arch on liberation day.
+  const flag = tricolour(2.8, 3.6);
+  put(g, flag, -1.4, 6.4, 0);
+  return g;
+}
+
+/** 25-26 August 1944: tanks and troops roll up the Champs-Élysées to the Arc; Paris cheers, flags and confetti. */
+function paris(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, C.white, 70, 260);
+  light(scene, '#eef4ff', '#8a8a7a', 1.1, 2.0, [30, 55, 30]);
+  scene.add(baseplate(320, C.lightBluishGray));
+  for (const s of [-1, 1]) {
+    const walk = slab(4, 120, 0.12, C.white);
+    walk.position.set(s * 10, 0.06, -30);
+    scene.add(walk);
+  }
+  const arc = arcDeTriomphe();
+  arc.position.set(0, 0, -62);
+  scene.add(arc);
+  // Plane trees along both pavements, and Haussmann blocks behind.
+  for (let k = 0; k < 12; k++) for (const s of [-1, 1]) put(scene, leafyTree(1.1), s * 11, 0.12, 16 - k * 6.5);
+  const walls = [C.white, C.lightNougat, C.white, C.tan];
+  for (let k = 0; k < 9; k++) {
+    for (const s of [-1, 1]) {
+      const b = house(20, 8, 36, walls[(k + (s > 0 ? 1 : 0)) % 4], C.lightBluishGray);
+      b.rotation.y = (s * Math.PI) / 2;
+      put(scene, b, s * 16, 0, 12 - k * 9);
+      // Balconies, and a tricolour from a window.
+      for (const y of [2.4, 4.0]) put(scene, box(0.2, 0.1, 8.2, C.darkBluishGray), s * 14.35, y, 12 - k * 9);
+      const fl = tricolour(1.2, 0.9);
+      fl.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+      fl.rotation.z = -0.2;
+      put(scene, fl, s * 14.2, 3.6, 12 - k * 9 + (s > 0 ? 1.5 : -1.5));
+    }
+  }
+  // The crowd on both pavements, cheering.
+  const coats = [C.coral, C.brightLightBlue, C.white, C.brightLightOrange, C.lavender, C.yellowishGreen, C.sandBlue, C.brightPink];
+  const crowd = Array.from({ length: 44 }, (_, k) => {
+    const s = k % 2 ? 1 : -1;
+    const row = (k >> 1) % 2;
+    const f = figure(coats[k % coats.length], k % 3 === 0 ? null : k % 3 === 1 ? C.mediumNougat : C.darkBluishGray, k % 4 ? C.sandBlue : C.tan);
+    f.group.position.set(s * (8.6 + row * 1.1), 0.12, 14 - (k >> 2) * 2.4 + row * 0.6);
+    f.group.rotation.y = -s * Math.PI / 2;
+    if (k % 5 === 0) {
+      const small = tricolour(0.5, 0.34);
+      small.position.set(0, -0.4, 0.1);
+      f.right.add(small);
+    }
+    scene.add(f.group);
+    return f;
+  });
+  // The parade: Shermans of the 2nd Armoured Division and the infantry.
+  const tanks = [-3, 3, -3, 3].map((x, k) => {
+    const tk = tank('sherman', { commander: C.sandGreen, mark: 'fr' });
+    tk.group.rotation.y = Math.PI / 2; // toward the Arc (-Z)
+    scene.add(tk.group);
+    const fl = tricolour(0.6, 0.4);
+    put(tk.turret, cyl(0.025, 1.0, C.darkBluishGray, 6), -0.5, 1.1, 0.4);
+    put(tk.turret, fl, -0.5, 1.6, 0.4);
+    return { tk, x, z0: 2 - k * 5 };
+  });
+  const marchers = Array.from({ length: 12 }, (_, k) => {
+    const f = soldier(C.sandGreen, C.sandGreen);
+    f.group.rotation.y = Math.PI;
+    scene.add(f.group);
+    return { f, x: -1.4 + (k % 3) * 1.4, z0: 9 - Math.floor(k / 3) * 1.4 };
+  });
+  const confetti = [C.white, '#ff7a9a', '#7a9ad8', '#ffe27a', '#9fe39a'].map((c) => {
+    const sp = spray(400, c, 0.3);
+    scene.add(sp.points);
+    return sp;
+  });
+  const camera = new PerspectiveCamera(42, aspect, 0.1, 700);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t, dt) {
+      const roll = t * 1.6;
+      for (const [k, { tk, x, z0 }] of tanks.entries()) {
+        tk.group.position.set(x, 0.02 + Math.abs(Math.sin(t * 7 + k)) * 0.02, z0 - roll);
+      }
+      for (const [k, { f, x, z0 }] of marchers.entries()) {
+        f.group.position.set(x, 0.02, z0 - roll * 0.95);
+        const st = Math.sin(t * 8 + (k % 2) * Math.PI) * 0.5;
+        f.left.rotation.x = st;
+        f.right.rotation.x = -st;
+      }
+      for (const [k, f] of crowd.entries()) {
+        const wave = Math.sin(t * 9 + k * 1.7);
+        f.right.rotation.x = -2.6 + wave * 0.35;
+        f.left.rotation.x = k % 3 ? -2.4 - wave * 0.3 : -0.3;
+        f.group.position.y = 0.12 + Math.max(0, Math.sin(t * 6 + k)) * 0.12;
+      }
+      if (Math.random() < 0.5) {
+        const sp = confetti[Math.floor(Math.random() * confetti.length)];
+        const s = Math.random() < 0.5 ? -1 : 1;
+        sp.burst(new Vector3(s * (4 + Math.random() * 4), 4 + Math.random() * 2, 12 - Math.random() * 30 - t * 1.2), 18, 4.5);
+      }
+      for (const sp of confetti) sp.update(dt * 0.45, 0.1);
+      const c = smooth(0, 7.5, t);
+      camera.position.set(4.5 - 3 * c, 5.2 - 0.6 * c, 22 - 10 * c);
+      camera.lookAt(0, 4.2, -40);
+    },
+  };
+}
+
+// ==================================================== the Battle of the Bulge
+
+/** Bastogne, December 1944: paratroopers dug in among snowy pines; the sky clears and C-47s drop supplies. */
+function bulge(aspect: number): EventScene {
+  const scene = new Scene();
+  const setSky = fadingSky(scene, ['#A0A5A9', '#E1D5ED'], ['#9FC3E9', '#FFFFFF'], 40, 220);
+  const lit = light(scene, '#e4ecf4', '#9aa0a8', 0.9, 0.6, [-30, 45, 30]);
+  scene.add(baseplate(320, C.white));
+  // The forest: snow-capped pines.
+  for (let k = 0; k < 34; k++) {
+    const x = ((k * 53) % 80) - 40 + Math.sin(k) * 2;
+    const z = -6 - ((k * 31) % 26) - (k % 3) * 1.5;
+    if (Math.abs(x) < 4 && z > -12) continue;
+    put(scene, pine(1.1 + (k % 4) * 0.25, true), x, 0, z);
+  }
+  for (const [x, z] of [[-18, 6], [-22, 2], [20, 4], [24, 8], [16, -1]]) put(scene, pine(1.2, true), x, 0, z);
+  // Bastogne beyond: houses with snowy roofs, the church spire.
+  for (let k = 0; k < 7; k++) put(scene, house(5 + (k % 2) * 2, 5, 9 + (k % 3) * 3, [C.lightBluishGray, C.white, C.tan][k % 3], C.white), -10 + k * 4.8, 0, -44 - (k % 2) * 3);
+  put(scene, brick(3, 3, 30, C.lightBluishGray, false), 6, 0, -48);
+  put(scene, mesh(new ConeGeometry(1.0, 2.4, 4), plastic(C.darkBluishGray)), 6, 4.8 + 1.2, -48).rotation.y = Math.PI / 4;
+  // Foxholes along the treeline: a ring of earth and snow bricks, men inside.
+  const troopers: ReturnType<typeof figure>[] = [];
+  for (const [x, z] of [[-9, 1.5], [-3, 3], [3.5, 2], [9.5, 3]]) {
+    const hole = new Group();
+    for (const [dx, dz, w, d] of [[0, -1.0, 6, 1], [0, 1.0, 6, 1], [-1.0, 0, 1, 4], [1.0, 0, 1, 4]] as number[][]) {
+      put(hole, brick(w, d, 2, C.mediumNougat), dx, 0, dz);
+      put(hole, brick(w, d, 1, C.white), dx, 0.32, dz);
+    }
+    put(scene, hole, x, 0, z);
+    for (const dx of [-0.4, 0.4]) {
+      const f = soldier(C.sandGreen, C.sandGreen);
+      f.group.position.set(x + dx, -0.55, z);
+      f.group.rotation.y = Math.PI + dx;
+      scene.add(f.group);
+      troopers.push(f);
+    }
+  }
+  // Two whitewashed Shermans in the trees.
+  for (const [x, z, r] of [[-15, -3, 0.5], [14, -5, 2.6]]) {
+    const tk = tank('sherman', { color: C.white, commander: C.sandGreen });
+    tk.group.position.set(x, 0, z);
+    tk.group.rotation.y = r;
+    scene.add(tk.group);
+  }
+  // Snow falling, then easing as the sky clears.
+  const snowN = 900;
+  const snowPos = new Float32Array(snowN * 3);
+  for (let i = 0; i < snowN; i++) snowPos.set([(Math.random() - 0.5) * 60, Math.random() * 18, -20 + Math.random() * 40], i * 3);
+  const snowGeo = new BufferGeometry();
+  snowGeo.setAttribute('position', new BufferAttribute(snowPos, 3));
+  const pts = new Points(snowGeo, new PointsMaterial({ color: '#ffffff', size: 0.2, map: softDot(), transparent: true, depthWrite: false }));
+  pts.frustumCulled = false;
+  scene.add(pts);
+  // The C-47s and their parachutes.
+  const c47s = Array.from({ length: 3 }, (_, k) => {
+    const p = plane('transport', C.sandGreen, 'us', { under: C.lightBluishGray });
+    p.group.scale.setScalar(1.1);
+    scene.add(p.group);
+    return { p, off: new Vector3(-k * 6, k * 0.8, (k % 2 ? 1 : -1) * k * 4.5) };
+  });
+  const canopyColors = [C.coral, C.yellow, C.brightLightBlue, C.white, C.brightLightOrange, C.yellowishGreen];
+  const chutes = Array.from({ length: 14 }, (_, k) => {
+    const g = new Group();
+    const canopy = put(g, mesh(new SphereGeometry(0.9, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), plastic(canopyColors[k % canopyColors.length])), 0, 1.6);
+    canopy.scale.y = 0.6;
+    put(g, brick(2, 2, 3, C.mediumNougat), 0, 0);
+    const lg = new BufferGeometry();
+    const v: number[] = [];
+    for (let a = 0; a < 6; a++) v.push(0, 0.48, 0, Math.cos((a * Math.PI) / 3) * 0.85, 1.62, Math.sin((a * Math.PI) / 3) * 0.85);
+    lg.setAttribute('position', new Float32BufferAttribute(v, 3));
+    g.add(new LineSegments(lg, new LineBasicMaterial({ color: '#5a5c60' })));
+    g.visible = false;
+    scene.add(g);
+    return { g, at: 3.0 + (k % 7) * 0.3 + Math.floor(k / 7) * 0.15, plane: k % 3, from: new Vector3(), dropped: false, canopy };
+  });
+  const lead = (t: number) => new Vector3(-50 + t * 12, 15.5, -30 + t * 0.5);
+  const camera = new PerspectiveCamera(42, aspect, 0.1, 700);
+  let clear = 0;
+  return {
+    scene,
+    camera,
+    duration: 8,
+    exposure: () => 1.1,
+    update(t, dt) {
+      clear = smooth(1.6, 3.6, t);
+      setSky(clear);
+      lit.sun.intensity = 0.5 + 1.6 * clear;
+      lit.hemi.intensity = 0.95 + 0.2 * clear;
+      // Snow drifting down, thinning out.
+      const p = snowGeo.attributes.position as BufferAttribute;
+      for (let i = 0; i < snowN; i++) {
+        let y = p.getY(i) - dt * 1.6;
+        if (y < 0) y = clear > 0.6 && Math.random() < clear ? -50 : 18;
+        p.setY(i, y);
+        p.setX(i, p.getX(i) + Math.sin(t + i) * dt * 0.3);
+      }
+      p.needsUpdate = true;
+      for (const { p: pl, off } of c47s) {
+        const pos = lead(t - 1.8).add(off);
+        pl.group.position.copy(pos);
+        aim(pl.group, new Vector3(12, 0, 0.5), 0);
+        for (const pr of pl.props) pr.rotation.x += dt * 35;
+      }
+      for (const [k, ch] of chutes.entries()) {
+        if (t < ch.at) continue;
+        if (!ch.dropped) {
+          ch.dropped = true;
+          ch.from.copy(c47s[ch.plane].p.group.position).add(new Vector3(-2.2, -0.6, 0));
+          ch.g.visible = true;
+        }
+        const u = t - ch.at;
+        const open = smooth(0, 0.45, u);
+        ch.canopy.scale.set(0.2 + 0.8 * open, 0.15 + 0.45 * open, 0.2 + 0.8 * open);
+        ch.g.position.set(ch.from.x + u * (6 - 4.5 * open), Math.max(0.0, ch.from.y - u * 4.5 * (1 - open) - u * 2.2 * open), ch.from.z + u * 0.8);
+        ch.g.rotation.z = Math.sin(t * 2 + k) * 0.15 * open;
+        if (ch.g.position.y <= 0.0) ch.canopy.scale.y = Math.max(0.05, ch.canopy.scale.y * 0.9);
+      }
+      // The men look up as the planes come over, and wave.
+      for (const [k, f] of troopers.entries()) {
+        const up = smooth(3.4 + (k % 4) * 0.2, 4.0 + (k % 4) * 0.2, t);
+        f.right.rotation.x = -2.8 * up + Math.sin(t * 9 + k) * 0.3 * up;
+        f.left.rotation.x = k % 2 ? -2.6 * up : -0.4;
+      }
+      const c = smooth(0, 8, t);
+      camera.position.set(-6 + 5 * c, 4.2 + 1.6 * c, 19 - 1 * c);
+      camera.lookAt(0 + 2 * c, 2.6 + 2.6 * smooth(2.5, 5.5, t), -10);
+    },
+  };
+}
+
+// ================================================================= Iwo Jima
+
+/** Mount Suribachi, 23 February 1945: six Marines raise the flag; the fleet lies offshore. */
+function iwoJima(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, C.brightLightBlue, C.white, 70, 300);
+  light(scene, '#eef4ff', '#5a5a5a', 1.1, 2.1, [30, 50, 40]);
+  const sea = water(360, C.mediumAzure, 0.15, 60, true);
+  scene.add(sea.mesh);
+  // The mountain: round plates of black volcanic rock, stepping up to a flat summit.
+  const mt = new Group();
+  const studGeo = new CylinderGeometry(STUD * 0.3, STUD * 0.3, PLATE * 0.45, 10);
+  for (let k = 0; k < 12; k++) {
+    const r = 26 - k * 1.9;
+    const col = k % 4 === 1 ? C.mediumNougat : C.darkBluishGray;
+    const y = -0.3 + k * 0.64;
+    put(mt, cyl(r, 0.64, col, 32), 0, y + 0.32);
+    // Studs on the exposed ring of each round plate (all of the top one).
+    const inner = k === 11 ? 0 : r - 1.9;
+    const pts: number[] = [];
+    for (let x = -r; x <= r; x += STUD) for (let z = -r; z <= r; z += STUD) {
+      const d = Math.hypot(x, z);
+      if (d < r - 0.25 && d >= inner) pts.push(x, z);
+    }
+    const inst = new InstancedMesh(studGeo, plastic(col), pts.length / 2);
+    const m4 = new Matrix4();
+    for (let i = 0; i < pts.length / 2; i++) inst.setMatrixAt(i, m4.makeTranslation(pts[i * 2], y + 0.64 + PLATE * 0.22, pts[i * 2 + 1]));
+    mt.add(inst);
+  }
+  const top = -0.3 + 12 * 0.64;
+  // Rocks and scrub on the summit.
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    put(mt, brick(2 + (k % 2), 2, 2 + (k % 3), k % 4 ? C.darkBluishGray : C.mediumNougat), Math.cos(a) * 4.6, top, Math.sin(a) * 4.6);
+  }
+  scene.add(mt);
+  mt.position.set(0, 0, 0);
+  // The fleet offshore.
+  for (const [x, z, r, kind] of [[-40, -50, 0.3, 'battleship'], [10, -70, -0.2, 'destroyer'], [48, -46, 0.5, 'destroyer'], [-70, -30, 1.0, 'destroyer'], [34, -90, 0.1, 'battleship']] as [number, number, number, 'battleship' | 'destroyer'][]) {
+    const s = warship(kind, { flag: 'us' });
+    s.group.position.set(x, 0, z);
+    s.group.rotation.y = r;
+    scene.add(s.group);
+  }
+  // The pole, its flag, and six Marines pushing it up.
+  const pole = new Group();
+  pole.position.set(0, top, 0);
+  scene.add(pole);
+  put(pole, cyl(0.07, 6.0, C.lightBluishGray, 8), 0, 3.0);
+  const flag = usFlag(2.4);
+  put(pole, flag, 0.06, 5.9, 0);
+  const marines = Array.from({ length: 6 }, () => {
+    const f = soldier(C.sandGreen, C.sandGreen);
+    scene.add(f.group);
+    return f;
+  });
+  const camera = new PerspectiveCamera(40, aspect, 0.1, 800);
+  return {
+    scene,
+    camera,
+    duration: 7.5,
+    update(t) {
+      sea.update(t);
+      // The pole swings up from its slant (the famous moment), and settles.
+      const lift = smooth(0.8, 6.4, t);
+      const tilt = -1.05 + 0.92 * lift;
+      pole.rotation.z = tilt; // leaning toward +X
+      flag.rotation.y = Math.sin(t * 3) * 0.25 * (0.4 + lift);
+      flag.rotation.x = 0;
+      // The Marines in a line along the pole, leaning in, arms up to it.
+      // The Marines along the foot of the pole, leaning in, hands up on it;
+      // they close in on the base as it rises.
+      for (const [k, f] of marines.entries()) {
+        const x = -1.7 + k * 0.4 + Math.sin(-tilt) * 0.6;
+        f.group.rotation.order = 'YXZ';
+        f.group.position.set(x, top, k % 2 ? 0.28 : -0.28);
+        f.group.rotation.set(0.3 - 0.15 * lift + (k === 0 ? 0.15 : 0), Math.PI / 2 + (k % 2 ? -0.2 : 0.2), 0);
+        f.right.rotation.x = -2.2 - 0.5 * lift + (k % 3) * 0.1;
+        f.left.rotation.x = -2.0 - 0.6 * lift;
+      }
+      const c = smooth(0, 7.5, t);
+      const a = -0.35 + 0.6 * c;
+      camera.position.set(Math.sin(a) * 13, top + 2.6 - 0.4 * c, Math.cos(a) * 13);
+      camera.lookAt(0.6, top + 2.3, 0);
+    },
+  };
+}
+
+// ========================================================== Japan surrenders
+
+/** Tokyo Bay, 2 September 1945: the signing on the Missouri's deck; the great guns, a mass flyover, Fuji far off. */
+function japanSurrenders(aspect: number): EventScene {
+  const scene = new Scene();
+  sky(scene, '#9FC3E9', '#E1D5ED', 150, 700);
+  light(scene, '#eef0f6', '#6a6a6a', 1.15, 1.7, [40, 50, 30]);
+  const bay = water(600, C.mediumAzure, 0.06, 60, true);
+  scene.add(bay.mesh);
+  // Mount Fuji, far across the bay: round plates rising to the snowy cone.
+  const fuji = new Group();
+  for (let k = 0; k < 10; k++) put(fuji, cyl(64 - k * 6.2, 3.4, k >= 7 ? C.white : C.lavender, 32), 0, k * 3.4 + 1.7);
+  fuji.position.set(-175, 0, -330);
+  scene.add(fuji);
+  // Other ships of the fleet at anchor.
+  for (const [x, z, r, kind] of [[-50, -40, 0.4, 'battleship'], [-20, -90, -0.3, 'destroyer'], [-90, -20, 0.9, 'destroyer'], [-110, -120, 0.1, 'battleship'], [20, -60, 0.6, 'destroyer']] as [number, number, number, 'battleship' | 'destroyer'][]) {
+    const s = warship(kind, { flag: 'us' });
+    s.group.position.set(x, 0, z);
+    s.group.rotation.y = r;
+    scene.add(s.group);
+  }
+  // The Missouri: a stretch of her teak deck on grey sides, Turret No. 2, the superstructure.
+  const ship = new Group();
+  scene.add(ship);
+  const deckY = 2.2;
+  put(ship, brick(90, 40, 13, C.lightBluishGray, false), 0, -0.9);
+  const deck = slab(36, 16, 0.16, C.tan);
+  deck.position.set(0, deckY - 0.08, 0);
+  ship.add(deck);
+  for (let k = 0; k < 23; k++) put(ship, cyl(0.04, 0.8, C.lightBluishGray, 6), -17.6 + k * 1.6, deckY + 0.4, 7.9);
+  put(ship, box(36, 0.05, 0.05, C.lightBluishGray), 0, deckY + 0.78, 7.9);
+  put(ship, box(36, 0.05, 0.05, C.lightBluishGray), 0, deckY + 0.45, 7.9);
+  // Turret No. 2 on its barbette, the three 16-inch guns out over the deck.
+  put(ship, cyl(2.6, 0.64, C.lightBluishGray, 24), 6, deckY + 0.32, -6);
+  const turret = gunTurret(3, 14, 10, 10, 9, 0.3, C.lightBluishGray);
+  turret.position.set(6, deckY + 0.64, -6);
+  turret.rotation.y = 2.8;
+  ship.add(turret);
+  // The superstructure: decks of grey bricks, windows, the mast and the flag.
+  put(ship, brick(16, 10, 24, C.lightBluishGray, false), -7, deckY, -6);
+  put(ship, brick(10, 8, 12, C.lightBluishGray, false), -7.5, deckY + 3.84, -6.4);
+  put(ship, brick(6, 6, 9, C.lightBluishGray, false), -7.5, deckY + 5.76, -6.6);
+  for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) put(ship, box(0.5, 0.36, 0.04, C.darkBluishGray), -9.6 + k * 0.85, deckY + 1.3 + r * 1.3, -3.98);
+  put(ship, box(1.9, 0.3, 0.04, C.darkBluishGray), -7.5, deckY + 6.6, -5.38);
+  put(ship, cyl(0.08, 7, C.darkBluishGray, 6), -7.5, deckY + 7.2 + 3.5, -6.6);
+  put(ship, box(3.0, 0.08, 0.08, C.darkBluishGray), -7.5, deckY + 12.6, -6.6);
+  put(ship, usFlag(1.8), -7.45, deckY + 14.6, -6.6);
+  // Sailors in whites crowding the superstructure and the turret, watching.
+  for (let k = 0; k < 8; k++) {
+    const f = figure(C.white, C.white, C.white);
+    f.group.position.set(-10.0 + k * 0.8, deckY + 3.84, -4.4);
+    ship.add(f.group);
+  }
+  for (let k = 0; k < 7; k++) {
+    const f = figure(C.white, C.white, C.white);
+    f.group.position.set(4.0 + (k % 4) * 1.0, deckY + 0.64 + 1.6, -6.6 + Math.floor(k / 4) * 1.2);
+    f.group.rotation.y = -0.4;
+    ship.add(f.group);
+  }
+  // The table with its green baize cloth, the two documents, a chair.
+  put(ship, brick(7, 3, 5, C.mediumNougat, false), 0, deckY);
+  put(ship, box(3.0, 0.06, 1.4, C.sandGreen), 0, deckY + 0.82);
+  put(ship, box(3.0, 0.4, 0.04, C.sandGreen), 0, deckY + 0.62, 0.7);
+  for (const x of [-0.6, 0.6]) put(ship, box(0.5, 0.02, 0.7, C.white), x, deckY + 0.86, 0.05);
+  put(ship, brick(2, 2, 3, C.mediumNougat), 0.6, deckY, 1.3);
+  // The Allied officers in khaki, rows behind the table, facing it.
+  for (let r = 0; r < 2; r++) {
+    for (let k = 0; k < 10; k++) {
+      const navy = r === 0 && k % 4 === 1;
+      const c = navy ? C.white : C.tan;
+      const f = figure(c, c, c);
+      f.group.position.set(-4.6 + k * 0.95, deckY, -1.7 - r * 0.9);
+      ship.add(f.group);
+    }
+  }
+  // MacArthur at the microphone.
+  const mac = figure(C.tan, C.tan, C.tan);
+  mac.group.position.set(-2.3, deckY, -0.4);
+  mac.group.rotation.y = 0.5;
+  ship.add(mac.group);
+  put(ship, cyl(0.03, 1.4, C.darkBluishGray, 6), -1.9, deckY + 0.7, 0.05);
+  put(ship, cyl(0.08, 0.14, C.darkBluishGray, 8), -1.9, deckY + 1.45, 0.05);
+  // The Japanese delegation facing the table: the foreign minister signs first.
+  const delegation: ReturnType<typeof figure>[] = [];
+  for (let k = 0; k < 11; k++) {
+    const civil = k === 0 || k % 4 === 2;
+    const f = figure(civil ? C.darkBluishGray : C.tan, civil ? C.darkBluishGray : C.sandGreen, civil ? C.lightBluishGray : C.tan);
+    const row = k < 2 ? 0 : 1 + Math.floor((k - 2) / 3);
+    const col = k < 2 ? k * 1.1 - 0.1 : ((k - 2) % 3) - 1;
+    f.group.position.set(col * 0.95, deckY, 2.0 + row * 0.9);
+    f.group.rotation.y = Math.PI;
+    ship.add(f.group);
+    delegation.push(f);
+  }
+  const signer = delegation[0];
+  // The flyover: Hellcats and Corsairs in vees, the silver bombers above.
+  const dir = new Vector3(-1, 0, 1).normalize();
+  const lat = new Vector3(1, 0, 1).normalize();
+  const flights = Array.from({ length: 12 }, (_, k) => {
+    const big = k >= 9;
+    const p = big ? plane('bomber', C.lightBluishGray, 'us', { engines: 4 }) : plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
+    p.group.scale.setScalar(big ? 1.5 : 1.0);
+    scene.add(p.group);
+    const vee = big ? 0 : Math.floor(k / 3);
+    const i = big ? k - 9 : k % 3;
+    const back = big ? Math.abs(i - 1) * 7 + 10 : Math.abs(i - 1) * 3 + vee * 7;
+    const off = dir.clone().multiplyScalar(-back).addScaledVector(lat, (i - 1) * (big ? 10 : 3.5) + (big ? 0 : (vee - 1) * 6)).add(new Vector3(0, big ? 9 : vee * 1.2, 0));
+    return { p, off };
+  });
+  const camera = new PerspectiveCamera(42, aspect, 0.1, 1200);
+  return {
+    scene,
+    camera,
+    duration: 8,
+    update(t, dt) {
+      bay.update(t);
+      // Shigemitsu bends to the documents and signs.
+      const bend = smooth(0.6, 1.1, t) - smooth(3.4, 3.9, t);
+      signer.group.position.z = 2.0 - 0.6 * smooth(0.2, 0.7, t);
+      signer.right.rotation.x = -1.3 * bend + Math.sin(t * 14) * 0.1 * bend;
+      mac.right.rotation.x = -0.5 * smooth(4.0, 4.6, t);
+      // Then the flyover across the bay.
+      const lead = new Vector3(30, 18, -74).addScaledVector(dir, (t - 2.2) * 15);
+      for (const { p, off } of flights) {
+        p.group.position.copy(lead).add(off);
+        aim(p.group, dir, 0);
+        for (const pr of p.props) pr.rotation.x += dt * 40;
+      }
+      const c = smooth(0, 8, t);
+      const up = smooth(3.4, 6.4, t);
+      camera.position.set(9.5 - 2 * c, deckY + 3.8 + 1.2 * c, 9.5 + 0.5 * c);
+      camera.lookAt(-1 - 2 * up, deckY + 0.6 + 6 * up, -1 - 5 * up);
+    },
+  };
+}
+
+export const SCENES: SceneDef[] = [
+  { test: /^dunkirk$/i, build: dunkirk, caption: 'Dunkirk · 26 May – 4 June 1940' },
+  { test: /^the battle of britain$/i, build: battleOfBritain, caption: 'The skies over London · summer 1940' },
+  { test: /^pearl harbor$/i, build: pearlHarbor, caption: 'Battleship Row, Pearl Harbor · 7 December 1941, 7:55 a.m.' },
+  { test: /^the battle of midway$/i, build: midway, caption: 'Off Midway Atoll, the Pacific · 4 June 1942' },
+  { test: /^el alamein$/i, build: alamein, caption: 'El Alamein, Egypt · 23 October – 4 November 1942' },
+  { test: /^kursk$/i, build: kursk, caption: 'The Kursk salient, Russia · July 1943' },
+  { test: /^d-day$/i, build: dDay, caption: 'Omaha Beach, Normandy · 6 June 1944' },
+  { test: /^the liberation of paris$/i, build: paris, caption: 'The Champs-Élysées, Paris · 25–26 August 1944' },
+  { test: /^the battle of the bulge$/i, build: bulge, caption: 'Bastogne, the Ardennes · December 1944' },
+  { test: /^iwo jima$/i, build: iwoJima, caption: 'Mount Suribachi, Iwo Jima · 23 February 1945' },
+  { test: /^japan surrenders$/i, build: japanSurrenders, caption: 'USS Missouri, Tokyo Bay · 2 September 1945' },
+];

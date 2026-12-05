@@ -19,7 +19,7 @@ export function linearScale(min: number, max: number, ticks: number[]): TimeScal
     max,
     ticks,
     toPos: (y) => (y - min) / (max - min),
-    toYear: (p) => noZero(Math.round(min + p * (max - min))),
+    toYear: (p) => noZero(Math.floor(min + p * (max - min) + 1e-6)),
   };
 }
 
@@ -42,9 +42,12 @@ export function piecewiseScale(stops: [number, number][]): TimeScale {
   return {
     min: stops[0][0],
     max: stops[stops.length - 1][0],
-    ticks: stops.map(([y]) => y),
+    // Tick labels are whole years; a stop may sit late in a year (1945.99).
+    ticks: [...new Set(stops.map(([y]) => Math.floor(y)))],
     toPos: (y) => at(y, 0, 1),
-    toYear: (p) => noZero(Math.round(at(p, 1, 0))),
+    // A year runs from January to December: 1944.9 is still 1944 - which is
+    // where the strip places a December 1944 event.
+    toYear: (p) => noZero(Math.floor(at(p, 1, 0) + 1e-6)),
   };
 }
 

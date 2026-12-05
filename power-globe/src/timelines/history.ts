@@ -28,7 +28,21 @@ interface HistoryMeta {
    * are not rulers (explorers, activists): "In power in 1867" by default.
    */
   people?: { heading: string; prefix: string; active: string };
+  /**
+   * Instead of who held power, how much land each power held (World War II):
+   * one value per year for each power, in `unit`.
+   */
+  territory?: {
+    unit: string;
+    note: string;
+    years: number[];
+    /** One value per year (around mid-year); `surrendered` [y, m, d]: nothing from that date on. */
+    powers: { name: string; values: number[]; surrendered?: [number, number, number] }[];
+  };
 }
+
+/** "13.0M", "766k". */
+const bigNumber = (n: number): string => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
 
 const RULERS = { heading: 'In power in', prefix: 'In power:', active: 'in power' };
 
@@ -74,7 +88,8 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       type L = (typeof leaders)[number];
       const events = data.events;
       const end = (l: L) => l.to ?? NOW;
-      const term = (l: L) => `${formatYear(l.from)} – ${l.to == null ? 'present' : formatYear(l.to)}`;
+      // Years may be fractional (a state from March 1939 is 1939.2): shown as whole years.
+      const term = (l: L) => `${formatYear(Math.floor(l.from))} – ${l.to == null ? 'present' : formatYear(Math.floor(l.to))}`;
       const inPower = (year: number) => leaders.filter((l) => l.from <= year && end(l) >= year);
       const during = (l: L) => events.map((e, i) => ({ e, i })).filter(({ e }) => e.year >= l.from && e.year <= end(l));
       let selected: L | null = null;
@@ -103,11 +118,75 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           tooltip: $('tooltip'),
           placeTooltip,
           onSelect: (id) => select(leaders[Number(id)] ?? null, 'lifelines'),
-          label: 'Who held power: each ruler or leader as a bar over their years in power',
+          label: meta.territory
+            ? 'States of the war: each state as a bar over the years it existed, with a dot for each event'
+            : 'Who held power: each ruler or leader as a bar over their years in power',
         }
       );
 
+      const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const fracYear = (y: number, m: number, d: number) => y + ((m - 1) * 30.44 + d - 1) / 365.25;
+      /**
+       * A power's territory at a moment (fractional year): read between its
+       * yearly mid-year figures, and nothing from its surrender on - so the
+       * "Japan surrenders" card shows Japan surrendered.
+       */
+      const held = (p: NonNullable<HistoryMeta['territory']>['powers'][number], at: number): number => {
+        const T = meta.territory!;
+        // A day's grace: a card's moment is in UTC, and Tokyo's morning of 2 September is still the 1st there.
+        if (p.surrendered && at >= fracYear(...p.surrendered) - 1.5 / 365.25) return 0;
+        const x = at - 0.5; // the figures are for mid-year
+        const k = Math.max(0, Math.min(T.years.length - 1, Math.floor(x - T.years[0])));
+        const k2 = Math.min(T.years.length - 1, k + 1);
+        const u = Math.max(0, Math.min(1, x - T.years[k]));
+        return Math.round(p.values[k] + (p.values[k2] - p.values[k]) * u);
+      };
+
+      /** Territory held at the open card's date (mid-year when browsing), largest first. */
+      function renderTerritory(year: number): void {
+        const T = meta.territory!;
+        const card = tour.openStop;
+        const onCard = card && card.year === Math.floor(year) ? card : null;
+        const at = onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
+        const y = Math.floor(at);
+        $('ranking-title').textContent = onCard ? `Territory held, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `Territory held, mid-${y}`;
+        const host = $<HTMLOListElement>('ranking');
+        host.replaceChildren();
+        const rows = T.powers.map((p) => ({ name: p.name, v: held(p, at) })).sort((a, b) => b.v - a.v);
+        const max = Math.max(...rows.map((r) => r.v)) || 1;
+        rows.forEach((r, k) => {
+          const li = document.createElement('li');
+          const row = document.createElement('div');
+          row.className = 'rank-row';
+          const ord = document.createElement('span');
+          ord.className = 'rank-ord';
+          ord.textContent = String(k + 1);
+          const main = document.createElement('span');
+          main.className = 'rank-main';
+          const name = document.createElement('span');
+          name.className = 'rank-name';
+          name.textContent = r.name;
+          const bar = document.createElement('span');
+          bar.className = 'rank-bar';
+          bar.style.width = `${Math.max(r.v ? 2 : 0, (r.v / max) * 100)}%`;
+          bar.style.background = sequential(0.25 + 0.75 * (r.v / max));
+          main.append(name, bar);
+          const value = document.createElement('span');
+          value.className = 'rank-value';
+          value.textContent = r.v ? `${bigNumber(r.v)} ${T.unit}` : 'surrendered';
+          row.append(ord, document.createElement('span'), main, value);
+          li.append(row);
+          host.append(li);
+        });
+        const note = document.createElement('li');
+        note.className = 'rank-empire territory-note';
+        note.textContent = T.note;
+        host.append(note);
+        if (!$('table-view').hidden) renderTable();
+      }
+
       function renderList(year: number): void {
+        if (meta.territory) return renderTerritory(year);
         const now = inPower(year);
         $('ranking-title').textContent = `${words.heading} ${formatYear(year)}`;
         const host = $<HTMLOListElement>('ranking');
@@ -156,6 +235,18 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       }
 
       function renderTable(): void {
+        if (meta.territory) {
+          // Every power, every year: the whole series.
+          const T = meta.territory;
+          const t = document.createElement('table');
+          const head = `<thead><tr><th scope="col">Power</th>${T.years.map((y) => `<th scope="col">${y}</th>`).join('')}</tr></thead>`;
+          const body = T.powers
+            .map((p) => `<tr><th scope="row">${p.name}</th>${p.values.map((v) => `<td>${v ? bigNumber(v) : '-'}</td>`).join('')}</tr>`)
+            .join('');
+          t.innerHTML = `${head}<tbody>${body}</tbody><caption>${T.note} (${T.unit})</caption>`;
+          $('table-view').replaceChildren(t);
+          return;
+        }
         const table = document.createElement('table');
         table.innerHTML = '<thead><tr><th scope="col">Leader</th><th scope="col">Role</th><th scope="col">Years</th></tr></thead>';
         const tbody = document.createElement('tbody');
@@ -193,7 +284,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         t.textContent = term(l);
         const sub = document.createElement('p');
         sub.className = 'detail-sub';
-        const years = end(l) - l.from;
+        const years = Math.round(end(l) - l.from); // whole years, even for month-dated states
         sub.textContent = years < 1 ? `less than a year ${words.active}` : `${years} year${years === 1 ? '' : 's'} ${words.active}`;
         body.append(name, t, sub);
         const list = during(l);
@@ -284,6 +375,8 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       $('detail-close').addEventListener('click', () => select(null, 'close_button'));
       ctx.onEscape(() => select(null, 'escape'));
       tour.onPerson = (id) => select(leaders[Number(id)] ?? null, 'story_card');
+      // The territory panel follows the open card's date.
+      if (meta.territory) tour.onCard = () => renderList(ctx.year());
 
       ctx.onYear(update);
       ctx.setScale(scale, meta.start);
@@ -300,7 +393,8 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             kind: e.abroad ? `${country} abroad` : country,
             moment: momentIn(e.year, m, day, h),
             dateLabel: e.when ? undefined : e.year < 1500 ? `c. ${formatYear(e.year)}` : formatYear(e.year),
-            people: inPower(e.year).map((l) => ({
+            // With a territory panel, the strip holds states, not people: no list on the card.
+            people: meta.territory ? undefined : inPower(e.year).map((l) => ({
               id: l.id, name: l.name, life: `${l.role}, ${term(l)}`, from: l.from, to: l.to ?? NOW,
             })),
             peoplePrefix: words.prefix,
