@@ -2752,12 +2752,22 @@ body.scene-playing .m-story-slot .story-credit {
     display: none;
   }
   /* During a scene, the card is just its title and description (and its X). */
-  body.scene-playing .m-story-slot .story-meta,
-  body.scene-playing .m-story-slot .story-by,
-  body.scene-playing .m-story-slot .story-actions,
-  body.scene-playing .m-story-slot .story-credit,
-  body.scene-playing .m-story-slot .story-countdown {
+  /* The card is just its title and description (and its X), always. */
+  .m-story-slot .story-meta,
+  .m-story-slot .story-by,
+  .m-story-slot .story-actions,
+  .m-story-slot .story-credit,
+  .m-story-slot .story-figure img,
+  .m-story-slot .story-countdown {
     display: none !important;
+  }
+  .m-story-slot .story,
+  .m-story-slot .story.no-image {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'body';
+  }
+  .m-story-slot .story-body {
+    padding-right: 36px;
   }
   body.scene-playing .m-story-slot .story {
     padding: 4px 2px 8px;
