@@ -1,4 +1,4 @@
-import { track } from './analytics';
+import { track, trackBeforeLeaving } from './analytics';
 import { formatYear } from './timescale';
 import { PICKER_ORDER } from './timelines/meta';
 import type { TimelineDef } from './timelines/types';
@@ -41,7 +41,7 @@ export function setupHome(opts: {
   home.setAttribute('aria-label', 'Choose a timeline');
 
   const head = el('div', 'home-head');
-  head.append(el('h1', 'home-title', 'Travel through history'), el('p', 'home-lede', 'Pick a story. Watch it unfold on a 3D globe, or test yourself.'));
+  head.append(el('h2', 'home-title', 'Travel through history'), el('p', 'home-lede', 'Pick a story. Watch it unfold on a 3D globe, or test yourself.'));
 
   const grid = el('ul', 'home-choices');
   for (const c of CHOICES) {
@@ -69,7 +69,7 @@ export function setupHome(opts: {
     text.append(actions);
     li.append(watch, text);
     for (const [a, how] of [[watch, 'picture'], [go, 'watch'], [quiz, 'quiz']] as const) {
-      a.addEventListener('click', () => track('home_choice', { selected_timeline: t.id, action: how }));
+      a.addEventListener('click', () => trackBeforeLeaving('home_choice', { selected_timeline: t.id, action: how }));
     }
     grid.append(li);
   }
@@ -154,7 +154,7 @@ async function fillToday(box: HTMLElement, byId: Map<string, TimelineDef>, event
     const when = exact ? formatYear(year) : `${rd} ${MONTHS[rm - 1].slice(0, 3)} ${formatYear(year)}`;
     text.append(el('strong', '', name), el('span', 'home-event-meta', `${when} · ${t.title}`));
     a.append(text, el('span', 'home-event-go', '›'));
-    a.addEventListener('click', () => track('on_this_day_click', { selected_timeline: tid, stop_title: name, stop_year: year, exact }));
+    a.addEventListener('click', () => trackBeforeLeaving('on_this_day_click', { selected_timeline: tid, stop_title: name, stop_year: year, exact }));
     list.append(el('li', '', undefined));
     list.lastElementChild!.append(a);
   }

@@ -47,10 +47,37 @@ export function track(name: string, params: Params = {}): void {
   else queue.push([name, clean]);
 }
 
+const PENDING = 'timelines:pending-events';
+
+/**
+ * For a click that leaves the page (a home card, an on-this-day link, a
+ * timeline in the picker): GA sends in batches, and the unload would drop
+ * it. Kept for the page it leads to, which sends it on arrival - still
+ * marked with the timeline (or page) it was clicked on.
+ */
+export function trackBeforeLeaving(name: string, params: Params = {}): void {
+  if (!enabled) return;
+  try {
+    const list: [string, Params][] = JSON.parse(sessionStorage.getItem(PENDING) ?? '[]');
+    list.push([name, { timeline_id: timeline, ...params }]);
+    sessionStorage.setItem(PENDING, JSON.stringify(list.slice(-10)));
+  } catch {
+    track(name, params);
+  }
+}
+
 /** Start Firebase and tag every later event with the open timeline. */
 export async function initAnalytics(timelineId: string | null): Promise<void> {
   timeline = timelineId ?? 'picker';
   if (!enabled) return;
+  // Events from the click that brought the visitor here.
+  try {
+    const pending: [string, Params][] = JSON.parse(sessionStorage.getItem(PENDING) ?? '[]');
+    sessionStorage.removeItem(PENDING);
+    for (const [name, params] of pending) track(name, params);
+  } catch {
+    // Storage blocked: nothing was kept.
+  }
   try {
     const [{ initializeApp }, fa] = await Promise.all([import('firebase/app'), import('firebase/analytics')]);
     if (!(await fa.isSupported())) return;

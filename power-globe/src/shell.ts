@@ -1,5 +1,5 @@
 import './style.css';
-import { initAnalytics, settle, track, trackAllClicks, trackErrors } from './analytics';
+import { initAnalytics, settle, track, trackAllClicks, trackBeforeLeaving, trackErrors } from './analytics';
 import { cachedJson } from './cache';
 import { Clock } from './clock';
 import { TravelFx } from './fx';
@@ -330,7 +330,8 @@ function setupPicker(current: TimelineDef | null): void {
   });
 
   const choose = (t: TimelineDef, method: 'click' | 'enter'): void => {
-    track('timeline_select', {
+    // Sent from the page it opens (this one unloads before GA's batch goes).
+    (t.id === current?.id ? track : trackBeforeLeaving)('timeline_select', {
       selected_timeline: t.id,
       from_timeline: current?.id ?? 'picker',
       method,
