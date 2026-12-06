@@ -39,6 +39,16 @@ interface HistoryMeta {
     /** One value per year (around mid-year); `surrendered` [y, m, d]: nothing from that date on. */
     powers: { name: string; values: number[]; surrendered?: [number, number, number] }[];
   };
+  /**
+   * The panel's other view (World War II): deaths so far, each value the
+   * running total at the end of that year.
+   */
+  casualties?: {
+    unit: string;
+    note: string;
+    years: number[];
+    powers: { name: string; values: number[] }[];
+  };
 }
 
 /** "13.0M", "766k". */
@@ -142,17 +152,63 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         return Math.round(p.values[k] + (p.values[k2] - p.values[k]) * u);
       };
 
-      /** Territory held at the open card's date (mid-year when browsing), largest first. */
+      /**
+       * Deaths so far at a moment: the running totals are for the end of each
+       * year, read in between, from nothing at the start of the first year.
+       */
+      const dead = (p: NonNullable<HistoryMeta['casualties']>['powers'][number], at: number): number => {
+        const C = meta.casualties!;
+        const pts: [number, number][] = [[C.years[0], 0], ...C.years.map((y, k): [number, number] => [y + 1, p.values[k]])];
+        if (at <= pts[0][0]) return 0;
+        for (let k = 1; k < pts.length; k++) {
+          if (at <= pts[k][0]) {
+            const u = (at - pts[k - 1][0]) / (pts[k][0] - pts[k - 1][0]);
+            return Math.round(pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * u);
+          }
+        }
+        return pts[pts.length - 1][1];
+      };
+
+      /** Which series the panel shows: land held, or deaths so far. */
+      let view: 'territory' | 'casualties' = 'territory';
+      if (meta.territory && meta.casualties) {
+        const sw = document.createElement('div');
+        sw.className = 'panel-switch';
+        sw.setAttribute('role', 'group');
+        sw.setAttribute('aria-label', 'Show');
+        for (const [v, label] of [['territory', 'Territory'], ['casualties', 'Casualties']] as const) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = label;
+          b.dataset.view = v;
+          b.setAttribute('aria-pressed', String(v === view));
+          b.addEventListener('click', () => {
+            if (view === v) return;
+            view = v;
+            track('panel_view', { view: v });
+            for (const x of sw.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x.dataset.view === v));
+            renderList(ctx.year());
+          });
+          sw.append(b);
+        }
+        $('ranking-title').after(sw);
+      }
+
+      /** Territory held, or deaths so far, at the open card's date (mid-year when browsing), largest first. */
       function renderTerritory(year: number): void {
-        const T = meta.territory!;
+        const T = view === 'casualties' && meta.casualties ? meta.casualties : meta.territory!;
+        const deaths = T === meta.casualties;
         const card = tour.openStop;
         const onCard = card && card.year === Math.floor(year) ? card : null;
         const at = onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
         const y = Math.floor(at);
-        $('ranking-title').textContent = onCard ? `Territory held, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `Territory held, mid-${y}`;
+        const label = deaths ? 'Deaths so far' : 'Territory held';
+        $('ranking-title').textContent = onCard ? `${label}, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `${label}, mid-${y}`;
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
-        const rows = T.powers.map((p) => ({ name: p.name, v: held(p, at) })).sort((a, b) => b.v - a.v);
+        const rows = T.powers
+          .map((p) => ({ name: p.name, v: deaths ? dead(p, at) : held(p as NonNullable<HistoryMeta['territory']>['powers'][number], at) }))
+          .sort((a, b) => b.v - a.v);
         const max = Math.max(...rows.map((r) => r.v)) || 1;
         rows.forEach((r, k) => {
           const li = document.createElement('li');
@@ -173,7 +229,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           main.append(name, bar);
           const value = document.createElement('span');
           value.className = 'rank-value';
-          value.textContent = r.v ? `${bigNumber(r.v)} ${T.unit}` : 'surrendered';
+          value.textContent = r.v ? `${bigNumber(r.v)}${deaths ? '' : ` ${T.unit}`}` : deaths ? '-' : 'surrendered';
           row.append(ord, document.createElement('span'), main, value);
           li.append(row);
           host.append(li);
@@ -182,7 +238,6 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         note.className = 'rank-empire territory-note';
         note.textContent = T.note;
         host.append(note);
-        if (!$('table-view').hidden) renderTable();
       }
 
       function renderList(year: number): void {
@@ -231,40 +286,8 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           li.append(btn);
           host.append(li);
         }
-        if (!$('table-view').hidden) renderTable();
       }
 
-      function renderTable(): void {
-        if (meta.territory) {
-          // Every power, every year: the whole series.
-          const T = meta.territory;
-          const t = document.createElement('table');
-          const head = `<thead><tr><th scope="col">Power</th>${T.years.map((y) => `<th scope="col">${y}</th>`).join('')}</tr></thead>`;
-          const body = T.powers
-            .map((p) => `<tr><th scope="row">${p.name}</th>${p.values.map((v) => `<td>${v ? bigNumber(v) : '-'}</td>`).join('')}</tr>`)
-            .join('');
-          t.innerHTML = `${head}<tbody>${body}</tbody><caption>${T.note} (${T.unit})</caption>`;
-          $('table-view').replaceChildren(t);
-          return;
-        }
-        const table = document.createElement('table');
-        table.innerHTML = '<thead><tr><th scope="col">Leader</th><th scope="col">Role</th><th scope="col">Years</th></tr></thead>';
-        const tbody = document.createElement('tbody');
-        for (const l of [...leaders].sort((a, b) => a.from - b.from)) {
-          const tr = document.createElement('tr');
-          const th = document.createElement('th');
-          th.scope = 'row';
-          th.textContent = l.name;
-          const r = document.createElement('td');
-          r.textContent = l.role;
-          const t = document.createElement('td');
-          t.textContent = term(l);
-          tr.append(th, r, t);
-          tbody.append(tr);
-        }
-        table.append(tbody);
-        $('table-view').replaceChildren(table);
-      }
 
       function renderDetail(): void {
         if (!selected) {
@@ -362,16 +385,6 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         'states at the heart of this timeline are tinted. Where two leaders share a year ' +
         '(one leaves office, one arrives), both are listed.';
 
-      $('toggle-table').addEventListener('click', () => {
-        const table = $('table-view');
-        const showTable = table.hidden;
-      track('table_view', { shown: showTable });
-        table.hidden = !showTable;
-        $('ranking').hidden = showTable;
-        $('toggle-table').setAttribute('aria-pressed', String(showTable));
-        $('toggle-table').textContent = showTable ? 'Chart view' : 'Table view';
-        if (showTable) renderTable();
-      });
       $('detail-close').addEventListener('click', () => select(null, 'close_button'));
       ctx.onEscape(() => select(null, 'escape'));
       tour.onPerson = (id) => select(leaders[Number(id)] ?? null, 'story_card');

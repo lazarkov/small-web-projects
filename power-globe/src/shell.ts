@@ -10,6 +10,7 @@ import { formatYear, linearScale, type TimeScale } from './timescale';
 import { FEATURED, SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
+import { setupHome } from './home';
 import { setupMobile } from './mobile';
 import { setupQuiz } from './quiz';
 import { setupScenes } from './scenes/stage';
@@ -41,10 +42,16 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
 const PAGE_TIMELINE = document.documentElement.dataset.timeline;
 /** An event's page (/world-war-2/1941-attack-on-pearl-harbor/) opens at its card. */
 const PAGE_EVENT = document.documentElement.dataset.event ?? new URLSearchParams(location.search).get('event');
-function timelineHref(t: TimelineDef | null): string {
-  if (import.meta.env.DEV) return t ? `?timeline=${t.id}` : './';
-  return t ? `${SEO[t.id]?.slug ?? t.id}/` : './';
+function timelineHref(t: TimelineDef | null, extra?: string): string {
+  if (import.meta.env.DEV) return t ? `?timeline=${t.id}${extra ? `&${extra}` : ''}` : './';
+  return t ? `${SEO[t.id]?.slug ?? t.id}/${extra ? `?${extra}` : ''}` : './';
 }
+function eventHref(timelineId: string, slug: string): string {
+  if (import.meta.env.DEV) return `?timeline=${timelineId}&event=${slug}`;
+  return `${SEO[timelineId]?.slug ?? timelineId}/${slug}/`;
+}
+/** Whether the tour may start by itself: not for people who prefer reduced motion. */
+const motionOk = (): boolean => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 async function main(): Promise<void> {
   const id = PAGE_TIMELINE || new URLSearchParams(location.search).get('timeline');
@@ -203,14 +210,14 @@ async function main(): Promise<void> {
   setupShare(def);
 
   if (!def) {
-    // No timeline yet: a slowly turning Earth behind the picker.
+    // No timeline yet: a slowly turning Earth behind the home page's choices.
     painter.paint({ ownerOf: () => null, colorFor: () => null, alphaFor: () => 0, hatchFor: () => false });
     globe.refreshSurface();
     globe.setAutoRotate(true);
     document.body.classList.add('no-timeline');
     finishLoading(loading);
     track('picker_landing', { load_ms: Math.round(performance.now() - started) });
-    openPicker(true);
+    setupHome({ timelines: TIMELINES, timelineHref: (t, extra) => timelineHref(t, extra), eventHref, openPicker: () => openPicker(false) });
     return;
   }
 
@@ -222,8 +229,11 @@ async function main(): Promise<void> {
   setupSpace({ globe, clock, tour, year: () => year });
   setupScenes(globe, tour);
   setupQuiz(tour, def);
-  // A quiz link (?quiz) wins over an event page's card.
-  setupCardShare(tour, def, document.body.classList.contains('quiz-mode') ? null : PAGE_EVENT);
+  // A quiz link (?quiz) wins over an event page's card. A shared event's
+  // link plays from its card: the flight there, its scene, then on.
+  const quiz = document.body.classList.contains('quiz-mode');
+  setupCardShare(tour, def, quiz ? null : PAGE_EVENT, motionOk());
+  if (!quiz && !PAGE_EVENT && motionOk()) autoplay(tour);
   progress('Ready', 1);
   track('timeline_load', {
     load_ms: Math.round(performance.now() - started),
@@ -231,6 +241,23 @@ async function main(): Promise<void> {
     via_alias: id !== def.id,
   });
   finishLoading(loading);
+}
+
+/**
+ * Arriving on a timeline starts its tour after a moment - unless the visitor
+ * has already reached for the globe, the slider or a key.
+ */
+function autoplay(tour: Tour): void {
+  let touched = false;
+  const touch = () => (touched = true);
+  const events = ['pointerdown', 'keydown', 'wheel'] as const;
+  for (const e of events) window.addEventListener(e, touch, { once: true, capture: true });
+  window.setTimeout(() => {
+    for (const e of events) window.removeEventListener(e, touch, { capture: true });
+    if (touched || tour.playing || tour.openStop || isPickerOpen()) return;
+    track('tour_autoplay', { stops: tour.allStops.length });
+    void tour.start(0);
+  }, 1400);
 }
 
 function finishLoading(loading: HTMLElement): void {
@@ -360,14 +387,14 @@ function setupPicker(current: TimelineDef | null): void {
       e.preventDefault();
       const first = items.find((it) => !it.li.hidden);
       if (first) choose(first.t, 'enter');
-    } else if (e.key === 'Escape' && current) {
+    } else if (e.key === 'Escape') {
       closePicker();
     }
   });
 
   $('switch-timeline').addEventListener('click', () => openPicker(false));
-  $('picker-close').addEventListener('click', () => current && closePicker());
-  $('picker-close').hidden = !current;
+  // On the home page, closing goes back to its choices.
+  $('picker-close').addEventListener('click', () => closePicker());
 }
 
 main().catch((err) => {

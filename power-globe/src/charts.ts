@@ -133,42 +133,6 @@ export function renderRanking(host: HTMLOListElement, opts: RankingOptions): voi
 }
 
 // ---------------------------------------------------------------------------
-// Table view (the accessibility relief channel for the map and the bars)
-// ---------------------------------------------------------------------------
-
-export function renderTable(host: HTMLElement, model: IndexModel, yearIdx: number): void {
-  const rows = model.ranking(yearIdx);
-  const table = document.createElement('table');
-
-  const thead = document.createElement('thead');
-  const hr = document.createElement('tr');
-  for (const label of ['Country', model.scale === 'total' ? 'Share' : '× average', 'Components']) {
-    const th = document.createElement('th');
-    th.textContent = label;
-    th.scope = 'col';
-    hr.append(th);
-  }
-  thead.append(hr);
-
-  const tbody = document.createElement('tbody');
-  for (const row of rows) {
-    const tr = document.createElement('tr');
-    const th = document.createElement('th');
-    th.scope = 'row';
-    th.textContent = model.name(row.id, yearIdx);
-    const share = document.createElement('td');
-    share.textContent = model.format(row.score);
-    const comps = document.createElement('td');
-    comps.textContent = `${model.measuredOn(row.id, yearIdx).length}/${model.components.length}`;
-    tr.append(th, share, comps);
-    tbody.append(tr);
-  }
-
-  table.append(thead, tbody);
-  host.replaceChildren(table);
-}
-
-// ---------------------------------------------------------------------------
 // Country detail
 // ---------------------------------------------------------------------------
 

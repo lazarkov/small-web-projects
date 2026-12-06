@@ -106,7 +106,7 @@ export function eventUrl(timelineId: string, slug: string): string {
 }
 
 /** Every card's Share button, and opening the card an event page names. */
-export function setupCardShare(tour: Tour, timeline: { id: string; title: string }, openSlug: string | null): void {
+export function setupCardShare(tour: Tour, timeline: { id: string; title: string }, openSlug: string | null, play = false): void {
   const slugs = eventSlugs(tour.allStops);
   document.getElementById('story-share')?.addEventListener('click', () => {
     const stop = tour.openStop;
@@ -123,7 +123,8 @@ export function setupCardShare(tour: Tour, timeline: { id: string; title: string
     const i = slugs.indexOf(openSlug);
     if (i >= 0) {
       track('event_open', { stop_title: tour.allStops[i].title, stop_year: tour.allStops[i].year, method: 'link' });
-      void tour.visit(i);
+      // Played from there (its scene, then the rest of the tour), or just opened.
+      void (play ? tour.start(i) : tour.visit(i));
     }
   }
 }

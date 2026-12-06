@@ -2,7 +2,7 @@ import { track } from '../analytics';
 import { geoArea, geoCentroid } from 'd3-geo';
 
 import { cachedJson } from '../cache';
-import { flagEl, QUALITY_LABEL, renderDetail, renderRanking, renderTable } from '../charts';
+import { flagEl, QUALITY_LABEL, renderDetail, renderRanking } from '../charts';
 import { Cities, fmtPop, type CityFile } from '../cities';
 import { Dataset } from '../dataset';
 import { IndexModel } from '../index-model';
@@ -167,7 +167,6 @@ export const POWER: TimelineDef = {
           queuePaint();
         },
       });
-      if (!$('table-view').hidden) renderTable($('table-view'), model, yi);
       if (selected) {
         $('detail').hidden = false;
         renderDetail($('detail-body'), { model, id: selected, year, yearIdx: yi, viaTerritory: selectedVia });
@@ -276,16 +275,6 @@ export const POWER: TimelineDef = {
 
     // --------------------------------------------------------- ranking UI
     $('ranking-title').textContent = 'Top powers';
-    $('toggle-table').addEventListener('click', () => {
-      const table = $('table-view');
-      const showTable = table.hidden;
-      track('table_view', { shown: showTable });
-      table.hidden = !showTable;
-      $('ranking').hidden = showTable;
-      $('toggle-table').setAttribute('aria-pressed', String(showTable));
-      $('toggle-table').textContent = showTable ? 'Chart view' : 'Table view';
-      if (showTable) renderTable(table, model, model.yearIndex(ctx.year()));
-    });
     $('detail-close').addEventListener('click', () => select(null, null, 'close_button'));
     ctx.onEscape(() => select(null, null, 'escape'));
 

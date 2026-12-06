@@ -110,6 +110,155 @@ export default {
       { name: 'Fascist Italy', values: [1450000, 1450000, 1460000, 1530000, 950000, 950000, 150000, 0, 0], surrendered: [1943, 9, 8] },
     ],
   },
+  /**
+   * The panel's other view: deaths so far, military and civilian, each value
+   * the running total at the end of that year. Totals are mid-range figures
+   * from Wikipedia's World War II casualties table; the years between are
+   * estimates by the phase of the war.
+   */
+  casualties: {
+    "unit": "deaths",
+    "note": "Approximate military and civilian deaths so far, from all causes of the war, including the Holocaust and war-time famine. Each country's total is a mid-range estimate (Wikipedia, World War II casualties), spread over the years by when the fighting and killing took place - rough, especially between years.",
+    "years": [
+      1937,
+      1938,
+      1939,
+      1940,
+      1941,
+      1942,
+      1943,
+      1944,
+      1945
+    ],
+    "powers": [
+      {
+        "name": "Soviet Union",
+        "values": [
+          0,
+          0,
+          10000,
+          150000,
+          5000000,
+          11000000,
+          16500000,
+          21500000,
+          24000000
+        ]
+      },
+      {
+        "name": "China",
+        "values": [
+          800000,
+          2500000,
+          4500000,
+          6500000,
+          8500000,
+          11000000,
+          13500000,
+          17000000,
+          20000000
+        ]
+      },
+      {
+        "name": "Germany",
+        "values": [
+          0,
+          0,
+          20000,
+          100000,
+          500000,
+          1200000,
+          2300000,
+          4400000,
+          7400000
+        ]
+      },
+      {
+        "name": "Poland",
+        "values": [
+          0,
+          0,
+          250000,
+          600000,
+          1100000,
+          2800000,
+          4600000,
+          5600000,
+          5900000
+        ]
+      },
+      {
+        "name": "Japan",
+        "values": [
+          30000,
+          100000,
+          200000,
+          300000,
+          400000,
+          600000,
+          900000,
+          1700000,
+          3000000
+        ]
+      },
+      {
+        "name": "France",
+        "values": [
+          0,
+          0,
+          10000,
+          150000,
+          200000,
+          270000,
+          330000,
+          520000,
+          600000
+        ]
+      },
+      {
+        "name": "Italy",
+        "values": [
+          0,
+          0,
+          0,
+          20000,
+          90000,
+          170000,
+          270000,
+          400000,
+          480000
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "values": [
+          0,
+          0,
+          10000,
+          80000,
+          150000,
+          220000,
+          290000,
+          390000,
+          450000
+        ]
+      },
+      {
+        "name": "United States",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          3000,
+          30000,
+          90000,
+          250000,
+          420000
+        ]
+      }
+    ]
+  },
   seo: {
     slug: 'world-war-2',
     titleTag: 'WW2 Timeline: Interactive Map of World War II (1939–1945)',

@@ -126,29 +126,8 @@ export const SCIENCE: TimelineDef = {
         li.append(btn);
         host.append(li);
       }
-      if (!$('table-view').hidden) renderTable();
     }
 
-    function renderTable(): void {
-      const table = document.createElement('table');
-      table.innerHTML =
-        '<thead><tr><th scope="col">Person</th><th scope="col">Lived</th><th scope="col">Discovery</th></tr></thead>';
-      const tbody = document.createElement('tbody');
-      for (const p of people) {
-        const tr = document.createElement('tr');
-        const th = document.createElement('th');
-        th.scope = 'row';
-        th.textContent = p.name;
-        const l = document.createElement('td');
-        l.textContent = life(p);
-        const w = document.createElement('td');
-        w.textContent = p.works.map((i) => `${discoveries[i].title} (${formatYear(discoveries[i].year)})`).join('; ');
-        tr.append(th, l, w);
-        tbody.append(tr);
-      }
-      table.append(tbody);
-      $('table-view').replaceChildren(table);
-    }
 
     function renderDetail(year: number): void {
       if (!selected) {
@@ -275,16 +254,6 @@ export const SCIENCE: TimelineDef = {
       'history, and it leans toward what is most often taught today. Ancient life dates are ' +
       'estimates; where only a birth year is known, a lifespan of 70 is assumed. Borders are the historical snapshot at or before the year.';
 
-    $('toggle-table').addEventListener('click', () => {
-      const table = $('table-view');
-      const showTable = table.hidden;
-      track('table_view', { shown: showTable });
-      table.hidden = !showTable;
-      $('ranking').hidden = showTable;
-      $('toggle-table').setAttribute('aria-pressed', String(showTable));
-      $('toggle-table').textContent = showTable ? 'Chart view' : 'Table view';
-      if (showTable) renderTable();
-    });
     $('detail-close').addEventListener('click', () => select(null, false, 'close_button'));
     ctx.onEscape(() => select(null, false, 'escape'));
     tour.onPerson = (key) => {
