@@ -38,5 +38,11 @@ export interface TimelineDef {
   summary: string;
   /** Extra words the picker's search should match. */
   keywords: string;
+  /**
+   * Draws its own stage instead of the Earth (the Solar System): the shell
+   * then skips what belongs to the globe - historical borders, the Moon and
+   * satellites, event scenes - and the clock's day and hour.
+   */
+  ownStage?: boolean;
   mount(ctx: TimelineContext): Promise<void>;
 }

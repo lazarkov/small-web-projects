@@ -1,0 +1,17 @@
+{
+ "id": "solar",
+ "title": "The Solar System",
+ "span": "4.6 billion years ago – today",
+ "summary": "How the Sun and the planets formed from a cloud of gas and dust, and what has happened to them since - every planet, the Moon, the asteroid and Kuiper belts, and the great impacts.",
+ "keywords": "solar system formation planets sun moon earth mars venus mercury jupiter saturn uranus neptune pluto dwarf planet asteroid belt kuiper belt oort cloud comet nebula space astronomy big impact dinosaurs billion years",
+ "seo": {
+  "slug": "solar-system",
+  "titleTag": "Solar System Timeline: How the Sun and Planets Formed",
+  "description": "How the Solar System formed and changed over 4.6 billion years: the solar nebula, Jupiter, Earth, the Moon-forming impact, Mars, Saturn’s rings and every planet, in 3D.",
+  "about": {
+   "name": "Formation and evolution of the Solar System",
+   "wikipedia": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System"
+  },
+  "intro": "Watch the Solar System form in 3D, from a collapsing cloud of gas and dust 4.6 billion years ago to the eight planets of today. See the first solids condense, Jupiter grow first and wander, Mars form in a few million years, Earth melt and the Moon form in a giant impact, the giant planets shuffle outward, the Late Heavy Bombardment, rivers on Mars, the first life on Earth, Snowball Earth, the impact that ended the dinosaurs, comet Shoemaker–Levy 9 striking Jupiter and Pluto becoming a dwarf planet."
+ }
+}

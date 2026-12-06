@@ -6,7 +6,7 @@ import { TravelFx } from './fx';
 import { Globe } from './globe';
 import { LabelLayer } from './labels';
 import { SurfacePainter } from './texture';
-import { formatYear, linearScale, type TimeScale } from './timescale';
+import { DEEP_TIME, formatYear, linearScale, type TimeScale } from './timescale';
 import { FEATURED, SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
@@ -135,7 +135,8 @@ async function main(): Promise<void> {
     globe.setEra(year);
     $('era-veil').style.opacity = String(Math.min(1, Math.max(0, (1960 - year) / 260)));
     if (clock.travelling) rollYear();
-    void syncBorders(year);
+    $('year-readout').classList.toggle('is-deep', year < DEEP_TIME);
+    if (!def?.ownStage) void syncBorders(year);
     for (const cb of yearListeners) cb(year);
   };
 
@@ -166,7 +167,7 @@ async function main(): Promise<void> {
       for (const y of s.ticks) {
         const m = document.createElement('span');
         m.style.left = `${s.toPos(y) * 100}%`;
-        m.textContent = formatYear(y);
+        m.textContent = (s.tickLabel ?? formatYear)(y);
         marks.append(m);
       }
       year = Number.NaN;
@@ -224,10 +225,13 @@ async function main(): Promise<void> {
   // Built pages carry a title written for search results; keep it.
   if (!PAGE_TIMELINE) document.title = `${def.title} · Timelines`;
   $('timeline-title').textContent = def.title;
+  if (def.ownStage) document.body.classList.add('own-stage');
   await def.mount(ctx);
   setupMobile(tour, globe);
-  setupSpace({ globe, clock, tour, year: () => year });
-  setupScenes(globe, tour);
+  if (!def.ownStage) {
+    setupSpace({ globe, clock, tour, year: () => year });
+    setupScenes(globe, tour);
+  }
   setupQuiz(tour, def);
   // A quiz link (?quiz) wins over an event page's card. A shared event's
   // link plays from its card: the flight there, its scene, then on.

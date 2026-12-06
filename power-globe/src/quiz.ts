@@ -154,7 +154,13 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
       };
     }
     if (kind === 'year') {
-      const years = [...new Set(near.map((s) => s.year))].filter((y) => y !== stop.year);
+      // In deep time, wrong answers from clearly other times: not 4.563 against 4.562 billion years.
+      const deep = stop.year < -1e6;
+      const far = (y: number) => !deep || Math.abs(y - stop.year) > Math.abs(stop.year) * 0.01;
+      const source = deep ? pool.filter((s) => s !== stop) : near;
+      const years = [...new Set(source.map((s) => s.year))]
+        .filter((y) => y !== stop.year && formatYear(y) !== formatYear(stop.year) && far(y))
+        .sort((a, b) => Math.abs(a - stop.year) - Math.abs(b - stop.year));
       if (years.length < 3) return null;
       return {
         kind, stop,

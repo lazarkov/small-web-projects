@@ -28,6 +28,8 @@ export class Clock {
 
   /** Same day and time, another (historical) year. */
   setYear(year: number): void {
+    // Dates end some 270,000 years back; deep time (the Solar System) keeps today's.
+    if (Math.abs(year) > 200_000) return;
     const d = new Date(this.date);
     d.setUTCFullYear(toAstronomical(year));
     this.date = d;

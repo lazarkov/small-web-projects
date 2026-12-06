@@ -1,4 +1,5 @@
 import HISTORY_INDEX from './history-index.json';
+import SOLAR_INDEX from './solar-index.json';
 
 /**
  * What each timeline is called and how it is found: the picker reads it, and
@@ -51,6 +52,9 @@ export const SCIENCE_META: TimelineMeta = {
     'stem science physics mathematics maths chemistry medicine biology astronomy scientists mathematicians physicists chemists astronomers doctors engineers inventors discoveries milestones greece egypt babylon newton einstein',
 };
 
+/** The Solar System: deep time, drawn as a solar system, not a globe (src/timelines/solar.ts). */
+export const SOLAR_META = SOLAR_INDEX as unknown as TimelineMeta & { seo: TimelineSeo };
+
 export const HISTORY_META = HISTORY_INDEX as unknown as (TimelineMeta & {
   iso: string;
   polities: string[];
@@ -73,7 +77,7 @@ export const FEATURED = ['usa', 'ww2', 'rome', 'presidents', 'power'];
  */
 export const PICKER_ORDER = [
   'usa', 'ww2', 'rome', 'presidents', 'civil-war', 'power', 'us-expansion', 'egypt', 'ww1',
-  'space', 'science', 'exploration', 'cold-war', 'empires', 'civil-rights', 'native-nations',
+  'space', 'solar', 'science', 'exploration', 'cold-war', 'empires', 'civil-rights', 'native-nations',
   'uk', 'china', 'russia', 'canada', 'germany',
 ];
 export const byPickerOrder = <T extends { id: string }>(list: T[]): T[] => {
@@ -84,13 +88,13 @@ export const byPickerOrder = <T extends { id: string }>(list: T[]): T[] => {
   return [...list].sort((a, b) => rank(a.id) - rank(b.id));
 };
 
-export const ALL_META: TimelineMeta[] = byPickerOrder([POWER_META, SCIENCE_META, ...HISTORY_META]);
+export const ALL_META: TimelineMeta[] = byPickerOrder([POWER_META, SCIENCE_META, SOLAR_META, ...HISTORY_META]);
 
 export const SITE = {
   name: 'Timelines',
   titleTag: 'Timelines: Interactive History on a 3D Globe',
   description:
-    'Travel through history on a realistic 3D globe: U.S. history, World War II, the Roman Empire, the presidents, the Civil War, space exploration and more.',
+    'Travel through history on a realistic 3D globe: U.S. history, World War II, the Roman Empire, the presidents, space, the Solar System and more.',
   intro:
     'Timelines is a free, interactive time machine. Pick a story, drag the slider through the years and watch borders, empires and cities change on a realistic globe - or press Play for a guided tour that flies to each turning point and tells its story.',
 };
@@ -173,6 +177,7 @@ export const SEO: Record<string, TimelineSeo> = {
 
 // Thematic timelines bring their own search fields.
 for (const m of HISTORY_META) if (m.seo) SEO[m.id] = m.seo;
+SEO.solar = SOLAR_META.seo;
 
 /**
  * Each event's path under its timeline: /world-war-2/1941-attack-on-pearl-harbor/.
@@ -183,7 +188,8 @@ for (const m of HISTORY_META) if (m.seo) SEO[m.id] = m.seo;
 export function eventSlugs(events: readonly { year: number; title: string }[]): string[] {
   const seen = new Map<string, number>();
   return events.map((e) => {
-    const year = e.year < 0 ? `${-e.year}-bc` : String(e.year);
+    // Deep time (the Solar System) goes by its name alone: /the-moon-is-born/.
+    const year = e.year < -100_000 ? '' : e.year < 0 ? `${-e.year}-bc` : String(e.year);
     const words = e.title
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -191,7 +197,7 @@ export function eventSlugs(events: readonly { year: number; title: string }[]): 
       .replace(/[’']/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
-    const base = `${year}-${words}`.slice(0, 80).replace(/-$/, '');
+    const base = (year ? `${year}-${words}` : words).slice(0, 80).replace(/-$/, '');
     const n = (seen.get(base) ?? 0) + 1;
     seen.set(base, n);
     return n === 1 ? base : `${base}-${n}`;

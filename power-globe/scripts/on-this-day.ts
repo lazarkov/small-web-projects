@@ -34,7 +34,7 @@ export function onThisDayRows(root: string): OnThisDayRow[] {
         ? pub('data/events.json')
         : m.id === 'science'
           ? pub('data/science/discoveries.json')
-          : pub(`data/history/${m.id}.json`).events;
+          : pub(`data/history/${m.id}.json`).events; // the Solar System's file is there too
     const slugs = eventSlugs(events);
     events.forEach((e, i) => {
       let md: [number, number] | null = null;

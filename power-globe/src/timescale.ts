@@ -11,6 +11,8 @@ export interface TimeScale {
   toYear(pos: number): number;
   /** Labelled years under the slider. */
   ticks: number[];
+  /** How a tick is labelled, if not formatYear (deep time: "4.6B"). */
+  tickLabel?: (year: number) => string;
 }
 
 export function linearScale(min: number, max: number, ticks: number[]): TimeScale {
@@ -56,8 +58,23 @@ function noZero(y: number): number {
   return y === 0 ? 1 : y;
 }
 
-/** "300 BC", "AD 628", "1610". */
+/** Past this, a year is told as time ago: "4.567 billion years ago". */
+export const DEEP_TIME = -100_000;
+
+/** Fixed decimals, without trailing zeros after the point: 4.500 -> 4.5, 400 stays 400. */
+const trimmed = (v: number, digits: number): string => {
+  const t = v.toFixed(digits);
+  return t.includes('.') ? t.replace(/\.?0+$/, '') : t;
+};
+
+/** "300 BC", "AD 628", "1610" - and, in deep time, "66 million years ago". */
 export function formatYear(y: number): string {
+  if (y < DEEP_TIME) {
+    const ago = -y;
+    if (ago >= 1e9) return `${trimmed(ago / 1e9, 3)} billion years ago`;
+    if (ago >= 1e6) return `${trimmed(ago / 1e6, ago >= 1e8 ? 0 : 1)} million years ago`;
+    return `${(Math.round(ago / 1000) * 1000).toLocaleString('en-US')} years ago`;
+  }
   if (y < 0) return `${-y} BC`;
   if (y < 1000) return `AD ${y}`;
   return String(y);

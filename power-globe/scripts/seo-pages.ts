@@ -30,6 +30,8 @@ import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 import { ALL_META, eventSlugs, SEO, SITE, type TimelineMeta } from '../src/timelines/meta';
+import { formatYear } from '../src/timescale';
+import { FACTS, SOLAR_FAQ } from '../src/solar/facts';
 
 /** The production address: timelines.my redirects here, so canonical links must use it. */
 const DEFAULT_SITE = 'https://www.timelines.my';
@@ -67,13 +69,17 @@ type Leader = [string, string, number, number | null];
 const esc = (s: unknown): string =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-/** "300 BC", "AD 628", "1610" - as the app writes years. */
-const fmtYear = (y: number): string => (y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : String(y));
+/** "300 BC", "AD 628", "1610", "4.5 billion years ago" - as the app writes years. */
+const fmtYear = formatYear;
 /** ISO 8601 year for structured data: 1 BC is 0000, 500 BC is -0499. */
 const isoYear = (y: number): string => {
   const a = y < 0 ? y + 1 : y;
   return a < 0 ? `-${String(-a).padStart(4, '0')}` : String(a).padStart(4, '0');
 };
+
+/** A year in the page's text: a <time> where ISO 8601 can say it, plain text in deep time. */
+const timeEl = (y: number): string =>
+  y < -9999 ? `<span>${esc(fmtYear(y))}</span>` : `<time datetime="${isoYear(y)}">${esc(fmtYear(y))}</time>`;
 
 interface Page {
   meta: TimelineMeta | null;
@@ -112,6 +118,14 @@ export function seoPages(): Plugin {
       // ------------------------------------------------ each timeline's text
       const content = (m: TimelineMeta): { events: Ev[]; people: string; peopleNoun: string } => {
         if (m.id === 'power') return { events: pub('data/events.json'), people: '', peopleNoun: '' };
+        if (m.id === 'solar') {
+          // The planets as they are today: the facts people search for.
+          const rows = Object.values(FACTS).map(
+            (f) =>
+              `<li><strong>${esc(f.name)}</strong> <span class="about-dim">${esc(f.kind)}</span> - ${esc(f.diameter)} across, ${esc(f.mass)}, ${esc(f.distance)} from the Sun; a day ${esc(f.day)}, a year ${esc(f.year)}; moons: ${esc(f.moons)}.</li>`
+          );
+          return { events: pub('data/history/solar.json').events, people: rows.join('\n'), peopleNoun: 'The planets today' };
+        }
         if (m.id === 'science') {
           const events: Ev[] = pub('data/science/discoveries.json');
           const people: Person[] = pub('data/science/people.json');
@@ -148,6 +162,22 @@ export function seoPages(): Plugin {
         </nav>`;
       };
 
+      const solarHowTo =
+        '<p>Drag the slider through 4.6 billion years and the Solar System changes with it: the cloud collapses into a spinning disk, the planets grow and wander, the gas clears, Earth melts and gains its Moon, oceans and life. Press <strong>Play</strong> for a guided tour in which each moment is acted out - Theia striking Earth, Jupiter swallowing gas, Uranus knocked onto its side - or click a planet to fly to it and see its facts. Or press <strong>Quiz</strong> to test yourself.</p>';
+      /** Where the timeline is shown: the Solar System is a stage of its own, the rest a globe. */
+      const where = (m: TimelineMeta | null) => (m?.id === 'solar' ? 'in 3D' : 'on an interactive 3D globe');
+      const howToFor = (m: TimelineMeta | null) => (m?.id === 'solar' ? solarHowTo : howTo);
+      const faqFor = (m: TimelineMeta): { html: string; ld: object | null } => {
+        if (m.id !== 'solar') return { html: '', ld: null };
+        return {
+          html: `<section aria-labelledby="about-faq-title"><h2 id="about-faq-title">Questions about the Solar System</h2><dl class="about-faq">${SOLAR_FAQ.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join('\n')}</dl></section>`,
+          ld: {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: SOLAR_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+        };
+      };
       const howTo =
         '<p>Drag the year slider, or use the arrow keys, to travel through time; the borders, the sunlight and the cities change with the year. Press <strong>Play</strong> for a guided tour that flies to each event and tells its story, or click any mark under the slider to open one event. Or press <strong>Quiz</strong> to test yourself: ten questions, three lives, one 50:50 and one look at Wikipedia.</p>';
 
@@ -209,7 +239,7 @@ export function seoPages(): Plugin {
           const img = e.image
             ? `<img src="${esc(e.image)}" alt="${esc(`${e.title}, ${fmtYear(e.year)}`)}" loading="lazy" decoding="async" />`
             : '';
-          return `<li>${img}<h3><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> <a href="${eventHref(i)}">${esc(e.title)}</a></h3>
+          return `<li>${img}<h3>${timeEl(e.year)} <a href="${eventHref(i)}">${esc(e.title)}</a></h3>
             <p class="about-dim">${esc(e.place)}${e.field ? ` · ${esc(e.field)}` : ''}</p>${who}<p>${esc(e.story)}</p></li>`;
         });
         pages.push({
@@ -218,7 +248,7 @@ export function seoPages(): Plugin {
           titleTag: seo.titleTag,
           description: seo.description,
           image: ogImage(seo.slug),
-          imageAlt: `${m.title} on an interactive 3D globe`,
+          imageAlt: `${m.title} ${where(m)}`,
           jsonLd: [
             {
               '@context': 'https://schema.org',
@@ -240,7 +270,7 @@ export function seoPages(): Plugin {
               isPartOf: { '@type': 'WebSite', '@id': `${site}/#website`, name: SITE.name, url: `${site}/` },
               about: { '@type': 'Thing', name: seo.about.name, sameAs: seo.about.wikipedia },
               image: ogImage(seo.slug),
-              temporalCoverage: `${isoYear(first)}/2025`,
+              temporalCoverage: first < -9999 ? undefined : `${isoYear(first)}/2025`,
               isAccessibleForFree: true,
               dateModified: today,
               mainEntity: {
@@ -259,19 +289,22 @@ export function seoPages(): Plugin {
           article: `<article class="about" aria-labelledby="about-title">
             <h1 id="about-title">${esc(m.title)} <span class="about-span">${esc(m.span)}</span></h1>
             <p class="about-lede">${esc(seo.intro)}</p>
-            ${howTo}
+            ${howToFor(m)}
             <section aria-labelledby="about-events-title">
               <h2 id="about-events-title">${events.length} events in the ${esc(m.title.replace(/^History of /, 'history of '))} timeline</h2>
               <ol class="about-events">${items.join('\n')}</ol>
             </section>
             ${people ? `<section aria-labelledby="about-people-title"><h2 id="about-people-title">${esc(peopleNoun)}</h2><ul class="about-people">${people}</ul></section>` : ''}
+            ${faqFor(m).html}
             ${moreTimelines(m.id)}
           </article>`,
         });
+        const faq = faqFor(m).ld;
+        if (faq) pages[pages.length - 1].jsonLd.push(faq);
 
         // ------------------------------------------- a page per event
         const index = events
-          .map((e, i) => `<li><a href="${eventHref(i)}"><time datetime="${isoYear(e.year)}">${esc(fmtYear(e.year))}</time> ${esc(e.title)}</a></li>`)
+          .map((e, i) => `<li><a href="${eventHref(i)}">${timeEl(e.year)} ${esc(e.title)}</a></li>`)
           .join('\n');
         events.forEach((e, i) => {
           const eventPage = `${url}${slugs[i]}/`;
@@ -280,7 +313,7 @@ export function seoPages(): Plugin {
           const titleTag = [`${e.title} (${when}) · ${m.title}`, `${e.title} (${when}) · Timelines`, `${e.title} (${when})`]
             .find((t) => t.length <= 65) ?? fit(`${e.title} (${when})`, 65);
           const description = fit(
-            e.story.length >= 120 ? e.story : `${e.story} Part of the ${m.title} timeline on an interactive 3D globe.`,
+            e.story.length >= 120 ? e.story : `${e.story} Part of the ${m.title} timeline ${where(m)}.`,
             160
           );
           const image = e.image ? `${site}/${e.image}` : ogImage(seo.slug);
@@ -318,7 +351,7 @@ export function seoPages(): Plugin {
                 isPartOf: { '@type': 'WebPage', '@id': url, name: m.title, url },
                 about: { '@type': 'Thing', name: e.title, ...(wiki ? { sameAs: wiki } : {}) },
                 image,
-                temporalCoverage: isoYear(e.year),
+                temporalCoverage: e.year < -9999 ? undefined : isoYear(e.year),
                 spatialCoverage: { '@type': 'Place', name: e.place, geo: { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lon } },
                 isAccessibleForFree: true,
                 dateModified: today,

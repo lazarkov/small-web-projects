@@ -83,6 +83,15 @@ export class Tour {
   onCard: ((stop: TourStop | null) => void) | null = null;
   /** Called when a person on a card is clicked. */
   onPerson: ((id: string) => void) | null = null;
+  /**
+   * A timeline with its own stage (the Solar System) flies its own camera:
+   * `fly` replaces the globe's flight to a stop (null: the overview at the
+   * end), calling `onProgress` with the eased progress each frame.
+   */
+  flyer: {
+    fly(stop: TourStop | null, duration: number, onProgress: (e: number) => void): Promise<void>;
+    cancel(): void;
+  } | null = null;
 
   constructor(
     private readonly ctx: {
@@ -264,7 +273,10 @@ export class Tour {
       this.jump = to;
       window.clearTimeout(this.stopTimer);
       if (this.releaseStop) this.releaseStop();
-      else this.ctx.globe.cancelFlight();
+      else {
+        this.ctx.globe.cancelFlight();
+        this.flyer?.cancel();
+      }
       return;
     }
     void this.visit(to);
@@ -326,7 +338,7 @@ export class Tour {
       const s = this.stops[i];
       this.heading = i;
       void this.hideStory();
-      await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
+      await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment, s);
       if (!this.touring) return;
       if (this.takeJump()) {
         i = this.jumpTarget - 1;
@@ -349,7 +361,7 @@ export class Tour {
     // After the last stop, rise out to the whole globe and run on to the end.
     void this.hideStory();
     const [lon, lat] = this.ctx.globe.viewCentre();
-    await this.leg(lon, lat, 1, scale().max, null);
+    await this.leg(lon, lat, 1, scale().max, null, null);
     if (this.touring) track('tour_complete', { stops_seen: this.seen });
     this.stop('complete');
   }
@@ -389,6 +401,7 @@ export class Tour {
     window.clearTimeout(this.stopTimer);
     this.releaseStop?.();
     globe.cancelFlight();
+    this.flyer?.cancel();
     clock.travelling = false;
     this.endCountdown();
     clock.sunOverride = null;
@@ -410,13 +423,14 @@ export class Tour {
   async travel(s: TourStop): Promise<void> {
     this.stop('quiz');
     void this.hideStory();
-    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
+    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment, s);
   }
 
   /** Cut short a flight started by travel(), leaving the controls to the user. */
   cancelTravel(): void {
     const { globe, fx, clock } = this.ctx;
     globe.cancelFlight();
+    this.flyer?.cancel();
     clock.travelling = false;
     clock.sunOverride = null;
     fx.setTravel(0);
@@ -426,7 +440,7 @@ export class Tour {
   async visit(index: number): Promise<void> {
     const s = this.stops[index];
     void this.hideStory();
-    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment);
+    await this.leg(s.lon, s.lat, s.zoom ?? STOP_ZOOM, s.year, s.moment, s);
     this.fillStory(s);
     this.showStory(false);
   }
@@ -447,7 +461,7 @@ export class Tour {
    * Fly to a place and year in one arc. The years advance with the flight's
    * progress; the light holds still, then settles on `moment` as it lands.
    */
-  private async leg(lon: number, lat: number, zoom: number, toYear: number, moment: Date | null) {
+  private async leg(lon: number, lat: number, zoom: number, toYear: number, moment: Date | null, stop: TourStop | null = null) {
     const { globe, fx, clock, getYear, setYear, scale } = this.ctx;
     const fromYear = getYear();
     const [viewLon, viewLat] = globe.viewCentre();
@@ -467,7 +481,9 @@ export class Tour {
     const fromPos = scale().toPos(fromYear);
     const toPos = scale().toPos(toYear);
     clock.travelling = true;
-    await globe.flyArc(lon, lat, zoom, duration, (e) => {
+    const fly = (onProgress: (e: number) => void) =>
+      this.flyer ? this.flyer.fly(stop, duration, onProgress) : globe.flyArc(lon, lat, zoom, duration, onProgress);
+    await fly((e) => {
       // Move along the slider, not along raw years, so the counter's pace
       // follows the scale the user sees.
       setYear(scale().toYear(fromPos + (toPos - fromPos) * e));

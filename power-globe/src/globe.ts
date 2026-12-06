@@ -512,6 +512,14 @@ export class Globe {
     this.controls.rotateSpeed = ROTATE_SPEED * Math.min(1.4, Math.max(0.12, surface / framed));
   }
 
+  private hidden = false;
+
+  /** A timeline with its own stage (the Solar System) hides the globe: no drawing, the frame hooks still run. */
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    this.renderer.domElement.style.display = hidden ? 'none' : '';
+  }
+
   start(): void {
     const loop = () => {
       this.syncRotateSpeed();
@@ -522,7 +530,7 @@ export class Globe {
       this.cityPoints.material.uniforms.uScale.value =
         this.renderer.domElement.height / (2 * Math.tan((this.camera.fov * DEG) / 2));
       for (const hook of this.frameHooks) hook();
-      this.renderer.render(this.scene, this.camera);
+      if (!this.hidden) this.renderer.render(this.scene, this.camera);
       requestAnimationFrame(loop);
     };
     loop();

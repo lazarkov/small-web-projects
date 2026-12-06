@@ -1,0 +1,799 @@
+import {
+  AdditiveBlending,
+  AmbientLight,
+  BufferAttribute,
+  BufferGeometry,
+  type CanvasTexture,
+  Color,
+  DoubleSide,
+  Float32BufferAttribute,
+  Group,
+  LineBasicMaterial,
+  LineLoop,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  PointLight,
+  Points,
+  PointsMaterial,
+  RingGeometry,
+  Scene,
+  SphereGeometry,
+  Sprite,
+  SpriteMaterial,
+  SRGBColorSpace,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { Raycaster, Vector2 } from 'three';
+
+import { MOBILE_QUERY } from '../mobile';
+import { PLANETS, earthLook, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
+
+const planetColor = (id: PlanetId): number => planet(id).color;
+import { dotTexture, earthTexture, glowTexture, marsTexture, ringTexture, rockyTexture } from './textures';
+
+/**
+ * The Solar System timeline's stage: the Sun, the planets on their orbits,
+ * the disk they formed from, the belts and the Oort cloud - all following the
+ * slider's year. Distances and sizes are squeezed so everything fits: orbits
+ * on a square-root scale of their real distance, planets on a square-root
+ * scale of their real size, and each planet also marked by a dot and its
+ * name so it can be found from far out.
+ */
+
+export type BodyId = PlanetId | 'sun' | 'moon' | 'cloud' | 'disk' | 'belt' | 'kuiper' | 'oort' | 'whole';
+
+/** Drawn distance for a real one, in AU. */
+export const drawDistance = (au: number): number => 1.6 + 4.2 * Math.sqrt(au);
+/** Drawn radius for a real one, in Earth radii. */
+const drawRadius = (earthRadii: number): number => 0.11 * Math.sqrt(earthRadii);
+
+const SUN_RADIUS = 1;
+/** Seconds of animation per drawn Earth orbit. */
+const EARTH_ORBIT_S = 36;
+
+const DISK_N = 9000;
+const BELT_N = 2600;
+const KUIPER_N = 2600;
+const OORT_N = 3200;
+
+/** A soft round dot for every point sprite (points draw as squares otherwise). */
+const DOT = dotTexture();
+
+const ease = (t: number) => 0.5 - Math.cos(Math.PI * Math.min(1, Math.max(0, t))) / 2;
+const span = (y: number, from: number, to: number) => Math.min(1, Math.max(0, (y - from) / (to - from)));
+
+interface Planet {
+  id: PlanetId;
+  group: Group;
+  mesh: Mesh<SphereGeometry, MeshStandardMaterial>;
+  dot: Points;
+  orbit: LineLoop;
+  phase: number;
+  radius: number;
+  label: HTMLElement;
+}
+
+export class SolarStage {
+  readonly renderer: WebGLRenderer;
+  readonly camera = new PerspectiveCamera(45, 1, 0.01, 4000);
+  readonly controls: OrbitControls;
+  readonly scene = new Scene();
+  private readonly planets = new Map<PlanetId, Planet>();
+  readonly sun: Mesh<SphereGeometry, MeshBasicMaterial>;
+  readonly sunGlow: Sprite;
+  private readonly light: PointLight;
+  private readonly moon: Mesh<SphereGeometry, MeshStandardMaterial>;
+  readonly saturnRings: Mesh;
+  private readonly uranusRings: Mesh;
+  private readonly uranusTilt: Group;
+  private tiltOverride: number | null = null;
+  private readonly charon: Mesh<SphereGeometry, MeshStandardMaterial>;
+  private charonPhase = 0;
+  private extraLabels: { el: HTMLElement; at: () => Vector3 }[] = [];
+  private readonly disk: Points;
+  private readonly diskData: { cloud: Float32Array; plane: Float32Array; r: Float32Array; angle: Float32Array; lift: Float32Array };
+  private readonly belt: Points;
+  private readonly kuiper: Points;
+  private readonly kuiperData: { r: Float32Array; angle: Float32Array; lift: Float32Array };
+  private readonly oort: Points;
+  private readonly labels: HTMLElement;
+  private readonly sunLabel: HTMLElement;
+  private readonly earthTextures: Record<string, CanvasTexture>;
+  private readonly marsTextures: { wet: CanvasTexture; dry: CanvasTexture };
+  private year = -4_600_000_000;
+  private following: BodyId | null = null;
+  private last = performance.now();
+  private flight = 0;
+  private moonPhase = 0;
+  private flying = false;
+  private effects: (() => boolean)[] = [];
+  private moonHidden = false;
+  private moonByYear = false;
+  private scars: Mesh[] = [];
+  private highlighted: PlanetId | null = null;
+  private hovered: BodyId | null = null;
+  private readonly overview: HTMLButtonElement;
+  /** The pointer is over a body (null: over nothing), at screen x, y. */
+  onHover: ((id: BodyId | null, x: number, y: number) => void) | null = null;
+  /** The "Whole system" button was pressed. */
+  onOverview: (() => void) | null = null;
+  private region: BodyId | null = null;
+  onPick: ((id: BodyId) => void) | null = null;
+
+  constructor(private readonly host: HTMLElement) {
+    this.renderer = new WebGLRenderer({ antialias: true });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.outputColorSpace = SRGBColorSpace;
+    this.renderer.domElement.className = 'solar-canvas';
+    host.append(this.renderer.domElement);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.08;
+    this.controls.minDistance = 0.12;
+    this.controls.maxDistance = 900;
+    this.controls.enablePan = false;
+    // Dragging takes the camera off its subject: the user is looking around.
+    this.controls.addEventListener('start', () => this.cancel());
+
+    this.labels = document.createElement('div');
+    this.labels.className = 'solar-labels';
+    // Beside the stage, not in it: the globe's box is hidden from screen readers.
+    host.after(this.labels);
+    this.overview = document.createElement('button');
+    this.overview.type = 'button';
+    this.overview.className = 'solar-overview';
+    this.overview.textContent = '↩ Whole system';
+    this.overview.hidden = true;
+    this.overview.addEventListener('click', () => {
+      this.onOverview?.();
+      void this.fly('whole', 1500);
+    });
+    this.labels.append(this.overview);
+    this.renderer.domElement.addEventListener('pointermove', (e) => this.hover(e));
+    this.renderer.domElement.addEventListener('pointerleave', () => this.setHovered(null, 0, 0));
+    // A click picks a body; the end of a drag does not.
+    let down = { x: 0, y: 0 };
+    this.renderer.domElement.addEventListener('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY }));
+    this.renderer.domElement.addEventListener('click', (e) => {
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+      const id = this.pick(e);
+      if (id) this.onPick?.(id);
+    });
+
+    this.scene.add(new AmbientLight(0xffffff, 0.07));
+    this.light = new PointLight(0xfff4e0, 3.2, 0, 0);
+    this.scene.add(this.light);
+    this.scene.add(starfield());
+
+    // The Sun: a bright ball and a soft glow.
+    this.sun = new Mesh(new SphereGeometry(SUN_RADIUS, 48, 32), new MeshBasicMaterial({ color: 0xfff1c4 }));
+    this.sunGlow = new Sprite(new SpriteMaterial({ map: glowTexture(), color: 0xffd27a, blending: AdditiveBlending, depthWrite: false, transparent: true }));
+    this.sunGlow.scale.setScalar(7);
+    this.scene.add(this.sun, this.sunGlow);
+    this.sunLabel = this.makeLabel('sun', 'Sun');
+
+    this.earthTextures = {
+      magma: rockyTexture(['#3a0d05', '#8a1d07', '#ff5a12', '#ffb347'], 0.9, 11),
+      ocean: rockyTexture(['#0b1f45', '#12336b', '#1c4c8c', '#5b5f63'], 0.25, 3),
+      barren: earthTexture(false),
+      living: earthTexture(true),
+      snowball: rockyTexture(['#d9e4ee', '#eef4f9', '#ffffff', '#b8c9d8'], 0.4, 5),
+    };
+    this.marsTextures = {
+      wet: marsTexture(true),
+      dry: marsTexture(false),
+    };
+
+    for (const def of PLANETS) {
+      const radius = drawRadius(def.radius);
+      // Earth and Mars get their textures by the year (below); white lets a texture show true.
+      const painted = def.texture || def.id === 'earth' || def.id === 'mars';
+      const mat = new MeshStandardMaterial({ roughness: 1, metalness: 0, map: def.texture ? def.texture() : null, color: painted ? 0xffffff : def.color });
+      const mesh = new Mesh(new SphereGeometry(radius, 40, 28), mat);
+      const group = new Group();
+      group.add(mesh);
+      // A dot that stays a few pixels wide however far out the camera is.
+      const dot = new Points(
+        new BufferGeometry().setAttribute('position', new Float32BufferAttribute([0, 0, 0], 3)),
+        new PointsMaterial({ color: def.color, size: 7, map: DOT, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })
+      );
+      group.add(dot);
+      const orbit = new LineLoop(circle(1, 160), new LineBasicMaterial({ color: 0x8fa3c4, transparent: true, opacity: 0.22 }));
+      if (def.id === 'pluto') orbit.rotation.x = 0.3;
+      this.scene.add(group, orbit);
+      this.planets.set(def.id, {
+        id: def.id, group, mesh, dot, orbit, radius,
+        phase: def.phase, label: this.makeLabel(def.id, def.name),
+      });
+    }
+    // Saturn's rings, and Uranus's faint ones round its tipped-over equator.
+    const saturn = this.planets.get('saturn')!;
+    this.saturnRings = new Mesh(
+      new RingGeometry(saturn.radius * 1.25, saturn.radius * 2.3, 96, 1),
+      new MeshBasicMaterial({ map: ringTexture(), side: DoubleSide, transparent: true, depthWrite: false })
+    );
+    fixRingUVs(this.saturnRings.geometry as RingGeometry, saturn.radius * 1.25, saturn.radius * 2.3);
+    this.saturnRings.rotation.x = -Math.PI / 2 + 0.47;
+    saturn.group.add(this.saturnRings);
+    const uranus = this.planets.get('uranus')!;
+    this.uranusRings = new Mesh(
+      new RingGeometry(uranus.radius * 1.6, uranus.radius * 2.0, 64, 1),
+      new MeshBasicMaterial({ color: 0x9fb4c4, side: DoubleSide, transparent: true, opacity: 0.35, depthWrite: false })
+    );
+    // Uranus and its rings tip over together, round its 98-degree axis.
+    this.uranusTilt = new Group();
+    uranus.group.remove(uranus.mesh);
+    this.uranusTilt.add(uranus.mesh, this.uranusRings);
+    this.uranusRings.rotation.x = Math.PI / 2;
+    uranus.group.add(this.uranusTilt);
+
+    // The Moon, close to the young Earth and drifting out.
+    this.moon = new Mesh(new SphereGeometry(drawRadius(0.27), 24, 16), new MeshStandardMaterial({ color: 0xbdbab3, roughness: 1 }));
+    this.planets.get('earth')!.group.add(this.moon);
+    // Charon, half Pluto's width, from the collision that made it on.
+    // Charon is about half Pluto's width (606 km to 1,188).
+    this.charon = new Mesh(new SphereGeometry(drawRadius(0.187) * 0.51, 16, 12), new MeshStandardMaterial({ color: 0x9c9890, roughness: 1 }));
+    this.planets.get('pluto')!.group.add(this.charon);
+
+    // The cloud that collapses into the disk: each particle has a place in
+    // both, and moves from one to the other as the cloud falls in.
+    const cloud = new Float32Array(DISK_N * 3);
+    const plane = new Float32Array(DISK_N * 3);
+    const r = new Float32Array(DISK_N);
+    const angle = new Float32Array(DISK_N);
+    const lift = new Float32Array(DISK_N);
+    const colors = new Float32Array(DISK_N * 3);
+    const c = new Color();
+    for (let i = 0; i < DISK_N; i++) {
+      const u = Math.random();
+      const v = Math.random();
+      const th = 2 * Math.PI * u;
+      const ph = Math.acos(2 * v - 1);
+      const rr = 40 + Math.random() * 60;
+      cloud.set([rr * Math.sin(ph) * Math.cos(th), rr * Math.cos(ph) * 0.8, rr * Math.sin(ph) * Math.sin(th)], i * 3);
+      r[i] = 1.4 + Math.pow(Math.random(), 1.7) * 30;
+      angle[i] = Math.random() * Math.PI * 2;
+      lift[i] = (Math.random() - 0.5) * 2;
+      // Warm and dense near the young Sun, cold and blue far out.
+      c.setHSL(0.08 + Math.min(0.5, r[i] / 60), 0.65, 0.42 + Math.random() * 0.2);
+      colors.set([c.r, c.g, c.b], i * 3);
+    }
+    const dg = new BufferGeometry();
+    dg.setAttribute('position', new BufferAttribute(new Float32Array(DISK_N * 3), 3));
+    dg.setAttribute('color', new BufferAttribute(colors, 3));
+    // Pixel-sized: seen up close (beside a planet) a world-sized dot is a blurry blob.
+    this.disk = new Points(dg, new PointsMaterial({ size: 2.6, sizeAttenuation: false, map: DOT, vertexColors: true, transparent: true, opacity: 0.6, blending: AdditiveBlending, depthWrite: false }));
+    this.diskData = { cloud, plane, r, angle, lift };
+    this.scene.add(this.disk);
+
+    this.belt = ringOfPoints(BELT_N, drawDistance(2.1), drawDistance(3.3), 0.25, 0x9c8f7d, 0.06);
+    this.scene.add(this.belt);
+    const kr = new Float32Array(KUIPER_N);
+    const ka = new Float32Array(KUIPER_N);
+    const kl = new Float32Array(KUIPER_N);
+    for (let i = 0; i < KUIPER_N; i++) {
+      kr[i] = Math.random();
+      ka[i] = Math.random() * Math.PI * 2;
+      kl[i] = (Math.random() - 0.5) * 2;
+    }
+    this.kuiper = new Points(
+      new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(KUIPER_N * 3), 3)),
+      new PointsMaterial({ color: 0x9fc3e0, size: 1.8, sizeAttenuation: false, map: DOT, transparent: true, opacity: 0.75, depthWrite: false })
+    );
+    this.kuiperData = { r: kr, angle: ka, lift: kl };
+    this.scene.add(this.kuiper);
+    this.oort = shellOfPoints(OORT_N, 55, 85);
+    this.scene.add(this.oort);
+
+    this.camera.position.set(0, 60, 150);
+    this.controls.target.set(0, 0, 0);
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    matchMedia(MOBILE_QUERY).addEventListener('change', () => this.resize());
+    this.setYear(this.year);
+    const loop = () => {
+      this.frame();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  private makeLabel(id: BodyId, name: string): HTMLElement {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'solar-label';
+    b.textContent = name;
+    b.addEventListener('click', () => this.onPick?.(id));
+    b.addEventListener('pointerenter', (e) => this.setHovered(id, e.clientX, e.clientY));
+    b.addEventListener('pointerleave', () => this.setHovered(null, 0, 0));
+    this.labels.append(b);
+    return b;
+  }
+
+  /** A planet's group (it moves along the orbit) and its turning surface. */
+  groupOf(id: PlanetId): Group {
+    return this.planets.get(id)!.group;
+  }
+
+  meshOf(id: PlanetId): Mesh<SphereGeometry, MeshStandardMaterial> {
+    return this.planets.get(id)!.mesh;
+  }
+
+  /** Redraw everything for the current year (after an effect has borrowed something). */
+  refresh(): void {
+    this.setYear(this.year);
+  }
+
+  private lookOverride: ReturnType<typeof earthLook> | null = null;
+
+  /** Show Earth with another face for a while (Snowball Earth freezing over); null: the year's. */
+  setEarthLook(look: ReturnType<typeof earthLook> | null): void {
+    this.lookOverride = look;
+    this.setYear(this.year);
+  }
+
+  /** Hold Uranus at a tilt (radians) while an effect tips it over; null lets the year decide. */
+  setUranusTilt(rad: number | null): void {
+    this.tiltOverride = rad;
+    this.setYear(this.year);
+  }
+
+  /** A temporary label that follows a point (Eris, a passing comet); returns its remover. */
+  addLabel(text: string, at: () => Vector3): () => void {
+    const el = document.createElement('span');
+    el.className = 'solar-label is-note';
+    el.textContent = text;
+    this.labels.append(el);
+    const entry = { el, at };
+    this.extraLabels.push(entry);
+    return () => {
+      el.remove();
+      this.extraLabels = this.extraLabels.filter((x) => x !== entry);
+    };
+  }
+
+  /** Run `fn` every frame until it returns false. */
+  addEffect(fn: () => boolean): void {
+    this.effects.push(fn);
+  }
+
+  /** A planet's drawn radius as it is now. */
+  radiusOf(id: PlanetId): number {
+    const p = this.planets.get(id)!;
+    return p.radius * p.mesh.scale.x;
+  }
+
+  /** The Moon's place around Earth (Earth's frame). */
+  moonOffset(): Vector3 {
+    return this.moon.position.clone();
+  }
+
+  hideMoon(hidden: boolean): void {
+    this.moonHidden = hidden;
+    this.moon.visible = this.moonByYear && !hidden;
+  }
+
+  /** A dark impact scar on a planet, turning with it (Shoemaker-Levy 9 on Jupiter). */
+  scar(id: PlanetId, worldDir: Vector3, k: number): void {
+    const p = this.planets.get(id)!;
+    const r = this.radiusOf(id);
+    const m = new Mesh(new SphereGeometry(r * (0.05 + 0.03 * (k % 3)), 10, 8), new MeshBasicMaterial({ color: 0x2a1d17, transparent: true, opacity: 0.85 }));
+    const local = p.mesh.worldToLocal(p.group.position.clone().addScaledVector(worldDir.normalize(), r * 0.985));
+    local.applyAxisAngle(new Vector3(0, 1, 0), (k - 10) * 0.012);
+    m.position.copy(local).multiplyScalar(1 / p.mesh.scale.x);
+    m.scale.y = 0.35;
+    m.lookAt(0, 0, 0);
+    p.mesh.add(m);
+    this.scars.push(m);
+  }
+
+  /** Darken a planet for a while, then let it clear (the dust after Chicxulub). */
+  dim(id: PlanetId, ms: number): void {
+    const mat = this.planets.get(id)!.mesh.material;
+    const t0 = performance.now();
+    this.addEffect(() => {
+      const t = (performance.now() - t0) / ms;
+      const k = t >= 1 ? 1 : 0.35 + 0.65 * t * t;
+      mat.color.setScalar(k);
+      return t < 1;
+    });
+  }
+
+  /** Light a planet's orbit (hovered or selected). */
+  highlight(id: PlanetId | null): void {
+    this.highlighted = id;
+    this.paintOrbits();
+  }
+
+  private paintOrbits(): void {
+    for (const p of this.planets.values()) {
+      const on = p.id === this.highlighted || p.id === this.hovered;
+      const m = p.orbit.material as LineBasicMaterial;
+      m.color.set(on ? planetColor(p.id) : 0x8fa3c4);
+      m.opacity = on ? 0.85 : 0.22;
+      p.label.classList.toggle('is-on', on);
+    }
+  }
+
+  private ray = new Raycaster();
+
+  /** The body under the pointer: a planet, its dot, or the Sun. */
+  private pick(e: PointerEvent | MouseEvent): BodyId | null {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+    this.ray.setFromCamera(ndc, this.camera);
+    this.ray.params.Points = { threshold: 0 };
+    let best: BodyId | null = null;
+    let bestPx = 14;
+    // By screen distance: a planet seen from far out is a few pixels wide.
+    const v = new Vector3();
+    const test = (id: BodyId, world: Vector3, radius: number) => {
+      v.copy(world).project(this.camera);
+      if (v.z > 1) return;
+      const px = Math.hypot(((v.x - ndc.x) / 2) * rect.width, ((v.y - ndc.y) / 2) * rect.height);
+      const dist = this.camera.position.distanceTo(world);
+      const rpx = (radius / (dist * Math.tan((this.camera.fov * Math.PI) / 360))) * (rect.height / 2);
+      const score = Math.max(0, px - rpx);
+      if (score < bestPx) {
+        bestPx = score;
+        best = id;
+      }
+    };
+    for (const p of this.planets.values()) if (p.group.visible) test(p.id, p.group.position, this.radiusOf(p.id));
+    if (this.sun.visible) test('sun', new Vector3(), SUN_RADIUS * this.sun.scale.x);
+    return best;
+  }
+
+  private hover(e: PointerEvent): void {
+    if (e.buttons) return;
+    this.setHovered(this.pick(e), e.clientX, e.clientY);
+  }
+
+  private setHovered(id: BodyId | null, x: number, y: number): void {
+    this.renderer.domElement.style.cursor = id ? 'pointer' : '';
+    if (id !== this.hovered) {
+      this.hovered = id;
+      this.paintOrbits();
+    }
+    this.onHover?.(id, x, y);
+  }
+
+  private resize(): void {
+    const w = this.host.clientWidth || innerWidth;
+    const h = this.host.clientHeight || innerHeight;
+    this.renderer.setSize(w, h);
+    this.camera.aspect = w / h;
+    // On a phone the card covers the bottom: lift the picture a little.
+    if (matchMedia(MOBILE_QUERY).matches && w < h) this.camera.setViewOffset(w, h, 0, h * 0.1, w, h);
+    else this.camera.clearViewOffset();
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Where a body is now (the centre for regions). */
+  position(id: BodyId, out = new Vector3()): Vector3 {
+    if (id === 'moon') return this.moon.getWorldPosition(out);
+    const p = this.planets.get(id as PlanetId);
+    return p ? out.copy(p.group.position) : out.set(0, 0, 0);
+  }
+
+  /** Is a planet there yet (more than a seed)? */
+  visible(id: PlanetId): boolean {
+    return formation(id, this.year) > 0;
+  }
+
+  /** The camera's place and aim for a body. */
+  private viewFor(id: BodyId): { pos: Vector3; target: Vector3 } {
+    const target = this.position(id === 'moon' ? 'earth' : id);
+    const p = this.planets.get(id as PlanetId);
+    if (p || id === 'moon') {
+      const body = id === 'moon' ? this.planets.get('earth')! : p!;
+      const size = Math.max(0.05, body.radius * Math.max(0.35, Math.cbrt(formation(body.id, this.year))));
+      const dist = id === 'moon' ? 1.1 : Math.max(0.35, size * 7);
+      // From the sunlit side, a little above the plane: the planet is lit.
+      const out = target.clone().setY(0);
+      if (out.lengthSq() < 1e-6) out.set(1, 0, 0);
+      out.normalize();
+      const dir = out.clone().applyAxisAngle(new Vector3(0, 1, 0), -0.75).multiplyScalar(-1);
+      dir.y = 0.32;
+      dir.normalize();
+      // On a wide screen the card sits on the right: aim right of the
+      // planet, so it shows left of the card.
+      const w = this.renderer.domElement.clientWidth;
+      const h = this.renderer.domElement.clientHeight;
+      if (w > h && !matchMedia(MOBILE_QUERY).matches) {
+        const right = dir.clone().multiplyScalar(-1).cross(new Vector3(0, 1, 0)).normalize();
+        target.addScaledVector(right, dist * 0.22);
+      }
+      return { pos: target.clone().addScaledVector(dir, dist), target };
+    }
+    const at = (d: number, elev: number) => ({
+      pos: new Vector3(0, Math.sin(elev) * d, Math.cos(elev) * d),
+      target: new Vector3(),
+    });
+    switch (id) {
+      case 'sun': return at(7, 0.28);
+      case 'cloud': return at(170, 0.35);
+      case 'disk': return at(48, 0.62);
+      case 'belt': return at(28, 0.85);
+      case 'kuiper': return at(80, 0.6);
+      case 'oort': return at(230, 0.4);
+      default: return at(62, 0.55);
+    }
+  }
+
+  /** Fly to a body over `duration`; `onProgress` gets the eased progress. Then follow it. */
+  fly(id: BodyId, duration: number, onProgress?: (e: number) => void): Promise<void> {
+    const token = ++this.flight;
+    this.following = null;
+    this.flying = true;
+    this.region = id;
+    const fromPos = this.camera.position.clone();
+    const fromTarget = this.controls.target.clone();
+    const t0 = performance.now();
+    return new Promise((resolve) => {
+      const frame = () => {
+        if (token !== this.flight) return resolve();
+        const t = Math.min(1, (performance.now() - t0) / duration);
+        const e = ease(t);
+        onProgress?.(e);
+        const goal = this.viewFor(id);
+        // Rise out a little on the way, for a sense of the whole.
+        const lift = Math.sin(Math.PI * e) * Math.min(40, fromPos.distanceTo(goal.pos) * 0.25);
+        this.controls.target.lerpVectors(fromTarget, goal.target, e);
+        this.camera.position.lerpVectors(fromPos, goal.pos, e);
+        this.camera.position.y += lift;
+        if (t < 1) requestAnimationFrame(frame);
+        else {
+          this.following = id;
+          this.flying = false;
+          resolve();
+        }
+      };
+      frame();
+    });
+  }
+
+  cancel(): void {
+    this.flight++;
+    this.flying = false;
+  }
+
+  /**
+   * Scrubbing the slider (no tour, no subject): keep the view on what the
+   * year is about - the cloud, then the disk, then the whole system.
+   */
+  frameFor(year: number): void {
+    if (this.flying || (this.following && this.following !== this.region)) return;
+    const want: BodyId = year < -4_572_000_000 ? 'cloud' : year < -4_545_000_000 ? 'disk' : 'whole';
+    if (want !== this.region || (this.following && this.following !== want)) void this.fly(want, 1400);
+  }
+
+  setYear(year: number): void {
+    this.year = year;
+    const y = year;
+    // The cloud falls in, flattens and spins up; its gas is then blown away.
+    const collapse = ease(span(y, -4_600_000_000, -4_568_000_000));
+    const gas = 1 - span(y, -4_566_500_000, -4_559_000_000);
+    const dust = 1 - 0.85 * span(y, -4_560_000_000, -4_480_000_000);
+    const dm = this.disk.material as PointsMaterial;
+    dm.opacity = (0.55 + 0.25 * collapse) * (0.12 + 0.88 * gas) * dust;
+    dm.size = 3.4 - 1.2 * collapse;
+    this.disk.visible = y < -4_420_000_000;
+    // The protostar lights up as the cloud falls in; the Sun proper ignites later.
+    const born = span(y, -4_590_000_000, -4_568_000_000);
+    const ignite = span(y, -4_540_000_000, -4_520_000_000);
+    this.sun.visible = born > 0;
+    this.sun.scale.setScalar(0.3 + 0.7 * born + 0.35 * (1 - ignite) * born);
+    this.sun.material.color.set(ignite > 0 ? new Color(0xff9a4a).lerp(new Color(0xfff1c4), ignite) : new Color(0xff7a3a).lerp(new Color(0xff9a4a), born));
+    this.sunGlow.visible = born > 0;
+    this.sunGlow.scale.setScalar(2 + 6 * born);
+    this.sunGlow.material.color.set(ignite > 0.5 ? 0xffd27a : 0xff8a3d);
+    this.light.intensity = 0.4 + 2.8 * born * (0.75 + 0.25 * ignite);
+
+    for (const p of this.planets.values()) {
+      const f = formation(p.id, y);
+      p.group.visible = f > 0;
+      p.orbit.visible = f > 0;
+      p.mesh.scale.setScalar(Math.max(0.3, Math.cbrt(f)));
+      const a = drawDistance(orbitAU(p.id, y));
+      p.orbit.scale.setScalar(a);
+      p.group.userData.a = a;
+    }
+    // Earth's face through time; Mars's wet youth.
+    const earth = this.planets.get('earth')!;
+    const look = this.lookOverride ?? earthLook(y);
+    earth.mesh.material.map = this.earthTextures[look];
+    earth.mesh.material.emissive.set(look === 'magma' ? 0xff4a10 : 0x000000);
+    earth.mesh.material.emissiveIntensity = look === 'magma' ? 0.55 : 0;
+    earth.mesh.material.needsUpdate = true;
+    const mars = this.planets.get('mars')!;
+    mars.mesh.material.map = marsWet(y) ? this.marsTextures.wet : this.marsTextures.dry;
+    mars.mesh.material.needsUpdate = true;
+    // The Moon, from the giant impact on; very close at first.
+    this.moonByYear = y >= -4_510_000_000;
+    this.moon.visible = this.moonByYear && !this.moonHidden;
+    // Jupiter's scars from 1994 fade from the record a few years on.
+    if (this.scars.length && (y < 1994 || y > 1999)) {
+      for (const m of this.scars) {
+        m.removeFromParent();
+        m.geometry.dispose();
+      }
+      this.scars = [];
+    }
+    this.moon.userData.r = earth.radius * (2.2 + 2.6 * span(y, -4_510_000_000, -3_500_000_000));
+    this.uranusTilt.rotation.z = this.tiltOverride ?? (y >= -4_500_000_000 ? (98 * Math.PI) / 180 : 0.3);
+    this.charon.visible = y >= -4_490_000_000;
+    // Saturn's rings may be young (the Cassini measurements): drawn from about
+    // 400 million years ago, as the card tells it - not round the forming planet.
+    const rings = span(y, -450_000_000, -400_000_000);
+    this.saturnRings.visible = rings > 0;
+    (this.saturnRings.material as MeshBasicMaterial).opacity = rings;
+    // The belts: the asteroid belt from Jupiter's growth; the Kuiper belt
+    // pushed out with Neptune; the Oort cloud filling in.
+    (this.belt.material as PointsMaterial).opacity = 0.75 * span(y, -4_563_000_000, -4_559_000_000) * (1 - 0.45 * span(y, -4_559_000_000, -4_400_000_000));
+    this.belt.visible = y > -4_563_000_000;
+    const shuffle = ease(span(y, -4_100_000_000, -4_000_000_000));
+    const kin = drawDistance(20 + 10 * shuffle);
+    const kout = drawDistance(32 + 18 * shuffle);
+    const kp = this.kuiper.geometry.getAttribute('position') as BufferAttribute;
+    for (let i = 0; i < KUIPER_N; i++) {
+      const rr = kin + this.kuiperData.r[i] * (kout - kin);
+      kp.setXYZ(i, Math.cos(this.kuiperData.angle[i]) * rr, this.kuiperData.lift[i] * (0.4 + 1.4 * shuffle), Math.sin(this.kuiperData.angle[i]) * rr);
+    }
+    kp.needsUpdate = true;
+    this.kuiper.visible = y > -4_560_000_000;
+    (this.kuiper.material as PointsMaterial).opacity = 0.7 * span(y, -4_560_000_000, -4_545_000_000) * (1 - 0.5 * shuffle);
+    this.oort.visible = y > -4_530_000_000;
+    (this.oort.material as PointsMaterial).opacity = 0.8 * span(y, -4_530_000_000, -4_440_000_000);
+    this.updateDisk(collapse, gas);
+  }
+
+  private updateDisk(collapse: number, gas: number): void {
+    // As the gas clears, the disk is blown outward and thins.
+    const blow = 1 + 1.6 * (1 - gas) * (1 - gas);
+    const pos = this.disk.geometry.getAttribute('position') as BufferAttribute;
+    const { cloud, r, angle, lift } = this.diskData;
+    for (let i = 0; i < DISK_N; i++) {
+      const px = Math.cos(angle[i]) * r[i] * blow;
+      const pz = Math.sin(angle[i]) * r[i] * blow;
+      const py = lift[i] * (0.12 + r[i] * 0.05);
+      pos.setXYZ(
+        i,
+        cloud[i * 3] + (px - cloud[i * 3]) * collapse,
+        cloud[i * 3 + 1] + (py - cloud[i * 3 + 1]) * collapse,
+        cloud[i * 3 + 2] + (pz - cloud[i * 3 + 2]) * collapse
+      );
+    }
+    pos.needsUpdate = true;
+  }
+
+  private frame(): void {
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - this.last) / 1000);
+    this.last = now;
+    // Orbits turn at Kepler's pace, scaled: inner planets faster.
+    // The Moon's view rides with Earth, not round the Moon's own quick orbit.
+    const anchor: BodyId | null = this.following === 'moon' ? 'earth' : this.following;
+    const before = anchor ? this.position(anchor) : null;
+    for (const p of this.planets.values()) {
+      const a = p.group.userData.a ?? 10;
+      const au = Math.pow((a - 1.6) / 4.2, 2);
+      p.phase += (dt * 2 * Math.PI) / (EARTH_ORBIT_S * Math.pow(Math.max(0.2, au), 1.5));
+      p.group.position.set(Math.cos(p.phase) * a, p.id === 'pluto' ? Math.sin(p.phase) * a * 0.3 * 0.29 : 0, Math.sin(p.phase) * a);
+      p.mesh.rotation.y += dt * 0.6;
+    }
+    this.moonPhase += dt * 1.4;
+    this.charonPhase += dt * 0.9;
+    const cr = this.planets.get('pluto')!.radius * 3.2;
+    this.charon.position.set(Math.cos(this.charonPhase) * cr, 0, Math.sin(this.charonPhase) * cr);
+    const mr = this.moon.userData.r ?? 0.3;
+    this.moon.position.set(Math.cos(this.moonPhase) * mr, 0, Math.sin(this.moonPhase) * mr);
+    // The disk turns, faster near the Sun.
+    if (this.disk.visible) this.disk.rotation.y += dt * 0.05;
+    this.belt.rotation.y += dt * 0.02;
+    this.kuiper.rotation.y += dt * 0.004;
+    // Follow the subject as it moves along its orbit.
+    if (anchor && before) {
+      const after = this.position(anchor);
+      const d = after.sub(before);
+      this.camera.position.add(d);
+      this.controls.target.add(d);
+    }
+    // Effects may start others (an impact starts its flash): keep those too.
+    const running = this.effects;
+    this.effects = [];
+    const kept = running.filter((fn) => fn());
+    this.effects = kept.concat(this.effects);
+    this.overview.hidden = !this.following || this.following === 'whole' || this.following === 'cloud' || this.following === 'disk' || this.following === 'oort' || this.following === 'kuiper';
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+    this.placeLabels();
+  }
+
+  private placeLabels(): void {
+    const w = this.renderer.domElement.clientWidth;
+    const h = this.renderer.domElement.clientHeight;
+    const v = new Vector3();
+    const put = (el: HTMLElement, world: Vector3, show: boolean, lift: number) => {
+      v.copy(world).project(this.camera);
+      const on = show && v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
+      el.hidden = !on;
+      if (on) el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h - lift}px) translate(-50%, -100%)`;
+    };
+    put(this.sunLabel, new Vector3(0, SUN_RADIUS * 1.1, 0), this.sun.visible, 6);
+    for (const x of this.extraLabels) put(x.el, x.at(), true, 8);
+    for (const p of this.planets.values()) {
+      put(p.label, p.group.position, p.group.visible, 8);
+    }
+  }
+}
+
+// ------------------------------------------------------------- geometry
+
+function circle(r: number, n: number): BufferGeometry {
+  const pts: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    pts.push(Math.cos(a) * r, 0, Math.sin(a) * r);
+  }
+  return new BufferGeometry().setAttribute('position', new Float32BufferAttribute(pts, 3));
+}
+
+function ringOfPoints(n: number, inner: number, outer: number, thick: number, color: number, _size: number): Points {
+  const pts = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = inner + Math.random() * (outer - inner);
+    pts.set([Math.cos(a) * r, (Math.random() - 0.5) * thick, Math.sin(a) * r], i * 3);
+  }
+  return new Points(
+    new BufferGeometry().setAttribute('position', new BufferAttribute(pts, 3)),
+    new PointsMaterial({ color, size: 1.7, sizeAttenuation: false, map: DOT, transparent: true, opacity: 0.7, depthWrite: false })
+  );
+}
+
+function shellOfPoints(n: number, inner: number, outer: number): Points {
+  const pts = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    const r = inner + Math.random() * (outer - inner);
+    pts.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3);
+  }
+  return new Points(
+    new BufferGeometry().setAttribute('position', new BufferAttribute(pts, 3)),
+    new PointsMaterial({ color: 0xc4d8f0, size: 2.6, sizeAttenuation: false, map: DOT, transparent: true, opacity: 0.8, depthWrite: false })
+  );
+}
+
+function starfield(): Points {
+  const n = 2600;
+  const pts = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    const r = 1800;
+    pts.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3);
+  }
+  return new Points(
+    new BufferGeometry().setAttribute('position', new BufferAttribute(pts, 3)),
+    new PointsMaterial({ color: 0xffffff, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false })
+  );
+}
+
+/** RingGeometry's UVs are square; the ring texture runs from inner to outer edge. */
+function fixRingUVs(g: RingGeometry, inner: number, outer: number): void {
+  const pos = g.getAttribute('position');
+  const uv = g.getAttribute('uv');
+  const v = new Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    uv.setXY(i, (v.length() - inner) / (outer - inner), 0.5);
+  }
+  uv.needsUpdate = true;
+}
+
