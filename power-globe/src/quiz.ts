@@ -351,7 +351,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     reveal.append(card);
 
     const last = lives <= 0 || at + 1 >= questions.length;
-    const next = el('button', 'play-btn quiz-next', last ? 'See your score' : 'Next question');
+    const next = el('button', 'quiz-option quiz-continue', last ? 'See your score' : 'Next question');
     next.type = 'button';
     onEnter = () => (last ? finish() : (at++, ask()));
     next.addEventListener('click', () => onEnter?.());
@@ -382,13 +382,13 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     const again = el('button', 'play-btn quiz-next', 'Play again');
     again.type = 'button';
     again.addEventListener('click', () => start('again'));
-    const back = el('button', 'link-btn', 'Back to the timeline');
+    const back = el('button', 'play-btn quiz-next', 'Back to the timeline');
     back.type = 'button';
     back.addEventListener('click', () => {
       track('quiz_back', { score });
       close();
     });
-    const brag = el('button', 'link-btn', 'Share your score');
+    const brag = el('button', 'play-btn quiz-next', 'Share your score');
     brag.type = 'button';
     brag.addEventListener('click', () =>
       void share({

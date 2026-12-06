@@ -1403,6 +1403,10 @@ body {
 }
 
 /* Time left on a tour card: drains from full red to nothing. */
+.m-quiz-top {
+  display: none;
+}
+
 .story-countdown {
   position: absolute;
   left: 0;
@@ -2235,10 +2239,23 @@ body.quiz-mode #tooltip {
 
 .quiz-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quiz-actions .quiz-next {
+  margin-top: 0;
+}
+
+/* Next question: the same button as the answers, across the panel. */
+.quiz-option.quiz-continue {
+  justify-content: center;
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
 }
 
 
@@ -2268,6 +2285,21 @@ body.quiz-mode #tooltip {
   .quiz-story img {
     width: 76px;
     height: 76px;
+  }
+  /* On a phone the answer's card is just its title and story; the answers
+     above already show which was right. */
+  .quiz-verdict,
+  .quiz-story img,
+  .quiz-story .quiz-place,
+  .quiz-story .quiz-credit {
+    display: none;
+  }
+  .quiz-story {
+    grid-template-columns: 1fr;
+  }
+  .quiz-actions .quiz-next {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
@@ -2419,11 +2451,6 @@ body.quiz-mode #tooltip {
     line-height: 1;
     padding-bottom: 3px;
   }
-  .m-quiz {
-    padding: 0 16px;
-    font-size: 14px;
-    font-weight: 600;
-  }
 
   /* The card: thumbnail, title, three lines of story, then Close and Share. */
   .m-story-slot .story {
@@ -2539,7 +2566,6 @@ body.quiz-mode .space-labels {
   opacity: 1;
   transform: scale(1);
   filter: none;
-  pointer-events: auto;
 }
 
 /* ...and back out to the globe. */
@@ -2692,4 +2718,62 @@ body.scene-playing .m-story-slot .story-credit {
   .event-tick.is-active::after {
     animation: none;
   }
+}
+
+/* ------------------------------------------- phones: the card, simplified */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  /* The date is in the corner already; the card keeps the place. */
+  .m-story-slot .story-date {
+    display: none;
+  }
+  /* The bottom row's › does what Continue did, and its Share the card's. */
+  .m-story-slot #story-next,
+  .m-story-slot #story-share {
+    display: none;
+  }
+  .m-share {
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  /* Top left: i, then Quiz (the top bar's own Share gives way to the row's). */
+  .m-quiz-top {
+    display: inline-grid;
+    place-items: center;
+    width: auto;
+    padding: 0 12px;
+    border-radius: 999px;
+    font: 600 13px/1 inherit;
+    font-family: inherit;
+    font-style: normal;
+    color: var(--text-primary);
+  }
+  .topbar #share {
+    display: none;
+  }
+  /* During a scene, the card is just its title and description (and its X). */
+  body.scene-playing .m-story-slot .story-meta,
+  body.scene-playing .m-story-slot .story-by,
+  body.scene-playing .m-story-slot .story-actions,
+  body.scene-playing .m-story-slot .story-credit,
+  body.scene-playing .m-story-slot .story-countdown {
+    display: none !important;
+  }
+  body.scene-playing .m-story-slot .story {
+    padding: 4px 2px 8px;
+  }
+  body.scene-playing .m-story-slot .story-body h2 {
+    font-size: 14px;
+    margin: 0 36px 2px 0;
+  }
+  body.scene-playing .m-story-slot #story-text {
+    font-size: 12px;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* During a scene the top bar and the timeline (Pause, the strip) stay above it. */
+body.scene-playing .topbar,
+body.scene-playing .timeline {
+  z-index: 4;
 }

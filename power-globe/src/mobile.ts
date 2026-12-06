@@ -43,6 +43,8 @@ export function setupMobile(tour: Tour, globe: Globe): void {
   $('m-play').addEventListener('click', () => tour.toggle());
   $('m-next').addEventListener('click', () => tour.step(1));
   $('m-prev').addEventListener('click', () => tour.step(-1));
+  // Share: the open card's event when there is one, otherwise the timeline.
+  $('m-share').addEventListener('click', () => (tour.openStop ? $('story-share') : $('share')).click());
 
   // The story is clamped to a few lines on a phone; a tap opens the rest.
   $('story-text').addEventListener('click', () => $('story-text').classList.toggle('is-open'));

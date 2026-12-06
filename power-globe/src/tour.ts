@@ -75,6 +75,10 @@ export class Tour {
   private jump: number | null = null;
   /** The bar under a tour card, draining as its time runs out. */
   private countdown: Animation | null = null;
+  /** Paused at a card: its time left, and when the running part began. */
+  private held = false;
+  private msLeft = 0;
+  private armedAt = 0;
   /** Called when the open card changes (or closes): panels that follow the card's date. */
   onCard: ((stop: TourStop | null) => void) | null = null;
   /** Called when a person on a card is clicked. */
@@ -94,6 +98,7 @@ export class Tour {
     $('story-next').addEventListener('click', () => {
       track('tour_continue', { ...this.cardParams(), seconds_on_card: this.secondsOnCard(), touring: this.touring });
       if (this.touring) {
+        this.unhold();
         window.clearTimeout(this.stopTimer);
         this.releaseStop?.();
         return;
@@ -112,7 +117,12 @@ export class Tour {
   }
 
   get playing(): boolean {
-    return this.touring;
+    return this.touring && !this.held;
+  }
+
+  /** Paused at a card: its timer, countdown and scene all hold where they are. */
+  get paused(): boolean {
+    return this.held;
   }
 
   /** Where each stop's mark sits on the strip, 0..1. */
@@ -250,6 +260,7 @@ export class Tour {
     if (to === from && !$('story').hidden) return;
     track(delta > 0 ? 'tour_next' : 'tour_prev', { ...this.stopParams(this.stops[to], to), touring: this.touring });
     if (this.touring) {
+      this.unhold();
       this.jump = to;
       window.clearTimeout(this.stopTimer);
       if (this.releaseStop) this.releaseStop();
@@ -260,6 +271,23 @@ export class Tour {
   }
 
   toggle(): void {
+    // At a card, Pause holds everything right where it is; Play carries on from there.
+    if (this.held) {
+      track('tour_resume', { ...this.cardParams(), ms_left: Math.round(this.msLeft) });
+      this.unhold();
+      this.armTimer(this.msLeft);
+      this.countdown?.play();
+      return;
+    }
+    if (this.touring && this.releaseStop) {
+      track('tour_pause', { year: Math.round(this.ctx.getYear()), stops_seen: this.seen, at_card: true });
+      window.clearTimeout(this.stopTimer);
+      this.msLeft = Math.max(0, this.msLeft - (performance.now() - this.armedAt));
+      this.countdown?.pause();
+      this.held = true;
+      this.setPlayButton(false);
+      return;
+    }
     if (this.touring) {
       track('tour_pause', { year: Math.round(this.ctx.getYear()), stops_seen: this.seen });
       this.stop('pause');
@@ -310,7 +338,7 @@ export class Tour {
       track('tour_stop_view', { ...this.stopParams(s, i), has_image: !!s.image });
       await new Promise<void>((resolve) => {
         this.releaseStop = resolve;
-        this.stopTimer = window.setTimeout(resolve, STOP_MS);
+        this.armTimer(STOP_MS);
         this.startCountdown(STOP_MS);
       });
       this.releaseStop = null;
@@ -356,6 +384,7 @@ export class Tour {
     track('tour_end', { reason, stops_seen: this.seen, year: Math.round(this.ctx.getYear()) });
     const { globe, fx, clock } = this.ctx;
     this.touring = false;
+    this.held = false;
     cancelAnimationFrame(this.glideFrame);
     window.clearTimeout(this.stopTimer);
     this.releaseStop?.();
@@ -454,6 +483,21 @@ export class Tour {
     clock.sunOverride = null;
   }
 
+  /** The card's timer: it moves the tour on after `ms`. */
+  private armTimer(ms: number): void {
+    window.clearTimeout(this.stopTimer);
+    this.msLeft = ms;
+    this.armedAt = performance.now();
+    this.stopTimer = window.setTimeout(() => this.releaseStop?.(), ms);
+  }
+
+  /** Leave a pause without restarting the timer (the tour is moving on anyway). */
+  private unhold(): void {
+    if (!this.held) return;
+    this.held = false;
+    this.setPlayButton(true);
+  }
+
   private setPlayButton(on: boolean): void {
     for (const id of ['play', 'm-play']) $(id)?.setAttribute('aria-pressed', String(on));
     $('play-label').textContent = on ? 'Pause' : 'Play';
@@ -478,7 +522,11 @@ export class Tour {
     $('story-credit').hidden = !s.image;
     $('story-kind').textContent = s.kind;
     $('story-kind').classList.toggle('is-crash', !!s.alt);
-    $('story-when').textContent = `${s.dateLabel ?? formatDate(s.moment)} · ${s.place}`;
+    // The date and the place apart: phones drop the date (the corner shows it).
+    const date = document.createElement('span');
+    date.className = 'story-date';
+    date.textContent = `${s.dateLabel ?? formatDate(s.moment)} · `;
+    $('story-when').replaceChildren(date, s.place);
     $('story-title').textContent = s.title;
     $('story-text').textContent = s.story;
     const by = $('story-by');

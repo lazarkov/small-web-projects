@@ -2,6 +2,7 @@ import { ACESFilmicToneMapping, PCFSoftShadowMap, SRGBColorSpace, WebGLRenderer 
 
 import { track } from '../analytics';
 import type { Globe } from '../globe';
+import { MOBILE_QUERY } from '../mobile';
 import { STOP_ZOOM, type Tour, type TourStop } from '../tour';
 import { dispose } from './kit';
 import { sceneFor, type SceneEntry } from './index';
@@ -19,6 +20,27 @@ import type { EventScene } from './types';
  */
 
 const DIVE_MS = 900;
+
+/**
+ * Scenes are framed for a desktop screen. On a phone - tall and narrow - the
+ * same vertical angle crops the sides away, so the angle widens to keep about
+ * as much width in view as a 1.3:1 screen would, and a little wider anyway.
+ */
+const PHONE_FRAME = 1.3;
+const PHONE_MAX_FOV = 80;
+
+function fitCamera(event: EventScene, baseFov: number, aspect: number): void {
+  const cam = event.camera;
+  cam.aspect = aspect;
+  let fov = baseFov;
+  if (matchMedia(MOBILE_QUERY).matches) {
+    const half = (baseFov * Math.PI) / 360;
+    const keepWidth = (Math.atan((Math.tan(half) * PHONE_FRAME) / Math.min(aspect, PHONE_FRAME)) * 360) / Math.PI;
+    fov = Math.min(PHONE_MAX_FOV, Math.max(keepWidth, baseFov * 1.15));
+  }
+  cam.fov = fov;
+  cam.updateProjectionMatrix();
+}
 const OUT_MS = 800;
 
 export function setupScenes(globe: Globe, tour: Tour): void {
@@ -29,7 +51,7 @@ export function setupScenes(globe: Globe, tour: Tour): void {
 
   let shownFor: TourStop | null = null;
   let token = 0;
-  let playing: { stop: TourStop; renderer: WebGLRenderer; event: EventScene; frame: number; ending: boolean } | null = null;
+  let playing: { stop: TourStop; renderer: WebGLRenderer; event: EventScene; baseFov: number; frame: number; ending: boolean } | null = null;
 
   function end(how: 'done' | 'skip' | 'left', flyBack = true): void {
     if (!playing || playing.ending) return;
@@ -74,6 +96,8 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     renderer.shadowMap.type = PCFSoftShadowMap;
     canvasHost.replaceChildren(renderer.domElement);
     const event = entry.build(w / h);
+    const baseFov = event.camera.fov;
+    fitCamera(event, baseFov, w / h);
     caption.textContent = entry.caption;
     stage.hidden = false;
     stage.classList.remove('is-out');
@@ -82,16 +106,17 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     // The card steps aside: no picture, a narrow panel on the right.
     document.body.classList.add('scene-playing');
 
-    const p = { stop, renderer, event, frame: 0, ending: false };
+    const p = { stop, renderer, event, baseFov, frame: 0, ending: false };
     playing = p;
     let t = 0;
     let last = performance.now();
     const loop = (now: number) => {
       if (playing !== p) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
+      // Paused: the scene holds its frame, and picks up from it on Play.
+      const dt = tour.paused ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now;
       t += dt;
-      event.update(Math.min(t, event.duration), dt);
+      if (dt > 0 || t === 0) event.update(Math.min(t, event.duration), dt);
       if (import.meta.env.DEV) Object.assign(window, { __sceneT: t });
       renderer.toneMappingExposure = event.exposure?.() ?? 1;
       renderer.render(event.scene, event.camera);
@@ -134,7 +159,6 @@ export function setupScenes(globe: Globe, tour: Tour): void {
   window.addEventListener('resize', () => {
     if (!playing) return;
     playing.renderer.setSize(window.innerWidth, window.innerHeight);
-    playing.event.camera.aspect = window.innerWidth / window.innerHeight;
-    playing.event.camera.updateProjectionMatrix();
+    fitCamera(playing.event, playing.baseFov, window.innerWidth / window.innerHeight);
   });
 }
