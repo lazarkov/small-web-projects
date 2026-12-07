@@ -19,7 +19,7 @@ import {
   Vector3,
 } from 'three';
 
-import { bombardment, chicxulub, sl9, theiaImpact } from './effects';
+import { bombardment, chicxulub, formSatellite, sl9, theiaImpact } from './effects';
 import { PLANETS, orbitAU, type PlanetId } from './model';
 import { drawDistance, type SolarStage } from './stage';
 import { dotTexture, glowTexture } from './textures';
@@ -86,6 +86,8 @@ function cloud(n: number, color: number, size: number, opts: { additive?: boolea
       blending: opts.additive === false ? undefined : AdditiveBlending,
     })
   );
+  // The points move every frame; bounds computed once would cull them as their planet moves on.
+  pts.frustumCulled = false;
   return {
     pts,
     pos,
@@ -130,7 +132,7 @@ function accrete(stage: SolarStage, alive: Alive, id: PlanetId, color = 0xffcf9a
   stage.groupOf(id).add(c.pts);
   run(stage, alive, () => {
     const R = r();
-    (c.pts.material as PointsMaterial).size = R * 0.14;
+    (c.pts.material as PointsMaterial).size = R * 0.05;
     for (let i = 0; i < n; i++) {
       ang[i] += 0.9 / (rad[i] * rad[i]) + 0.004;
       rad[i] -= 0.012 * (1 + 2 / rad[i]);
@@ -144,7 +146,11 @@ function accrete(stage: SolarStage, alive: Alive, id: PlanetId, color = 0xffcf9a
 /** A glowing shell round a planet - an atmosphere, cloud, ice, a haze - easing from one look to another. */
 function shell(
   stage: SolarStage, alive: Alive, id: PlanetId,
-  o: { from: number; to: number; opacity: [number, number]; scale?: number; seconds?: number; additive?: boolean; pulse?: number }
+  o: {
+    from: number; to: number; opacity: [number, number]; scale?: number; seconds?: number; additive?: boolean; pulse?: number;
+    /** Opacity over time instead of `opacity` (0..1 of its peak), and when the colour turns: [start, end] seconds. */
+    curve?: (sec: number) => number; turn?: [number, number];
+  }
 ): Mesh {
   const m = new Mesh(
     new SphereGeometry(1, 40, 28),
@@ -157,9 +163,10 @@ function shell(
     const t = Math.min(1, sec / (o.seconds ?? 4));
     const e = t * t * (3 - 2 * t);
     m.scale.setScalar(stage.radiusOf(id) * (o.scale ?? 1.06));
-    m.material.color.copy(a).lerp(b, e);
+    const turn = o.turn ? Math.min(1, Math.max(0, (sec - o.turn[0]) / (o.turn[1] - o.turn[0]))) : e;
+    m.material.color.copy(a).lerp(b, turn * turn * (3 - 2 * turn));
     const pulse = o.pulse ? 1 + o.pulse * Math.sin(sec * 3) : 1;
-    m.material.opacity = (o.opacity[0] + (o.opacity[1] - o.opacity[0]) * e) * pulse;
+    m.material.opacity = (o.curve ? o.opacity[1] * o.curve(sec) : o.opacity[0] + (o.opacity[1] - o.opacity[0]) * e) * pulse;
   }, () => {
     m.removeFromParent();
     m.geometry.dispose();
@@ -206,7 +213,7 @@ function strike(stage: SolarStage, alive: Alive, id: PlanetId, o: { size?: numbe
     flash.scale.setScalar(r * 7 * (0.3 + Math.sqrt(Math.min(1, u))));
     flash.material.opacity = Math.max(0, 1 - u / 1.2);
     c.pts.visible = u < 3.5;
-    (c.pts.material as PointsMaterial).size = r * 0.1;
+    (c.pts.material as PointsMaterial).size = r * 0.05;
     (c.pts.material as PointsMaterial).opacity = Math.max(0, 1 - u / 3.5);
     const base = at().addScaledVector(dir, r);
     for (let i = 0; i < n; i++) {
@@ -246,6 +253,40 @@ function streams(
     }
     c.commit();
   }, c.dispose, [c.pts]);
+}
+
+/**
+ * A slow fog of gas drifting out from the Sun: soft puffs that swell and
+ * thin as they go (the young Sun's wind and light clearing the disk).
+ */
+function fog(stage: SolarStage, alive: Alive, o: { n?: number; inner: number; outer: number; color: number; seconds: number; opacity: number }): void {
+  const n = o.n ?? 160;
+  const puffs = Array.from({ length: n }, () => {
+    const sp = new Sprite(new SpriteMaterial({ map: GLOW, color: o.color, transparent: true, depthWrite: false, opacity: 0 }));
+    stage.scene.add(sp);
+    return { sp, a: Math.random() * Math.PI * 2, t: Math.random(), y: (Math.random() - 0.5) * 2, drift: (Math.random() - 0.5) * 0.4 };
+  });
+  run(stage, alive, (sec) => {
+    const ramp = Math.min(1, sec / 2.5);
+    for (const p of puffs) {
+      p.t += 1 / (60 * o.seconds);
+      if (p.t > 1) {
+        p.t -= 1;
+        p.a = Math.random() * Math.PI * 2;
+      }
+      const r = o.inner + (o.outer - o.inner) * p.t;
+      const a = p.a + p.drift * p.t;
+      p.sp.position.set(Math.cos(a) * r, p.y * (0.4 + r * 0.06), Math.sin(a) * r);
+      p.sp.scale.setScalar(2 + r * 0.55);
+      // Fade in near the Sun, thin out far away.
+      p.sp.material.opacity = o.opacity * ramp * Math.min(1, p.t * 6) * (1 - p.t);
+    }
+  }, () => {
+    for (const p of puffs) {
+      p.sp.removeFromParent();
+      p.sp.material.dispose();
+    }
+  }, puffs.map((p) => p.sp));
 }
 
 /** A glowing ring round the Sun at a drawn radius (the snow line). */
@@ -365,7 +406,7 @@ function ringSwarm(stage: SolarStage, alive: Alive): void {
   const mat = stage.saturnRings.material as MeshBasicMaterial;
   run(stage, alive, () => {
     const R = stage.radiusOf('saturn');
-    (c.pts.material as PointsMaterial).size = R * 0.03;
+    (c.pts.material as PointsMaterial).size = R * 0.015;
     for (let i = 0; i < n; i++) {
       ang[i] += 0.02 / Math.pow(rad[i], 1.5);
       c.set(i, Math.cos(ang[i]) * rad[i] * R, (Math.random() - 0.5) * R * 0.01, Math.sin(ang[i]) * rad[i] * R);
@@ -459,7 +500,8 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
   },
   'Mars forms': (s, alive) => accrete(s, alive, 'mars', 0xffb08a, 500, 8),
   'The gas is blown away': (s, alive) => {
-    streams(s, alive, { n: 1400, inner: 1.2, outer: 46, color: 0xffd9b0, speed: 0.006, size: 2.6, flat: 0.12, pixels: true });
+    fog(s, alive, { n: 170, inner: 1.5, outer: 44, color: 0xc98a5a, seconds: 16, opacity: 0.16 });
+    streams(s, alive, { n: 500, inner: 1.2, outer: 46, color: 0xffd9b0, speed: 0.0012, size: 1.8, flat: 0.12, pixels: true });
     sunFlare(s, alive, {});
   },
   'The asteroid belt': (s, alive) =>
@@ -473,8 +515,8 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
     glowSurface(s, alive, 'mercury', 0xff6a2a, 0.5, { fade: 6 });
   },
   'Venus forms': (s, alive) => {
-    accrete(s, alive, 'venus', 0xffe2b0, 600, 8);
-    shell(s, alive, 'venus', { from: 0xe8d3a2, to: 0xf3e2b6, opacity: [0, 0.75], scale: 1.05, seconds: 6 });
+    accrete(s, alive, 'venus', 0xfff1d8, 600, 8);
+    shell(s, alive, 'venus', { from: 0xf1e8d2, to: 0xf6efdf, opacity: [0, 0.7], scale: 1.05, seconds: 6 });
   },
   'Earth forms': (s, alive) => {
     for (let k = 0; k < 4; k++) strike(s, alive, 'earth', { size: 0.25, delay: k * 1.8, spray: 180 });
@@ -491,7 +533,7 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
       s.setUranusTilt(0.3 + e * ((98 * Math.PI) / 180 - 0.3));
     }, () => s.setUranusTilt(null));
   },
-  'Pluto and Charon': (s, alive) => strike(s, alive, 'pluto', { size: 0.5, spray: 240, color: 0xd0c8be }),
+  'Pluto and Charon': (s) => formSatellite(s, { planet: 'pluto', satellite: 'charon', impactor: 0xb8aa98, size: 0.6, debris: 0xe6d6c2 }),
   'The Oort cloud': (s, alive) => streams(s, alive, { n: 500, inner: drawDistance(6), outer: 80, color: 0xcfe2ff, speed: 0.0025, size: 3, flat: 1.4, pixels: true }),
   'The oldest crystals': (s, alive) => {
     glowSurface(s, alive, 'earth', 0xff4a10, 0.8, { fade: 7 });
@@ -509,7 +551,12 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
   'The Late Heavy Bombardment': (s, alive) => bombardment(s, alive, () => !alive()),
   'Rivers on Mars': (s, alive) => shell(s, alive, 'mars', { from: 0x5c9bff, to: 0x8fc0ff, opacity: [0, 0.28], scale: 1.08, additive: true, pulse: 0.25 }),
   'Life on Earth': (s, alive) => shell(s, alive, 'earth', { from: 0x2f8f5a, to: 0x5fd08a, opacity: [0, 0.12], scale: 1.03, additive: true, pulse: 0.4 }),
-  'The Great Oxidation Event': (s, alive) => shell(s, alive, 'earth', { from: 0xc77a3a, to: 0x6fb2ff, opacity: [0.3, 0.3], scale: 1.08, seconds: 6, additive: true }),
+  // An orange haze fades in, slowly turns to a blue sky as the oxygen builds, then settles thin.
+  'The Great Oxidation Event': (s, alive) =>
+    shell(s, alive, 'earth', {
+      from: 0xc77a3a, to: 0x6fb2ff, opacity: [0, 0.32], scale: 1.08, additive: true, turn: [2.5, 7],
+      curve: (sec) => Math.min(1, sec / 2) * (1 - 0.55 * Math.min(1, Math.max(0, (sec - 7) / 3))),
+    }),
   'Snowball Earth': (s, alive) => {
     s.setEarthLook('barren');
     shell(s, alive, 'earth', { from: 0xffffff, to: 0xffffff, opacity: [0, 0.95], scale: 1.01, seconds: 5 });

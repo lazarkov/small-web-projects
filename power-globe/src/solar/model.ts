@@ -45,7 +45,8 @@ export const PLANETS: PlanetDef[] = [
   },
   {
     id: 'venus', name: 'Venus', radius: 0.949, color: 0xe3c98d, phase: 2.1,
-    texture: () => bandTexture(['#e8d3a2', '#dcc08a', '#efdcb2', '#cfae74'], 0.3),
+    // Pale cream cloud tops, as spacecraft see it: almost no banding.
+    texture: () => bandTexture(['#efe6cf', '#ebe0c5', '#f3ebd8', '#e6d9bb'], 0.15),
     forms: [-4.5625 * G, -4.545 * G], orbit: [[0, 0.723]],
     facts: FACTS.venus,
   },
@@ -121,7 +122,9 @@ export function orbitAU(id: PlanetId, year: number): number {
 }
 
 /** Earth's face: molten, a water world, bare continents, snowball, or living. */
-export function earthLook(year: number): 'magma' | 'ocean' | 'barren' | 'snowball' | 'living' {
+/** Earth's face: molten, a water world, bare continents, snowball, living - and, for the last few million years, today's map. */
+export function earthLook(year: number): 'magma' | 'ocean' | 'barren' | 'snowball' | 'living' | 'modern' {
+  if (year >= -5e6) return 'modern';
   if (year < -4.4 * G) return 'magma';
   if (year < -2.5 * G) return 'ocean';
   if (year >= -717e6 && year < -635e6) return 'snowball';
@@ -144,6 +147,7 @@ export function status(id: PlanetId, year: number): string {
     if (look === 'ocean') return year >= -3.48 * G ? 'oceans, and the first life' : 'a water world';
     if (look === 'snowball') return 'Snowball Earth: ice almost everywhere';
     if (look === 'barren') return year >= -2.4 * G ? 'oxygen in the air; life only in the sea' : 'continents, microbes';
+    if (look === 'modern') return year >= 1900 ? 'home to 8 billion people' : 'today’s continents and oceans';
     return year >= -66e6 && year < -65e6 ? 'after the Chicxulub impact' : 'life on land and sea';
   }
   if (id === 'mars') return marsWet(year) ? 'rivers and lakes' : year >= -3.5 * G ? 'cold and dry' : 'a young rocky world';

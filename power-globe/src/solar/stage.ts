@@ -27,12 +27,20 @@ import {
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Raycaster, Vector2 } from 'three';
+import { Raycaster, type Texture, TextureLoader, Vector2 } from 'three';
 
 import { MOBILE_QUERY } from '../mobile';
 import { PLANETS, earthLook, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
 
 const planetColor = (id: PlanetId): number => planet(id).color;
+
+/** A photographic map from public/textures (the ones the globe uses). */
+function photo(url: string): Texture {
+  const t = new TextureLoader().load(url);
+  t.colorSpace = SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
 import { dotTexture, earthTexture, glowTexture, marsTexture, ringTexture, rockyTexture } from './textures';
 
 /**
@@ -87,6 +95,7 @@ export class SolarStage {
   readonly sunGlow: Sprite;
   private readonly light: PointLight;
   private readonly moon: Mesh<SphereGeometry, MeshStandardMaterial>;
+  private readonly moonMap: CanvasTexture | Texture;
   readonly saturnRings: Mesh;
   private readonly uranusRings: Mesh;
   private readonly uranusTilt: Group;
@@ -102,8 +111,8 @@ export class SolarStage {
   private readonly oort: Points;
   private readonly labels: HTMLElement;
   private readonly sunLabel: HTMLElement;
-  private readonly earthTextures: Record<string, CanvasTexture>;
-  private readonly marsTextures: { wet: CanvasTexture; dry: CanvasTexture };
+  private readonly earthTextures: Record<string, CanvasTexture | Texture>;
+  private readonly marsTextures: { wet: CanvasTexture | Texture; dry: CanvasTexture | Texture };
   private year = -4_600_000_000;
   private following: BodyId | null = null;
   private last = performance.now();
@@ -111,7 +120,7 @@ export class SolarStage {
   private moonPhase = 0;
   private flying = false;
   private effects: (() => boolean)[] = [];
-  private moonHidden = false;
+  private satScale: Record<'moon' | 'charon', number | null> = { moon: null, charon: null };
   private moonByYear = false;
   private scars: Mesh[] = [];
   private highlighted: PlanetId | null = null;
@@ -182,11 +191,15 @@ export class SolarStage {
       barren: earthTexture(false),
       living: earthTexture(true),
       snowball: rockyTexture(['#d9e4ee', '#eef4f9', '#ffffff', '#b8c9d8'], 0.4, 5),
+      // The real map (the globe's own texture): continents have been where they are for a few million years.
+      modern: photo('textures/earth_day_4096.jpg'),
     };
     this.marsTextures = {
       wet: marsTexture(true),
-      dry: marsTexture(false),
+      // Cold, dry Mars has looked much as it does now: the real map.
+      dry: photo('textures/mars_512.jpg'),
     };
+    void marsTexture;
 
     for (const def of PLANETS) {
       const radius = drawRadius(def.radius);
@@ -232,7 +245,8 @@ export class SolarStage {
     uranus.group.add(this.uranusTilt);
 
     // The Moon, close to the young Earth and drifting out.
-    this.moon = new Mesh(new SphereGeometry(drawRadius(0.27), 24, 16), new MeshStandardMaterial({ color: 0xbdbab3, roughness: 1 }));
+    this.moon = new Mesh(new SphereGeometry(drawRadius(0.27), 32, 24), new MeshStandardMaterial({ color: 0xbdbab3, roughness: 1 }));
+    this.moonMap = photo('textures/moon_1024.jpg');
     this.planets.get('earth')!.group.add(this.moon);
     // Charon, half Pluto's width, from the collision that made it on.
     // Charon is about half Pluto's width (606 km to 1,188).
@@ -372,9 +386,22 @@ export class SolarStage {
     return this.moon.position.clone();
   }
 
+  /** Where a satellite is round its planet (its planet's frame): the Moon, or Pluto's Charon. */
+  satelliteOffset(id: 'moon' | 'charon'): Vector3 {
+    return (id === 'moon' ? this.moon : this.charon).position.clone();
+  }
+
+  /**
+   * Grow a satellite from nothing while an effect gathers it from debris:
+   * 0 hides it, 1 is full size; null hands it back to the year.
+   */
+  setSatellite(id: 'moon' | 'charon', scale: number | null): void {
+    this.satScale[id] = scale;
+    this.setYear(this.year);
+  }
+
   hideMoon(hidden: boolean): void {
-    this.moonHidden = hidden;
-    this.moon.visible = this.moonByYear && !hidden;
+    this.setSatellite('moon', hidden ? 0 : null);
   }
 
   /** A dark impact scar on a planet, turning with it (Shoemaker-Levy 9 on Jupiter). */
@@ -492,7 +519,8 @@ export class SolarStage {
     if (p || id === 'moon') {
       const body = id === 'moon' ? this.planets.get('earth')! : p!;
       const size = Math.max(0.05, body.radius * Math.max(0.35, Math.cbrt(formation(body.id, this.year))));
-      const dist = id === 'moon' ? 1.1 : Math.max(0.35, size * 7);
+      // Not too close: the planet with room around it, and its neighbourhood.
+      const dist = id === 'moon' ? 2 : Math.max(0.8, size * 14);
       // From the sunlit side, a little above the plane: the planet is lit.
       const out = target.clone().setY(0);
       if (out.lengthSq() < 1e-6) out.set(1, 0, 0);
@@ -515,7 +543,7 @@ export class SolarStage {
       target: new Vector3(),
     });
     switch (id) {
-      case 'sun': return at(7, 0.28);
+      case 'sun': return at(16, 0.3); // the young Sun with its jets and the disk round it
       case 'cloud': return at(170, 0.35);
       case 'disk': return at(48, 0.62);
       case 'belt': return at(28, 0.85);
@@ -615,7 +643,16 @@ export class SolarStage {
     mars.mesh.material.needsUpdate = true;
     // The Moon, from the giant impact on; very close at first.
     this.moonByYear = y >= -4_510_000_000;
-    this.moon.visible = this.moonByYear && !this.moonHidden;
+    // The Moon's dark seas of lava were in place by about 3 billion years ago.
+    const maria = y >= -3_000_000_000;
+    if ((this.moon.material.map !== null) !== maria) {
+      this.moon.material.map = maria ? this.moonMap : null;
+      this.moon.material.color.set(maria ? 0xffffff : 0xbdbab3);
+      this.moon.material.needsUpdate = true;
+    }
+    const ms = this.satScale.moon;
+    this.moon.visible = (this.moonByYear || ms != null) && ms !== 0;
+    this.moon.scale.setScalar(ms ?? 1);
     // Jupiter's scars from 1994 fade from the record a few years on.
     if (this.scars.length && (y < 1994 || y > 1999)) {
       for (const m of this.scars) {
@@ -626,7 +663,9 @@ export class SolarStage {
     }
     this.moon.userData.r = earth.radius * (2.2 + 2.6 * span(y, -4_510_000_000, -3_500_000_000));
     this.uranusTilt.rotation.z = this.tiltOverride ?? (y >= -4_500_000_000 ? (98 * Math.PI) / 180 : 0.3);
-    this.charon.visible = y >= -4_490_000_000;
+    const cs = this.satScale.charon;
+    this.charon.visible = (y >= -4_490_000_000 || cs != null) && cs !== 0;
+    this.charon.scale.setScalar(cs ?? 1);
     // Saturn's rings may be young (the Cassini measurements): drawn from about
     // 400 million years ago, as the card tells it - not round the forming planet.
     const rings = span(y, -450_000_000, -400_000_000);

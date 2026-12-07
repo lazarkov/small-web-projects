@@ -59,72 +59,110 @@ function flash(stage: SolarStage, at: () => Vector3, size: number, color = 0xffd
   });
 }
 
-/** Theia, about Mars's size, strikes the young Earth; a ring of debris gathers into the Moon. */
-export function theiaImpact(stage: SolarStage): void {
-  const r = stage.radiusOf('earth');
-  const earth = () => stage.position('earth');
-  const theia = new Mesh(new SphereGeometry(r * 0.55, 24, 16), new MeshStandardMaterial({ color: 0x8a6a52, roughness: 1 }));
-  stage.scene.add(theia);
-  stage.hideMoon(true);
-  const from = across(stage, earth(), -1).multiplyScalar(r * 7);
-  const n = 900;
+/**
+ * A giant impact that makes a moon: the impactor strikes, debris spreads
+ * into a ring round the planet, and the ring gathers - piece by piece - into
+ * a moon that grows from a speck to its full size. Theia and Earth's Moon;
+ * the collision that made Pluto's Charon.
+ */
+export function formSatellite(
+  stage: SolarStage,
+  o: { planet: 'earth' | 'pluto'; satellite: 'moon' | 'charon'; impactor: number; size: number; debris: number }
+): void {
+  const r = stage.radiusOf(o.planet);
+  const at = () => stage.position(o.planet);
+  const body = new Mesh(new SphereGeometry(r * o.size, 24, 16), new MeshStandardMaterial({ color: o.impactor, roughness: 1 }));
+  stage.scene.add(body);
+  stage.setSatellite(o.satellite, 0);
+  const from = across(stage, at(), -1).multiplyScalar(r * 7);
+  const hitDir = from.clone().normalize();
+  const n = 1000;
   const ring = new Float32Array(n * 3);
   const rad = new Float32Array(n);
   const ang = new Float32Array(n);
+  const lift = new Float32Array(n);
+  /** When (0..1 through the gathering) each piece falls onto the new moon. */
+  const joins = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    rad[i] = r * (1.4 + Math.random() * 2.2);
-    ang[i] = Math.random() * Math.PI * 2;
+    rad[i] = r * (1.5 + Math.random() * 2.4);
+    ang[i] = Math.atan2(hitDir.z, hitDir.x) + (Math.random() - 0.5) * 1.2;
+    lift[i] = (Math.random() - 0.5) * r * 0.35;
+    joins[i] = Math.pow(Math.random(), 0.8);
   }
   const debris = new Points(
     new BufferGeometry().setAttribute('position', new BufferAttribute(ring, 3)),
-    new PointsMaterial({ color: 0xffb37a, size: r * 0.2, map: DOT, transparent: true, opacity: 0.9, blending: AdditiveBlending, depthWrite: false })
+    new PointsMaterial({ color: o.debris, size: r * 0.07, map: DOT, transparent: true, opacity: 0.95, blending: AdditiveBlending, depthWrite: false })
   );
   debris.visible = false;
+  // Its points move every frame: bounds computed once (at the impact) would cull it as the planet moves on.
+  debris.frustumCulled = false;
   stage.scene.add(debris);
   const t0 = performance.now();
-  const IN = 2400;
-  const RING = 4200;
+  const IN = 2200; // the impactor's approach
+  const SPREAD = 2600; // the debris thrown out into a ring
+  const GATHER = 6500; // the ring gathering into the moon
   let hit = false;
+  const ease = (t: number) => t * t * (3 - 2 * t);
   stage.addEffect(() => {
     const ms = performance.now() - t0;
-    const e = earth();
+    const p = at();
     if (ms < IN) {
       const t = ms / IN;
-      theia.position.copy(e).addScaledVector(from, 1 - t * t);
+      body.position.copy(p).addScaledVector(from, 1 - t * t);
       return true;
     }
     if (!hit) {
       hit = true;
-      stage.scene.remove(theia);
-      theia.geometry.dispose();
-      flash(stage, earth, r * 9, 0xffc27a, 1300);
+      body.removeFromParent();
+      body.geometry.dispose();
+      flash(stage, () => at().addScaledVector(hitDir, r), r * 9, 0xffc27a, 1400);
       debris.visible = true;
     }
-    // The ring spins and draws together towards where the Moon will be.
-    const t = Math.min(1, (ms - IN) / RING);
-    const moon = stage.moonOffset();
+    const u = ms - IN;
+    const spread = ease(Math.min(1, u / SPREAD));
+    const g = Math.max(0, (u - SPREAD) / GATHER);
+    const moon = stage.satelliteOffset(o.satellite);
+    const impact = hitDir.clone().multiplyScalar(r);
     const pos = debris.geometry.getAttribute('position') as BufferAttribute;
+    let joined = 0;
     for (let i = 0; i < n; i++) {
-      ang[i] += 0.02 + 0.03 * (1 - t);
-      const x = Math.cos(ang[i]) * rad[i];
-      const z = Math.sin(ang[i]) * rad[i];
-      pos.setXYZ(
-        i,
-        e.x + x + (moon.x - x) * t * t,
-        e.y + (Math.random() - 0.5) * r * 0.2 * (1 - t) + moon.y * t * t,
-        e.z + z + (moon.z - z) * t * t
-      );
+      // The ring turns, faster close in; the debris spreads round it from the impact.
+      ang[i] += (0.018 + 0.03 / (rad[i] / r)) * (0.4 + 0.6 * spread);
+      const spreadAng = ang[i];
+      const rx = Math.cos(spreadAng) * rad[i];
+      const rz = Math.sin(spreadAng) * rad[i];
+      let x = impact.x + (rx - impact.x) * spread;
+      let y = impact.y + (lift[i] * (1 - g) - impact.y) * spread;
+      let z = impact.z + (rz - impact.z) * spread;
+      // Each piece falls onto the moon in its turn, spiralling in.
+      const f = g <= 0 ? 0 : Math.min(1, Math.max(0, (g - joins[i] * 0.85) / 0.15));
+      if (f >= 1) {
+        joined++;
+        x = y = z = 9999;
+      } else if (f > 0) {
+        const e = ease(f);
+        x += (moon.x - x) * e;
+        y += (moon.y - y) * e;
+        z += (moon.z - z) * e;
+      }
+      pos.setXYZ(i, p.x + x, p.y + y, p.z + z);
     }
     pos.needsUpdate = true;
-    (debris.material as PointsMaterial).opacity = 0.9 * (1 - t * t);
-    if (t >= 1) {
-      stage.scene.remove(debris);
+    // The moon grows with what has fallen onto it: a speck first, then full size.
+    if (g > 0) stage.setSatellite(o.satellite, Math.max(0.08, Math.cbrt(joined / n)));
+    if (g >= 1) {
+      debris.removeFromParent();
       debris.geometry.dispose();
-      stage.hideMoon(false);
+      stage.setSatellite(o.satellite, null);
       return false;
     }
     return true;
   });
+}
+
+/** Theia, about Mars's size, strikes the young Earth; a ring of debris gathers into the Moon. */
+export function theiaImpact(stage: SolarStage): void {
+  formSatellite(stage, { planet: 'earth', satellite: 'moon', impactor: 0x8a6a52, size: 0.55, debris: 0xffb37a });
 }
 
 /** Shoemaker-Levy 9: a string of fragments, each hitting Jupiter with a flash and leaving a dark scar. */
