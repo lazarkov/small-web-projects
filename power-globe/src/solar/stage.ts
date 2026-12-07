@@ -30,7 +30,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Raycaster, type Texture, TextureLoader, Vector2 } from 'three';
 
 import { MOBILE_QUERY } from '../mobile';
-import { PLANETS, earthLook, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
+import { PLANETS, earthLook, earthMolten, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
 
 const planetColor = (id: PlanetId): number => planet(id).color;
 
@@ -95,6 +95,7 @@ export class SolarStage {
   readonly sunGlow: Sprite;
   private readonly light: PointLight;
   private readonly moon: Mesh<SphereGeometry, MeshStandardMaterial>;
+  private readonly magmaLayer: Mesh<SphereGeometry, MeshStandardMaterial>;
   private readonly moonMap: CanvasTexture | Texture;
   readonly saturnRings: Mesh;
   private readonly uranusRings: Mesh;
@@ -248,6 +249,13 @@ export class SolarStage {
     this.moon = new Mesh(new SphereGeometry(drawRadius(0.27), 32, 24), new MeshStandardMaterial({ color: 0xbdbab3, roughness: 1 }));
     this.moonMap = photo('textures/moon_1024.jpg');
     this.planets.get('earth')!.group.add(this.moon);
+    // A glowing molten skin over Earth, faded in and out: red-hot while it
+    // forms and after the Moon-forming impact, blue water beneath.
+    this.magmaLayer = new Mesh(
+      new SphereGeometry(this.planets.get('earth')!.radius * 1.004, 40, 28),
+      new MeshStandardMaterial({ map: this.earthTextures.magma, emissive: 0xff4a10, emissiveIntensity: 0.6, roughness: 1, transparent: true, depthWrite: false })
+    );
+    this.planets.get('earth')!.mesh.add(this.magmaLayer);
     // Charon, half Pluto's width, from the collision that made it on.
     // Charon is about half Pluto's width (606 km to 1,188).
     this.charon = new Mesh(new SphereGeometry(drawRadius(0.187) * 0.51, 16, 12), new MeshStandardMaterial({ color: 0x9c9890, roughness: 1 }));
@@ -343,6 +351,13 @@ export class SolarStage {
   }
 
   private lookOverride: ReturnType<typeof earthLook> | null = null;
+  private moltenOverride: number | null = null;
+
+  /** How molten Earth looks, 0..1, while an effect plays (null: by the year). */
+  setEarthMolten(v: number | null): void {
+    this.moltenOverride = v;
+    this.setYear(this.year);
+  }
 
   /** Show Earth with another face for a while (Snowball Earth freezing over); null: the year's. */
   setEarthLook(look: ReturnType<typeof earthLook> | null): void {
@@ -637,6 +652,10 @@ export class SolarStage {
     earth.mesh.material.map = this.earthTextures[look];
     earth.mesh.material.emissive.set(look === 'magma' ? 0xff4a10 : 0x000000);
     earth.mesh.material.emissiveIntensity = look === 'magma' ? 0.55 : 0;
+    // The molten glow over it: by the year, or as an effect sets it (the Moon-forming impact).
+    const molten = this.moltenOverride ?? earthMolten(y);
+    this.magmaLayer.visible = molten > 0.002;
+    this.magmaLayer.material.opacity = molten;
     earth.mesh.material.needsUpdate = true;
     const mars = this.planets.get('mars')!;
     mars.mesh.material.map = marsWet(y) ? this.marsTextures.wet : this.marsTextures.dry;

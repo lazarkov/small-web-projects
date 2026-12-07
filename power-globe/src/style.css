@@ -3264,3 +3264,110 @@ body.scene-playing .timeline {
 .solar-overview[hidden] {
   display: none;
 }
+
+/* The home pictures' credits, small over their bottom edge. */
+.home-credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 8px 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.78);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .home-credit {
+    font-size: 8px;
+    padding: 8px 4px 2px;
+  }
+}
+
+/* Each home card is one link: picture, play mark, name and a line. */
+.home-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-card:focus-visible {
+  outline: 2px solid var(--seq-400);
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+
+.home-card:hover .home-play,
+.home-card:focus-visible .home-play {
+  transform: scale(1.08);
+  background: rgba(215, 87, 88, 0.8);
+}
+
+.home-name {
+  display: block;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.home-card .home-span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 2px 0 0;
+}
+
+.home-more .home-pic img {
+  animation: none;
+}
+
+.home-choice.is-new {
+  animation: home-in 0.45s ease-out both;
+}
+
+@keyframes home-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.home-all[hidden],
+.home-more[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .home-card {
+    flex-direction: row;
+  }
+  .home-name {
+    font-size: 16px;
+  }
+}
+
+/* Home: a dark fade behind the top bar, so cards scrolling under it stay out of its way. */
+.no-timeline .topbar {
+  background: linear-gradient(to bottom, rgba(3, 4, 10, 0.92) 55%, rgba(3, 4, 10, 0));
+}
+
+@media (max-width: 700px) {
+  .home-card .home-pic {
+    height: 104px;
+    align-self: center;
+  }
+  .home-card .home-pic img {
+    height: 100%;
+  }
+}

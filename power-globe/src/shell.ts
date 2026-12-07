@@ -11,6 +11,7 @@ import { FEATURED, SEO } from './timelines/meta';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
 import { setupHome } from './home';
+import { leaveTo } from './leave';
 import { setupMobile } from './mobile';
 import { setupQuiz } from './quiz';
 import { setupScenes } from './scenes/stage';
@@ -343,7 +344,7 @@ function setupPicker(current: TimelineDef | null): void {
       same: t.id === current?.id,
     });
     if (t.id === current?.id) return closePicker();
-    location.assign(new URL(timelineHref(t), document.baseURI).href);
+    leaveTo(new URL(timelineHref(t), document.baseURI).href, t.title);
   };
 
   // GA's own `search` event, once typing pauses.

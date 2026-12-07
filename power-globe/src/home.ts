@@ -1,4 +1,5 @@
 import { track, trackBeforeLeaving } from './analytics';
+import { leaveTo, plainClick } from './leave';
 import { formatYear } from './timescale';
 import { PICKER_ORDER } from './timelines/meta';
 import type { TimelineDef } from './timelines/types';
@@ -10,10 +11,26 @@ import type { TimelineDef } from './timelines/types';
  * chosen - this page reads only data/on-this-day.json.
  */
 
-const CHOICES: { id: string; blurb: string }[] = [
-  { id: 'usa', blurb: 'From Jamestown to the Moon' },
-  { id: 'ww2', blurb: 'Six years that remade the world' },
-  { id: 'rome', blurb: 'A city that became an empire' },
+/**
+ * Each with a historical picture from its own cards - freely licensed on
+ * Wikimedia Commons, credited on the picture.
+ */
+const CHOICES: { id: string; blurb: string; image: string; alt: string; credit: string }[] = [
+  {
+    id: 'usa', blurb: 'From Jamestown to the Moon',
+    image: 'history/usa/1773-the-boston-tea-party.jpg', alt: 'The Boston Tea Party, a historical lithograph',
+    credit: 'Historical lithograph via Wikimedia Commons · Public domain',
+  },
+  {
+    id: 'ww2', blurb: 'Six years that remade the world',
+    image: 'history/ww2/1944-d-day.jpg', alt: 'US troops wading ashore on Omaha Beach, D-Day, 6 June 1944',
+    credit: 'Into the Jaws of Death · Robert F. Sargent, US Coast Guard · Public domain',
+  },
+  {
+    id: 'rome', blurb: 'A city that became an empire',
+    image: 'history/rome/80-the-colosseum.jpg', alt: 'The Colosseum in Rome',
+    credit: 'Photo via Wikimedia Commons (FeaturedPics) · CC BY-SA 4.0',
+  },
 ];
 
 /** [month, day, year, title, timeline id, event slug, image] - see scripts/on-this-day.ts. */
@@ -34,7 +51,7 @@ export function setupHome(opts: {
   eventHref: (timelineId: string, slug: string) => string;
   openPicker: () => void;
 }): void {
-  const { timelines, timelineHref, eventHref, openPicker } = opts;
+  const { timelines, timelineHref, eventHref } = opts;
   const byId = new Map(timelines.map((t) => [t.id, t]));
   const home = el('section', 'home');
   home.id = 'home';
@@ -44,47 +61,81 @@ export function setupHome(opts: {
   head.append(el('h2', 'home-title', 'Travel through history'), el('p', 'home-lede', 'Pick a story. Watch it unfold on a 3D globe, or test yourself.'));
 
   const grid = el('ul', 'home-choices');
-  for (const c of CHOICES) {
-    const t = byId.get(c.id);
-    if (!t) continue;
+
+  /** A card: the picture with a play mark, the name and a line - all one link to the timeline. */
+  const card = (t: TimelineDef, pic: { image: string; alt: string; credit: string }, line: string, how: string): HTMLLIElement => {
     const li = el('li', 'home-choice');
-    const watch = el('a', 'home-pic');
-    watch.href = timelineHref(t);
-    watch.setAttribute('aria-label', `Watch ${t.title}`);
+    const a = el('a', 'home-card');
+    a.href = timelineHref(t);
+    a.setAttribute('aria-label', `Watch ${t.title}`);
+    const picture = el('span', 'home-pic');
     const img = el('img');
-    img.src = `home/${c.id}.jpg`;
-    img.alt = '';
+    img.src = pic.image;
+    img.alt = pic.alt;
     img.decoding = 'async';
+    img.loading = 'lazy';
     const play = el('span', 'home-play');
     play.setAttribute('aria-hidden', 'true');
-    watch.append(img, play);
-    const text = el('div', 'home-text');
-    text.append(el('h2', '', t.title), el('p', 'home-span', `${c.blurb} · ${t.span}`));
-    const actions = el('div', 'home-actions');
-    const go = el('a', 'home-btn is-primary', 'Watch');
-    go.href = timelineHref(t);
-    const quiz = el('a', 'home-btn', 'Quiz');
-    quiz.href = timelineHref(t, 'quiz');
-    actions.append(go, quiz);
-    text.append(actions);
-    li.append(watch, text);
-    for (const [a, how] of [[watch, 'picture'], [go, 'watch'], [quiz, 'quiz']] as const) {
-      a.addEventListener('click', () => trackBeforeLeaving('home_choice', { selected_timeline: t.id, action: how }));
-    }
-    grid.append(li);
+    picture.append(img, play);
+    if (pic.credit) picture.append(el('span', 'home-credit', pic.credit));
+    const text = el('span', 'home-text');
+    text.append(el('strong', 'home-name', t.title), el('span', 'home-span', line));
+    a.append(picture, text);
+    a.addEventListener('click', (e) => {
+      trackBeforeLeaving('home_choice', { selected_timeline: t.id, action: how });
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      leaveTo(a.href, t.title);
+    });
+    li.append(a);
+    return li;
+  };
+
+  for (const c of CHOICES) {
+    const t = byId.get(c.id);
+    if (t) grid.append(card(t, c, `${c.blurb} · ${t.span}`, 'featured'));
   }
 
   const today = el('section', 'home-today');
   today.hidden = true;
 
-  const all = el('button', 'home-all', `Browse all ${timelines.length} timelines`);
+  // The rest, six at a time, with pictures from data/timeline-cards.json (fetched on the first press).
+  const more = el('ul', 'home-choices home-more');
+  more.hidden = true;
+  const rest = timelines.filter((t) => !CHOICES.some((c) => c.id === t.id));
+  let shown = 0;
+  let pictures: Map<string, { image: string; alt: string; credit: string }> | null = null;
+  const all = el('button', 'home-all', 'Load more');
   all.type = 'button';
-  all.addEventListener('click', () => {
-    track('home_browse_all');
-    openPicker();
+  all.addEventListener('click', async () => {
+    all.disabled = true;
+    if (!pictures) {
+      try {
+        const res = await fetch(new URL('data/timeline-cards.json', document.baseURI));
+        const list: { id: string; image: string; alt: string; credit: string }[] = res.ok ? await res.json() : [];
+        pictures = new Map(list.map((x) => [x.id, x]));
+      } catch {
+        pictures = new Map();
+      }
+    }
+    const next = rest.slice(shown, shown + 6);
+    for (const t of next) {
+      const pic = pictures.get(t.id) ?? { image: '', alt: '', credit: '' };
+      const li = card(t, pic, `${t.span} · ${t.summary}`, 'more');
+      li.classList.add('is-new');
+      more.append(li);
+    }
+    more.hidden = false;
+    shown += next.length;
+    track('home_load_more', { shown: CHOICES.length + shown, total: timelines.length });
+    all.disabled = false;
+    all.hidden = shown >= rest.length;
+    all.textContent = `Load more (${rest.length - shown} left)`;
   });
+  all.textContent = `Load more (${rest.length} more timelines)`;
 
-  home.append(head, grid, today, all);
+  // The three, on this day, then the rest as they are loaded, with Load more below them.
+  home.append(head, grid, today, more, all);
   document.getElementById('app')!.append(home);
   void fillToday(today, byId, eventHref);
 }
@@ -154,7 +205,12 @@ async function fillToday(box: HTMLElement, byId: Map<string, TimelineDef>, event
     const when = exact ? formatYear(year) : `${rd} ${MONTHS[rm - 1].slice(0, 3)} ${formatYear(year)}`;
     text.append(el('strong', '', name), el('span', 'home-event-meta', `${when} · ${t.title}`));
     a.append(text, el('span', 'home-event-go', '›'));
-    a.addEventListener('click', () => trackBeforeLeaving('on_this_day_click', { selected_timeline: tid, stop_title: name, stop_year: year, exact }));
+    a.addEventListener('click', (e) => {
+      trackBeforeLeaving('on_this_day_click', { selected_timeline: tid, stop_title: name, stop_year: year, exact });
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      leaveTo(a.href, t.title);
+    });
     list.append(el('li', '', undefined));
     list.lastElementChild!.append(a);
   }

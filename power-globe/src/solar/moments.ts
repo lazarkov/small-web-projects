@@ -518,9 +518,13 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
     accrete(s, alive, 'venus', 0xfff1d8, 600, 8);
     shell(s, alive, 'venus', { from: 0xf1e8d2, to: 0xf6efdf, opacity: [0, 0.7], scale: 1.05, seconds: 6 });
   },
+  // Red-hot under the last impacts, then cooling to a blue world as the card ends.
   'Earth forms': (s, alive) => {
-    for (let k = 0; k < 4; k++) strike(s, alive, 'earth', { size: 0.25, delay: k * 1.8, spray: 180 });
-    glowSurface(s, alive, 'earth', 0xff4a10, 0.9, { pulse: true });
+    for (let k = 0; k < 3; k++) strike(s, alive, 'earth', { size: 0.25, delay: k * 1.6, spray: 180 });
+    run(s, alive, (sec) => {
+      const t = Math.min(1, Math.max(0, (sec - 5.5) / 4));
+      s.setEarthMolten(1 - t * t * (3 - 2 * t));
+    }, () => s.setEarthMolten(null));
   },
   'The Sun ignites': (s, alive) => sunFlare(s, alive, { ignite: true }),
   'The Moon is born': (s) => theiaImpact(s),

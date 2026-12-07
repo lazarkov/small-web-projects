@@ -121,15 +121,26 @@ export function orbitAU(id: PlanetId, year: number): number {
   return k[k.length - 1][1];
 }
 
-/** Earth's face: molten, a water world, bare continents, snowball, or living. */
-/** Earth's face: molten, a water world, bare continents, snowball, living - and, for the last few million years, today's map. */
+/**
+ * Earth's face under any molten glow (earthMolten): a water world, bare
+ * continents, snowball, living - and, for the last few million years,
+ * today's map. ('magma' is kept for effects that borrow it.)
+ */
 export function earthLook(year: number): 'magma' | 'ocean' | 'barren' | 'snowball' | 'living' | 'modern' {
   if (year >= -5e6) return 'modern';
-  if (year < -4.4 * G) return 'magma';
   if (year < -2.5 * G) return 'ocean';
   if (year >= -717e6 && year < -635e6) return 'snowball';
   if (year < -470e6) return 'barren';
   return 'living';
+}
+
+/**
+ * How molten Earth looks, 0..1: red-hot while it forms, cooling to blue as
+ * it finishes (the Moon-forming impact's re-melting is acted out on its card).
+ */
+export function earthMolten(year: number): number {
+  const t = Math.min(1, Math.max(0, (year + 4.537 * G) / (0.002 * G)));
+  return 1 - t * t * (3 - 2 * t);
 }
 
 /** Young Mars, with water on its surface (about 4.2 to 3.5 billion years ago). */
@@ -142,9 +153,10 @@ export function status(id: PlanetId, year: number): string {
   if (f < 1) return `forming · ${Math.round(f * 100)}% of its mass`;
   if (id === 'earth') {
     const look = earthLook(year);
-    if (year >= -4.51 * G && year < -4.45 * G) return 'molten again after the Moon-forming impact';
-    if (look === 'magma') return 'a magma ocean';
-    if (look === 'ocean') return year >= -3.48 * G ? 'oceans, and the first life' : 'a water world';
+    if (look === 'ocean') {
+      if (year < -4.4 * G) return year >= -4.51 * G && year < -4.505 * G ? 'molten again after the Moon-forming impact' : 'a young world cooling';
+      return year >= -3.48 * G ? 'oceans, and the first life' : 'a water world';
+    }
     if (look === 'snowball') return 'Snowball Earth: ice almost everywhere';
     if (look === 'barren') return year >= -2.4 * G ? 'oxygen in the air; life only in the sea' : 'continents, microbes';
     if (look === 'modern') return year >= 1900 ? 'home to 8 billion people' : 'today’s continents and oceans';

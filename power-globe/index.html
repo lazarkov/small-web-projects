@@ -11,6 +11,23 @@
     <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
     <meta name="theme-color" content="#0d0d0d" />
+    <meta name="color-scheme" content="dark" />
+    <!-- The first paint: dark, with the loading screen already styled - so moving
+         between pages goes from one loading screen to the same one, never white.
+         (style.css has the same rules; these must not wait for it.) -->
+    <style>
+      @view-transition { navigation: auto; }
+      html, body { margin: 0; height: 100%; background: #0d0d0d; color: #fff; overflow: hidden;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0d0d0d; z-index: 40; transition: opacity 0.4s; }
+      .loading-card { width: min(380px, calc(100vw - 48px)); text-align: center; }
+      .loading-kicker { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #898781; }
+      .loading-card h2 { margin: 8px 0 18px; font-size: 24px; font-weight: 500; color: #fff; }
+      .loading-track { height: 4px; background: #2c2c2a; border-radius: 2px; overflow: hidden; }
+      .loading-bar { display: block; height: 100%; width: 0; background: #d75758; border-radius: 0 2px 2px 0; transition: width 0.35s ease-out; }
+      .loading-step { margin: 12px 0 0; font-size: 12px; color: #c3c2b7; min-height: 1.4em; }
+      .loading.done { opacity: 0; pointer-events: none; }
+    </style>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <!-- seo:head - replaced per page by scripts/seo-pages.ts at build -->

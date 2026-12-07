@@ -399,7 +399,7 @@ export function seoPages(): Plugin {
     <meta name="twitter:image" content="${p.image}" />
     <meta name="twitter:image:alt" content="${esc(p.imageAlt)}" />
     <!-- Without JavaScript the globe can't run; show the text instead. -->
-    <noscript><style>.info-overlay { display: block !important; position: static; max-height: none; } .loading { display: none; }</style></noscript>
+    <noscript><style>html, body { height: auto !important; overflow: auto !important; } .info-overlay { display: block !important; position: static; max-height: none; } .loading { display: none !important; }</style></noscript>
     ${p.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n    ')}`;
         let html = template.replace(/<!-- seo:head[\s\S]*?<!-- \/seo:head -->/, head);
         html = html.replace(/\s*<!-- seo:article[^>]*-->/, `\n        ${p.article}`);
@@ -408,6 +408,8 @@ export function seoPages(): Plugin {
           html = html.replace('<!-- seo:base', `<base href="${base}" />\n    <!-- seo:base`);
           const event = p.event ? ` data-event="${p.event}"` : '';
           html = html.replace('<html lang="en"', `<html lang="en" data-timeline="${p.meta.id}"${event}`);
+          // The loading screen names the timeline from the first paint, not after the script runs.
+          html = html.replace('<h2 id="loading-title">Timelines</h2>', `<h2 id="loading-title">${esc(p.meta.title)}</h2>`);
         }
         html = html.replace(/\s*<!-- seo:base[^>]*-->/, '');
         if (html.includes('seo:')) throw new Error('seo-pages: a placeholder was left in the page');

@@ -119,6 +119,11 @@ export function formSatellite(
       debris.visible = true;
     }
     const u = ms - IN;
+    // The impact melts Earth again: red-hot at once, cooling back to blue.
+    if (o.planet === 'earth') {
+      const heat = u < 400 ? u / 400 : u < 3400 ? 1 : Math.max(0, 1 - (u - 3400) / 3200);
+      stage.setEarthMolten(heat);
+    }
     const spread = ease(Math.min(1, u / SPREAD));
     const g = Math.max(0, (u - SPREAD) / GATHER);
     const moon = stage.satelliteOffset(o.satellite);
@@ -154,6 +159,7 @@ export function formSatellite(
       debris.removeFromParent();
       debris.geometry.dispose();
       stage.setSatellite(o.satellite, null);
+      if (o.planet === 'earth') stage.setEarthMolten(null);
       return false;
     }
     return true;
