@@ -1,5 +1,6 @@
 import {
   AdditiveBlending,
+  type InstancedMesh,
   AmbientLight,
   BufferAttribute,
   BufferGeometry,
@@ -27,7 +28,12 @@ import {
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Raycaster, type Texture, TextureLoader, Vector2 } from 'three';
+import { EquirectangularReflectionMapping, Raycaster, type ShaderMaterial, type Texture, TextureLoader, Vector2 } from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { AIR, REAL_MAPS, SPIN, TILT, atmosphere, beltRocks, clouds, corona, nightLights } from './realism';
 
 import { MOBILE_QUERY } from '../mobile';
 import { PLANETS, earthLook, earthMolten, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
@@ -77,6 +83,9 @@ const span = (y: number, from: number, to: number) => Math.min(1, Math.max(0, (y
 interface Planet {
   id: PlanetId;
   group: Group;
+  /** Holds the planet at its axial tilt; the mesh spins inside it. */
+  tilt: Group;
+  air: Mesh<SphereGeometry, ShaderMaterial> | null;
   mesh: Mesh<SphereGeometry, MeshStandardMaterial>;
   dot: Points;
   orbit: LineLoop;
@@ -90,6 +99,12 @@ export class SolarStage {
   readonly camera = new PerspectiveCamera(45, 1, 0.01, 4000);
   readonly controls: OrbitControls;
   readonly scene = new Scene();
+  private readonly composer: EffectComposer;
+  private readonly bloom: UnrealBloomPass;
+  private readonly lite = matchMedia(MOBILE_QUERY).matches;
+  private readonly earthClouds: Mesh<SphereGeometry, MeshStandardMaterial>;
+  private readonly earthLights: Mesh<SphereGeometry, ShaderMaterial>;
+  private readonly rocks: InstancedMesh;
   private readonly planets = new Map<PlanetId, Planet>();
   readonly sun: Mesh<SphereGeometry, MeshBasicMaterial>;
   readonly sunGlow: Sprite;
@@ -174,13 +189,28 @@ export class SolarStage {
       if (id) this.onPick?.(id);
     });
 
+    // A soft bloom: the Sun, flashes and city lights glow past their edges.
+    this.composer = new EffectComposer(this.renderer);
+    this.composer.addPass(new RenderPass(this.scene, this.camera));
+    // Only what is truly bright blooms: the Sun, flashes, lava - not a sunlit planet.
+    this.bloom = new UnrealBloomPass(new Vector2(256, 256), 0.55, 0.45, 0.93);
+    this.composer.addPass(this.bloom);
+    this.composer.addPass(new OutputPass());
+    // The Milky Way behind it all (Solar System Scope, CC BY 4.0).
+    const sky = photo('textures/solar/stars_milky_way.jpg');
+    sky.mapping = EquirectangularReflectionMapping;
+    this.scene.background = sky;
+    this.scene.backgroundIntensity = 0.32;
+
     this.scene.add(new AmbientLight(0xffffff, 0.07));
     this.light = new PointLight(0xfff4e0, 3.2, 0, 0);
     this.scene.add(this.light);
     this.scene.add(starfield());
 
     // The Sun: a bright ball and a soft glow.
-    this.sun = new Mesh(new SphereGeometry(SUN_RADIUS, 48, 32), new MeshBasicMaterial({ color: 0xfff1c4 }));
+    // The Sun: its photographed surface (tinted by its age), a corona, a glow.
+    this.sun = new Mesh(new SphereGeometry(SUN_RADIUS, 64, 40), new MeshBasicMaterial({ color: 0xfff1c4, map: photo('textures/solar/sun.jpg') }));
+    this.sun.add(corona(SUN_RADIUS));
     this.sunGlow = new Sprite(new SpriteMaterial({ map: glowTexture(), color: 0xffd27a, blending: AdditiveBlending, depthWrite: false, transparent: true }));
     this.sunGlow.scale.setScalar(7);
     this.scene.add(this.sun, this.sunGlow);
@@ -198,7 +228,7 @@ export class SolarStage {
     this.marsTextures = {
       wet: marsTexture(true),
       // Cold, dry Mars has looked much as it does now: the real map.
-      dry: photo('textures/mars_512.jpg'),
+      dry: photo('textures/solar/mars.jpg'),
     };
     void marsTexture;
 
@@ -206,10 +236,24 @@ export class SolarStage {
       const radius = drawRadius(def.radius);
       // Earth and Mars get their textures by the year (below); white lets a texture show true.
       const painted = def.texture || def.id === 'earth' || def.id === 'mars';
-      const mat = new MeshStandardMaterial({ roughness: 1, metalness: 0, map: def.texture ? def.texture() : null, color: painted ? 0xffffff : def.color });
-      const mesh = new Mesh(new SphereGeometry(radius, 40, 28), mat);
+      // A photographed surface where there is one; painted otherwise (Pluto, and Earth and Mars by the year).
+      const real = REAL_MAPS[def.id];
+      const map = real ? photo(real) : def.texture ? def.texture() : null;
+      const mat = new MeshStandardMaterial({ roughness: 1, metalness: 0, map, color: painted || real ? 0xffffff : def.color });
+      // Rocky, airless worlds get relief from their own map.
+      if (def.id === 'mercury') {
+        mat.bumpMap = map;
+        mat.bumpScale = 1.5;
+      }
+      const mesh = new Mesh(new SphereGeometry(radius, 64, 40), mat);
       const group = new Group();
-      group.add(mesh);
+      const tilt = new Group();
+      tilt.rotation.z = (TILT[def.id] * Math.PI) / 180;
+      tilt.add(mesh);
+      group.add(tilt);
+      const a = AIR[def.id];
+      const air = a ? atmosphere(radius, a.color, a.strength, a.width) : null;
+      if (air) mesh.add(air);
       // A dot that stays a few pixels wide however far out the camera is.
       const dot = new Points(
         new BufferGeometry().setAttribute('position', new Float32BufferAttribute([0, 0, 0], 3)),
@@ -220,7 +264,7 @@ export class SolarStage {
       if (def.id === 'pluto') orbit.rotation.x = 0.3;
       this.scene.add(group, orbit);
       this.planets.set(def.id, {
-        id: def.id, group, mesh, dot, orbit, radius,
+        id: def.id, group, tilt, air, mesh, dot, orbit, radius,
         phase: def.phase, label: this.makeLabel(def.id, def.name),
       });
     }
@@ -228,26 +272,30 @@ export class SolarStage {
     const saturn = this.planets.get('saturn')!;
     this.saturnRings = new Mesh(
       new RingGeometry(saturn.radius * 1.25, saturn.radius * 2.3, 96, 1),
-      new MeshBasicMaterial({ map: ringTexture(), side: DoubleSide, transparent: true, depthWrite: false })
+      // The rings' real colours and gaps (Solar System Scope, from Cassini), lit by the Sun.
+      new MeshStandardMaterial({ map: photo('textures/solar/saturn_ring_alpha.png'), side: DoubleSide, transparent: true, depthWrite: false, roughness: 1 })
     );
+    void ringTexture;
     fixRingUVs(this.saturnRings.geometry as RingGeometry, saturn.radius * 1.25, saturn.radius * 2.3);
-    this.saturnRings.rotation.x = -Math.PI / 2 + 0.47;
-    saturn.group.add(this.saturnRings);
+    // Round Saturn's equator: flat in its tilted frame.
+    this.saturnRings.rotation.x = Math.PI / 2;
+    saturn.tilt.add(this.saturnRings);
     const uranus = this.planets.get('uranus')!;
     this.uranusRings = new Mesh(
-      new RingGeometry(uranus.radius * 1.6, uranus.radius * 2.0, 64, 1),
-      new MeshBasicMaterial({ color: 0x9fb4c4, side: DoubleSide, transparent: true, opacity: 0.35, depthWrite: false })
+      // Uranus's rings are narrow and dark - coal-black ice - not a bright band.
+      new RingGeometry(uranus.radius * 1.9, uranus.radius * 1.98, 96, 1),
+      new MeshBasicMaterial({ color: 0x6f7f8c, side: DoubleSide, transparent: true, opacity: 0.45, depthWrite: false })
     );
     // Uranus and its rings tip over together, round its 98-degree axis.
-    this.uranusTilt = new Group();
-    uranus.group.remove(uranus.mesh);
-    this.uranusTilt.add(uranus.mesh, this.uranusRings);
+    this.uranusTilt = uranus.tilt;
+    this.uranusTilt.add(this.uranusRings);
     this.uranusRings.rotation.x = Math.PI / 2;
-    uranus.group.add(this.uranusTilt);
 
     // The Moon, close to the young Earth and drifting out.
     this.moon = new Mesh(new SphereGeometry(drawRadius(0.27), 32, 24), new MeshStandardMaterial({ color: 0xbdbab3, roughness: 1 }));
     this.moonMap = photo('textures/moon_1024.jpg');
+    this.moon.material.bumpMap = this.moonMap;
+    this.moon.material.bumpScale = 1.2;
     this.planets.get('earth')!.group.add(this.moon);
     // A glowing molten skin over Earth, faded in and out: red-hot while it
     // forms and after the Moon-forming impact, blue water beneath.
@@ -256,6 +304,11 @@ export class SolarStage {
       new MeshStandardMaterial({ map: this.earthTextures.magma, emissive: 0xff4a10, emissiveIntensity: 0.6, roughness: 1, transparent: true, depthWrite: false })
     );
     this.planets.get('earth')!.mesh.add(this.magmaLayer);
+    // Clouds over the oceans; city lights on the night side once there are cities.
+    const earthR = this.planets.get('earth')!.radius;
+    this.earthClouds = clouds(earthR);
+    this.earthLights = nightLights(earthR);
+    this.planets.get('earth')!.mesh.add(this.earthClouds, this.earthLights);
     // Charon, half Pluto's width, from the collision that made it on.
     // Charon is about half Pluto's width (606 km to 1,188).
     this.charon = new Mesh(new SphereGeometry(drawRadius(0.187) * 0.51, 16, 12), new MeshStandardMaterial({ color: 0x9c9890, roughness: 1 }));
@@ -294,6 +347,8 @@ export class SolarStage {
 
     this.belt = ringOfPoints(BELT_N, drawDistance(2.1), drawDistance(3.3), 0.25, 0x9c8f7d, 0.06);
     this.scene.add(this.belt);
+    this.rocks = beltRocks(drawDistance(2.1), drawDistance(3.3));
+    this.belt.add(this.rocks);
     const kr = new Float32Array(KUIPER_N);
     const ka = new Float32Array(KUIPER_N);
     const kl = new Float32Array(KUIPER_N);
@@ -457,6 +512,8 @@ export class SolarStage {
       const m = p.orbit.material as LineBasicMaterial;
       m.color.set(on ? planetColor(p.id) : 0x8fa3c4);
       m.opacity = on ? 0.85 : 0.22;
+      // Its atmosphere brightens too, as if the planet turned toward you.
+      if (p.air) p.air.material.uniforms.uStrength.value = (AIR[p.id]?.strength ?? 0) * (on ? 1.8 : 1);
       p.label.classList.toggle('is-on', on);
     }
   }
@@ -508,6 +565,7 @@ export class SolarStage {
     const w = this.host.clientWidth || innerWidth;
     const h = this.host.clientHeight || innerHeight;
     this.renderer.setSize(w, h);
+    this.composer?.setSize(w, h);
     this.camera.aspect = w / h;
     // On a phone the card covers the bottom: lift the picture a little.
     if (matchMedia(MOBILE_QUERY).matches && w < h) this.camera.setViewOffset(w, h, 0, h * 0.1, w, h);
@@ -633,8 +691,10 @@ export class SolarStage {
     this.sun.scale.setScalar(0.3 + 0.7 * born + 0.35 * (1 - ignite) * born);
     this.sun.material.color.set(ignite > 0 ? new Color(0xff9a4a).lerp(new Color(0xfff1c4), ignite) : new Color(0xff7a3a).lerp(new Color(0xff9a4a), born));
     this.sunGlow.visible = born > 0;
-    this.sunGlow.scale.setScalar(2 + 6 * born);
-    this.sunGlow.material.color.set(ignite > 0.5 ? 0xffd27a : 0xff8a3d);
+    this.sunGlow.scale.setScalar(2 + 2.2 * born);
+    this.sunGlow.material.opacity = 0.45;
+    // A white-hot glare round the steady Sun; an orange one round the young star.
+    this.sunGlow.material.color.set(ignite > 0.5 ? 0xfff0d0 : 0xff8a3d);
     this.light.intensity = 0.4 + 2.8 * born * (0.75 + 0.25 * ignite);
 
     for (const p of this.planets.values()) {
@@ -681,7 +741,12 @@ export class SolarStage {
       this.scars = [];
     }
     this.moon.userData.r = earth.radius * (2.2 + 2.6 * span(y, -4_510_000_000, -3_500_000_000));
-    this.uranusTilt.rotation.z = this.tiltOverride ?? (y >= -4_500_000_000 ? (98 * Math.PI) / 180 : 0.3);
+    this.uranusTilt.rotation.z = this.tiltOverride ?? (y >= -4_500_000_000 ? (TILT.uranus * Math.PI) / 180 : 0.3);
+    // Clouds once there are oceans to make them (not on the molten Earth); lights once there are cities.
+    this.earthClouds.visible = y >= -4_400_000_000;
+    this.earthClouds.material.opacity = look === 'snowball' ? 0.5 : 0.85;
+    this.earthLights.visible = y >= 1900;
+    this.rocks.visible = this.belt.visible;
     const cs = this.satScale.charon;
     this.charon.visible = (y >= -4_490_000_000 || cs != null) && cs !== 0;
     this.charon.scale.setScalar(cs ?? 1);
@@ -742,9 +807,22 @@ export class SolarStage {
       const au = Math.pow((a - 1.6) / 4.2, 2);
       p.phase += (dt * 2 * Math.PI) / (EARTH_ORBIT_S * Math.pow(Math.max(0.2, au), 1.5));
       p.group.position.set(Math.cos(p.phase) * a, p.id === 'pluto' ? Math.sin(p.phase) * a * 0.3 * 0.29 : 0, Math.sin(p.phase) * a);
-      p.mesh.rotation.y += dt * 0.6;
+      p.mesh.rotation.y += dt * SPIN[p.id] * (TILT[p.id] > 90 && p.id === 'venus' ? -1 : 1);
     }
     this.moonPhase += dt * 1.4;
+    this.earthClouds.rotation.y += dt * 0.03;
+    // Saturn's pole tips away from the viewer by its 26.7 degrees, so the rings
+    // open toward the camera - the view of the classic photographs.
+    {
+      const sat = this.planets.get('saturn')!;
+      const h = this.camera.position.clone().sub(sat.group.position).setY(0);
+      if (h.lengthSq() > 1e-8) {
+        const axis = new Vector3(0, 1, 0).cross(h.normalize());
+        sat.tilt.quaternion.setFromAxisAngle(axis, -(TILT.saturn * Math.PI) / 180);
+      }
+    }
+    this.sun.rotation.y += dt * 0.04;
+    this.rocks.rotation.y += dt * 0.01;
     this.charonPhase += dt * 0.9;
     const cr = this.planets.get('pluto')!.radius * 3.2;
     this.charon.position.set(Math.cos(this.charonPhase) * cr, 0, Math.sin(this.charonPhase) * cr);
@@ -768,7 +846,9 @@ export class SolarStage {
     this.effects = kept.concat(this.effects);
     this.overview.hidden = !this.following || this.following === 'whole' || this.following === 'cloud' || this.following === 'disk' || this.following === 'oort' || this.following === 'kuiper';
     this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    // Phones skip the bloom: the same picture, lighter on the battery.
+    if (this.lite) this.renderer.render(this.scene, this.camera);
+    else this.composer.render();
     this.placeLabels();
   }
 
