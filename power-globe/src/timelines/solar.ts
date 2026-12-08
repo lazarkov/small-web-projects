@@ -341,6 +341,7 @@ export const SOLAR: TimelineDef = {
     renderSources([
       { label: 'Events and dates', cite: 'Written for this timeline from the scientific literature summarised on Wikipedia (first solids: Connelly et al. 2012; Jupiter: Kruijer et al. 2017; Mars: Dauphas & Pourmand 2011; zircons: Wilde et al. 2001)' },
       { label: 'Planet facts', cite: 'NASA planetary fact sheets; moon counts as of 2025' },
+      { label: 'Planet, Sun, ring and Milky Way maps', cite: 'Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA mission data; Earth’s day and night maps: NASA Blue Marble and Black Marble' },
       { label: 'Geological eons', cite: 'International Commission on Stratigraphy chart' },
       { label: 'Event images', cite: 'The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons' },
     ]);
