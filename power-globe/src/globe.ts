@@ -19,6 +19,7 @@ import {
   SphereGeometry,
   Sprite,
   SpriteMaterial,
+  EquirectangularReflectionMapping,
   SRGBColorSpace,
   Texture,
   TextureLoader,
@@ -27,6 +28,10 @@ import {
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 import {
   ATMOSPHERE_FRAGMENT,
@@ -93,6 +98,9 @@ export class Globe {
   private readonly texture: CanvasTexture;
   private readonly sphere: Mesh<SphereGeometry, ShaderMaterial>;
   private readonly clouds: Mesh<SphereGeometry, ShaderMaterial>;
+  private readonly composer: EffectComposer;
+  /** Phones (and coarse pointers on small screens) draw without the bloom. */
+  private readonly lite = matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches;
   private readonly atmosphere: Mesh<SphereGeometry, ShaderMaterial>;
   private readonly sun: Sprite;
   private readonly sunGlow: Sprite;
@@ -166,6 +174,7 @@ export class Globe {
           uNightLights: { value: 0 },
           uEra: eraUniform,
           uTexel: { value: new Vector2(1 / 4096, 1 / 2048) },
+          uDrift: { value: 0 },
         },
         vertexShader: EARTH_VERTEX,
         fragmentShader: EARTH_FRAGMENT,
@@ -206,6 +215,18 @@ export class Globe {
     );
     this.scene.add(this.atmosphere);
     this.scene.add(this.makeStars());
+    // The Milky Way, faint behind the stars (Solar System Scope, CC BY 4.0).
+    const sky = new TextureLoader().load('textures/solar/stars_milky_way.jpg');
+    sky.colorSpace = SRGBColorSpace;
+    sky.mapping = EquirectangularReflectionMapping;
+    this.scene.background = sky;
+    this.scene.backgroundIntensity = 0.22;
+    // A soft bloom on what is truly bright - the Sun, its glint on the sea,
+    // city lights - on desktops; phones draw without it.
+    this.composer = new EffectComposer(this.renderer);
+    this.composer.addPass(new RenderPass(this.scene, this.camera));
+    this.composer.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.4, 0.5, 0.9));
+    this.composer.addPass(new OutputPass());
 
     // The sun: a hot core and a wide soft glow, far out along the sun vector.
     const glowTexture = makeGlowTexture();
@@ -486,6 +507,7 @@ export class Globe {
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.container;
     this.renderer.setSize(w, h, false);
+    this.composer?.setSize(w, h);
     const before = this.fitted;
     this.camera.aspect = w / Math.max(1, h);
     const { x, y } = this.viewShift;
@@ -526,11 +548,15 @@ export class Globe {
       this.controls.update();
       const seconds = (performance.now() - this.t0) / 1000;
       this.clouds.material.uniforms.uDrift.value = (seconds / CLOUD_TURN_S) % 1;
+      this.sphere.material.uniforms.uDrift.value = this.clouds.material.uniforms.uDrift.value;
       // City discs are sized in world units; this converts them to pixels.
       this.cityPoints.material.uniforms.uScale.value =
         this.renderer.domElement.height / (2 * Math.tan((this.camera.fov * DEG) / 2));
       for (const hook of this.frameHooks) hook();
-      if (!this.hidden) this.renderer.render(this.scene, this.camera);
+      if (!this.hidden) {
+        if (this.lite) this.renderer.render(this.scene, this.camera);
+        else this.composer.render();
+      }
       requestAnimationFrame(loop);
     };
     loop();

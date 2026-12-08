@@ -35,6 +35,7 @@ export const EARTH_FRAGMENT = /* glsl */ `
   uniform float uNightLights;  // 0..1: modern electric lights, faded in by era
   uniform float uEra;          // 0..1
   uniform vec2 uTexel;
+  uniform float uDrift;        // the clouds' drift, for their shadows
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vWorld;
@@ -63,6 +64,10 @@ export const EARTH_FRAGMENT = /* glsl */ `
 
     // Sunlight, with a little ambient so the night side is not pure black.
     vec3 color = day * (0.025 + 1.15 * max(ndl, 0.0));
+
+    // The clouds' shadows on the sunlit ground, just beside the clouds themselves.
+    float shade = smoothstep(0.2, 0.9, texture2D(uBrc, vec2(fract(vUv.x + uDrift + 0.0015), vUv.y + 0.001)).b);
+    color *= 1.0 - 0.22 * shade * dayMix;
 
     // Sun glint on water: roughness is low over the oceans.
     float rough = texture2D(uBrc, vUv).g;
