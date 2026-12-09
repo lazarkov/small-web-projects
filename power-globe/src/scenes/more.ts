@@ -64,8 +64,13 @@ function flag(stripes: string[], canton: string, cantonMark?: string): Group {
 
 /** A minifig, kneeling (gold panning, the find at the mill). */
 export function kneel(f: ReturnType<typeof figure>): void {
-  f.group.children.slice(0, 2).forEach((leg) => (leg.scale.y = 0.45));
-  f.group.position.y -= 0.22;
+  // Shortened legs hang from the hips, and the figure drops so they meet the ground.
+  f.group.children.slice(0, 2).forEach((leg) => {
+    leg.scale.y = 0.45;
+    leg.rotation.x = 0;
+    leg.position.set(leg.position.x, 0.52 - 0.26 * 0.45, 0);
+  });
+  f.group.position.y -= 0.52 * 0.55;
 }
 
 // ------------------------------------------------- toys shared by the U.S. scenes
@@ -108,13 +113,28 @@ export function wave(f: Fig, t: number, on: number, both = false) {
   }
 }
 
+/** Legs swinging from the hips (not about their middles), `amp` 0 to stand still. */
+export function legs(f: Fig, t: number, speed = 11, amp = 0.6) {
+  const s = Math.sin(t * speed + (f.group.userData.phase ?? 0)) * amp;
+  [-s * 0.7, s * 0.7].forEach((a, k) => {
+    const leg = f.group.children[k];
+    leg.rotation.x = a;
+    leg.position.y = 0.52 - 0.26 * Math.cos(a);
+    leg.position.z = -0.26 * Math.sin(a);
+  });
+  return s;
+}
+
 /** Walking: arms and legs swing. */
 export function stride(f: Fig, t: number, speed = 11, amp = 0.6) {
-  const s = Math.sin(t * speed + (f.group.userData.phase ?? 0)) * amp;
+  const s = legs(f, t, speed, amp);
   f.left.rotation.x = s;
   f.right.rotation.x = -s;
-  f.group.children[0].rotation.x = -s * 0.7;
-  f.group.children[1].rotation.x = s * 0.7;
+}
+
+/** Arms pulling on a pair of oars, in time with `row` at the same speed. */
+export function pull(f: Fig, t: number, speed = 4) {
+  f.left.rotation.x = f.right.rotation.x = -1.2 - 0.5 * Math.sin(t * speed);
 }
 
 /** A tool for a minifig's right hand: shovel, pick, axe, musket, oar, pole or torch. */
@@ -385,12 +405,15 @@ export function rowboat(color = '#AA7D55'): { group: Group; oars: Group[]; seat:
   return { group: g, oars, seat: 0.32 };
 }
 
-/** Pull on the oars: the blades dip and sweep. */
+/**
+ * Pull on the oars: both blades dip in together and sweep aft (the drive),
+ * then lift clear and swing forward again (the recovery).
+ */
 export function row(oars: Group[], t: number, speed = 4) {
   oars.forEach((p, k) => {
     const s = k ? 1 : -1;
     p.rotation.y = Math.sin(t * speed) * 0.5 * s;
-    p.rotation.x = s * (0.25 + 0.2 * Math.cos(t * speed));
+    p.rotation.x = s * (0.25 - 0.2 * Math.cos(t * speed));
   });
 }
 
@@ -504,22 +527,24 @@ export function jamestown(aspect: number): EventScene {
   scene.add(stores);
   // St George's cross over the fort.
   const fortFlag = clothFlag(FLAGS.george(), 1.8, 1.1, 5.5);
-  fortFlag.group.position.set(0, 0.25, -19);
+  fortFlag.group.position.set(-1.5, 0.25, -18.2); // between the tents, clear of their canvas
   scene.add(fortFlag.group);
-  // Woodcutters at the treeline, axes swinging.
-  const cutters = [[-14, -24], [-9, -26], [12, -25]].map(([x, z], k) => {
-    const f = person(scene, ['#4f6b3a', '#7a4b2a', '#3d5a80'][k], '#2b2620', '#3a3530', x, 0.25, z, facing(x, z, x + 1.4, z - 1.2));
+  // Woodcutters at the treeline, each at a trunk (clear of its branches), axes swinging.
+  const cutters = [[-16.7, -28], [-10, -30], [10.9, -26]].map(([tx, tz], k) => {
+    const x = tx;
+    const z = tz + 1.35;
+    const f = person(scene, ['#4f6b3a', '#7a4b2a', '#3d5a80'][k], '#2b2620', '#3a3530', x, 0.25, z, facing(x, z, tx, tz));
     tool(f, 'axe');
     return f;
   });
-  // Settlers carrying stores up from the landing, and the gentlemen watching.
+  // Settlers carrying stores up from the landing to the store pile and going
+  // back for more - each in his own lane along the shore, so none collide.
   const carriers = [0, 1, 2].map((k) => {
-    const f = person(scene, ['#8c2f2f', '#5a4a6b', '#7a4b2a'][k], k === 1 ? null : '#2b2620', '#3a3530', 0, 0.25, -8, Math.PI);
-    const load = crate(2, 2, '#E4CD9E');
-    load.position.set(0, 1.2, 0.3);
+    const f = person(scene, ['#8c2f2f', '#5a4a6b', '#7a4b2a'][k], k === 1 ? null : '#2b2620', '#3a3530', -2.5, 0.25, -8.35 - k * 0.5, -Math.PI / 2);
+    const load = crate(1, 1, '#E4CD9E'); // a box of stores, in both hands, clear of his face
+    load.position.set(0, 1.0, 0.4);
     f.group.add(load);
-    f.left.rotation.x = f.right.rotation.x = -1.4;
-    return { f, x: -10 + k * 3.5, phase: k * 0.33 };
+    return { f, load, lane: -8.35 - k * 0.5, phase: k * 0.31 };
   });
   const watchers = [
     person(scene, '#24305e', '#2b2620', '#3a3530', -12.5, 0.25, -10.2, 0.6),
@@ -528,20 +553,22 @@ export function jamestown(aspect: number): EventScene {
   ];
   const pig = cow('#E4ADC8', '#E4ADC8');
   pig.group.scale.setScalar(0.55);
-  pig.group.position.set(6, 0.25, -10.5);
+  pig.group.position.set(7.4, 0.25, -9.0); // clear of the builders along the wall
   scene.add(pig.group);
   const hound = dog('#AA7D55');
-  hound.group.position.set(-5, 0.25, -9.4);
+  hound.group.position.set(-5, 0.25, -10.4); // trotting between the two rows of builders
   scene.add(hound.group);
   // A longboat pulling between the flagship and the shore.
   const boat = rowboat('#AA7D55');
-  boat.group.rotation.y = Math.PI / 2 + 0.3; // bow toward the shore
+  // Its course, from clear of the flagship's side (oars and all) to the landing.
+  const BOAT_FROM = [-8, -0.5];
+  const BOAT_TO = [-3.5, -5.4];
+  boat.group.rotation.y = Math.atan2(-(BOAT_TO[1] - BOAT_FROM[1]), BOAT_TO[0] - BOAT_FROM[0]); // bow along the course
   scene.add(boat.group);
   const rowers = [-0.4, 0.5].map((x) => {
     const f = figure(x < 0 ? '#3d5a80' : '#7a4b2a', '#2b2620');
-    kneel(f);
     f.group.children[0].visible = f.group.children[1].visible = false; // seated, legs in the boat
-    f.group.position.set(x, boat.seat - 0.36, 0);
+    f.group.position.set(x, boat.seat - 0.52, 0); // hips on the thwart
     f.group.rotation.y = -Math.PI / 2;
     boat.group.add(f.group);
     return f;
@@ -563,28 +590,37 @@ export function jamestown(aspect: number): EventScene {
       fireSmoke.update(dt, 4);
       for (const [k, f] of cutters.entries()) f.right.rotation.x = -1.6 + 1.1 * Math.sin(t * 5 + k * 2);
       for (const c of carriers) {
-        // Up from the water's edge to the stores and back, on a loop.
-        const u = (t * 0.12 + c.phase) % 1;
+        // From the landing (x -2.5) along the shore to the stores (x -6.9) with
+        // a crate, set it down, and walk back empty-handed for the next.
+        const u = (t * 0.11 + c.phase) % 1;
         const back = u > 0.5;
         const v = back ? 1 - (u - 0.5) * 2 : u * 2;
-        c.f.group.position.set(c.x + v * 1.5, 0.25, -7.6 - v * 2.6);
-        c.f.group.rotation.y = back ? 0.5 : Math.PI + 0.5;
-        c.f.group.children[0].rotation.x = Math.sin(t * 10 + c.phase * 6) * 0.5;
-        c.f.group.children[1].rotation.x = -Math.sin(t * 10 + c.phase * 6) * 0.5;
+        c.f.group.position.set(-2.5 - v * 4.4, 0.25, c.lane);
+        c.f.group.rotation.y = back ? Math.PI / 2 : -Math.PI / 2;
+        c.load.visible = !back;
+        if (back) stride(c.f, t, 9, 0.5);
+        else {
+          legs(c.f, t, 9, 0.5);
+          c.f.left.rotation.x = c.f.right.rotation.x = -1.4;
+        }
       }
       idle(watchers, t);
       wave(watchers[2], t, smooth(3, 3.4, t) - smooth(5, 5.4, t));
       graze(pig, t, 1, 0.3);
       graze(hound, t * 2, 0, 0.1);
-      hound.group.position.x = -5 + Math.sin(t * 0.8) * 1.2;
-      hound.group.rotation.y = Math.cos(t * 0.8) > 0 ? Math.PI / 2 : -Math.PI / 2;
-      trot(hound.legs, t, 14, 0.5);
-      // The longboat rows in from the Susan Constant.
+      // The dog trots to and fro, turning round at each end, legs going as fast as he does.
+      const hv = Math.cos(t * 0.8);
+      hound.group.position.x = -4.5 + Math.sin(t * 0.8) * 1.1;
+      hound.group.rotation.y = (Math.PI / 2) * (2 * smooth(-0.25, 0.25, hv) - 1);
+      trot(hound.legs, t, 14, 0.5 * Math.min(1, Math.abs(hv) * 2));
+      // The longboat rows in from beside the Susan Constant, bow first, to the landing.
       const b = smooth(0, 7, t);
-      boat.group.position.set(-12 + 5 * b, river.height(-10, 0, t) * 0.5 + 0.05, 3 - 9 * b);
+      const bx = BOAT_FROM[0] + (BOAT_TO[0] - BOAT_FROM[0]) * b;
+      const bz = BOAT_FROM[1] + (BOAT_TO[1] - BOAT_FROM[1]) * b;
+      boat.group.position.set(bx, river.height(bx, bz, t) * 0.5 + 0.05, bz);
       boat.group.rotation.z = Math.sin(t * 1.6) * 0.04;
       row(boat.oars, t, 3.5);
-      for (const [k, f] of rowers.entries()) f.left.rotation.x = f.right.rotation.x = -1.2 + 0.5 * Math.sin(t * 3.5 + k * 0.2);
+      for (const f of rowers) pull(f, t, 3.5);
       for (const [k, s] of ships.entries()) {
         s.group.position.y = river.height(s.group.position.x, s.group.position.z, t) * 0.5 + 0.05;
         s.group.rotation.z = Math.sin(t * 0.9 + k) * 0.02;
@@ -724,7 +760,7 @@ export function declaration(aspect: number): EventScene {
   scene.add(mare.group);
   const coachman = person(scene, '#2b2620', '#2b2620', '#3a3530', 0, 1.0, 0.9, 0);
   carriage.group.remove(coachman.group);
-  coachman.group.position.set(0.6, 0.64, 0);
+  coachman.group.position.set(0.92, 0.9, 0); // on the bed, in front of the coach body
   coachman.group.rotation.y = Math.PI / 2;
   carriage.group.add(coachman.group);
   // A cloth flag on the State House roof.
@@ -853,7 +889,7 @@ export function goldRush(aspect: number): EventScene {
     for (const [gx, gz] of [[-0.08, 0.02], [0.07, -0.06], [0.02, 0.09]]) pan.add(mesh(new SphereGeometry(0.06, 6, 4), gold, gx, 0.05, gz));
     f.right.add(pan);
     scene.add(f.group);
-    return { f, x0: 16 + k * 2, kneeled: false, home: 4 + k * 2.2 };
+    return { f, x0: 16 + k * 2, kneeled: false, home: 4 + k * 2.2, last: 16 + k * 2 };
   });
   const tents = Array.from({ length: 5 }, (_, k) => {
     const tent = mesh(new ConeGeometry(1.2, 1.5, 4), plastic('#f2ede0'), 6 + k * 3.4, 0.75, -6 - (k % 2) * 2);
@@ -863,7 +899,7 @@ export function goldRush(aspect: number): EventScene {
     return tent;
   });
   // Marshall's crew at the mill: one sawing planks, one carrying them, a woodpile.
-  const sawyer = person(scene, '#AA7D55', '#3a3026', '#6074A1', -1.8, 0, -1.4, Math.PI / 2);
+  const sawyer = person(scene, '#AA7D55', '#3a3026', '#6074A1', -2.05, 0, -1.4, Math.PI / 2); // just clear of the plank's end
   const plank = mesh(new BoxGeometry(2.2, 0.12, 0.5), plastic('#E4CD9E'), -0.6, 0.75, -1.4);
   scene.add(plank, (() => {
     const horseBench = brick(1, 2, 4, '#5c3a21', false);
@@ -872,13 +908,20 @@ export function goldRush(aspect: number): EventScene {
   })());
   const saw = mesh(new BoxGeometry(0.6, 0.18, 0.03), plastic('#A0A5A9'), 0.07, -0.42, 0.2);
   sawyer.right.add(saw);
-  const carrier = person(scene, '#4f6b3a', null, '#3a3530', -4, 0, -3, Math.PI / 2);
+  // He carries sawn planks on his shoulder from the sawhorse to a stack, out
+  // in the open (not under the mill, whose floor is at head height).
+  const carrier = person(scene, '#4f6b3a', null, '#3a3530', -1.6, 0, -3.2, Math.PI / 2);
   const carried = mesh(new BoxGeometry(0.12, 0.12, 2.0), plastic('#E4CD9E'), 0, 1.25, 0.1);
   carried.rotation.y = Math.PI / 2;
   carrier.group.add(carried);
   carrier.left.rotation.x = carrier.right.rotation.x = -2.9;
+  const stack = new Group();
+  for (let k = 0; k < 3; k++) stack.add(mesh(new BoxGeometry(0.5, 0.12, 2.0), plastic('#E4CD9E'), 0, 0.06 + k * 0.12));
+  stack.position.set(2.5, 0, -3.4);
+  scene.add(stack);
   const wood = logPile(6, 2.4);
-  wood.position.set(-4.6, 0, -3.6);
+  wood.rotation.y = Math.PI / 2;
+  wood.position.set(-2.6, 0, -4.4); // beside the mill, not under it
   scene.add(wood);
   // A sluice box downstream, and men working it with shovels and a pick.
   const sluice = new Group();
@@ -901,14 +944,17 @@ export function goldRush(aspect: number): EventScene {
     return f;
   });
   // The camp: a covered wagon with its oxen, a fire, barrels and a pack mule coming in.
+  // (Parked behind the tents, its team yoked either side of the tongue.)
   const prairie = wagon('#AA7D55', true);
-  prairie.group.position.set(17, 0, -9.5);
-  prairie.group.rotation.y = 0.2;
+  const WR = 0.2;
+  prairie.group.position.set(17, 0, -10.5);
+  prairie.group.rotation.y = WR;
   scene.add(prairie.group);
   const oxen = [0, 1].map((k) => {
     const o = cow(k ? '#AA7D55' : '#F6D7B3', k ? '#5c3a21' : '#AA7D55');
-    o.group.position.set(20.5 + k * 0.2, 0, -8 + k * 1.2);
-    o.group.rotation.y = 1.9;
+    const side = k ? -0.48 : 0.48;
+    o.group.position.set(17 + 2.25 * Math.cos(WR) + side * Math.sin(WR), 0, -10.5 - 2.25 * Math.sin(WR) + side * Math.cos(WR));
+    o.group.rotation.y = WR + Math.PI / 2; // facing along the tongue
     scene.add(o.group);
     return o;
   });
@@ -963,28 +1009,38 @@ export function goldRush(aspect: number): EventScene {
       // They come in along the river, kneel, and pan.
       for (const p of prospectors) {
         const walk = smooth(2.8, 5.2, t);
-        p.f.group.position.x = p.x0 + (p.home - p.x0) * walk;
+        const x = p.x0 + (p.home - p.x0) * walk;
+        // Legs step in proportion to how fast he is going: no sliding.
+        const speed = dt > 0 ? Math.abs(x - p.last) / dt : 0;
+        p.last = x;
+        p.f.group.position.x = x;
         p.f.group.rotation.y = walk < 1 ? -Math.PI / 2 : 0;
-        const stride = walk > 0 && walk < 1 ? Math.sin(t * 12) * 0.7 : 0;
-        p.f.left.rotation.x = stride;
         if (walk >= 1) {
           if (!p.kneeled) {
             p.kneeled = true;
             kneel(p.f);
           }
+          p.f.left.rotation.x = -0.2;
           p.f.right.rotation.x = -0.9 + Math.sin(t * 9 + p.home) * 0.15;
-        } else p.f.right.rotation.x = -0.6;
+        } else {
+          p.f.left.rotation.x = legs(p.f, t, 11, Math.min(0.7, speed * 0.16));
+          p.f.right.rotation.x = -0.6;
+        }
       }
       tents.forEach((tent, k) => tent.scale.setScalar(Math.max(0.001, smooth(4.6 + k * 0.35, 5.2 + k * 0.35, t))));
       // The mill crew at work.
       sawyer.right.rotation.x = -1.1 + 0.35 * Math.sin(t * 9);
       saw.position.z = 0.2 + 0.12 * Math.sin(t * 9);
-      const cu = (t * 0.18) % 1;
+      // Out to the stack with a plank on his shoulders, back for the next without.
+      const cu = (t * 0.16) % 1;
       const out = cu < 0.5;
-      carrier.group.position.set(-4 + (out ? cu * 2 : 2 - cu * 2) * 2.4, 0, -3 + (out ? cu * 2 : 2 - cu * 2) * 0.8);
-      carrier.group.rotation.y = out ? 1.0 : 1.0 + Math.PI;
-      carrier.group.children[0].rotation.x = Math.sin(t * 10) * 0.5;
-      carrier.group.children[1].rotation.x = -Math.sin(t * 10) * 0.5;
+      carrier.group.position.set(-1.6 + (out ? cu * 2 : 2 - cu * 2) * 3.4, 0, -3.2);
+      carrier.group.rotation.y = out ? Math.PI / 2 : -Math.PI / 2;
+      carried.visible = out;
+      if (out) {
+        legs(carrier, t, 10, 0.5);
+        carrier.left.rotation.x = carrier.right.rotation.x = -2.9;
+      } else stride(carrier, t, 10, 0.5);
       for (const [k, f] of diggers.entries()) f.right.rotation.x = k === 2 ? -1.6 + 1.2 * Math.sin(t * 5) : -0.9 + 0.5 * Math.sin(t * 4 + k * 2);
       // Camp life.
       fire.flame.scale.set(1 + 0.15 * Math.sin(t * 17), 1 + 0.25 * Math.sin(t * 13), 1);
@@ -1007,7 +1063,7 @@ export function goldRush(aspect: number): EventScene {
         idle([muleteer], t);
       }
       graze(mule, t, 1, 0.1);
-      pup.group.position.set(mx - 2.2 + Math.sin(t * 2) * 0.8, 0, 6.9);
+      pup.group.position.set(mx - 2.2, 0, 6.9); // trotting steadily ahead, never backwards
       pup.group.rotation.y = -Math.PI / 2;
       trot(pup.legs, t, 16, mw > 0 && mw < 1 ? 0.6 : 0);
       pup.tail.rotation.y = Math.sin(t * 15) * 0.6;
@@ -1164,16 +1220,16 @@ export function fortSumter(aspect: number): EventScene {
   fire.group.position.set(-11.8, 0.25, -9.4);
   scene.add(fire.group);
   // On Sumter, the garrison at the parapet of the wall facing us, by the flag.
-  const garrison = [-2.2, -1.2, 1.4, 2.4].map((x) => person(fort, '#6074A1', '#6074A1', '#6074A1', x, 0.25 + wallH, apothem - 0.3, 0));
+  // (Standing between the barbette guns, which sit at x = -3.15, -1.35, 0.45, 2.25, 4.05.)
+  const garrison = [-2.25, -0.45, 1.35, 3.15].map((x) => person(fort, '#6074A1', '#6074A1', '#6074A1', x, 0.25 + wallH, apothem - 0.3, 0));
   for (const f of garrison) f.group.scale.setScalar(0.6);
   // A pilot boat rowing clear across the harbour.
   const boat = rowboat('#FFFFFF');
   scene.add(boat.group);
   const oarsmen = [-0.4, 0.5].map((x) => {
     const f = figure('#3a3530', '#2b2620');
-    kneel(f);
     f.group.children[0].visible = f.group.children[1].visible = false; // seated, legs in the boat
-    f.group.position.set(x, boat.seat - 0.36, 0);
+    f.group.position.set(x, boat.seat - 0.52, 0); // hips on the thwart
     f.group.rotation.y = -Math.PI / 2;
     boat.group.add(f.group);
     return f;
@@ -1224,7 +1280,7 @@ export function fortSumter(aspect: number): EventScene {
       boat.group.position.set(-7 + t * 0.9, harbor.height(-7 + t * 0.9, -1, t) * 0.6, -1);
       boat.group.rotation.z = Math.sin(t * 1.4) * 0.05;
       row(boat.oars, t, 3.6);
-      for (const [k, f] of oarsmen.entries()) f.left.rotation.x = f.right.rotation.x = -1.2 + 0.5 * Math.sin(t * 3.6 + k * 0.2);
+      for (const f of oarsmen) pull(f, t, 3.6);
       for (const f of flashes) f.intensity *= 0.85;
       for (const s of shots) {
         const flight = 1.3;

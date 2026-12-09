@@ -311,7 +311,7 @@ function plane(
     propeller(2.15, 0.32, 0, 0.8);
     put(g, brick(4, 14, 1, wingC), 0.45, 0.04, 0);
     // Rounded wing tips.
-    for (const z of [-2.9, 2.9]) put(g, alongZ(cyl(0.6, 0.16, wingC, 16)), 0.45, 0.12, z).scale.set(1, 1, 0.6);
+    for (const z of [-2.8, 2.8]) put(g, cyl(0.8, 0.16, wingC, 16), 0.45, 0.12, z).scale.set(1, 1, 0.45);
     put(g, brick(2, 6, 1, wingC), -2.7, 0.32, 0);
     put(g, brick(2, 1, 4, body, false), -2.7, 0.48, 0);
     const canopy = mesh(new BoxGeometry(0.8, 0.34, 0.5), glass(), 0.15, 0.82, 0);
@@ -417,7 +417,7 @@ function tank(kind: 'sherman' | 't34' | 'tiger' | 'crusader', o: { color?: strin
   const hullTop = hullY + spec.hull * PLATE;
   put(g, prism(0.9, spec.hull * PLATE, (spec.w - 2) * STUD, col), -0.4 + (hullL * STUD) / 2 + 0.45, hullY, 0);
   // Engine deck grille and exhausts at the back.
-  put(g, box(0.8, 0.04, (spec.w - 3) * STUD, C.darkBluishGray), -0.4 - (hullL * STUD) / 2 + 0.6, hullTop + 0.12, 0);
+  put(g, box(0.8, 0.04, (spec.w - 3) * STUD, C.darkBluishGray), -0.4 - (hullL * STUD) / 2 + 0.6, hullTop + 0.09, 0); // resting on the studs
   // The turret.
   const turret = new Group();
   turret.position.set(kind === 't34' ? 0.3 : -0.2, hullTop, 0);
@@ -671,7 +671,7 @@ function littleShip(kind: 'fishing' | 'motor' | 'sail' | 'lifeboat', hullC: stri
     put(g, brick(3, 3, 2, C.mediumNougat), -1.3, top);
     seats.push(new Vector3(1.7, top, 0), new Vector3(-0.4, top, 0.4), new Vector3(-0.4, top, -0.4));
   } else {
-    seats.push(new Vector3(1.0, top - 0.1, 0.3), new Vector3(0.2, top - 0.1, -0.3), new Vector3(-0.6, top - 0.1, 0.3));
+    seats.push(new Vector3(1.0, top, 0.3), new Vector3(0.2, top, -0.3), new Vector3(-0.6, top, 0.3));
   }
   // The red ensign of the little ships.
   const ens = bands([C.coral], 0.6, 0.35, true);
@@ -803,10 +803,20 @@ function stalks(n: number, w: number, d: number, color: string, h = 0.5, at = ne
 
 type Fig = ReturnType<typeof figure>;
 
-/** Swing a minifigure's legs from the hips: a walking stride of `a` radians. */
+/** Run in from z0 at speed v and ease off to a stop at `stop` (constant deceleration, no sudden halt). */
+function arrive(z0: number, stop: number, v: number, t: number): number {
+  const T = (2 * Math.abs(z0 - stop)) / Math.abs(v);
+  const u = Math.min(1, t / T);
+  return z0 + (stop - z0) * (1 - (1 - u) * (1 - u));
+}
+
+/**
+ * Swing a minifigure's legs from the hips: a walking stride of `a` radians, in the same phase
+ * as `f.left.rotation.x = a` - so each leg swings against the arm on its side, as in a real gait.
+ */
 function walk(f: Fig, a: number): void {
   f.group.children.slice(0, 2).forEach((leg, i) => {
-    const s = i ? -a : a;
+    const s = i ? a : -a;
     leg.rotation.x = s;
     leg.position.y = 0.52 - 0.26 * Math.cos(s);
     leg.position.z = -0.26 * Math.sin(s);
@@ -1032,8 +1042,8 @@ function dunkirk(aspect: number): EventScene {
     put(scene, hh, -34 + k * 4.2, 0.1, -24 - (k % 2) * 3);
   }
   // A church tower.
-  put(scene, brick(4, 4, 36, C.lightBluishGray, false), 2, 0.1, -28);
-  put(scene, mesh(new ConeGeometry(1.2, 2.6, 4), plastic(C.darkBluishGray)), 2, 0.1 + 36 * PLATE + 1.3, -28).rotation.y = Math.PI / 4;
+  put(scene, brick(4, 4, 36, C.lightBluishGray, false), 1.9, 0.1, -28);
+  put(scene, mesh(new ConeGeometry(1.2, 2.6, 4), plastic(C.darkBluishGray)), 1.9, 0.1 + 36 * PLATE + 1.3, -28).rotation.y = Math.PI / 4;
   const plume = smoke(700, '#6c6e72', 5.0);
   scene.add(plume.points);
   // The East Mole: a long stone pier with a plank walk, out into the sea.
@@ -1078,7 +1088,8 @@ function dunkirk(aspect: number): EventScene {
   const boats = kinds.map(([kind, colr], k) => {
     const b = littleShip(kind, colr);
     const out = k % 2 === 0;
-    const x = [-14, -9, -3.5, -18, -6.5, 1.5][k];
+    // Lanes far enough apart that no two hulls (or a whaler's oars) can meet.
+    const x = [-14.6, -8.6, -4.0, -18, -6.3, 2.5][k];
     if (out) {
       for (const s of b.seats) {
         const f = soldier(khaki, helmet);
@@ -1090,7 +1101,7 @@ function dunkirk(aspect: number): EventScene {
     }
     b.group.rotation.y = out ? -Math.PI / 2 : Math.PI / 2;
     scene.add(b.group);
-    return { b, out, x, z0: out ? 3 + k * 0.6 : 22 - k * 1.5, speed: out ? 1.3 + k * 0.1 : -1.4 - k * 0.1 };
+    return { b, out, x, z0: out ? 3 + k * 0.6 : 22 - k * 1.5, speed: out ? 1.3 + k * 0.1 : -1.4 - k * 0.1, stop: 6 };
   });
   // Ships waiting offshore.
   for (const [x, z] of [[-30, 60], [10, 70], [36, 55]]) {
@@ -1103,10 +1114,10 @@ function dunkirk(aspect: number): EventScene {
   for (let k = 0; k < 3; k++) {
     const tr = truck(C.sandGreen, C.tan);
     tr.group.rotation.y = -Math.PI / 2;
-    put(scene, tr.group, 5.6, -0.45, -1.2 + k * 4.5);
+    put(scene, tr.group, 5.6, -0.45, -0.8 + k * 4.7); // nose to tail, not into each other
   }
-  put(scene, brick(3, 34, 1, C.mediumNougat), 5.6, 1.66, 3.3);
-  const jetty = Array.from({ length: 4 }, (_, k) => trooper(scene, khaki, helmet, 5.6, 1.82, -2 + k * 3));
+  put(scene, brick(3, 35, 1, C.mediumNougat), 5.6, 1.66, 3.9);
+  const jetty = Array.from({ length: 4 }, (_, k) => trooper(scene, khaki, helmet, 5.6, 1.82, -2.5 + k * 2.6));
   // A naval beach-master with semaphore flags, waving the next files down.
   const beachMaster = soldier(C.sandBlue, C.white, C.sandBlue);
   beachMaster.group.position.set(-8.2, 0.3, -3.2);
@@ -1123,7 +1134,7 @@ function dunkirk(aspect: number): EventScene {
     f.left.rotation.x = -0.5;
     scene.add(f.group);
   }
-  for (const [x, z] of [[-17, -11.5], [-4.5, -12.8], [3.5, -11.2]]) put(scene, crates(4 + (x > 0 ? 2 : 0), C.mediumNougat, C.sandGreen), x, 0.3, z);
+  for (const [x, z] of [[-17, -11.5], [-5.2, -13.6], [3.5, -11.2]]) put(scene, crates(4 + (x > 0 ? 2 : 0), C.mediumNougat, C.sandGreen), x, 0.3, z);
   put(scene, sandbags(4.4, 3), 8.8, 0.3, -3.6);
   // Sailors on the destroyer's deck, waving the files aboard.
   const sailors = [[-3.4, -1.1], [-4.4, -1.0], [-1.5, -1.25], [0.4, -1.25]].map(([x, z]) => {
@@ -1134,7 +1145,7 @@ function dunkirk(aspect: number): EventScene {
     return f;
   });
   // Two whalers under oars: a sailor rows, the soldiers sit with their rifles.
-  const whalers = [[-11.6, 1.5, 0.9], [-0.8, 12, -0.8]].map(([x, z0, v]) => {
+  const whalers = [[-11.5, 1.5, 0.9], [-1.0, 12, -0.8]].map(([x, z0, v]) => {
     const b = littleShip('lifeboat', C.white);
     const oars: Group[] = [];
     b.seats.forEach((s, i) => {
@@ -1147,7 +1158,7 @@ function dunkirk(aspect: number): EventScene {
     });
     for (const side of [-1, 1]) {
       const p = put(b.group, new Group(), b.seats[1].x, b.seats[1].y + 0.4, side * 0.78);
-      put(p, box(0.06, 0.06, 1.7, C.mediumNougat), 0, 0, side * 0.8);
+      put(p, box(0.06, 0.06, 1.0, C.mediumNougat), 0, 0, side * 0.45);
       oars.push(p);
     }
     b.group.rotation.y = v > 0 ? -Math.PI / 2 : Math.PI / 2;
@@ -1173,22 +1184,22 @@ function dunkirk(aspect: number): EventScene {
       }
       funnelSmoke.update(dt, 3);
       destroyer.group.position.y = sea.height(9.5, 16, t) * 0.4;
-      for (const [k, { b, out, x, z0, speed }] of boats.entries()) {
-        const z = z0 + speed * t;
+      for (const [k, { b, out, x, z0, speed, stop }] of boats.entries()) {
+        // Out, under way; in, easing off to wait at the head of a queue.
+        const z = out ? z0 + speed * t : arrive(z0, stop, speed, t);
         b.group.position.set(x, sea.height(x, z, t) * 0.6 + 0.05, z);
         b.group.rotation.z = Math.sin(t * 1.5 + k) * 0.04;
-        if (!out && z < 6) b.group.position.z = 6; // waits at the end of the queue
       }
-      // The queues shuffle forward and wade in.
+      // The queues shuffle forward, off the sand (y 0.3) and down into the sea.
       for (const [k, q] of queues.entries()) {
         const z = q.z0 + smooth(0, 7.5, t) * 2.2;
-        const wet = Math.max(0, Math.min(0.75, (z + 1) * 0.25));
+        const depth = Math.max(0, Math.min(1.05, (z + 2) * 0.32));
         q.f.group.position.z = z;
-        q.f.group.position.y = 0.1 - wet;
+        q.f.group.position.y = 0.3 - depth;
         const stride = Math.sin(t * 5 + k) * 0.35;
         q.f.left.rotation.x = stride;
-        q.f.right.rotation.x = wet > 0.3 ? -2.6 : -stride; // rifles held up out of the water
-        walk(q.f, stride * (wet > 0.3 ? 0.5 : 0.8));
+        q.f.right.rotation.x = depth > 0.6 ? -2.6 : -stride; // rifles held up out of the water
+        walk(q.f, stride * (depth > 0.6 ? 0.5 : 0.8));
       }
       for (const [k, f] of mole.entries()) {
         f.group.position.z = -2 + k * 1.5 + t * 0.6;
@@ -1198,7 +1209,7 @@ function dunkirk(aspect: number): EventScene {
       }
       // Files along the lorry jetty, out to the boats.
       for (const [k, f] of jetty.entries()) {
-        f.group.position.z = -2.5 + ((k * 3 + t * 0.9) % 12);
+        f.group.position.z = -2.5 + k * 2.6 + t * 0.6; // nose to tail along the planks, never off the end
         walk(f, Math.sin(t * 6 + k * 2) * 0.45);
         f.left.rotation.x = Math.sin(t * 6 + k * 2) * 0.35;
         f.right.rotation.x = -0.4;
@@ -1212,8 +1223,8 @@ function dunkirk(aspect: number): EventScene {
         f.left.rotation.x = k % 2 ? -0.3 : -1.0;
       }
       for (const [k, w] of whalers.entries()) {
-        const z = w.z0 + w.v * t;
-        w.b.group.position.set(w.x, sea.height(w.x, z, t) * 0.6 + 0.05, w.v < 0 ? Math.max(3, z) : z);
+        const z = w.v < 0 ? arrive(w.z0, 4, w.v, t) : w.z0 + w.v * t;
+        w.b.group.position.set(w.x, sea.height(w.x, z, t) * 0.6 + 0.05, z);
         w.b.group.rotation.z = Math.sin(t * 1.7 + k * 2) * 0.05;
         const pull = t * 3.2 + k;
         w.oars.forEach((o, i) => {
@@ -1250,12 +1261,12 @@ function battleOfBritain(aspect: number): EventScene {
       if (row >= 1 && row <= 2 && Math.abs(i) <= 1) continue; // room for St Paul's
       if (row === 1 && i === -3) continue; // a little square, with a gun pit
       const hh = house(6 + (Math.abs(i * 7 + row) % 3) * 2, 6, 9 + (Math.abs(i * 13 + row * 5) % 4) * 4, walls[(i + row + 20) % 4], (i + row) % 2 ? C.coral : C.darkBluishGray);
-      put(scene, hh, i * 4.2 + Math.sin(i * row) * 0.4, 0, z);
+      put(scene, hh, i * 4.2, 0, z); // at most 10 studs wide on a 4.2 pitch: terraced, not overlapping
     }
   }
   // St Paul's: the nave, the drum and its colonnade, the dome, lantern and cross.
   const sp = new Group();
-  sp.position.set(0, 0, -13);
+  sp.position.set(0, 0, -14); // its transept clear of the Embankment road
   scene.add(sp);
   put(sp, brick(20, 8, 9, C.white), 0, 0);
   put(sp, brick(8, 16, 9, C.white), 0, 0);
@@ -1307,16 +1318,15 @@ function battleOfBritain(aspect: number): EventScene {
   const coatsLdn = [C.mediumNougat, C.darkBluishGray, C.sandBlue, C.tan, C.lavender, C.white];
   const londoners = Array.from({ length: 12 }, (_, k) => {
     const f = figure(coatsLdn[k % coatsLdn.length], k % 3 ? C.darkBluishGray : k % 2 ? C.mediumNougat : null, k % 2 ? C.darkBluishGray : C.sandBlue);
-    const onEmb = k < 8;
-    const a = (k - 8) * 1.4 + 0.6;
-    f.group.position.set(onEmb ? -22 + k * 4.4 + Math.sin(k) * 0.5 : -12.6 + Math.cos(a) * 2.0, 0.04, onEmb ? -9.3 - (k % 2) * 0.75 : -11.5 + Math.sin(a) * 1.0);
+    // On the south bank, between the river wall and the houses, out of the traffic.
+    f.group.position.set(-24 + k * 4.0 + Math.sin(k) * 0.5, 0.04, 1.55 + (k % 2) * 0.3);
     f.group.rotation.y = 0.9 + Math.sin(k * 2.3) * 0.5;
     scene.add(f.group);
     return f;
   });
   // An anti-aircraft gun in a sandbagged pit on the square, its crew in tin hats.
   const pit = new Group();
-  pit.position.set(-12.6, 0, -11.5);
+  pit.position.set(-12.8, 0, -12.3); // in the square, its sandbags clear of the road and the houses
   scene.add(pit);
   pit.add(sandbagRing(1.6, 3));
   put(pit, cyl(0.5, 0.35, C.sandGreen, 12), 0, 0.18);
@@ -1333,7 +1343,7 @@ function battleOfBritain(aspect: number): EventScene {
     pit.add(f.group);
     return f;
   });
-  put(pit, crates(3, C.sandGreen, C.mediumNougat), 1.0, 0, 0.9);
+  put(pit, crates(3, C.sandGreen, C.mediumNougat), -0.4, 0, -2.6); // outside the ring, behind
   // On the river: a tug with lighters in tow, and a Thames sailing barge with its red-brown sails.
   const river2 = new Group();
   scene.add(river2);
@@ -1373,9 +1383,10 @@ function battleOfBritain(aspect: number): EventScene {
     const p = plane('bomber', C.sandGreen, 'de', { glassNose: true, under: C.lightAqua });
     p.group.scale.setScalar(0.8);
     scene.add(p.group);
+    // Rows a plane-length apart, wingtips of a row well clear of each other.
     const row = [0, 1, 1, 2, 2, 3, 3][k];
     const side = [0, -1, 1, -2, 2, -1, 1][k];
-    return { p, off: new Vector3(row * 4.5, row * 0.3, side * 4.5) };
+    return { p, off: new Vector3(row * 7.5, row * 0.8, side * 6) };
   });
   const fighters = Array.from({ length: 6 }, (_, k) => {
     const spit = k % 3 !== 2;
@@ -1389,12 +1400,22 @@ function battleOfBritain(aspect: number): EventScene {
   const flak = smoke(200, '#6c6e72', 2.4);
   scene.add(trails.points, flak.points);
   const tip = new Vector3();
+  // Two vics of three in a climbing turn over the city, under the bombers: the wingmen
+  // fly the leader's path a little behind and six to either side, so wingtips never meet.
+  // (The circle keeps them clear of the balloons and their cables; banked wingtips stay under the bombers.)
+  const leadPath = (u: number) => {
+    const a = 2.5 - 0.6 * u;
+    const y = 8.5 + 6.5 * smooth(-2.6, 7.6, u);
+    return new Vector3(2 + Math.cos(a) * 16, y, 9 + Math.sin(a) * 16);
+  };
   const fighterPath = (k: number) => (t: number) => {
-    // A climbing, curling turn across the front of the bombers.
-    const u = t + 0.6 - (k % 3) * 0.25;
-    const a = 2.5 - 0.48 * u - Math.floor(k / 3) * 0.25;
-    const r = 17 + (k % 3) * 1.8 + Math.floor(k / 3) * 3;
-    return new Vector3(2 + Math.cos(a) * r, 5 + u * 3.0 + (k % 3) * 0.6, -6 + Math.sin(a) * r);
+    const g = Math.floor(k / 3);
+    const i = k % 3;
+    const u = t - g * 2.0 - (i ? 0.55 : 0);
+    const p = leadPath(u);
+    if (!i) return p;
+    const v = leadPath(u + 0.05).sub(p).setY(0).normalize();
+    return p.add(new Vector3(-v.z, 0.4, v.x).multiplyScalar(i === 1 ? 6 : -6).setY(0.4));
   };
   const camera = new PerspectiveCamera(42, aspect, 0.1, 800);
   return {
@@ -1424,7 +1445,7 @@ function battleOfBritain(aspect: number): EventScene {
       barge.group.rotation.y = Math.PI;
       if (Math.random() < 0.35) tugSmoke.emit(new Vector3(river2.position.x - 1.0, 2.2, -3.6), 1, new Vector3(-0.6, 1.2, 0), 0.1);
       tugSmoke.update(dt, 3);
-      const lead = new Vector3(34 - 6.2 * t, 17.5, -6 + t * 0.6);
+      const lead = new Vector3(34 - 6.2 * t, 19, -6 + t * 0.6);
       for (const { p, off } of bombers) {
         p.group.position.copy(lead).add(off);
         aim(p.group, new Vector3(-1, 0, 0.1), 0);
@@ -1433,7 +1454,7 @@ function battleOfBritain(aspect: number): EventScene {
       if (t > 1.5 && Math.random() < 0.08) flak.emit(lead.clone().add(new Vector3(Math.random() * 10 - 2, 2 + Math.random() * 3, Math.random() * 12 - 6)), 3, new Vector3(0, 0.2, 0), 0.6);
       flak.update(dt, 4);
       for (const { p, k } of fighters) {
-        flyPath(p.group, fighterPath(k), t, 0.8);
+        flyPath(p.group, fighterPath(k), t, 0.5);
         for (const pr of p.props) pr.rotation.x += dt * 40;
         p.group.updateMatrixWorld();
         if (p.group.position.y > 12.5) for (const z of [-2.9, 2.9]) {
@@ -1484,8 +1505,9 @@ function pearlHarbor(aspect: number): EventScene {
   scene.add(oahu);
   for (let k = 0; k < 12; k++) put(scene, hill(40 + (k % 3) * 12, 26, 4 + (k % 3), k % 2 ? C.sandGreen : C.yellowishGreen, C.sandGreen), -100 + k * 18, 0, -80 - (k % 3) * 10);
   // Battleship Row: pairs moored along the island.
+  // (The outboard ship of each pair far enough out that the two ships' side guns can't meet.)
   const ships = [
-    [-20, -6.6], [-20, -2.2], [6, -6.6], [6, -2.2], [32, -6.6],
+    [-20, -6.6], [-20, 0.3], [6, -6.6], [6, 0.3], [32, -6.6],
   ].map(([x, z]) => {
     const s = warship('battleship', { flag: 'us' });
     s.group.position.set(x, 0, z);
@@ -1495,7 +1517,7 @@ function pearlHarbor(aspect: number): EventScene {
   });
   // Sailors in whites on every deck: some run to the guns, some point up at the planes.
   const crews = ships.flatMap((s, si) =>
-    [[-4.4, 1.0], [-5.4, -0.9], [9.6, 0.5]].map(([x, z], k) => {
+    [[-4.4, 1.0], [-5.4, -0.9], [9.4, 1.3]].map(([x, z], k) => {
       const f = soldier(C.white, C.white, C.white);
       f.group.position.set(x, s.deck, z);
       f.group.rotation.y = k === 2 ? -Math.PI / 2 : k ? Math.PI / 2 : -Math.PI / 2;
@@ -1504,20 +1526,20 @@ function pearlHarbor(aspect: number): EventScene {
     })
   );
   // Ford Island: parked planes on the apron, a fuel truck, a jeep, and the ground crew.
-  for (const [k, x] of [-27, -23, -19.2].entries()) {
+  for (const [k, x] of [-28, -23.2, -18.4].entries()) {
     const p = plane('fighter', C.lightBluishGray, 'us', { wing: C.lightBluishGray, nose: C.darkBluishGray });
     p.group.scale.setScalar(0.75);
-    p.group.position.set(x, 0.75, -15.2 + (k % 2) * 0.4);
+    p.group.position.set(x, 0.7, -15.7 + (k % 2) * 0.4);
     p.group.rotation.set(0, -Math.PI / 2, 0.12);
     scene.add(p.group);
   }
   const fuel = truck(C.coral, C.coral);
   fuel.group.rotation.y = 0.3;
-  put(scene, fuel.group, 9.5, 0.5, -14.6);
+  put(scene, fuel.group, 9.5, 0.5, -15.0);
   const jp1 = jeep(C.sandGreen, 'us');
   jp1.group.rotation.y = -0.4;
   put(scene, jp1.group, 2.5, 0.5, -13.8);
-  const ground = [[-25, -13.2], [-21, -13.4], [0.5, -12.9], [12.5, -13.0], [-13, -12.6]].map(([x, z], k) => {
+  const ground = [[-25.6, -13.2], [-20.8, -12.9], [1.8, -12.4], [12.5, -13.0], [-13, -12.6]].map(([x, z], k) => {
     const f = soldier(k % 2 ? C.white : C.lightBluishGray, k % 2 ? C.white : C.sandBlue, C.sandBlue);
     f.group.position.set(x, 0.5, z);
     f.group.rotation.y = 0.4 + k;
@@ -1525,7 +1547,7 @@ function pearlHarbor(aspect: number): EventScene {
     return f;
   });
   // Motor launches crossing the harbour, sailors aboard.
-  const launches = [[-34, 3.6, 2.2], [24, 8.2, -1.8]].map(([x0, z, v]) => {
+  const launches = [[-34, 5.2, 2.2], [24, 8.2, -1.8]].map(([x0, z, v]) => {
     const l = launch(C.lightBluishGray, C.white);
     l.group.rotation.y = v > 0 ? 0 : Math.PI;
     scene.add(l.group);
@@ -1545,7 +1567,8 @@ function pearlHarbor(aspect: number): EventScene {
   const plume = smoke(900, '#6c6e72', 4.2);
   scene.add(splash.points, fire.points, plume.points);
   const boom = flashes(scene, 6, '#ff9a40', 0.5, 50);
-  const hits = [1.6, 2.4, 3.1, 3.6, 4.2, 4.9, 5.5, 6.1].map((at, k) => ({ at, x: -26 + ((k * 13) % 60), z: k % 2 ? 0.8 : -4.4 + (k % 3), done: false, fire: k === 2 || k === 5 }));
+  // Splashes in the water beside or between the moored pairs; fires on the ships themselves.
+  const hits = [1.6, 2.4, 3.1, 3.6, 4.2, 4.9, 5.5, 6.1].map((at, k) => ({ at, x: -26 + ((k * 13) % 60), z: k % 2 ? 0.3 : -6.6, wz: k % 2 ? 4.1 : -3.15, done: false, fire: k === 2 || k === 5 }));
   const burning: Vector3[] = [];
   const camera = new PerspectiveCamera(40, aspect, 0.1, 800);
   return {
@@ -1578,14 +1601,21 @@ function pearlHarbor(aspect: number): EventScene {
         l.crew[1].right.rotation.x = -2.6 + Math.sin(t * 6 + k) * 0.3;
       }
       launchWake.update(dt, 2);
+      // Three waves, each a vic: wingmen behind and well out to either side, high over the masts.
+      const head = new Vector3(12, 0, 6).normalize();
+      const side = new Vector3(-head.z, 0, head.x);
       for (const [k, p] of planes.entries()) {
         const wave = Math.floor(k / 3);
         const lane = k % 3;
+        const back = lane ? 4.5 : 0;
+        const across = lane === 0 ? 0 : lane === 1 ? 6.5 : -6.5;
         flyPath(
           p.group,
           (u) => {
             const v = u - wave * 1.7;
-            return new Vector3(-46 + v * 12 + lane * 3, 10 + lane * 1.5 + wave * 1.5 + Math.sin(u * 0.8 + k) * 0.5, -34 + v * 6 - lane * 3 + wave * 4);
+            return new Vector3(-46 + v * 12, 14 + wave * 1.5 + (lane ? 0.6 : 0) + Math.sin(u * 0.8 + wave) * 0.4, -34 + v * 6 + wave * 4)
+              .addScaledVector(head, -back)
+              .addScaledVector(side, across);
           },
           t,
           0.4
@@ -1595,10 +1625,10 @@ function pearlHarbor(aspect: number): EventScene {
       for (const h of hits) {
         if (t > h.at && !h.done) {
           h.done = true;
-          const at = new Vector3(h.x, 0.3, h.z + 4.5);
+          const at = new Vector3(h.x, 0.3, h.wz);
           splash.burst(at, 220, 9);
           mist.emit(at, 14, new Vector3(0, 3.2, 0), 1.2);
-          splash.burst(at.clone().add(new Vector3(1.2, 0, 0.6)), 120, 6);
+          splash.burst(at.clone().add(new Vector3(1.2, 0, 0)), 120, 6);
           if (h.fire) {
             boom.fire(new Vector3(h.x, 2.2, h.z), 1.3);
             fire.burst(new Vector3(h.x, 2.2, h.z), 60, 4);
@@ -1631,20 +1661,22 @@ function midway(aspect: number): EventScene {
   const us = warship('carrier');
   us.group.position.set(-6, 0, 8);
   us.group.rotation.y = 0.15;
+  const usHead = new Vector3(Math.cos(0.15), 0, -Math.sin(0.15));
   scene.add(us.group);
   // Planes ranged on the Enterprise's deck, props turning.
   const parked = Array.from({ length: 6 }, (_, k) => {
     const p = plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
     p.group.scale.setScalar(0.55);
-    p.group.position.set(-11 + (k >> 1) * 3.2, us.deck + 0.2, (k % 2 ? 1 : -1) * 1.5);
+    // Two abreast, wingtips clear of each other, resting tail-down with the props clear of the deck.
+    p.group.position.set(-11 + (k >> 1) * 3.2, us.deck + 0.18, (k % 2 ? 1 : -1) * 1.8);
     p.group.rotation.z = 0.08;
     us.group.add(p.group);
     return p;
   });
-  // Deck crew.
-  for (let k = 0; k < 5; k++) {
+  // Deck crew, standing clear of the planes, the island and the handlers' and the cart's lanes.
+  for (const [k, [x, z]] of [[-2.4, 2.0], [-0.9, 1.9], [3.8, 1.4], [-2.0, -0.6], [9.0, -1.6]].entries()) {
     const f = soldier([C.brightLightOrange, C.coral, C.white, C.sandBlue, C.brightLightOrange][k], [C.brightLightOrange, C.coral, C.white, C.sandBlue, C.yellow][k], C.sandBlue);
-    f.group.position.set(-4 + k * 1.6, us.deck, (k % 2 ? -2.5 : 2.2));
+    f.group.position.set(x, us.deck, z);
     f.group.rotation.y = -Math.PI / 2;
     us.group.add(f.group);
   }
@@ -1659,7 +1691,7 @@ function midway(aspect: number): EventScene {
   const handlers = [C.sandBlue, C.brightLightOrange, C.coral, C.yellowishGreen].map((c, k) => {
     const f = soldier(c, c, C.sandBlue);
     us.group.add(f.group);
-    return { f, z: [0.6, -1.0, 2.6, -2.9][k], x0: [-1, 4, 7, -2.5][k] };
+    return { f, z: [0.6, -0.6, 2.6, -3.2][k], x0: [-1, 4, 7.4, -2.5][k] };
   });
   const cart = new Group();
   put(cart, brick(4, 2, 1, C.darkBluishGray), 0, 0.2);
@@ -1674,7 +1706,7 @@ function midway(aspect: number): EventScene {
   });
   put(us.group, crates(5, C.sandGreen, C.lightBluishGray), 5.2, us.deck, 2.0);
   for (const [x, z] of [[6.4, 1.6], [6.9, 1.9], [6.6, 2.4]]) put(us.group, cyl(0.2, 0.55, C.coral, 12), x, us.deck + 0.28, z);
-  for (const [x, z] of [[2.1, 2.7], [1.3, 3.3]]) {
+  for (const [x, z] of [[2.1, 2.7], [1.5, 3.2]]) {
     const f = soldier(C.tan, C.tan, C.tan);
     f.group.position.set(x, us.deck + 1.92, z);
     f.group.rotation.y = Math.PI / 2 + 0.6;
@@ -1714,30 +1746,77 @@ function midway(aspect: number): EventScene {
   yorktown.group.position.set(-60, 0, -70);
   yorktown.group.rotation.y = 0.2;
   scene.add(yorktown.group);
-  const divers = Array.from({ length: 4 }, (_, k) => {
+  // The Dauntlesses: in level, in echelon, they roll in one after another, dive nose-first
+  // on the carrier, release, and pull out low over her deck. Each flies the same shape of
+  // path, worked back from where its bomb must land, so the dive line runs through the aim.
+  const jpBase = new Vector3(27, 0, -30);
+  const jpYaw = jp.group.rotation.y;
+  const jpHead = new Vector3(Math.cos(jpYaw), 0, -Math.sin(jpYaw));
+  const jpAt = (t: number) => jpBase.clone().addScaledVector(jpHead, 0.3 * t);
+  /** A point in the carrier's frame, on her deck, at time t, in the world. */
+  const jpLocal = (t: number, lx: number, lz: number) => {
+    const c = jpAt(t);
+    return new Vector3(c.x + lx * Math.cos(jpYaw) + lz * Math.sin(jpYaw), jp.deck, c.z - lx * Math.sin(jpYaw) + lz * Math.cos(jpYaw));
+  };
+  const SPEED = 13;
+  const DIVE = 1.15; // about 66 degrees nose-down
+  const R1 = 5; // radius of the push-over
+  const R2 = 8; // radius of the pull-out
+  const CLIMB = 0.35;
+  const HR = 11; // release height above the deck
+  const BOMB_T = 0.6;
+  const LEVEL = 26; // altitude of the approach
+  const cs = Math.cos(DIVE);
+  const sn = Math.sin(DIVE);
+  const Ld = (LEVEL - jp.deck - HR - R1 * (1 - cs)) / sn;
+  const l0 = -Ld - R1 * DIVE;
+  /** Distance flown past the release point -> along-track s and height h (from the release point), and pitch. */
+  const profile = (l: number) => {
+    if (l >= 0) {
+      const th = Math.min(CLIMB, -DIVE + l / R2);
+      const extra = Math.max(0, l - R2 * (DIVE + CLIMB));
+      const s = R2 * sn + R2 * Math.sin(th) + extra * Math.cos(CLIMB);
+      const h = R2 * cs - R2 * Math.cos(th) + extra * Math.sin(CLIMB);
+      return { s, h, pitch: th };
+    }
+    if (l >= -Ld) return { s: l * cs, h: -l * sn, pitch: -DIVE };
+    const c1x = -Ld * cs - R1 * sn;
+    const c1h = Ld * sn - R1 * cs;
+    if (l >= l0) {
+      const th = (-Ld - l) / R1 - DIVE;
+      return { s: c1x - R1 * Math.sin(th), h: c1h + R1 * Math.cos(th), pitch: th };
+    }
+    return { s: c1x + (l - l0), h: c1h + R1, pitch: 0 };
+  };
+  const approach = new Vector3(0.85, 0, 0.5).normalize();
+  const yaw = Math.atan2(-approach.z, approach.x);
+  // Aim points on (and, for the near miss, beside) the carrier, in her own frame.
+  const aims: [number, number][] = [[-6, 0], [4, 7.5], [6, 0.5], [-3, 0.5]];
+  const divers = aims.map(([lx, lz], k) => {
     const p = plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
     p.group.scale.setScalar(1.2);
     scene.add(p.group);
-    return { p, k };
+    const release = 2.3 + k * 1.2;
+    const aim = jpLocal(release + BOMB_T, lx, lz);
+    const rel = aim.clone().addScaledVector(approach, -HR / Math.tan(DIVE));
+    rel.y += HR;
+    return { p, k, release, aim, rel, lx, lz };
   });
+  const diverAt = (d: (typeof divers)[number], t: number) => {
+    const l = SPEED * (t - d.release);
+    const q = profile(l);
+    const pos = d.rel.clone().addScaledVector(approach, q.s);
+    pos.y += q.h;
+    // A wing-over as each one rolls in, wings level again once the dive is steady.
+    const roll = Math.max(0, Math.min(1, (l - (l0 - 6)) / (6 + R1 * DIVE)));
+    return { pos, pitch: q.pitch, bank: 1.25 * Math.sin(Math.PI * roll) };
+  };
   const bombs = divers.map(() => {
     const m = put(scene, mesh(new SphereGeometry(0.22, 10, 8), plastic(C.darkBluishGray)), 0, -50, 0);
     m.scale.set(1.8, 1, 1);
-    return { m, at: new Vector3(), vel: new Vector3(), live: false, done: false };
+    m.visible = false;
+    return { m, done: false };
   });
-  const target = new Vector3(27, 2.4, -30);
-  const diverPath = (k: number) => (t: number) => {
-    const u = t - k * 0.45;
-    // In high from the west, nose down in a steep dive, release, pull out low over the sea.
-    const a = new Vector3(target.x - 16 + k * 2, 30 + k * 1.5, target.z + 6 - k * 2);
-    const pull = new Vector3(target.x - 2 + k * 1.5, 7 + k * 0.4, target.z + 4);
-    if (u < 1.0) return a.clone().add(new Vector3((u - 1) * 8, 0, 0));
-    const v = Math.min(1, (u - 1.0) / 1.9);
-    // Rolling over into the dive: level at first, then nearly straight down.
-    const p = new Vector3(a.x + (pull.x - a.x) * Math.sin((v * Math.PI) / 2), a.y + (pull.y - a.y) * v * v, a.z + (pull.z - a.z) * v);
-    if (u > 2.9) p.add(new Vector3((u - 2.9) * 12, (u - 2.9) * 5, (u - 2.9) * 4));
-    return p;
-  };
   const splash = spray(900, '#ffffff', 0.35);
   const fire = spray(400, '#ffb35a', 0.3, true);
   const plume = smoke(1600, '#5a5c60', 6);
@@ -1754,12 +1833,11 @@ function midway(aspect: number): EventScene {
     duration: 7.5,
     update(t, dt) {
       sea.update(t);
-      us.group.position.y = sea.height(-6, 8, t) * 0.25;
+      // Both carriers steam ahead along their headings.
+      us.group.position.set(-6 + usHead.x * 0.4 * t, sea.height(-6, 8, t) * 0.25, 8 + usHead.z * 0.4 * t);
       us.group.rotation.x = Math.sin(t * 0.8) * 0.01;
-      jp.group.position.y = sea.height(27, -30, t) * 0.25;
-      us.group.position.x = -6 + t * 0.4;
-      jp.group.position.x = 27 + t * 0.3;
-      target.x = jp.group.position.x;
+      const jc = jpAt(t);
+      jp.group.position.set(jc.x, sea.height(27, -30, t) * 0.25, jc.z);
       for (const p of parked) for (const pr of p.props) pr.rotation.x += dt * 35;
       // Paddles out, then together - the LSO's signals; the deck crew go about their work.
       const sig = Math.sin(t * 2.2);
@@ -1777,7 +1855,7 @@ function midway(aspect: number): EventScene {
       const cx = 4.5 - smooth(0, 7.5, t) * 6;
       cart.position.set(cx, us.deck, -2.0);
       for (const [k, { f, z }] of ordnance.entries()) {
-        f.group.position.set(cx + 1.0, us.deck, -2.0 + z);
+        f.group.position.set(cx + 1.25, us.deck, -2.0 + z);
         f.group.rotation.y = -Math.PI / 2;
         f.left.rotation.x = f.right.rotation.x = -1.3;
         walk(f, Math.sin(t * 7 + k * Math.PI) * 0.4);
@@ -1785,41 +1863,42 @@ function midway(aspect: number): EventScene {
       for (const [k, f] of hoist.entries()) flutter(f, t, k, 0.35);
       for (const [k, d] of screen.entries()) {
         d.group.position.y = sea.height(d.group.position.x, d.group.position.z, t) * 0.3;
-        d.group.position.x += dt * 0.6;
-        if (Math.random() < 0.4) wake.emit(new Vector3(d.group.position.x + 7.5, 0.2, d.group.position.z + 1.6 * (k ? 1 : -1)), 1, new Vector3(-0.6, 0.1, 0), 1);
+        const r = d.group.rotation.y;
+        d.group.position.x += dt * 0.6 * Math.cos(r);
+        d.group.position.z -= dt * 0.6 * Math.sin(r);
+        if (Math.random() < 0.4) wake.emit(new Vector3(d.group.position.x + 7.5 * Math.cos(r), 0.2, d.group.position.z - 7.5 * Math.sin(r) + 1.6 * (k ? 1 : -1)), 1, new Vector3(-0.6, 0.1, 0), 1);
       }
-      if (Math.random() < 0.5) wake.emit(new Vector3(us.group.position.x + 14, 0.2, 10.5), 1, new Vector3(-1, 0.1, 0.6), 1.5);
+      if (Math.random() < 0.5) wake.emit(us.group.position.clone().addScaledVector(usHead, 14).add(new Vector3(0, 0.2, 2.5)), 1, new Vector3(-1, 0.1, 0.6), 1.5);
       wake.update(dt, 2.5);
-      for (const { p, k } of divers) {
-        const u = t - k * 0.45;
-        flyPath(p.group, diverPath(k), t, 0);
+      for (const d of divers) {
+        const { p, k } = d;
+        // Nose along the flight path: the path's own pitch, the approach heading, the roll-in bank.
+        const a = diverAt(d, t);
+        p.group.position.copy(a.pos);
+        p.group.rotation.set(a.bank, yaw, a.pitch);
         for (const pr of p.props) pr.rotation.x += dt * 40;
         const b = bombs[k];
-        if (u > 2.5 && !b.live && !b.done) {
-          b.live = true;
-          b.at.copy(p.group.position);
-          b.vel.copy(target).sub(b.at).normalize().multiplyScalar(22);
-        }
-        if (b.live) {
-          b.at.addScaledVector(b.vel, dt);
-          b.m.position.copy(b.at);
-          b.m.lookAt(target);
-          if (b.at.y < 2.6) {
-            b.live = false;
-            b.done = true;
-            b.m.position.y = -50;
-            const hit = k !== 1; // one near miss, a column of water
-            if (hit) {
-              const at = new Vector3(target.x - 4 + k * 3, target.y + 0.6, target.z + k);
-              boom.fire(at, 1.4);
-              fire.burst(at, 90, 6);
-              // Flames that stay on the deck, flickering.
-              const flame = new Mesh(new ConeGeometry(0.7, 1.8, 8), flameMat);
-              flame.position.copy(jp.group.worldToLocal(at.clone().setY(jp.deck + 0.9)));
-              jp.group.add(flame);
-              burning.push(flame);
-            } else splash.burst(new Vector3(target.x + 6, 0.3, target.z + 6), 220, 9);
-          }
+        const u = t - d.release;
+        if (u >= 0 && u < BOMB_T && !b.done) {
+          // The bomb runs on down the dive line to its aim point (out of sight while still under the plane).
+          b.m.visible = u > 0.12 && u < BOMB_T * 0.95;
+          b.m.position.lerpVectors(d.rel, d.aim, u / BOMB_T);
+          b.m.lookAt(d.aim);
+          b.m.rotateY(Math.PI / 2);
+        } else if (u >= BOMB_T && !b.done) {
+          b.done = true;
+          b.m.visible = false;
+          const hit = k !== 1; // one near miss, a column of water
+          if (hit) {
+            const at = d.aim.clone().setY(jp.deck + 0.6);
+            boom.fire(at, 1.4);
+            fire.burst(at, 90, 6);
+            // Flames that stay on the deck, flickering.
+            const flame = new Mesh(new ConeGeometry(0.7, 1.8, 8), flameMat);
+            flame.position.set(d.lx, jp.deck + 0.9, d.lz);
+            jp.group.add(flame);
+            burning.push(flame);
+          } else splash.burst(d.aim.clone().setY(0.3), 220, 9);
         }
       }
       for (const [k, f] of burning.entries()) {
@@ -1863,10 +1942,13 @@ function alamein(aspect: number): EventScene {
   const setSky = fadingSky(scene, ['#26325a', '#6074A1'], ['#6074A1', '#FF698F'], 40, 210);
   const lit = light(scene, '#8a9ac8', '#4a3a2a', 0.8, 0.3, [-60, 22, 10], '#ffb98a');
   scene.add(baseplate(320, C.tan));
-  // Low dunes and scrub, clear of the lanes.
+  // Low dunes and scrub, clear of the lanes, the gun pits, the lorries and the post.
+  const keepClear = [[-14, -26], [-11, -30], [13, -28], [16, -24], [-17, -6], [-20, -10], [18, -12], [-15.5, -3.5], [10, -2], [-7.4, 3.4]];
   for (let k = 0; k < 26; k++) {
     const x = ((k * 37) % 60) - 30;
     if (Math.abs(Math.abs(x) - 4.5) < 4) continue;
+    const zz = -50 + ((k * 23) % 64);
+    if (keepClear.some(([cx, cz]) => Math.abs(cx - x) < 6.5 && Math.abs(cz - zz) < 4.5)) continue;
     put(scene, brick(4 + (k % 3) * 3, 3 + (k % 2) * 2, 1 + (k % 3), C.tan), x, 0, -50 + ((k * 23) % 64));
     if (k % 3 === 0) put(scene, brick(1, 1, 2, C.sandGreen), x + 1.5, 0, -48 + ((k * 23) % 64));
   }
@@ -1935,7 +2017,8 @@ function alamein(aspect: number): EventScene {
   // Pennants on the tanks' aerials.
   const pennants = tanks.map(({ tk }, k) => put(tk.turret, bands([k % 2 ? C.coral : C.white, k % 2 ? C.white : C.coral], 0.42, 0.2, false), -0.58, 2.2, -0.4));
   // Sappers ahead of the armour, sweeping the lanes with mine detectors.
-  const sappers = [[-4.5, 1.2], [-4.5, -1.6], [4.5, -1.0], [4.5, -3.6]].map(([x, z0], k) => {
+  // (Far enough ahead, and the tanks slow enough, that the armour never closes on them.)
+  const sappers = [[-4.5, 3.0], [-4.5, 0.6], [4.5, 2.0], [4.5, -0.6]].map(([x, z0], k) => {
     const f = soldier(C.tan, C.sandGreen);
     const det = new Group();
     put(det, box(0.03, 1.0, 0.03, C.darkBluishGray), 0, -0.4);
@@ -1973,7 +2056,7 @@ function alamein(aspect: number): EventScene {
   put(op, officer.group, -0.6, 0, 0.1);
   put(op, radioSet(), 0.8, 0, 0.1);
   const signaller = soldier(C.tan, C.sandGreen);
-  signaller.group.position.set(0.8, 0, 0.6);
+  signaller.group.position.set(0.8, 0, 0.95); // his legs clear of the set
   sit(signaller);
   signaller.group.rotation.y = Math.PI;
   signaller.right.rotation.x = -1.2;
@@ -1984,7 +2067,7 @@ function alamein(aspect: number): EventScene {
     tr.group.rotation.y = r;
     put(scene, tr.group, x, 0, z);
   }
-  for (const [x, z] of [[-14, -26], [-11, -30], [13, -28], [16, -24]]) put(scene, crates(4, C.sandGreen, C.tan), x + 1.4, 0, z - 1.6);
+  for (const [x, z] of [[-14, -26], [-11, -30], [13, -28], [16, -24]]) put(scene, crates(4, C.sandGreen, C.tan), x - 2.8, 0, z - 1.0); // beside each pit, clear of its crew
   put(scene, crates(6, C.sandGreen, C.lightBluishGray), -15.5, 0, -3.5);
   const camera = new PerspectiveCamera(42, aspect, 0.1, 700);
   let dawn = 0;
@@ -2014,14 +2097,14 @@ function alamein(aspect: number): EventScene {
       }
       flash.update(dt);
       for (const [k, { tk, x, z0 }] of tanks.entries()) {
-        const z = z0 + t * 1.7;
+        const z = z0 + t * 1.4;
         tk.group.position.set(x, Math.abs(Math.sin(t * 8 + k)) * 0.03, z);
         if (Math.random() < 0.35) dust.emit(new Vector3(x + (Math.random() - 0.5) * 2, 0.3, z - 2.2), 1, new Vector3(0, 0.6, -0.8), 1.2);
       }
       dust.update(dt, 3.5);
       for (const [k, p] of pennants.entries()) flutter(p, t, k, 0.4);
       for (const [k, { f, x, z0, det }] of sappers.entries()) {
-        f.group.position.set(x, 0, z0 + t * 0.8);
+        f.group.position.set(x, 0, z0 + t * 0.9);
         walk(f, Math.sin(t * 5 + k) * 0.3);
         f.right.rotation.set(-0.7, Math.sin(t * 2.4 + k) * 0.6, 0); // the sweep, side to side
         det.rotation.x = 0.5;
@@ -2079,7 +2162,7 @@ function kursk(aspect: number): EventScene {
     if (k === 0) continue;
     for (const [x, z] of [[-1.3, 0.5], [-1.95, -0.5]]) {
       const f = soldier(C.sandGreen, k % 2 ? C.sandGreen : null);
-      f.group.position.set(x, 1.19, z);
+      f.group.position.set(x, 1.31, z); // on the engine deck, above its grille
       sit(f);
       f.group.rotation.y = Math.PI / 2 + (z > 0 ? 0.6 : -0.6);
       f.right.rotation.x = -0.8;
@@ -2106,7 +2189,7 @@ function kursk(aspect: number): EventScene {
     pit.add(f.group);
     return f;
   });
-  put(pit, crates(3, C.sandGreen, C.mediumNougat), -1.6, 0, -1.2);
+  put(pit, crates(3, C.sandGreen, C.mediumNougat), -3.4, 0, -0.3); // behind the ring, clear of the crew
   put(scene, wire(7), -9.5, 0.02, -11.9);
   put(scene, sandbags(14, 2, C.mediumNougat), -24, 0.02, -15.4);
   for (let k = 0; k < 4; k++) {
@@ -2183,11 +2266,14 @@ function kursk(aspect: number): EventScene {
       }
       for (const [k, f] of atCrew.entries()) f.left.rotation.x = -0.6 - Math.max(0, Math.sin(t * 2.5 + k * 2)) * 1.0;
       for (const { g, x0 } of lorries) {
-        g.position.set(x0 + t * 2.2, Math.abs(Math.sin(t * 9 + x0)) * 0.03, -33);
-        if (Math.random() < 0.3) dust.emit(new Vector3(g.position.x - 2.4, 0.3, -33), 1, new Vector3(-0.5, 0.5, 0), 0.8);
+        g.position.set(x0 + t * 2.2, Math.abs(Math.sin(t * 9 + x0)) * 0.03, -34); // the road, clear of the birches
+        if (Math.random() < 0.3) dust.emit(new Vector3(g.position.x - 2.4, 0.3, -34), 1, new Vector3(-0.5, 0.5, 0), 0.8);
       }
+      // A vic of Sturmoviks, wingmen behind and well out to either side.
       for (const [k, p] of planes.entries()) {
-        flyPath(p.group, (u) => new Vector3(-40 + u * 12 - k * 3, 5.5 + k * 0.8 + Math.sin(u * 0.6) * 0.5, -24 - k * 3 + u * 0.8), t, 0.4);
+        const back = k ? 5.5 : 0;
+        const across = k === 0 ? 0 : k === 1 ? -6.5 : 6.5;
+        flyPath(p.group, (u) => new Vector3(-40 + u * 12 - back, 5.8 + (k ? 0.6 : 0) + Math.sin(u * 0.6) * 0.5, -26 + u * 0.8 + across), t, 0.4);
         for (const pr of p.props) pr.rotation.x += dt * 40;
       }
       const c = smooth(0, 7.5, t);
@@ -2208,20 +2294,20 @@ function higgins(): { group: Group; ramp: Group; troops: ReturnType<typeof figur
     put(g, brick(10, 1, 5, grey), 0, 0.16, z);
     put(g, box(3.6, 0.12, 0.03, C.sandBlue), -0.1, 0.6, z * 1.27);
   }
-  put(g, brick(2, 5, 6, grey), -1.8, 0.16);
-  put(g, box(0.5, 0.3, 0.6, C.darkBluishGray), -1.6, 1.25);
+  put(g, brick(1, 5, 6, grey), -1.8, 0.16);
+  put(g, box(0.4, 0.3, 0.6, C.darkBluishGray), -1.8, 1.27);
   const ramp = new Group();
   ramp.position.set(2.0, 0.16, 0);
   put(ramp, box(0.16, 0.9, 2.0, grey), -0.08, 0.45);
   g.add(ramp);
   const cox = soldier(C.sandBlue, C.lightBluishGray);
-  cox.group.position.set(-1.6, 0.16, 0.45);
-  cox.group.rotation.y = -Math.PI / 2;
+  cox.group.position.set(-1.25, 0.16, 0.3);
+  cox.group.rotation.y = Math.PI / 2; // facing the bow, like everyone aboard
   g.add(cox.group);
   const troops = Array.from({ length: 6 }, (_, k) => {
     const f = soldier(C.sandGreen, C.sandGreen);
     f.group.position.set(1.2 - (k >> 1) * 0.75, 0.16, k % 2 ? 0.32 : -0.32);
-    f.group.rotation.y = -Math.PI / 2;
+    f.group.rotation.y = Math.PI / 2; // facing the ramp they will go down
     g.add(f.group);
     return f;
   });
@@ -2258,15 +2344,18 @@ function dDay(aspect: number): EventScene {
   const shell = smoke(400, '#8a8d91', 3.2);
   scene.add(shell.points);
   // Obstacles along the tide line.
+  const lanes = [-12, -5, 2, 9];
   for (let k = 0; k < 22; k++) {
     const h = hedgehog();
-    const x = -30 + k * 2.9 + Math.sin(k * 7) * 0.8;
+    let x = -30 + k * 2.9 + Math.sin(k * 7) * 0.8;
+    // Not in the lanes the boats come in by and the troops wade up.
+    for (const l of lanes) if (Math.abs(x - l) < 1.5) x = l + Math.sign(x - l || 1) * 1.5;
     const z = -1 + (k % 3) * 2.2;
     put(scene, h, x, z < 0 ? 0.2 : -0.1, z);
     h.rotation.y = k;
   }
   // The landing craft coming in.
-  const boats = [-12, -5, 2, 9].map((x, k) => {
+  const boats = lanes.map((x, k) => {
     const b = higgins();
     b.group.rotation.y = Math.PI / 2; // bow toward the beach (-Z)
     scene.add(b.group);
@@ -2278,7 +2367,7 @@ function dDay(aspect: number): EventScene {
   bb.group.rotation.y = Math.PI;
   for (const tu of bb.turrets) tu.rotation.y = tu.rotation.y === Math.PI ? -Math.PI / 2 - 0.3 : -Math.PI / 2 + 0.3;
   scene.add(bb.group);
-  for (const [x, z] of [[-30, 60], [-12, 74], [34, 62]]) {
+  for (const [x, z] of [[-46, 50], [-12, 74], [34, 62]]) {
     const s = warship('destroyer');
     s.group.position.set(x, 0, z);
     s.group.rotation.y = Math.PI + 0.2;
@@ -2292,18 +2381,23 @@ function dDay(aspect: number): EventScene {
     return { b, y };
   });
   // The second wave, still running in; a DUKW swimming ashore with supplies.
-  const wave2 = [[-17, 46], [14, 44], [-2.5, 52]].map(([x, z0], k) => {
+  // (Starting inshore of the battleship, so none runs in through her.)
+  const wave2 = [[-17, 46], [14, 40], [-2.5, 40]].map(([x, z0], k) => {
     const b = higgins();
     b.group.rotation.y = Math.PI / 2;
     scene.add(b.group);
     for (const [i, f] of b.troops.entries()) f.right.rotation.x = -0.4 - (i % 2) * 0.3;
-    return { b, x, z0, stop: 21 + k * 4 };
+    return { b, x, z0, stop: [21, 25, 29][k] };
   });
   const dukw = truck(C.sandGreen, C.sandGreen);
+  // An open DUKW: no canvas tilt and no closed cab over the cargo and the driver.
+  const [cab, , , screenGlass, , tilt, roof] = dukw.group.children.slice(7);
+  dukw.group.remove(cab, screenGlass, tilt, roof);
+  put(dukw.group, mesh(new BoxGeometry(0.04, 0.34, 1.3), glass()), 1.45, 0.75);
   put(dukw.group, brick(12, 5, 3, C.sandGreen, false), 0, -0.1);
   put(dukw.group, crates(5, C.mediumNougat, C.sandGreen), -1.3, 0.85, -0.4);
   const dDriver = soldier(C.sandGreen, C.sandGreen);
-  dukw.group.add(seat(new Group(), dDriver, new Vector3(1.0, 0.62, 0.35)).group);
+  dukw.group.add(seat(new Group(), dDriver, new Vector3(0.75, 0.52, 0.35)).group);
   dukw.group.rotation.y = Math.PI / 2;
   scene.add(dukw.group);
   // Lane-marker flags along the waterline; the naval beach party: a beach-master and his signaller.
@@ -2313,7 +2407,7 @@ function dDay(aspect: number): EventScene {
     return fp.flag;
   });
   const bMaster = soldier(C.sandBlue, C.lightBluishGray, C.sandBlue);
-  bMaster.group.position.set(-8.0, -0.05, 1.0);
+  bMaster.group.position.set(-7.6, -0.05, 1.6); // his flags clear of the lane marker's
   bMaster.group.rotation.y = Math.PI;
   scene.add(bMaster.group);
   inHand(bMaster, handFlag([C.coral, C.yellow]));
@@ -2387,14 +2481,22 @@ function dDay(aspect: number): EventScene {
           f.group.position.x = lx;
           const wz = bt.b.group.position.z - lx; // this soldier's z on the beach
           const depth = wz < -4 ? -0.2 : Math.max(0, Math.min(0.8, wz * 0.12 + 0.3));
-          f.group.position.y = lx > 2.1 ? -depth - bt.b.group.position.y : 0.16;
+          // Along the top of the lowered ramp (2.0 to 2.9 along the boat), then a step down off
+          // its end into the water once clear of it.
+          // (The lowered ramp's top runs from 0.33 at the hinge to 0.44 at its end, in the boat's frame.)
+          const clamp = (v: number) => Math.max(0, Math.min(1, v));
+          const onRamp = 0.16 + 0.17 * clamp((lx - 1.7) / 0.25) + 0.11 * clamp((lx - 1.95) / 0.92);
+          const down = clamp((lx - 3.3) / 0.45);
+          f.group.position.y = onRamp + (-depth - bt.b.group.position.y - onRamp) * down;
           const stride = Math.sin(go * 8 + i) * 0.5;
+          walk(f, stride * 0.8);
           f.left.rotation.x = stride;
           f.right.rotation.x = -2.5;
         }
       }
+      // Line abreast, wingtips well apart, threaded between the barrage balloons and their cables.
       for (const [k, p] of planes.entries()) {
-        flyPath(p.group, (u) => new Vector3(-24 + k * 5 + u * 1.5, 12 + (k % 2) * 1.5, 70 - u * 13 - k * 2.5), t, 0.3);
+        flyPath(p.group, (u) => new Vector3(0.6 + k * 6.27, 12 + (k % 2) * 1.5, 70 - u * 13 - k * 2.5), t, 0.3);
         for (const pr of p.props) pr.rotation.x += dt * 40;
       }
       for (const [k, w] of wave2.entries()) {
@@ -2471,9 +2573,10 @@ function paris(aspect: number): EventScene {
   light(scene, '#eef4ff', '#8a8a7a', 1.1, 2.0, [30, 55, 30]);
   scene.add(baseplate(320, C.lightBluishGray));
   for (const s of [-1, 1]) {
-    const walk = slab(4, 120, 0.12, C.white);
-    walk.position.set(s * 10, 0.06, -30);
-    scene.add(walk);
+    // Wide pavements, out to the house fronts: the crowd, trees, lamps and the café all stand on them.
+    const pave = slab(6.4, 120, 0.12, C.white);
+    pave.position.set(s * 11.2, 0.06, -30);
+    scene.add(pave);
   }
   const arc = arcDeTriomphe();
   arc.position.set(0, 0, -62);
@@ -2516,7 +2619,7 @@ function paris(aspect: number): EventScene {
     const s = k % 2 ? 1 : -1;
     const f = figure([C.yellow, C.brightPink, C.white][k % 3], k % 2 ? null : C.coral, C.sandBlue);
     f.group.scale.setScalar(0.72);
-    f.group.position.set(s * 7.9, 0.12, 12 - k * 3.1);
+    f.group.position.set(s * 8.2, 0.12, 12 - k * 3.1);
     f.group.rotation.y = -s * Math.PI / 2;
     scene.add(f.group);
     return f;
@@ -2556,7 +2659,7 @@ function paris(aspect: number): EventScene {
     const s = k % 2 ? 1 : -1;
     const row = (k >> 1) % 2;
     const f = figure(coats[k % coats.length], k % 3 === 0 ? null : k % 3 === 1 ? C.mediumNougat : C.darkBluishGray, k % 4 ? C.sandBlue : C.tan);
-    f.group.position.set(s * (8.6 + row * 1.1), 0.12, 14 - (k >> 2) * 2.4 + row * 0.6);
+    f.group.position.set(s * (8.75 + row * 1.1), 0.12, 14 - (k >> 2) * 2.4 + row * 0.6);
     f.group.rotation.y = -s * Math.PI / 2;
     if (k % 5 === 0) {
       const small = tricolour(0.5, 0.34);
@@ -2578,7 +2681,7 @@ function paris(aspect: number): EventScene {
     const riders = [0.5, -0.5].map((z, i) => {
       const f = figure(i ? C.white : C.lightNougat, i ? C.darkBluishGray : null, C.sandBlue);
       put(f.group, box(0.08, 0.1, 0.25, C.white), z > 0 ? -0.24 : 0.24, 0.95, 0); // the FFI armband
-      f.group.position.set(-1.55, 1.35, z);
+      f.group.position.set(-1.55, 1.47, z); // on the engine deck, above its grille
       sit(f);
       f.group.rotation.y = z > 0 ? 0 : Math.PI;
       tk.group.add(f.group);
@@ -2639,6 +2742,7 @@ function paris(aspect: number): EventScene {
         const st = Math.sin(t * 8 + (k % 2) * Math.PI) * 0.5;
         f.left.rotation.x = st;
         f.right.rotation.x = -st;
+        walk(f, st * 0.7);
       }
       for (const [k, f] of crowd.entries()) {
         const wave = Math.sin(t * 9 + k * 1.7);
@@ -2677,8 +2781,8 @@ function bulge(aspect: number): EventScene {
   for (const [x, z] of [[-18, 6], [-22, 2], [20, 4], [24, 8], [16, -1]]) put(scene, pine(1.2, true), x, 0, z);
   // Bastogne beyond: houses with snowy roofs, the church spire.
   for (let k = 0; k < 7; k++) put(scene, house(5 + (k % 2) * 2, 5, 9 + (k % 3) * 3, [C.lightBluishGray, C.white, C.tan][k % 3], C.white), -10 + k * 4.8, 0, -44 - (k % 2) * 3);
-  put(scene, brick(3, 3, 30, C.lightBluishGray, false), 6, 0, -48);
-  put(scene, mesh(new ConeGeometry(1.0, 2.4, 4), plastic(C.darkBluishGray)), 6, 4.8 + 1.2, -48).rotation.y = Math.PI / 4;
+  put(scene, brick(3, 3, 30, C.lightBluishGray, false), 6.6, 0, -48);
+  put(scene, mesh(new ConeGeometry(1.0, 2.4, 4), plastic(C.darkBluishGray)), 6.6, 4.8 + 1.2, -48).rotation.y = Math.PI / 4;
   // Foxholes along the treeline: a ring of earth and snow bricks, men inside.
   const troopers: ReturnType<typeof figure>[] = [];
   for (const [x, z] of [[-9, 1.5], [-3, 3], [3.5, 2], [9.5, 3]]) {
@@ -2706,7 +2810,7 @@ function bulge(aspect: number): EventScene {
   // Wire out in front of the holes; crates and kit between them.
   for (const x of [-8, 7]) put(scene, wire(11), x, 0, -0.9);
   put(scene, crates(5, C.sandGreen, C.mediumNougat), 0.2, 0, 1.0);
-  put(scene, brick(4, 2, 1, C.white), 0.6, 0.48, 1.0);
+  put(scene, brick(2, 2, 1, C.white), 0.6, 0.96, 1.05); // snow on the top crate
   // A jeep pulled up under the trees, its radio operator in the back; a command tent.
   const jp = jeep(C.sandGreen, 'us');
   put(jp.group, brick(4, 4, 1, C.white), 1.0, 0.94); // snow on the bonnet
@@ -2730,7 +2834,7 @@ function bulge(aspect: number): EventScene {
   cook.group.position.set(-0.2, 0, 1.0);
   cook.group.rotation.y = Math.PI;
   kitchen.add(cook.group);
-  const queue = [[-1.6, 1.3, 2.2], [-2.6, 1.6, 1.9]].map(([x, z, r]) => {
+  const queue = [[-1.4, 0.9, 2.2], [-2.4, 0.9, 1.9]].map(([x, z, r]) => { // clear of the path along the treeline
     const f = soldier(C.sandGreen, C.sandGreen);
     f.group.position.set(x, 0, z);
     f.group.rotation.y = r;
@@ -2774,7 +2878,8 @@ function bulge(aspect: number): EventScene {
     const p = plane('transport', C.sandGreen, 'us', { under: C.lightBluishGray });
     p.group.scale.setScalar(1.1);
     scene.add(p.group);
-    return { p, off: new Vector3(-k * 6, k * 0.8, (k % 2 ? 1 : -1) * k * 4.5) };
+    // In echelon, each a full plane-length behind the one ahead.
+    return { p, off: new Vector3(-k * 10, k * 0.6, k ? (k % 2 ? 6 : -6) : 0) };
   });
   const canopyColors = [C.coral, C.yellow, C.brightLightBlue, C.white, C.brightLightOrange, C.yellowishGreen];
   const chutes = Array.from({ length: 14 }, (_, k) => {
@@ -2789,7 +2894,8 @@ function bulge(aspect: number): EventScene {
     g.add(new LineSegments(lg, new LineBasicMaterial({ color: '#5a5c60' })));
     g.visible = false;
     scene.add(g);
-    return { g, at: 3.0 + (k % 7) * 0.3 + Math.floor(k / 7) * 0.15, plane: k % 3, from: new Vector3(), dropped: false, canopy };
+    // Each plane's bundles go out 0.45 s apart, so their canopies never meet.
+    return { g, at: 3.0 + Math.floor(k / 3) * 0.45 + (k % 3) * 0.15, plane: k % 3, from: new Vector3(), dropped: false, canopy, top: 0 };
   });
   const lead = (t: number) => new Vector3(-50 + t * 12, 15.5, -30 + t * 0.5);
   const camera = new PerspectiveCamera(42, aspect, 0.1, 700);
@@ -2823,14 +2929,16 @@ function bulge(aspect: number): EventScene {
         if (t < ch.at) continue;
         if (!ch.dropped) {
           ch.dropped = true;
-          ch.from.copy(c47s[ch.plane].p.group.position).add(new Vector3(-2.2, -0.6, 0));
-          ch.g.visible = true;
+          // Out of the cargo door, below the fuselage; shown once it has fallen clear of the plane.
+          ch.from.copy(c47s[ch.plane].p.group.position).add(new Vector3(-2.6, -0.3, 0));
+          ch.top = c47s[ch.plane].p.group.position.y - 0.2;
         }
         const u = t - ch.at;
         const open = smooth(0, 0.45, u);
         ch.canopy.scale.set(0.2 + 0.8 * open, 0.15 + 0.45 * open, 0.2 + 0.8 * open);
         ch.g.position.set(ch.from.x + u * (6 - 4.5 * open), Math.max(0.0, ch.from.y - u * 4.5 * (1 - open) - u * 2.2 * open), ch.from.z + u * 0.8);
         ch.g.rotation.z = Math.sin(t * 2 + k) * 0.15 * open;
+        ch.g.visible = ch.g.position.y + 1.6 + 0.6 * ch.canopy.scale.y < ch.top;
         if (ch.g.position.y <= 0.0) ch.canopy.scale.y = Math.max(0.05, ch.canopy.scale.y * 0.9);
       }
       flame.scale.set(1, 0.8 + 0.35 * Math.sin(t * 19) + 0.15 * Math.sin(t * 31), 1);
@@ -2842,7 +2950,7 @@ function bulge(aspect: number): EventScene {
       for (const [k, f] of queue.entries()) f.left.rotation.x = Math.sin(t * 1.5 + k) * 0.15;
       for (const [k, f] of warmers.entries()) f.left.rotation.x = f.right.rotation.x = -1.3 + Math.sin(t * 1.2 + k) * 0.12;
       radioMan.right.rotation.x = -2.0;
-      const cx = 11 - t * 1.6;
+      const cx = 11 - t * 1.35; // they stop short of the men round the fire
       for (const [k, f] of carriers.entries()) {
         f.group.position.set(cx + k * 1.4, 0, -2.0 + k * 0.15);
         walk(f, Math.sin(t * 6 + k * Math.PI) * 0.4);
@@ -2939,16 +3047,17 @@ function iwoJima(aspect: number): EventScene {
     f.right.rotation.x = -0.5;
     return f;
   });
-  const radioman = face(soldier(C.sandGreen, C.sandGreen), -3.3, -1.9, 0, 0);
+  const radioman = face(soldier(C.sandGreen, C.sandGreen), -2.9, -1.6, 0, 0);
   put(radioman.group, radioSet(), 0, 0.62, -0.3).scale.setScalar(0.7);
-  const cheer = [[1.6, -3.3], [-1.0, -3.6]].map(([x, z]) => face(soldier(C.sandGreen, C.sandGreen), x, z, 0, 0));
-  for (const [x, z] of [[-4.3, -0.2], [4.4, -1.1]]) {
+  const cheer = [[1.4, -3.1], [-1.0, -3.6]].map(([x, z]) => face(soldier(C.sandGreen, C.sandGreen), x, z, 0, 0));
+  // Two men resting, sat on rocks (one on a rock of the summit ring, one on his own).
+  for (const [x, z] of [[-4.6, 0.0], [4.4, -1.1]]) {
     const f = face(soldier(C.sandGreen, C.sandGreen), x, z, x * 2, 4);
     f.group.position.y = top + 0.3;
     sit(f);
     f.right.rotation.x = -0.9;
   }
-  for (const [x, z] of [[-4.3, -0.2], [4.4, -1.1]]) put(scene, brick(2, 2, 2, C.darkBluishGray), x, top, z - 0.15);
+  put(scene, brick(2, 2, 2, C.darkBluishGray), 4.4, top, -1.25);
   // Landing craft running in to the beaches far below.
   const craft = [[-36, -44, 1.6], [10, -52, -1.4], [40, -38, 1.2]].map(([x0, z, v]) => {
     const l = launch(C.sandGreen, C.sandGreen, C.sandGreen);
@@ -2987,16 +3096,30 @@ function iwoJima(aspect: number): EventScene {
       pole.rotation.z = tilt; // leaning toward +X
       flag.rotation.y = Math.sin(t * 3) * 0.25 * (0.4 + lift);
       flag.rotation.x = 0;
-      // The Marines in a line along the pole, leaning in, arms up to it.
-      // The Marines along the foot of the pole, leaning in, hands up on it;
-      // they close in on the base as it rises.
+      // The Marines walk the pole up hand over hand: two files, one either side of the shaft
+      // (it passes between them), under it, facing the base, closing on it as it rises. Each
+      // reaches for the nearest point of the pole; the same-side spacing (0.9) leaves room for
+      // a man's reach without touching the one ahead.
+      const phi = -tilt; // the pole's lean from vertical, toward +X
+      const dx = Math.sin(phi);
+      const dy = Math.cos(phi);
+      const lean = 0.18;
       for (const [k, f] of marines.entries()) {
-        const x = -1.7 + k * 0.4 + Math.sin(-tilt) * 0.6;
+        const x = 1.05 - 0.6 * lift + k * 0.45;
         f.group.rotation.order = 'YXZ';
-        f.group.position.set(x, top, k % 2 ? 0.28 : -0.28);
-        f.group.rotation.set(0.3 - 0.15 * lift + (k === 0 ? 0.15 : 0), Math.PI / 2 + (k % 2 ? -0.2 : 0.2), 0);
-        f.right.rotation.x = -2.2 - 0.5 * lift + (k % 3) * 0.1;
-        f.left.rotation.x = -2.0 - 0.6 * lift;
+        f.group.position.set(x, top, k % 2 ? 0.34 : -0.34);
+        f.group.rotation.set(lean, -Math.PI / 2, 0); // facing -X, toward the base
+        // Shoulder (in the pole's plane), the nearest point of the pole, and the arm toward it.
+        const sx = x - Math.sin(lean) * 1.08;
+        const sy = Math.cos(lean) * 1.08;
+        const along = Math.max(0, sx * dx + sy * dy);
+        const qx = along * dx - sx;
+        const qy = along * dy - sy;
+        // From the body's own down axis, forward positive (the lean tips that axis back).
+        const reach = Math.atan2(-qx, -qy) + lean;
+        const arm = Math.max(0.3, Math.min(3.0, reach));
+        f.right.rotation.x = -arm - (k % 3) * 0.05;
+        f.left.rotation.x = -arm + 0.08;
       }
       const c = smooth(0, 7.5, t);
       const a = -0.35 + 0.6 * c;
@@ -3070,9 +3193,9 @@ function japanSurrenders(aspect: number): EventScene {
     }
   }
   // More sailors up on the 02 level.
-  for (let k = 0; k < 4; k++) {
+  for (const [x, z] of [[-8.2, -5.7], [-7.5, -5.7], [-6.8, -5.7], [-6.9, -7.2]]) {
     const f = figure(C.white, C.white, C.white);
-    f.group.position.set(-8.7 + k * 0.8, deckY + 7.2, -5.7);
+    f.group.position.set(x, deckY + 7.2, z); // all four on the 02 level, shoulder room, clear of the mast
     ship.add(f.group);
   }
   // Sailors perched along the 16-inch barrels for a view, as they did that morning.
@@ -3165,10 +3288,11 @@ function japanSurrenders(aspect: number): EventScene {
     const p = big ? plane('bomber', C.lightBluishGray, 'us', { engines: 4 }) : plane('fighter', C.sandBlue, 'us', { wing: C.sandBlue, under: C.lightBluishGray });
     p.group.scale.setScalar(big ? 1.5 : 1.0);
     scene.add(p.group);
+    // Vees in trail, a plane-length and more between them; wingmen back and well out, wingtips clear.
     const vee = big ? 0 : Math.floor(k / 3);
     const i = big ? k - 9 : k % 3;
-    const back = big ? Math.abs(i - 1) * 7 + 10 : Math.abs(i - 1) * 3 + vee * 7;
-    const off = dir.clone().multiplyScalar(-back).addScaledVector(lat, (i - 1) * (big ? 10 : 3.5) + (big ? 0 : (vee - 1) * 6)).add(new Vector3(0, big ? 9 : vee * 1.2, 0));
+    const back = big ? Math.abs(i - 1) * 14 + 10 : Math.abs(i - 1) * 5 + vee * 12;
+    const off = dir.clone().multiplyScalar(-back).addScaledVector(lat, (i - 1) * (big ? 14 : 6.5) + (big ? 0 : (vee - 1) * 3)).add(new Vector3(0, big ? 9 : vee * 1.2, 0));
     return { p, off };
   });
   const camera = new PerspectiveCamera(42, aspect, 0.1, 1200);

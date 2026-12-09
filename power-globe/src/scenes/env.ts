@@ -35,6 +35,9 @@ import type { EventScene } from './types';
 /** Scenes whose sky is part of the story: no added sky. */
 const OWN_SKY = [/^september 11$|\b9\/11\b/i, /^the atomic age$|\btrinity\b/i, /^el alamein$/i];
 
+/** Battles: no gulls - over a battle they read as more aircraft. */
+const NO_BIRDS = /dunkirk|britain|pearl harbor|midway|alamein|kursk|d-day|liberation of paris|bulge|iwo jima|japan surrenders|waterloo|bastille|civil war|fort sumter|actium|constantinople|hannibal|rubicon/i;
+
 /** Day or night, read from the top of the scene's own sky gradient. */
 function skyKind(scene: Scene): 'day' | 'night' | null {
   const bg = scene.background;
@@ -167,6 +170,23 @@ export function enrich(event: EventScene, title: string, canvas: HTMLCanvasEleme
       .addScaledVector(flat.clone().applyAxisAngle(new Vector3(0, 1, 0), yaw), dist * Math.cos(elev))
       .add(new Vector3(0, dist * Math.sin(elev), 0));
 
+  // What is in the way between two points: the scene's own things, not what
+  // this layer adds - so a cloud is never set inside a mountain, a gull never
+  // flies through a mast, and the camera never swings into a wall.
+  const solids: Object3D[] = scene.children.slice();
+  const clearRay = new Raycaster();
+  const blocked = (from: Vector3, to: Vector3, margin = 1): number | null => {
+    const dir = to.clone().sub(from);
+    const len = dir.length();
+    clearRay.set(from, dir.normalize());
+    clearRay.far = len + margin;
+    for (const hit of clearRay.intersectObjects(solids, true)) {
+      const o = hit.object as Mesh;
+      if (o.isMesh && o.visible) return hit.distance;
+    }
+    return null;
+  };
+
   if (kind) {
     // Not too deep in the scene's haze, or the fog greys them out.
     const dist = Math.min(fogFar * 0.42, 90);
@@ -176,7 +196,16 @@ export function enrich(event: EventScene, title: string, canvas: HTMLCanvasEleme
       const yaw = -0.8 + (1.6 * (i + 0.5)) / clouds + Math.sin(i * 7.1) * 0.12;
       // In the upper part of the picture, all of each cloud in frame.
       const elev = pitch + fov * (0.14 + 0.16 * ((Math.sin(i * 3.7) + 1) / 2));
-      c.position.copy(at(yaw, dist * (0.8 + 0.3 * ((i * 37) % 10) / 10), elev));
+      const d = dist * (0.8 + 0.3 * ((i * 37) % 10) / 10);
+      // Raise it until nothing of the scene stands between it and the camera (or leave it out).
+      let e = elev;
+      let tries = 0;
+      while (tries < 6 && blocked(camera.position, at(yaw, d, e), d * 0.15) !== null) {
+        e += fov * 0.08;
+        tries++;
+      }
+      if (tries >= 6) continue;
+      c.position.copy(at(yaw, d, e));
       c.scale.setScalar(dist / 26);
       c.lookAt(camera.position.x, c.position.y, camera.position.z);
       scene.add(c);
@@ -218,14 +247,18 @@ export function enrich(event: EventScene, title: string, canvas: HTMLCanvasEleme
         scene.add(moon);
         added.push(moon);
       }
-    } else {
-      // Gulls wheeling across the view, middle distance.
+    } else if (!NO_BIRDS.test(title)) {
+      // Gulls wheeling across the view, middle distance - only on paths clear of the scene.
       for (let i = 0; i < 4; i++) {
-        const g = gull();
-        g.group.scale.setScalar(1.4);
         const d = 26 + i * 7;
         const e = pitch + fov * (0.1 + 0.08 * i);
-        gulls.push({ g, phase: i * 1.7, path: (t) => at(-0.9 + ((t * 0.05 + i * 0.27) % 1) * 1.8, d, e + Math.sin(t * 0.7 + i) * 0.02) });
+        const path = (t: number) => at(-0.9 + ((t * 0.05 + i * 0.27) % 1) * 1.8, d, e + Math.sin(t * 0.7 + i) * 0.02);
+        let clear = true;
+        for (let k = 0; k <= 12 && clear; k++) if (blocked(camera.position, at(-0.9 + (k / 12) * 1.8, d, e), 2) !== null) clear = false;
+        if (!clear) continue;
+        const g = gull();
+        g.group.scale.setScalar(1.4);
+        gulls.push({ g, phase: i * 1.7, path });
         scene.add(g.group);
         added.push(g.group);
       }
@@ -317,7 +350,11 @@ export function enrich(event: EventScene, title: string, canvas: HTMLCanvasEleme
       off.applyAxisAngle(new Vector3(0, 1, 0), yaw);
       const side = new Vector3().crossVectors(off, new Vector3(0, 1, 0)).normalize();
       off.applyAxisAngle(side, pitchOff);
-      camera.position.copy(pivot).add(off);
+      // Never swing the camera into the scene: stop short of whatever is in the way.
+      const want = pivot.clone().add(off);
+      const hit = blocked(pivot, want, 0.6);
+      if (hit !== null) want.copy(pivot).addScaledVector(off.normalize(), Math.max(1, hit - 0.6));
+      camera.position.copy(want);
       camera.lookAt(pivot);
     }
     const now = performance.now();

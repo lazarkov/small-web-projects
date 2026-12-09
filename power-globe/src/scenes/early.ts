@@ -19,7 +19,7 @@ import {
 } from 'three';
 
 import { baseplate, brick, brickShip, figure, mesh, PLATE, plastic, ridge, sky, smoke, smooth, spray, std, studsOn, water } from './kit';
-import { barrel, clothFlag, crate, dog, facing, FLAGS, graze, horse, idle, kneel, person, row, rowboat, stride as walk, tent, tool, wagon, wave, type Fig } from './more';
+import { barrel, clothFlag, crate, dog, facing, FLAGS, graze, horse, idle, legs, person, pull, row, rowboat, stride as walk, tent, tool, wagon, wave, type Fig } from './more';
 import type { EventScene } from './types';
 
 function sun(scene: Scene, color: string, intensity: number, at: [number, number, number]): DirectionalLight {
@@ -67,14 +67,15 @@ export function mayflower(aspect: number): EventScene {
   // the whipstaff on the stern castle, a seaman in the bow, casks and a crate.
   const castle = 0.4 + 6 * 3 * PLATE;
   const pilgrims: Fig[] = [];
-  [[-3.4, -1.5], [-2.4, -1.7], [-1.3, -1.5], [0.2, -1.7], [1.4, -1.5], [2.6, -1.4], [-2.0, -0.6], [0.9, -0.5]].forEach(([x, z], k) => {
+  [[-3.4, -1.5], [-2.4, -1.7], [-1.3, -1.0], [0.2, -1.7], [1.4, -1.5], [2.6, -1.4], [-2.0, -0.6], [0.9, -0.5]].forEach(([x, z], k) => {
     const f = person(s.group, ['#3a3530', '#6C6E68', '#FFFFFF', '#AA7D55', '#3a3530', '#6074A1', '#FFFFFF', '#AA7D55'][k], k % 3 === 2 ? '#FFFFFF' : '#2b2620', '#3a3530', x, s.deck + 0.03, z, Math.PI / 2 + (k % 2 ? 0.5 : -0.6));
     if (k === 6) f.group.scale.setScalar(0.72); // a child
     pilgrims.push(f);
   });
   const master = person(s.group, '#24305e', '#2b2620', '#3a3530', -6.2, castle + 0.03, 0, Math.PI / 2);
   const bosun = person(s.group, '#FF698F', null, '#6074A1', 5.4, s.deck + 0.03, 0.4, Math.PI / 2);
-  for (const [x, z] of [[-4.4, 1.2], [-4.4, 0.4], [3.6, 1.4]]) {
+  // (The casks stand on the main deck, forward of the stern castle's face at x -4.)
+  for (const [x, z] of [[-3.45, 1.3], [-3.45, 0.55], [3.6, 1.4]]) {
     const b = barrel();
     b.position.set(x, s.deck, z);
     s.group.add(b);
@@ -176,8 +177,8 @@ export function teaParty(aspect: number): EventScene {
   scene.add(s.group);
   // Griffin's Wharf alongside: a studded brown plate on brick pilings.
   const wharf = new Group();
-  const deckPlate = brick(84, 12, 3, '#7a5432');
-  deckPlate.position.set(0, 1.3, -5.6);
+  const deckPlate = brick(84, 26, 3, '#7a5432'); // deep enough to carry the warehouses too
+  deckPlate.position.set(0, 1.3, -8.4);
   wharf.add(deckPlate);
   for (let x = -16; x <= 16; x += 3) {
     const pile = brick(1, 1, 9, '#5c3a21', false);
@@ -186,10 +187,10 @@ export function teaParty(aspect: number): EventScene {
   }
   scene.add(wharf);
   const lanterns: PointLight[] = [];
-  for (const [x, y, z] of [[-6, 3.6, -4.2], [3, 3.6, -4.2], [10, 3.6, -4.2], [-2, 4.2, 0.4], [4.5, 4.0, -0.6]] as [number, number, number][]) {
+  for (const [x, y, z] of [[-6, 3.6, -4.2], [3, 3.6, -4.2], [11.6, 3.6, -4.2], [-0.6, 4.2, 0.33], [4.0, 4.0, -0.33]] as [number, number, number][]) {
     const l = new PointLight('#ffb45a', 18, 24, 1.4);
     l.position.set(x, y, z);
-    // A lantern: a glowing trans-yellow round brick on a post.
+    // A lantern: a glowing trans-yellow round brick on a post (or hung on a mast).
     scene.add(l, mesh(new CylinderGeometry(0.17, 0.17, 0.3, 14), new MeshBasicMaterial({ color: '#ffd48a' }), x, y, z));
     if (z < -3) scene.add(mesh(new CylinderGeometry(0.06, 0.06, 1.8, 8), plastic('#2a2018'), x, y - 1.05, z));
     lanterns.push(l);
@@ -197,7 +198,7 @@ export function teaParty(aspect: number): EventScene {
   const onlookers: Fig[] = [];
   for (let k = 0; k < 10; k++) {
     const f = figure(['#7a4b2a', '#3d5a80', '#8c2f2f', '#4f6b3a'][k % 4]);
-    f.group.position.set(-12 + k * 2.6 + Math.sin(k) * 0.6, 1.92, -6.6 - (k % 3) * 0.7);
+    f.group.position.set(-12 + k * 2.6 + Math.sin(k) * 0.6, 1.78, -6.6 - (k % 3) * 0.7);
     f.group.userData.ry = 0;
     f.group.userData.phase = k * 1.3;
     scene.add(f.group);
@@ -206,7 +207,7 @@ export function teaParty(aspect: number): EventScene {
   // More of Boston come down to watch, quietly - a few with lanterns of their own.
   for (let k = 0; k < 8; k++) {
     const x = -15 + k * 4.1;
-    const f = person(scene, ['#E4ADC8', '#AC78BA', '#6074A1', '#AA7D55'][k % 4], k % 2 ? '#2b2620' : null, '#3a3530', x, 1.92, -4.2 - (k % 2) * 0.5, 0);
+    const f = person(scene, ['#E4ADC8', '#AC78BA', '#6074A1', '#AA7D55'][k % 4], k % 2 ? '#2b2620' : null, '#3a3530', x, 1.78, -4.2 - (k % 2) * 0.5, 0);
     if (k % 3 === 0) {
       const lamp = mesh(new BoxGeometry(0.16, 0.22, 0.16), new MeshBasicMaterial({ color: '#ffd48a' }), 0.07, -0.5, 0.12);
       f.right.add(lamp);
@@ -242,22 +243,23 @@ export function teaParty(aspect: number): EventScene {
   const chimneySmoke = smoke(150, '#9a97a8', 1.6);
   scene.add(chimneySmoke.points);
   // Barrels and crates on the wharf, a handcart, a dog.
-  for (const [x, z] of [[-9, -7.6], [-8.3, -7.9], [6.4, -7.8], [13, -7.4], [13.7, -7.8]]) {
+  // (Set between the watchers, not in among them.)
+  for (const [x, z] of [[-9.8, -7.9], [-9.1, -8.2], [5.6, -8.2], [13, -7.4], [13.7, -7.8]]) {
     const b = barrel(x > 0 ? '#AA7D55' : '#E4CD9E');
     b.position.set(x, 1.78, z);
     scene.add(b);
   }
-  for (const [x, z] of [[-4.5, -7.8], [10, -7.6]]) {
+  for (const [x, z] of [[-4.5, -7.8], [10.4, -8.0]]) {
     const c = crate(2, 2, '#AA7D55');
     c.position.set(x, 1.78, z);
     scene.add(c);
   }
   const cart = wagon('#AA7D55');
-  cart.group.position.set(-17, 1.78, -6.2);
+  cart.group.position.set(-15, 1.78, -6.6); // on the wharf, not over its end
   cart.group.rotation.y = 0.3;
   scene.add(cart.group);
   const hound = dog('#F6D7B3');
-  hound.group.position.set(1.5, 1.78, -3.9);
+  hound.group.position.set(2.4, 1.78, -3.85); // beside the watchers, not inside one
   scene.add(hound.group);
   // The other tea ships, Eleanor and Beaver, moored along the wharf; a skiff between.
   for (const x of [-26, 26]) {
@@ -267,14 +269,13 @@ export function teaParty(aspect: number): EventScene {
     scene.add(o.group);
   }
   const skiff = rowboat();
-  skiff.group.position.set(9, 0, 5.2);
-  skiff.group.rotation.y = 0.4;
+  const SKIFF_R = 0.4;
+  skiff.group.rotation.y = SKIFF_R;
   scene.add(skiff.group);
   const skiffMen = [-0.4, 0.5].map((x) => {
     const f = figure(x < 0 ? '#3a3530' : '#6074A1', '#2b2620');
-    kneel(f);
     f.group.children[0].visible = f.group.children[1].visible = false; // seated, legs in the boat
-    f.group.position.set(x, skiff.seat - 0.36, 0);
+    f.group.position.set(x, skiff.seat - 0.52, 0); // hips on the thwart
     f.group.rotation.y = -Math.PI / 2;
     skiff.group.add(f.group);
     return f;
@@ -327,11 +328,13 @@ export function teaParty(aspect: number): EventScene {
       chimneySmoke.update(dt, 5);
       hound.tail.rotation.y = Math.sin(t * 12) * 0.5;
       hound.head.rotation.y = Math.sin(t * 0.9) * 0.5;
-      skiff.group.position.y = sea.height(9, 5.2, t) * 0.5 - 0.05;
+      // The skiff pulls slowly ahead along its own heading, bow first, both men in stroke.
+      const sx = 8.2 + Math.cos(SKIFF_R) * t * 0.35;
+      const sz = 5.5 - Math.sin(SKIFF_R) * t * 0.35;
+      skiff.group.position.set(sx, sea.height(sx, sz, t) * 0.5 - 0.05, sz);
       skiff.group.rotation.z = Math.sin(t * 1.3) * 0.06;
       row(skiff.oars, t, 3);
-      for (const [k, f] of skiffMen.entries()) f.left.rotation.x = f.right.rotation.x = -1.2 + 0.5 * Math.sin(t * 3 + k * 0.2);
-      skiff.group.position.x = 9 + Math.sin(t * 0.3) * 0.6;
+      for (const f of skiffMen) pull(f, t, 3);
       for (const c of thrown) {
         const since = t - c.start;
         const arm = c.who.right;
@@ -340,7 +343,8 @@ export function teaParty(aspect: number): EventScene {
         if (since < 0) continue;
         if (!c.m.visible && !c.landed) {
           c.m.visible = true;
-          c.m.position.copy(c.who.group.position).add(new Vector3(0, 1.6, 0.7));
+          // From his hands above his head, already clear of the deck edge's height.
+          c.m.position.copy(c.who.group.position).add(new Vector3(0, 1.4, 0.6));
           c.vel.set((Math.random() - 0.5) * 0.8, 3.2, 3.4);
         }
         if (!c.landed) {
@@ -378,8 +382,9 @@ export function teaParty(aspect: number): EventScene {
  * straight stack for coal), a brick cab with windows and a studded roof, a
  * headlamp and a slope-brick cowcatcher. Nose toward +X.
  */
-function locomotive(kind: 'jupiter' | '119'): Group {
+function locomotive(kind: 'jupiter' | '119'): { group: Group; wheels: { m: Mesh; r: number }[] } {
   const g = new Group();
+  const wheels: { m: Mesh; r: number }[] = [];
   const jupiter = kind === 'jupiter';
   const boilerC = jupiter ? '#2d4b6e' : '#1c1c1d';
   const trim = '#a3302a';
@@ -390,18 +395,21 @@ function locomotive(kind: 'jupiter' | '119'): Group {
     g.add(o);
     return o;
   };
-  // Train wheels: two pairs of drivers and the leading truck, with grey hubs.
-  for (const [x, r] of [[-1.4, 0.62], [0.2, 0.62], [2.2, 0.36], [3.1, 0.36]] as [number, number][]) {
-    for (const z of [-0.95, 0.95]) {
-      const w = mesh(new CylinderGeometry(r, r, 0.22, 20), plastic(trim), x, r, z);
+  // Train wheels: two pairs of drivers and the leading truck, with grey hubs
+  // and a crank pin, so you can see them turn. They sit on the rails (z ±0.72).
+  // (Drivers small enough to clear the boiler, set forward of the cab; the
+  // truck wheels behind the cowcatcher; a narrow frame between the wheels.)
+  for (const [x, r] of [[-0.75, 0.55], [0.55, 0.55], [2.0, 0.36], [2.8, 0.36]] as [number, number][]) {
+    for (const z of [-0.72, 0.72]) {
+      const w = mesh(new CylinderGeometry(r, r, 0.2, 20), plastic(trim), x, r, z) as Mesh;
       w.rotation.x = Math.PI / 2;
+      w.add(mesh(new CylinderGeometry(r * 0.35, r * 0.35, 0.24, 12), plastic('#a0a5a9')));
+      w.add(mesh(new BoxGeometry(0.1, 0.08, 0.1), plastic('#a0a5a9'), r * 0.62, Math.sign(z) * 0.13, 0));
       g.add(w);
-      const hub = mesh(new CylinderGeometry(r * 0.35, r * 0.35, 0.26, 12), plastic('#a0a5a9'), x, r, z);
-      hub.rotation.x = Math.PI / 2;
-      g.add(hub);
+      wheels.push({ m: w, r });
     }
   }
-  at(brick(20, 6, 1, dark), 0.2, 0.62); // the chassis, studs up
+  at(brick(20, 3, 1, dark), 0.2, 0.62); // the chassis, studs up, inside the wheels
   // Boiler: round bricks laid end to end, with bands between.
   for (let k = 0; k < 4; k++) {
     const seg = mesh(new CylinderGeometry(0.78, 0.78, 0.86, 24), plastic(boilerC), -0.2 + k * 0.92, 1.6);
@@ -438,10 +446,10 @@ function locomotive(kind: 'jupiter' | '119'): Group {
   at(mesh(new CylinderGeometry(0.2, 0.2, 0.06, 14), new MeshBasicMaterial({ color: '#ffe8a8' })), 3.82, 2.64).rotation.z = Math.PI / 2;
   // The cab: bricks with windows, a studded roof.
   const cab = brick(6, 6, 12, jupiter ? '#a3302a' : '#7a1f1f', false);
-  at(cab, -2.4, 0.78);
-  for (const z of [-1.21, 1.21]) at(mesh(new BoxGeometry(1.2, 0.7, 0.04), plastic('#2a2a2e')), -2.4, 2.3, z);
-  at(mesh(new BoxGeometry(0.04, 0.7, 1.2), plastic('#2a2a2e')), -1.19, 2.3);
-  at(brick(7, 7, 1, dark), -2.4, 0.78 + 12 * PLATE);
+  at(cab, -2.6, 0.78);
+  for (const z of [-1.21, 1.21]) at(mesh(new BoxGeometry(1.2, 0.7, 0.04), plastic('#2a2a2e')), -2.6, 2.3, z);
+  at(mesh(new BoxGeometry(0.04, 0.7, 1.2), plastic('#2a2a2e')), -1.39, 2.3);
+  at(brick(7, 7, 1, dark), -2.6, 0.78 + 12 * PLATE);
   // Cowcatcher: two slope bricks at the front, low.
   for (const z of [-0.45, 0.45]) {
     const slope = mesh(new CylinderGeometry(0.5, 0.5, 0.85, 3), plastic(trim), 3.75, 0.55, z);
@@ -449,7 +457,7 @@ function locomotive(kind: 'jupiter' | '119'): Group {
     slope.rotation.y = Math.PI / 2;
     g.add(slope);
   }
-  return g;
+  return { group: g, wheels };
 }
 
 /** Promontory Summit: Jupiter and No. 119 meet, and the golden spike goes in. */
@@ -475,9 +483,13 @@ export function goldenSpike(aspect: number): EventScene {
     rail.position.set(0, PLATE, z);
     scene.add(rail);
   }
-  const jupiter = locomotive('jupiter');
-  const no119 = locomotive('119');
+  const jupiterL = locomotive('jupiter');
+  const no119L = locomotive('119');
+  const jupiter = jupiterL.group;
+  const no119 = no119L.group;
   no119.rotation.y = Math.PI;
+  // Wheels on the rail heads, not sunk through the rails to the ground.
+  jupiter.position.y = no119.position.y = 2 * PLATE;
   scene.add(jupiter, no119);
   const puffs = smoke(500, '#e9e9ea', 1.4);
   scene.add(puffs.points);
@@ -517,7 +529,8 @@ export function goldenSpike(aspect: number): EventScene {
     leg.rotation.set(Math.sin(r) * 0.3, 0, -Math.cos(r) * 0.3);
     cam.add(leg);
   }
-  cam.add(mesh(new BoxGeometry(0.5, 0.45, 0.6), plastic('#3a3530'), 0, 1.5, 0), mesh(new CylinderGeometry(0.12, 0.12, 0.2, 10), plastic('#6C6E68'), 0, 1.5, -0.38).rotateX(Math.PI / 2));
+  // (The lens on the side away from Russell, toward the engines.)
+  cam.add(mesh(new BoxGeometry(0.5, 0.45, 0.6), plastic('#3a3530'), 0, 1.5, 0), mesh(new CylinderGeometry(0.12, 0.12, 0.2, 10), plastic('#6C6E68'), 0, 1.5, 0.38).rotateX(Math.PI / 2));
   cam.position.set(7.1, 0, 5.5);
   cam.rotation.y = facing(7.6, 6.2, 0, 0);
   scene.add(cam);
@@ -596,15 +609,19 @@ export function goldenSpike(aspect: number): EventScene {
       const k = smooth(0, 3.2, t);
       jupiter.position.x = -22 + (22 - 4.7) * k;
       no119.position.x = 22 - (22 - 4.7) * k;
+      // The wheels roll with the distance run (both engines run forward, nose first).
+      const run = (22 - 4.7) * k;
+      for (const w of [...jupiterL.wheels, ...no119L.wheels]) w.m.rotation.y = -run / w.r;
       if (Math.floor(t * 9) !== Math.floor((t - dt) * 9)) {
         const rate = t < 3.4 ? 3 : 1;
-        puffs.emit(new Vector3(jupiter.position.x + 2.6, 3.9, 0), rate, new Vector3(-0.6, 2.4, 0.3), 0.4);
-        puffs.emit(new Vector3(no119.position.x - 2.6, 3.7, 0), rate, new Vector3(0.6, 2.2, 0.3), 0.3);
+        puffs.emit(new Vector3(jupiter.position.x + 2.6, 3.9 + 2 * PLATE, 0), rate, new Vector3(-0.6, 2.4, 0.3), 0.4);
+        puffs.emit(new Vector3(no119.position.x - 2.6, 3.7 + 2 * PLATE, 0), rate, new Vector3(0.6, 2.2, 0.3), 0.3);
       }
       puffs.update(dt, 3.5);
-      // The blow: maul raised, then down on the spike.
+      // The blow: maul resting by the spike, raised high, then down on its head
+      // (at -0.85 the maul's head meets the spike, a step in front of him).
       const swing = smooth(3.6, 4.2, t) - smooth(4.2, 4.45, t);
-      driver.right.rotation.x = -2.6 * swing;
+      driver.right.rotation.x = -0.85 - 1.9 * swing;
       spike.position.y = 0.35 - 0.12 * smooth(4.4, 4.5, t);
       if (t > 4.45 && !struck) {
         struck = true;
@@ -647,7 +664,7 @@ export function goldenSpike(aspect: number): EventScene {
  * propellers, and Orville as a minifigure lying on the lower wing.
  * Span along Z, nose toward +X.
  */
-function wrightFlyer(): { group: Group; props: Group[] } {
+function wrightFlyer(): { group: Group; props: Group[]; dolly: Group } {
   const g = new Group();
   const muslin = '#f2ead6';
   const spruce = '#8a5a32';
@@ -682,26 +699,36 @@ function wrightFlyer(): { group: Group; props: Group[] } {
     const rudder = add(brick(2, 1, 10, muslin, false), -4.2, 1.1, z);
     rudder.rotation.y = 0;
   }
-  // Two pusher propellers: 1x6 plates turning on axles behind the wings.
-  const props = [-1.7, 1.7].map((z) => {
+  // Two pusher propellers: 1x5 plates turning on axles behind the wings -
+  // far enough aft to clear the wings' trailing edge, and outboard enough
+  // that the tips clear the rudder booms.
+  const props = [-1.9, 1.9].map((z) => {
     const hub = new Group();
-    hub.position.set(-1.0, 1.55, z);
-    const blade = brick(1, 6, 1, spruce, false);
+    hub.position.set(-1.35, 1.55, z);
+    hub.add(mesh(new CylinderGeometry(0.05, 0.05, 0.5, 8), plastic(frame), 0.25, 0).rotateZ(Math.PI / 2)); // the shaft
+    const blade = brick(1, 5, 1, spruce, false);
     blade.rotation.x = Math.PI / 2;
     blade.position.y = -PLATE / 2;
     hub.add(blade);
     g.add(hub);
     return hub;
   });
-  // Orville, lying prone on top of the lower wing at the controls, head
-  // forward - in a bright jacket so he reads against the wing.
+  // Orville, lying prone (face down) on top of the lower wing at the controls,
+  // head forward, hands out to the lever - in a bright jacket so he reads
+  // against the wing. His back is up and his chest rests on the studs.
   const pilot = figure('#3d5a80', '#2a2622', '#2f2a26');
-  pilot.group.rotation.z = -Math.PI / 2;
-  pilot.group.position.set(-0.55, 1.08, -0.5);
-  pilot.left.rotation.x = -Math.PI / 2;
-  pilot.right.rotation.x = -Math.PI / 2;
+  pilot.group.rotation.order = 'ZYX';
+  pilot.group.rotation.set(0, Math.PI / 2, -Math.PI / 2);
+  pilot.group.position.set(-0.85, 0.64 + PLATE + 0.07 + 0.14, -0.05); // between the elevator booms
+  pilot.left.rotation.x = -2.9;
+  pilot.right.rotation.x = -2.9;
   g.add(pilot.group);
-  return { group: g, props };
+  // The launching dolly: a little truck that rides the rail under the frame
+  // and is left behind on it when the Flyer lifts off.
+  const dolly = new Group();
+  dolly.add(mesh(new BoxGeometry(0.7, 0.25, 0.36), plastic(frame), 0, 0.125));
+  for (const x of [-0.22, 0.22]) dolly.add(mesh(new CylinderGeometry(0.07, 0.07, 0.42, 10), plastic('#6C6E68'), x, 0.07, 0).rotateX(Math.PI / 2));
+  return { group: g, props, dolly };
 }
 
 /** Kitty Hawk, 17 December 1903: the Flyer leaves its rail and flies. */
@@ -722,7 +749,8 @@ export function firstFlight(aspect: number): EventScene {
   railBrick.position.set(1, 0, 0);
   scene.add(railBrick); // the 60-ft launch rail
   const flyer = wrightFlyer();
-  scene.add(flyer.group);
+  scene.add(flyer.group, flyer.dolly);
+  const RAIL_TOP = PLATE + 0.07;
   const wilbur = figure('#3d4f6b', '#2a2622', '#2f2a26');
   scene.add(wilbur.group);
   // The camp at Kill Devil Hills: the hangar for the Flyer, the living shed
@@ -750,7 +778,9 @@ export function firstFlight(aspect: number): EventScene {
   scene.add(stove.points);
   // The five witnesses from the lifesaving station, John Daniels at Orville's
   // camera on its tripod - he took the famous photograph.
-  const witnesses = [[-9, 6.5], [-7.6, 7.4], [-6.2, 6.8], [-10.4, 7.6]].map(([x, z], k) =>
+  // (The two who will run after it stand forward, in lanes clear of the
+  // others, the camera and the grass.)
+  const witnesses = [[-10.0, 5.5], [-11.2, 4.5], [-6.2, 6.8], [-10.4, 7.6]].map(([x, z], k) =>
     person(scene, ['#6074A1', '#3a3530', '#6074A1', '#AA7D55'][k], k % 2 ? '#3a3530' : '#6074A1', '#3a3530', x, 0, z, facing(x, z, -2, 0))
   );
   const daniels = person(scene, '#6074A1', '#6074A1', '#3a3530', -2.6, 0, 7.4, Math.PI);
@@ -767,7 +797,8 @@ export function firstFlight(aspect: number): EventScene {
   // Along the flight path: tufts of beach grass, a sand fence, and the
   // Kill Devil Hills lifesaving station the witnesses came from.
   for (let k = 0; k < 36; k++) {
-    const tuft = brick(1, 1, 2 + (k % 3), k % 2 ? '#A0BCAC' : '#DFEEA5', false);
+    // (No taller than 3 plates, so the lower wing clears them as it lands.)
+    const tuft = brick(1, 1, 2 + (k % 2), k % 2 ? '#A0BCAC' : '#DFEEA5', false);
     tuft.position.set(-16 + ((k * 23) % 64) + Math.sin(k) * 1.5, 0, 3 + ((k * 7) % 11));
     scene.add(tuft);
   }
@@ -794,18 +825,36 @@ export function firstFlight(aspect: number): EventScene {
   const sand = smoke(300, '#d9c79f', 0.7);
   scene.add(sand.points);
   const camera = new PerspectiveCamera(40, aspect, 0.1, 700);
+  // Where the Flyer leaves the dolly (it lifts at about t 1.3), and Wilbur's
+  // run: with it while it is slow, then at his best pace, easing to a stop.
+  const flyerX = (t: number) => {
+    const tt = Math.max(0, t - 0.3);
+    if (t < 1.9) return -7.4 + (0.5 * 6.2 * tt * tt) / 1.6;
+    const u = Math.min(1, Math.max(0, t - 6)); // slowing on the sand after touchdown
+    return -7.4 + 0.5 * 6.2 * 1.6 + 6.2 * (Math.min(t, 6) - 1.9) + 6.2 * (u - (u * u) / 2);
+  };
+  const LIFT_X = flyerX(1.35);
+  const TW = 0.3 + (4.5 / 6.2) * 1.6; // when the Flyer reaches his top speed of 4.5
+  const wilburX = (t: number) => {
+    if (t <= TW) return flyerX(t);
+    const u = Math.min(t - TW, 1.2);
+    return flyerX(TW) + 4.5 * u - (4.5 / 2.4) * u * u;
+  };
   return {
     scene,
     camera,
     duration: 7,
     update(t, dt) {
       for (const p of flyer.props) p.rotation.x += dt * 32;
-      // Along the rail, off it, about 12 seconds' worth of flight compressed.
-      const roll = smooth(0.2, 1.6, t);
-      const x = -8 + 9 * roll + Math.max(0, t - 1.6) * 6.2;
+      // Along the rail, off it, about 12 seconds' worth of flight compressed:
+      // a steady run-up from rest to flying speed, then on at that speed (no
+      // stop-and-go between the rail and the air), and a short skid to rest.
+      const x = flyerX(t);
       const air = smooth(1.3, 2.4, t) - smooth(5.6, 6.5, t);
-      const y = 0.15 + 2.6 * air + Math.sin(t * 3.1) * 0.35 * air;
-      flyer.group.position.set(x, y + 0.16, 0);
+      const y = 2.6 * air + Math.sin(t * 3.1) * 0.35 * air;
+      // On the ground the skids touch the sand and the frame rests on the dolly.
+      flyer.group.position.set(x, y, 0);
+      flyer.dolly.position.set(Math.min(x, LIFT_X), RAIL_TOP, 0);
       flyer.group.rotation.z = (Math.cos(t * 3.1) * 0.08 + 0.05) * air;
       if (air > 0.05 && air < 0.5 && Math.random() < 0.6) sand.emit(new Vector3(x - 2, 0.2, (Math.random() - 0.5) * 6), 2, new Vector3(-2, 0.6, 0));
       sand.update(dt, 2);
@@ -816,13 +865,13 @@ export function firstFlight(aspect: number): EventScene {
       idle(witnesses, t, 0.2);
       flagStation.update(t);
       for (const [k, f] of witnesses.entries()) {
-        // Two of them run along after it, the others stay and wave.
+        // Two of them run along after it (well behind it), the others stay and wave.
         if (k < 2 && t > 2.2) {
-          const home = k ? -7.6 : -9;
+          const home = k ? -11.2 : -10.0;
           const fx = Math.min(x - 3 - k * 1.5, home + (t - 2.2) * 4.2);
           f.group.position.x = fx;
           f.group.rotation.y = Math.PI / 2;
-          walk(f, t, 13, 0.7);
+          walk(f, t, 18, 0.7);
           if (k) wave(f, t, 1);
           continue;
         }
@@ -830,13 +879,16 @@ export function firstFlight(aspect: number): EventScene {
         wave(f, t, flying, k % 2 === 1);
       }
       daniels.right.rotation.x = -1.3 + (t > 2.0 && t < 2.3 ? 0.3 : 0); // squeezes the bulb
-      // Wilbur runs alongside at the wingtip, then stops to watch.
-      const run = Math.min(x, 2 + t * 1.2);
+      // Wilbur runs alongside at the wingtip, facing the way he runs, until it
+      // outpaces him; then he slows to a stop and waves it on.
+      const run = wilburX(t);
+      const pace = (run - wilburX(t - 0.05)) / 0.05;
       wilbur.group.position.set(run, 0, -7.2);
-      wilbur.group.rotation.y = -Math.PI / 2;
-      const stride = Math.sin(t * 12) * (t < 3 ? 0.8 : 0);
-      wilbur.left.rotation.x = stride;
-      wilbur.right.rotation.x = t < 3 ? -stride : -2.6;
+      wilbur.group.rotation.y = Math.PI / 2;
+      const swingAmp = Math.min(0.8, pace * 0.2);
+      const s = legs(wilbur, t, 16, swingAmp);
+      wilbur.left.rotation.x = s;
+      wilbur.right.rotation.x = pace > 0.3 ? -s : -2.6;
       // From a little above, so the pilot on the wing is in view.
       camera.position.set(x - 5.5, y + 4.6, -13);
       camera.lookAt(x + 0.3, y + 0.9, 0);

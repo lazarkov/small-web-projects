@@ -990,7 +990,7 @@ function founding(aspect: number): EventScene {
   den.add(lupa.group);
   const twins = [0, 1].map((k) => {
     const f = figure('#ffffff', null, '#ffffff');
-    f.group.scale.setScalar(0.42);
+    f.group.scale.setScalar(0.36);
     f.group.position.set(-0.55 + k * 0.6, 0, 3.55 - k * 0.5);
     f.group.rotation.y = -Math.PI / 2 + 0.6 - k * 1.2;
     den.add(f.group);
@@ -1000,7 +1000,7 @@ function founding(aspect: number): EventScene {
   den.rotation.y = 0.5;
   scene.add(den);
   // Round huts of wattle and thatch, going up inside the line.
-  const huts = [[-2.2, -3.2, 0], [1.4, -4.4, 0], [3.4, -1.6, 0.8], [-0.6, -0.4, 1.8], [-3.6, 0.4, 3.0]].map(([x, z, s]) => {
+  const huts = [[-2.2, -3.2, 0], [1.4, -4.4, 0], [3.4, -1.6, 0.8], [-0.6, -0.4, 1.8], [-2.8, 1.2, 3.0]].map(([x, z, s]) => {
     const g = new Group();
     const wall = new Group();
     wall.add(mesh(new CylinderGeometry(1.0, 1.0, 1.1, 16), plastic('#AA7D55'), 0, 0.55));
@@ -1020,10 +1020,13 @@ function founding(aspect: number): EventScene {
     scene.add(g);
     return { g, wall, thatch, s };
   });
-  const builders = [[2.0, -0.2], [4.8, -1.0], [-1.6, 1.0], [-4.8, 1.6]].map(([x, z], k) => {
+  // Each builder stands just clear of the hut he works on (the thatch overhangs to 1.35).
+  const builders = [[2, 0.6, 0.8], [2, 0, -1], [3, 0.2, 1], [4, 0.9, 0.45]].map(([h, dx, dz], k) => {
     const f = figure(['#AA7D55', '#E4CD9E', '#A0BCAC', '#E8D5C0'][k], k % 2 ? null : '#AA7D55', '#AA7D55');
-    f.group.position.set(x, 0, z);
-    f.group.lookAt(huts[2 + (k >> 1)].g.position.x, 0, huts[2 + (k >> 1)].g.position.z);
+    const hp = huts[h].g.position;
+    const l = Math.hypot(dx, dz);
+    f.group.position.set(hp.x + (dx / l) * 1.9, 0, hp.z + (dz / l) * 1.9);
+    f.group.lookAt(hp.x, 0, hp.z);
     const mallet = mesh(new BoxGeometry(0.12, 0.12, 0.3), plastic('#7a4a28'), 0.07, -0.42, 0.12);
     f.right.add(mallet);
     scene.add(f.group);
@@ -1062,12 +1065,13 @@ function founding(aspect: number): EventScene {
   const fire = campfire();
   fire.group.position.set(1.2, 0, -2.2);
   scene.add(fire.group);
-  const pot = mesh(new CylinderGeometry(0.28, 0.2, 0.34, 12), plastic('#6C6E68'), 1.95, 0.17, -2.75);
+  // The pot stands outside the ring the children run round the fire.
+  const pot = mesh(new CylinderGeometry(0.28, 0.2, 0.34, 12), plastic('#6C6E68'), 1.2, 0.17, -0.62);
   pot.add(mesh(new CylinderGeometry(0.24, 0.24, 0.02, 12), plastic('#E4CD9E'), 0, 0.16, 0));
   scene.add(pot);
   const cook = figure('#E4ADC8', '#AA7D55', '#ffffff');
-  cook.group.position.set(2.4, 0, -2.1);
-  cook.group.lookAt(1.95, 0, -2.75);
+  cook.group.position.set(1.3, 0, 0.2);
+  cook.group.lookAt(1.2, 0, -0.62);
   cook.right.add(mesh(new CylinderGeometry(0.025, 0.025, 0.9, 6), plastic('#7a4a28'), 0.07, -0.5, 0.25).rotateX(0.9));
   scene.add(cook.group);
   const fireSmoke = smoke(60, '#ffffff', 0.9);
@@ -1079,7 +1083,7 @@ function founding(aspect: number): EventScene {
   });
   const logs = new Group();
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) logs.add(mesh(new CylinderGeometry(0.13, 0.13, 1.5, 8).rotateX(Math.PI / 2), plastic(j % 2 ? '#7a4a28' : '#5c3a21'), j * 0.27 - 0.27 + i * 0.13, 0.13 + i * 0.23, 0));
-  logs.position.set(-3.6, 0, -3.0);
+  logs.position.set(-3.8, 0, -4.4);
   logs.rotation.y = 0.6;
   scene.add(logs);
   const hens = [[2.6, 0.6], [3.0, 0.2], [-1.6, -2.0], [0.4, 1.2], [2.2, 1.0]].map(([x, z], k) => {
@@ -1105,8 +1109,8 @@ function founding(aspect: number): EventScene {
   scene.add(shepherd.group);
   const flock = Array.from({ length: 9 }, (_, k) => {
     const s = sheep(k === 4 ? '#3a3530' : '#ffffff', '#3a3530');
-    s.group.position.set(8.0 + (k % 3) * 1.3 + rnd(k + 60) * 0.6, 0, -1.6 + Math.floor(k / 3) * 1.2 + rnd(k + 70) * 0.5);
-    s.group.rotation.y = rnd(k + 80) * 6;
+    s.group.position.set(8.8 + (k % 3) * 1.6 + rnd(k + 60) * 0.4, 0, -1.6 + Math.floor(k / 3) * 1.2 + rnd(k + 70) * 0.5);
+    s.group.rotation.y = 1.3 + rnd(k + 80) * 0.7; // grazing, all drifting the same way
     scene.add(s.group);
     return s;
   });
@@ -1128,7 +1132,7 @@ function founding(aspect: number): EventScene {
       plough.position.copy(pp);
       plough.rotation.y = heading(th + 0.16);
       team.forEach((o, k) => {
-        const p = at(th + 0.52, (k - 0.5) * 1.0);
+        const p = at(th + 0.52, (k - 0.5) * 1.1);
         o.group.position.copy(p);
         o.group.rotation.y = heading(th + 0.52);
         trot(o.legs, t, 6, 0.35);
@@ -1164,14 +1168,15 @@ function founding(aspect: number): EventScene {
         b.wings[1].rotation.z = -flap;
       }
       followers.forEach((f, k) => {
-        const fth = th - 0.22 - Math.floor(k / 2) * 0.13;
-        f.group.position.copy(at(fth, k % 2 ? -0.5 : -1.1));
+        const fth = th - 0.22 - Math.floor(k / 2) * 0.16;
+        f.group.position.copy(at(fth, k % 2 ? -0.3 : -1.0));
         f.group.rotation.y = heading(fth);
         walk(f, t, 6, 0.45, k);
         if (k === 5) wave(f, t, k, smooth(2.4, 3.0, t) - smooth(5.0, 5.6, t)); // pointing up at the vultures
       });
-      const hth = th - 0.7 + Math.sin(t * 1.3) * 0.08;
-      hound.group.position.copy(at(hth, -1.8 + Math.sin(t * 2.1) * 0.3));
+      // The dog trots at the tail of the little procession, clear of the huts.
+      const hth = th - 0.8 + Math.sin(t * 1.3) * 0.04;
+      hound.group.position.copy(at(hth, -0.65));
       hound.group.rotation.y = heading(hth);
       trot(hound.legs, t, 12, 0.5);
       hound.tail.rotation.y = Math.sin(t * 14) * 0.6;
@@ -1183,7 +1188,7 @@ function founding(aspect: number): EventScene {
       hens.forEach((h, k) => peck(h, t, k));
       kids.forEach((f, k) => {
         const a = t * 1.6 + k * Math.PI;
-        f.group.position.set(1.2 + Math.cos(a) * 1.05, 0, -2.2 + Math.sin(a) * 1.05);
+        f.group.position.set(1.2 + Math.cos(a) * 0.95, 0, -2.2 + Math.sin(a) * 0.95);
         f.group.rotation.y = -a;
         walk(f, t, 13, 0.8, k);
       });
@@ -1237,6 +1242,7 @@ function appianWay(aspect: number): EventScene {
   const front = (t: number) => -1.5 + 6 * smooth(0.3, 7.2, t);
   // Milestones, cypresses, umbrella pines and tombs along the way.
   for (let z = -7; z > zFar; z -= 14) {
+    if (Math.abs(z + 48) < 3) continue; // no milestone inside the aqueduct's pier
     const ms = new Group();
     ms.add(mesh(new CylinderGeometry(0.28, 0.3, 1.3, 14), plastic('#ffffff'), 0, 0.65));
     ms.add(slab(2, 2, 1, '#A0A5A9'));
@@ -1264,12 +1270,13 @@ function appianWay(aspect: number): EventScene {
   }
   // The aqueduct striding across the Campagna, under which the road passes.
   const aq = new Group();
-  const ag1 = archGeo(4, 4.2, 1.4, 2.8, 2.6);
-  const ag2 = archGeo(4, 2.4, 1.2, 2.2, 1.0);
+  // Arches wide enough that the whole road bed (4 wide) runs through the middle one.
+  const ag1 = archGeo(5.2, 4.2, 1.4, 4.4, 2.4);
+  const ag2 = archGeo(5.2, 2.4, 1.2, 3.0, 1.0);
   const aqMat = plastic('#E4CD9E');
-  for (let k = -16; k <= 16; k++) {
-    aq.add(mesh(ag1, aqMat, k * 4, 0, 0));
-    aq.add(mesh(ag2, aqMat, k * 4, 4.2, 0));
+  for (let k = -13; k <= 13; k++) {
+    aq.add(mesh(ag1, aqMat, k * 5.2, 0, 0));
+    aq.add(mesh(ag2, aqMat, k * 5.2, 4.2, 0));
   }
   const chan = slab(330, 4, 4, '#E8D5C0');
   chan.position.y = 6.6;
@@ -1390,12 +1397,12 @@ function appianWay(aspect: number): EventScene {
     tab.add(a);
   }
   const keeper = figure('#F8BB3D', null, '#AA7D55');
-  keeper.group.position.set(0, 0, -0.9);
+  keeper.group.position.set(0, 0, -1.05);
   tab.add(keeper.group);
   tab.position.set(-4.6, 0, -9);
   tab.rotation.y = Math.PI / 2;
   scene.add(tab);
-  const hens = [[-3.6, -7.6], [-3.9, -10.4], [-5.8, -7.4]].map(([x, z], k) => {
+  const hens = [[-3.5, -7.4], [-3.4, -10.9], [-5.8, -7.2]].map(([x, z], k) => {
     const h = hen(k ? '#ffffff' : '#AA7D55');
     h.group.position.set(x, 0, z);
     h.group.rotation.y = k * 2.1;
@@ -1421,14 +1428,14 @@ function appianWay(aspect: number): EventScene {
   // A shepherd and his flock in the field.
   const flock = Array.from({ length: 7 }, (_, k) => {
     const s = sheep('#ffffff');
-    s.group.position.set(5.6 + (k % 4) * 1.2 + rnd(k) * 0.5, 0, -13.6 - Math.floor(k / 4) * 1.4 - rnd(k + 3) * 0.6);
-    s.group.rotation.y = rnd(k + 9) * 6;
+    s.group.position.set(5.6 + (k % 4) * 1.4 + rnd(k) * 0.3, 0, -12.4 - Math.floor(k / 4) * 1.6 - rnd(k + 3) * 0.4);
+    s.group.rotation.y = 2.2 + rnd(k + 9) * 0.8;
     scene.add(s.group);
     return s;
   });
   const shepherd = figure('#AA7D55', '#E4CD9E', '#5c3a21');
   shepherd.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
-  shepherd.group.position.set(10.6, 0, -13.2);
+  shepherd.group.position.set(11.6, 0, -11.8);
   shepherd.group.rotation.y = -2.6;
   scene.add(shepherd.group);
   const cam = camera(aspect);
@@ -1458,22 +1465,24 @@ function appianWay(aspect: number): EventScene {
         if (Math.sin(t * 5 + k * 1.5) > 0.97) dust.emit(new Vector3(f.group.position.x, bedTop + 0.1, f.group.position.z - 0.6), 1, new Vector3(0, 0.6, 0), 0.4);
       });
       carriers.forEach(({ f, ph }, k) => {
-        // Back and forth between the stone stack and the head of the road.
+        // Back and forth between the stone stack and the head of the road, each in his own lane,
+        // stepping up onto the road bed at its edge (x = 2).
         const u = 0.5 - 0.5 * Math.cos(t * 0.9 + ph);
         const going = Math.sin(t * 0.9 + ph) > 0;
-        f.group.position.set(lerp(3.6, -0.6 + k * 0.6, u), bedTop * u, F + lerp(0.5, -0.8, u) + k * 0.6);
+        const x = lerp(3.1, -0.6 + k * 0.6, u);
+        f.group.position.set(x, bedTop * smooth(2.25, 1.85, x), F + 0.3 + k * 0.65);
         f.group.rotation.y = going ? -Math.PI / 2 : Math.PI / 2;
-        walk(f, t, 9, 0.5, k);
-        f.left.rotation.x = f.right.rotation.x = -2.9;
+        walk(f, t, 9, 0.5 * Math.min(1, Math.abs(Math.sin(t * 0.9 + ph)) * 3), k);
+        f.left.rotation.x = f.right.rotation.x = going ? -2.9 : f.right.rotation.x;
         carriers[k].stone.visible = going;
       });
-      rammer.group.position.set(0.4, bedTop + 0.3, F - 0.9);
+      rammer.group.position.set(0.4, bedTop + 0.34, F - 1.3);
       rammer.group.rotation.y = 0.4;
       const ram = Math.sin(t * 6);
       rammer.right.rotation.x = rammer.left.rotation.x = -0.6 - Math.max(0, ram) * 0.5;
       if (ram < -0.95 && tamp <= 0) {
         tamp = 0.3;
-        dust.emit(new Vector3(0.6, bedTop + 0.5, F - 0.5), 3, new Vector3(0, 0.8, 0), 0.6);
+        dust.emit(new Vector3(0.6, bedTop + 0.5, F - 0.9), 3, new Vector3(0, 0.8, 0), 0.6);
       }
       tamp -= dt;
       centurion.group.position.set(-2.6, 0, F + 2.0);
@@ -1481,16 +1490,17 @@ function appianWay(aspect: number): EventScene {
       centurion.right.rotation.x = -1.4 + Math.sin(t * 2) * 0.3;
       stack.position.z = F + 1.0;
       // The cart and the travellers come down the finished road toward the work.
-      const cz = lerp(F - 30, F - 7, smooth(0, 7.5, t));
+      // At a steady walking pace: the cart in the right lane, people on foot in the left.
+      const cz = lerp(-22, -13, t / 7.5);
       cart.position.z = cz;
-      trot(team.legs, t, 6, 0.35);
-      for (const w of wheels) w.rotation.x = -cz / 0.55;
+      trot(team.legs, t, 9, 0.4);
+      for (const w of wheels) w.rotation.x = cz / 0.55;
       travellers.forEach((f, k) => {
-        f.group.position.set(-1.0 + (k % 2) * 0.7, bedTop + 0.34, lerp(F - 18 - k * 1.6, F - 6 - k * 1.3, smooth(0, 7.5, t)));
-        walk(f, t, 8, 0.5, k);
+        f.group.position.set(k % 2 ? -0.62 : -1.3, bedTop + 0.34, lerp(-16 - k * 1.6, -5 - k * 1.3, t / 7.5));
+        walk(f, t, 10, 0.5, k);
       });
       dust.update(dt, 2.5);
-      surveyor.group.position.set(-3.4, 0, F + 0.6);
+      surveyor.group.position.set(-3.4, 0, F + 0.95);
       surveyor.group.rotation.y = Math.PI + Math.sin(t * 0.7) * 0.3;
       surveyor.right.rotation.x = -1.5 + Math.sin(t * 1.3) * 0.2;
       groma.position.set(-3.4, 0, F - 0.1);
@@ -1501,20 +1511,21 @@ function appianWay(aspect: number): EventScene {
       ox2.group.children[ox2.group.children.length - 1].rotation.z = Math.sin(t * 3) * 0.3; // tail swish
       keeper.right.rotation.x = -0.6 - Math.max(0, Math.sin(t * 2)) * 1.6;
       hens.forEach((h, k) => peck(h, t, k));
-      const mz = lerp(F - 26, F - 13, smooth(0, 7.5, t));
+      const mz = lerp(-24, -13, t / 7.5);
       merchant.group.position.set(-0.9, bedTop + 0.34, mz);
-      walk(merchant, t, 8, 0.5);
+      walk(merchant, t, 10, 0.5);
       merchant.left.rotation.x = -0.8;
       mules.forEach((m2, k) => {
-        m2.group.position.set(-0.9 - k * 0.15, bedTop + 0.34, mz - 1.6 - k * 1.6);
-        trot(m2.legs, t + k * 0.3, 8, 0.4);
+        m2.group.position.set(-0.95, bedTop + 0.34, mz - 1.7 - k * 1.8);
+        trot(m2.legs, t + k * 0.3, 9, 0.4);
       });
-      pup.group.position.set(-1.8 + Math.sin(t * 1.5) * 0.3, bedTop + 0.34, mz + 0.8 + Math.sin(t * 2.3) * 0.4);
+      pup.group.position.set(-1.45 + Math.sin(t * 1.5) * 0.08, bedTop + 0.34, mz + 1.0 + Math.sin(t * 2.3) * 0.25);
       trot(pup.legs, t, 14, 0.5);
       pup.tail.rotation.y = Math.sin(t * 15) * 0.6;
       const ride = smooth(0.5, 6.0, t);
-      courierH.group.position.set(2.6, 0, lerp(F - 60, F - 9, ride));
-      trot(courierH.legs, t, ride < 1 ? 13 : 0, 0.55);
+      // Along the verge, clear of the milestones (x = 2.5), reining in as he arrives.
+      courierH.group.position.set(3.3, 0, lerp(-42, F - 9, ride));
+      trot(courierH.legs, t, 13, 0.55 * (1 - smooth(4.8, 6.0, t)));
       courier.right.rotation.x = -2.4 * smooth(5.4, 6.0, t);
       flock.forEach((sh, k) => (sh.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.4 + k * 2.3)) * 0.22));
       idle(shepherd, -2.6, t);
@@ -1613,7 +1624,7 @@ function hannibal(aspect: number): EventScene {
   for (let k = 0; k < 2; k++) {
     const h = horse(k ? '#AA7D55' : '#ffffff');
     const r = figure('#36AEBF', '#ffffff', '#AA7D55');
-    mount(r, h.group, h.top + 0.8, '#AA7D55');
+    mount(r, h.group, h.top, '#AA7D55');
     const g = new Group();
     g.add(h.group);
     scene.add(g);
@@ -1665,6 +1676,7 @@ function hannibal(aspect: number): EventScene {
   tanit.add(mesh(new TorusGeometry(0.22, 0.05, 6, 14, Math.PI), gold(), 0, 2.2).rotateZ(Math.PI));
   tanit.add(mesh(new BoxGeometry(0.6, 0.5, 0.04), plastic('#9a5aaa'), 0, 1.85));
   tanit.position.set(0.07, -0.4, 0.06);
+  tanit.rotation.x = 0.5; // upright while his arm is held forward (-0.5)
   bearer.right.add(tanit);
   lead.push({ f: bearer, x0: 0.9, z: -0.5, kind: 'std' });
   const driver = figure('#E4CD9E', '#AA7D55', '#AA7D55');
@@ -1730,7 +1742,7 @@ function hannibal(aspect: number): EventScene {
         } else if (u.h) {
           trot(u.h.legs, t, 8, 0.45);
         } else if (u.f) {
-          walk(u.f, t, 7, 0.45, u.x0);
+          walk(u.f, t, 9, 0.45, u.x0);
           u.f.left.rotation.x = -0.5;
           u.f.right.rotation.x = -0.4 + Math.sin(t * 7 + u.x0) * 0.1;
         }
@@ -1739,12 +1751,12 @@ function hannibal(aspect: number): EventScene {
         const x = l.x0 + speed * t;
         l.f.group.position.set(x, pathTop(x), l.z);
         l.f.group.rotation.y = Math.PI / 2;
-        walk(l.f, t, 7, 0.45, l.x0);
+        walk(l.f, t, 9, 0.45, l.x0);
         if (l.kind === 'guide') {
           // He turns back to point the way over the pass.
           const point = smooth(1.5, 2.0, t) - smooth(3.2, 3.7, t);
           l.f.left.rotation.x = -2.0 * point;
-          l.f.group.rotation.y = Math.PI / 2 - 1.2 * point;
+          l.f.group.rotation.y = Math.PI / 2 - 0.5 * point;
         } else if (l.kind === 'std') l.f.right.rotation.x = -0.5 + Math.sin(t * 7) * 0.05;
         else l.f.right.rotation.x = -0.8 + Math.sin(t * 3) * 0.4;
         if (Math.random() < 0.03) breath.emit(new Vector3(x + 0.4, pathTop(x) + 1.4, l.z), 1, new Vector3(0.5, 0.3, 0), 0.1);
@@ -1752,7 +1764,7 @@ function hannibal(aspect: number): EventScene {
       const mx = -12.9 + speed * t;
       packMule.group.position.set(mx, pathTop(mx), 0);
       packMule.group.rotation.y = Math.PI / 2;
-      trot(packMule.legs, t, 7, 0.35);
+      trot(packMule.legs, t, 9, 0.35);
       ibex.forEach((s, k) => (s.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.2 + k * 2.1)) * 0.2));
       gauls.forEach((f, k) => {
         idle(f, 0.2, t, k, 0.6);
@@ -1817,9 +1829,9 @@ function rubicon(aspect: number): EventScene {
   const stone = new Group();
   stone.add(slab(2, 2, 6, '#ffffff'));
   stone.add(mesh(new BoxGeometry(0.4, 0.08, 0.02), plastic('#6C6E68'), 0, 0.7, 0.41));
-  stone.position.set(-3, 0.32, -6);
+  stone.position.set(-4.6, 0.32, -7.4); // clear of the centurion's line (x = -3)
   scene.add(stone);
-  const yAt = (z: number) => -0.3 + 0.62 * smooth(3.5, 4.6, Math.abs(z));
+  const yAt = (z: number) => -0.3 + 0.62 * smooth(3.1, 4.0, Math.abs(z)); // up to bank level before the edge stones (4.2)
   // Caesar on his white horse, the eagle and the banner behind him, the legion.
   const steed = horse('#ffffff', '#E4CD9E');
   steed.group.add(mesh(new BoxGeometry(0.6, 0.08, 0.7), plastic('#FF698F'), 0, 1.42, -0.05));
@@ -1846,7 +1858,7 @@ function rubicon(aspect: number): EventScene {
   men.push({ f: signifer, dx: 0.9, dz: -2.8 });
   const cornicen = legionary({ shield: false, crest: null });
   cornicen.right.add(mesh(new TorusGeometry(0.3, 0.035, 6, 18), gold(), 0.07, -0.25, 0.1));
-  men.push({ f: cornicen, dx: 2.2, dz: -3.0 });
+  men.push({ f: cornicen, dx: 2.2, dz: -3.4 }); // behind the escort's horse
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
       const f = legionary({ shield: '#FF698F', spear: true, crest: 'long' });
@@ -1886,10 +1898,10 @@ function rubicon(aspect: number): EventScene {
   const fires: ReturnType<typeof campfire>[] = [];
   for (let k = 0; k < 6; k++) {
     const tn = tent(k % 2 ? '#E4CD9E' : '#ffffff');
-    tn.position.set(-13 + k * 2.6 + (k > 2 ? 9 : 0), 0.32, -13 - (k % 2) * 2.6);
+    tn.position.set(-13 + k * 2.6 + (k > 2 ? 12 : 0), 0.32, -13 - (k % 2) * 2.6); // either side of the column's road
     scene.add(tn);
   }
-  for (const [x, z] of [[-6, -15.5], [9, -12.5]]) {
+  for (const [x, z] of [[-6, -15.5], [12.6, -11.6]]) {
     const cf = campfire();
     cf.group.position.set(x, 0.32, z);
     scene.add(cf.group);
@@ -1907,7 +1919,7 @@ function rubicon(aspect: number): EventScene {
     scene.add(d.group);
     return { d, x0: d.group.position.x, z0: d.group.position.z };
   });
-  const locals = [[-6.6, -5.0, '#AA7D55'], [-7.6, -5.6, '#36AEBF'], [5.8, -5.4, '#F8BB3D']].map(([x, z, c], k) => {
+  const locals = [[-6.6, -5.4, '#AA7D55'], [-7.8, -6.0, '#36AEBF'], [5.8, -5.4, '#F8BB3D']].map(([x, z, c], k) => {
     const f = figure(c as string, k === 1 ? null : '#E4CD9E', '#AA7D55');
     if (k === 0) {
       const rod = mesh(new CylinderGeometry(0.015, 0.02, 2.6, 5), plastic('#7a4a28'), 0.07, -0.3, 1.2);
@@ -1934,7 +1946,14 @@ function rubicon(aspect: number): EventScene {
     update(t, dt) {
       river.map.offset.x += dt * 0.35;
       const zc = -8.6 + 2.05 * t;
-      steed.group.position.set(0, yAt(zc), zc);
+      // Horses and the mule pitch to the bank's slope so neither end sinks into it.
+      const onSlope = (g: Group, x: number, z: number, half: number) => {
+        const yf = yAt(z + half);
+        const yr = yAt(z - half);
+        g.position.set(x, (yf + yr) / 2, z); // pitched about the hooves' midpoint, so both pairs stand on the ground
+        g.rotation.x = -Math.atan2(yf - yr, 2 * half);
+      };
+      onSlope(steed.group, 0, zc, 0.6);
       trot(steed.legs, t, 7, 0.5);
       // Alea iacta est: midstream, Caesar raises his sword.
       caesar.right.rotation.x = -0.3 - 2.5 * smooth(3.6, 4.2, t);
@@ -1943,21 +1962,25 @@ function rubicon(aspect: number): EventScene {
       for (const s of men) {
         const z = zc + s.dz;
         s.f.group.position.set(s.dx, yAt(z), z);
-        walk(s.f, t, 8, 0.4, s.dx * 3 + s.dz);
-        if (s.f === aquilifer || s.f === signifer) s.f.right.rotation.x = -0.4 - 0.9 * smooth(3.8, 4.4, t);
+        walk(s.f, t, 11, 0.4, s.dx * 3 + s.dz);
+        if (s.f === aquilifer || s.f === signifer) {
+          // Raised high, but kept upright so the poles never tilt back into the ranks.
+          s.f.right.rotation.x = -0.4 - 0.9 * smooth(3.8, 4.4, t);
+          (s.f === aquilifer ? eagle : vex).rotation.x = -s.f.right.rotation.x;
+        }
         else if (s.f === cornicen) s.f.right.rotation.x = -1.6;
         else s.f.left.rotation.x = -0.5;
         if (Math.abs(z) < 3.8 && Math.random() < 0.15) splash.burst(new Vector3(s.dx, 0.05, z + 0.2), 4, 1.8);
       }
       for (const e of escorts) {
         const z = zc + e.dz;
-        e.h.group.position.set(e.dx, yAt(z), z);
+        onSlope(e.h.group, e.dx, z, 0.6);
         trot(e.h.legs, t + e.dx, 7, 0.5);
         e.r.right.rotation.x = -0.4;
         if (Math.abs(z) < 4 && Math.random() < 0.4) splash.burst(new Vector3(e.dx, 0.05, z + 0.5), 4, 2.0);
       }
       const bz = zc - 15.2;
-      bag.group.position.set(1.2, yAt(bz), bz);
+      onSlope(bag.group, 1.2, bz, 0.45);
       trot(bag.legs, t, 7, 0.35);
       fires.forEach((f, k) => {
         f.flicker(t, k);
@@ -1965,10 +1988,13 @@ function rubicon(aspect: number): EventScene {
       });
       campSmoke.update(dt, 4);
       ducks.forEach(({ d, x0, z0 }, k) => {
-        // They paddle about, then scatter downstream as the horses splash in.
-        const flee = smooth(2.4 + k * 0.15, 4.5 + k * 0.15, t) * (x0 < 0 ? -7 : 7);
-        d.group.position.set(x0 + flee + Math.sin(t * 0.6 + k) * 0.4, -0.05 + Math.sin(t * 3 + k) * 0.02, z0 + Math.cos(t * 0.5 + k) * 0.3);
-        d.group.rotation.y = flee !== 0 && t > 2.4 ? (x0 < 0 ? -Math.PI / 2 : Math.PI / 2) : Math.sin(t * 0.6 + k);
+        // They paddle about, then scatter downstream, clear of the column, before the horses splash in;
+        // each swims the way it is heading.
+        const at = (tt: number) => [x0 + smooth(1.2 + k * 0.15, 3.3 + k * 0.15, tt) * (x0 < 0 ? -7 : 7) + Math.sin(tt * 0.6 + k) * 0.4, z0 + Math.cos(tt * 0.5 + k) * 0.3];
+        const [dx0, dz0] = at(t);
+        const [dx1, dz1] = at(t + 0.05);
+        d.group.position.set(dx0, -0.05 + Math.sin(t * 3 + k) * 0.02, dz0);
+        d.group.rotation.y = Math.atan2(dx1 - dx0, dz1 - dz0);
         d.head.rotation.x = Math.max(0, Math.sin(t * 2 + k * 1.7)) * 0.6;
       });
       // The fisherman on the far bank turns to watch; the child waves at the passing legion.
@@ -2068,7 +2094,8 @@ function actium(aspect: number): EventScene {
   tubicen.group.rotation.y = Math.PI / 2;
   A1.group.add(tubicen.group);
   const marines = crewOf(A1, 3, { shield: '#6074A1', crest: 'long' });
-  marines.forEach((f, k) => f.group.position.set(-3.4 + k * 1.1, A1.deck, k % 2 ? -0.9 : 0.9));
+  // Marines in the gaps between the oarsmen-marines already on deck.
+  marines.forEach((f, k) => f.group.position.set([-3.5, -1.95, -0.65][k], A1.deck, [-0.6, 0.6, -0.65][k]));
   // Cleopatra's attendants with their feather fans.
   const fans = [-1, 1].map((s) => {
     const f = figure('#ffffff', '#2b2620', '#F8BB3D');
@@ -2077,7 +2104,7 @@ function actium(aspect: number): EventScene {
     fan.add(mesh(new CylinderGeometry(0.34, 0.34, 0.04, 14, 1, false, 0, Math.PI).rotateX(Math.PI / 2), plastic('#F8BB3D'), 0, 1.2, 0));
     fan.position.set(0.07, -0.4, 0.06);
     f.right.add(fan);
-    f.group.position.set(-2.4, cleo.deck, s * 0.75);
+    f.group.position.set(-2.5, cleo.deck, s * 0.45); // inside the canopy posts, behind the queen
     f.group.rotation.y = Math.PI / 2;
     cleo.group.add(f.group);
     return f;
@@ -2092,9 +2119,9 @@ function actium(aspect: number): EventScene {
     body.add(mesh(new BoxGeometry(0.06, 0.06, 0.06), plastic('#1d1d1e'), 0.42, 0.06, 0.15), mesh(new BoxGeometry(0.06, 0.06, 0.06), plastic('#1d1d1e'), 0.42, 0.06, -0.15));
     body.position.y = 1.2;
     g.add(body);
-    g.position.set(-4 + k * 1.5, -0.6, 4.6 + k * 0.6);
+    g.position.set(-4 + k * 1.5, -0.6, 7.6 + k * 0.6); // inshore of every galley's oars
     scene.add(g);
-    return { g, ph: k * 0.7 };
+    return { g, ph: k * 0.7, x0: -4 + k * 1.5 };
   });
   // Flames on Antony's flagship deck (the fire arrows' work), and their smoke.
   const flames = [[-1.5, 0.4], [1.8, -0.3], [3.2, 0.5]].map(([x, z]) => {
@@ -2113,6 +2140,31 @@ function actium(aspect: number): EventScene {
   scene.add(plumes.points, wake.points, arrows.points);
   const cam = camera(aspect);
   const v = new Vector3();
+  // Cleopatra's squadron always moves bow-first: integrate each ship's heading and speed from t = 0.
+  type Course = { x: number; z: number; head: (t: number) => number; speed: (t: number) => number };
+  const course = (c: Course, t: number) => {
+    let x = c.x;
+    let z = c.z;
+    const n = Math.max(1, Math.ceil(t / 0.02));
+    for (let i = 0; i < n; i++) {
+      const tt = ((i + 0.5) * t) / n;
+      const h = c.head(tt);
+      const sp = (c.speed(tt) * t) / n;
+      x += Math.cos(h) * sp;
+      z -= Math.sin(h) * sp;
+    }
+    return { x, z, ry: c.head(t) };
+  };
+  const cleoCourse: Course = { x: 10, z: -18, head: (t) => lerp(Math.PI, Math.PI / 2 + 0.25, smooth(3.4, 5.0, t)), speed: (t) => 1.0 + 5 * smooth(3.8, 6.5, t) };
+  const escortCourse = (k: number): Course => ({ x: 18 + k * 14, z: -27 - k * 3, head: (t) => lerp(Math.PI, Math.PI / 2 + 0.3, smooth(4.2 + k * 0.4, 5.6 + k * 0.4, t)), speed: (t) => 0.8 + 3.5 * smooth(4.6 + k * 0.4, 6.8, t) });
+  // Oars on the side facing an enemy hull are shipped (laid along the hull) before contact.
+  const ship = (oars: Group[], side: number, amt: number) => {
+    for (const p of oars) {
+      if (p.userData.side !== side) continue;
+      p.rotation.y = lerp(p.rotation.y, -side * 1.4, amt);
+      p.rotation.x = lerp(p.rotation.x, side * 0.05, amt);
+    }
+  };
   let rammed = false;
   let volley = 0;
   return {
@@ -2134,14 +2186,16 @@ function actium(aspect: number): EventScene {
       const bx = lerp(9, 4, smooth(0, 3.6, t)) + (rammed ? Math.sin(t * 9) * 0.06 * (1 - smooth(3.6, 5, t)) : 0);
       place(B1, bx, -2, Math.PI, 2);
       B1.group.rotation.z += rammed ? 0.06 * Math.sin(t * 6) * (1 - smooth(3.6, 6, t)) : 0;
-      place(B2, lerp(22, 13, smooth(0, 8, t)), -10, Math.PI - 0.1, 3);
+      place(B2, lerp(24, 16, smooth(0, 8, t)), -10, Math.PI, 3);
       if (t > 3.6 && !rammed) {
         rammed = true;
         wake.burst(new Vector3(ax + 6.6, 0.4, az - 1.6), 160, 5);
       }
       row(A1.oars, t, hit < 1 ? 5 : 2, hit < 1 ? 0.4 : 0.1);
+      ship(A1.oars, -1, smooth(2.4, 3.1, t));
       row(A2.oars, t, 4.5);
       row(B1.oars, t, rammed ? 1.5 : 4, rammed ? 0.1 : 0.35);
+      ship(B1.oars, -1, smooth(2.2, 2.9, t));
       row(B2.oars, t, 4);
       for (const s of [A1, A2]) if (Math.random() < 0.3) wake.burst(v.set(s.group.position.x + 6, 0.1, s.group.position.z), 3, 1.4);
       // Fire arrows from A1's archer, flames catching on B1 (no one hurt).
@@ -2163,17 +2217,14 @@ function actium(aspect: number): EventScene {
       wake.update(dt, -0.2);
       // Cleopatra turns away under her purple sail and runs for Egypt, her squadron after her.
       const turn = smooth(3.4, 5.0, t);
-      const run = Math.max(0, t - 3.8);
-      const cx = lerp(10, 6, smooth(0, 4, t));
-      const cz = -13 - run * run * 2.0;
-      place(cleo, cx + run * 1.5, cz, lerp(Math.PI, Math.PI / 2 + 0.25, turn), 4);
+      const cc = course(cleoCourse, t);
+      place(cleo, cc.x, cc.z, cc.ry, 4);
       cleo.sail.scale.y = 0.08 + 0.92 * smooth(3.8, 4.8, t);
       queen.right.rotation.x = -1.6 * smooth(3.0, 3.6, t);
       row(cleo.oars, t, 3 + turn * 3);
       escorts.forEach((e, k) => {
-        const tt = smooth(4.2 + k * 0.4, 5.6 + k * 0.4, t);
-        const rr = Math.max(0, t - 4.6 - k * 0.4);
-        place(e, 16 + k * 8 + rr * 0.6, -18 - k * 3 - rr * rr * 0.8, lerp(Math.PI, Math.PI / 2 + 0.3, tt), 5 + k);
+        const ec = course(escortCourse(k), t);
+        place(e, ec.x, ec.z, ec.ry, 5 + k);
         e.sail.scale.y = 0.08 + 0.92 * smooth(4.4 + k * 0.4, 5.4 + k * 0.4, t);
         row(e.oars, t, 4);
       });
@@ -2194,12 +2245,12 @@ function actium(aspect: number): EventScene {
       fans.forEach((f, k) => {
         f.right.rotation.x = -0.6 + Math.sin(t * 2.5 + k * Math.PI) * 0.35;
       });
-      dolphins.forEach(({ g, ph }) => {
+      dolphins.forEach(({ g, ph, x0 }) => {
         const cyc = ((t + ph) % 2.4) / 0.9;
         const a = cyc < 1 ? lerp(1.25, -1.25, cyc) : 1.25;
         g.rotation.z = a;
         g.visible = cyc < 1;
-        g.position.x += dt * 1.8;
+        g.position.x = x0 + t * 1.8;
         if (cyc < 1 && Math.abs(a) > 1.1 && Math.random() < 0.4) wake.burst(v.set(g.position.x - Math.sin(a) * 1.2, 0.1, g.position.z), 4, 1.6);
       });
       const c = smooth(0, 8, t);
@@ -2221,7 +2272,8 @@ function augustus(aspect: number): EventScene {
   via.position.set(0, 0.02, -30);
   scene.add(via);
   for (const s of [-1, 1]) {
-    for (let z = -40; z < 20; z += 0.8) {
+    for (let z = -28.8; z < 20; z += 0.8) { // stopping short of the end temple's steps
+      if (Math.abs(z + 12) < 1.7) continue; // and leaving room for the arch's columns
       const c = brick(1, 2, 1, '#ffffff');
       c.position.set(s * 2.6, 0, z);
       scene.add(c);
@@ -2241,11 +2293,30 @@ function augustus(aspect: number): EventScene {
     tp.rotation.y = ry;
     scene.add(tp);
   });
+  // The height of the temple podiums and steps (see temple()) under a point, so that the
+  // onlookers, senators and poles stand on them rather than inside them.
+  const stepTop = (x: number, z: number) => {
+    let h = 0;
+    for (const [tx, tz, ry, c, d] of sites) {
+      const dx = x - tx;
+      const dz = z - tz;
+      const lx = dx * Math.cos(ry) - dz * Math.sin(ry);
+      const lz = dx * Math.sin(ry) + dz * Math.cos(ry);
+      const podW = (Math.round(c / STUD) + 2) * STUD;
+      const podD = (Math.round(d / STUD) + 2) * STUD;
+      if (Math.abs(lx) <= podW / 2 && Math.abs(lz) <= podD / 2) h = Math.max(h, 6 * PLATE);
+      const stW = (Math.round(c / STUD) - 2) * STUD;
+      for (let k = 0; k < 3; k++) if (Math.abs(lx) <= stW / 2 && Math.abs(lz - (d / 2 + 0.6 + k * 0.8)) <= 0.4) h = Math.max(h, (6 - 2 * k) * PLATE);
+    }
+    return h;
+  };
+  const groundY = (x: number, z: number, r = 0.18) => Math.max(stepTop(x, z), stepTop(x + r, z), stepTop(x - r, z), stepTop(x, z + r), stepTop(x, z - r));
   // Garlands between poles along the route.
   const garland = plastic('#4b8a3c');
   const cloths: Group[] = [];
   for (const s of [-1, 1]) {
     for (let z = -26; z <= 6; z += 6) {
+      if (groundY(s * 7.2, z, 0.7) > 0) continue; // none planted in a temple's porch
       const ban = banner(['#FF698F', '#F8BB3D', '#9a5aaa'][((z + 26) / 6) % 3], '#ffffff', 3.6);
       ban.group.position.set(s * 7.2, 0, z);
       ban.group.rotation.y = s > 0 ? Math.PI : 0;
@@ -2278,15 +2349,17 @@ function augustus(aspect: number): EventScene {
   for (const s of [-1, 1]) {
     for (let r = 0; r < 3; r++) {
       for (let z = -30; z < 12; z += 0.85) {
-        if (z > -13.6 && z < -10.4) continue;
-        spots.push({ x: s * (3.4 + r * 0.95) + (rnd(z * 7 + r) - 0.5) * 0.3, y: 0, z: z + (r % 2) * 0.4, ry: s > 0 ? -Math.PI / 2 : Math.PI / 2 });
+        if (z > -13.6 && z < -9.4) continue; // the arch, and its braziers
+        const x = s * (3.4 + r * 0.95) + (rnd(z * 7 + r) - 0.5) * 0.3;
+        const zz = z + (r % 2) * 0.4;
+        spots.push({ x, y: groundY(x, zz), z: zz, ry: s > 0 ? -Math.PI / 2 : Math.PI / 2 });
       }
     }
   }
   const people = crowd(spots, ['#ffffff', '#FF698F', '#36AEBF', '#F8BB3D', '#9a5aaa', '#A0BCAC', '#E4ADC8', '#9FC3E9']);
   scene.add(people.group);
   // The procession: trumpeters, lictors with fasces, the quadriga, then the legions.
-  type P = { f: Fig; dx: number; dz: number };
+  type P = { f: Fig; dx: number; dz: number; std?: Group };
   const proc: P[] = [];
   for (let k = 0; k < 4; k++) {
     const f = legionary({ shield: false, crest: null, torso: '#ffffff' });
@@ -2307,16 +2380,14 @@ function augustus(aspect: number): EventScene {
   for (let k = 0; k < 8; k++) {
     const f = legionary({ shield: '#FF698F', spear: k > 1, crest: 'long' });
     laurel(f);
-    if (k === 0) {
-      const e = aquila();
-      e.position.set(0.07, -0.4, 0.06);
-      f.right.add(e);
-    } else if (k === 1) {
-      const vx = vexillum();
-      vx.position.set(0.07, -0.4, 0.06);
-      f.right.add(vx);
+    let std: Group | undefined;
+    if (k === 0) std = aquila();
+    else if (k === 1) std = vexillum();
+    if (std) {
+      std.position.set(0.07, -0.4, 0.06);
+      f.right.add(std);
     }
-    proc.push({ f, dx: k % 2 ? 0.8 : -0.8, dz: -3 - Math.floor(k / 2) * 1.3 });
+    proc.push({ f, dx: k % 2 ? 0.8 : -0.8, dz: -3 - Math.floor(k / 2) * 1.3, std });
   }
   // Ahead of the trumpets, pipers; then the garlanded white bull led by its attendants.
   for (let k = 0; k < 2; k++) {
@@ -2340,10 +2411,10 @@ function augustus(aspect: number): EventScene {
   }
   for (const p of proc) scene.add(p.f.group);
   // Senators in their togas on the temple steps, and the city's statues along the route.
-  const senators = [[-6.3, -5], [-6.4, -7.2], [-6.2, -19.5], [6.3, -3.6], [6.4, -6.0], [6.3, -17.6], [6.2, -20.0], [-6.3, -2.4]].map(([x, z], k) => {
+  const senators = [[-6.2, -5], [-6.2, -7.2], [-6.2, -19.5], [6.2, -3.6], [6.2, -6.0], [6.2, -17.6], [6.2, -20.0], [-6.3, -1.9]].map(([x, z], k) => {
     const f = citizen(k, true);
     if (k % 3 === 0) f.group.add(mesh(new BoxGeometry(0.06, 0.6, 0.02), plastic('#9a5aaa'), 0.12, 0.9, 0.13));
-    f.group.position.set(x, 0, z);
+    f.group.position.set(x, groundY(x, z), z);
     f.group.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
     scene.add(f.group);
     return { f, base: f.group.rotation.y };
@@ -2357,7 +2428,7 @@ function augustus(aspect: number): EventScene {
   // Braziers of incense either side of the arch.
   const braziers = [-1, 1].map((s) => {
     const b = brazier();
-    b.group.position.set(s * 3.0, 0, -10.2);
+    b.group.position.set(s * 3.15, 0, -10.1);
     scene.add(b.group);
     return b;
   });
@@ -2406,15 +2477,21 @@ function augustus(aspect: number): EventScene {
     camera: cam,
     duration: 7.5,
     update(t, dt) {
-      const zc = -13 + 3.1 * t;
+      // A stately walking pace, matched by the strides of men, horses and bull.
+      const zc = -13 + 1.6 * t;
       quad.position.z = zc;
       horses.forEach((h, k) => trot(h.legs, t + k * 0.1, 7, 0.4));
-      for (const w of wheels) w.rotation.x = -zc / 0.55;
+      for (const w of wheels) w.rotation.x = zc / 0.55;
       for (const p of proc) {
         p.f.group.position.set(p.dx, 0, zc + p.dz);
-        walk(p.f, t, 8, 0.4, p.dz);
+        walk(p.f, t, 12, 0.55, p.dz);
         if (p.dz > 10) p.f.right.rotation.x = -1.4;
         else if (p.dz > 4) p.f.right.rotation.x = -0.5;
+        else if (p.std) {
+          // Standards held steady and upright, not swung back into the rank behind.
+          p.f.right.rotation.x = -0.5;
+          p.std.rotation.x = 0.5;
+        }
       }
       // At the centre of the Forum he raises his hand; the crowd roars and flowers fall.
       aug.right.rotation.x = -2.7 * smooth(3.3, 3.9, t);
@@ -2431,8 +2508,8 @@ function augustus(aspect: number): EventScene {
       }
       toss.update(dt, 0);
       bull.group.position.set(0, 0, zc + bullDz - 0.6);
-      trot(bull.legs, t, 6, 0.3);
-      bull.group.rotation.y = Math.sin(t * 1.3) * 0.08;
+      trot(bull.legs, t, 10, 0.4);
+      bull.group.rotation.y = Math.sin(t * 1.3) * 0.05;
       cloths.forEach((cl, k) => (cl.rotation.y = Math.sin(t * 2.2 + k * 0.9) * 0.3));
       senators.forEach(({ f, base }, k) => {
         idle(f, base, t, k, 0.3);
@@ -2512,7 +2589,9 @@ function vesuvius(aspect: number): EventScene {
   scene.add(apollo);
   for (let k = 0; k < 12; k++) {
     const tr = k % 2 ? stonePine(0.8 + rnd(k) * 0.4) : cypress(1 + rnd(k) * 0.5);
-    tr.position.set(-24 + k * 4.4 + rnd(k) * 2, 0, k % 3 ? -13 - rnd(k + 2) * 6 : 5.5);
+    // Behind the back street, or on the shore only clear of the runners' way to the boats.
+    const tx = -24 + k * 4.4 + rnd(k) * 2;
+    tr.position.set(tx, 0, k % 3 || Math.abs(tx) < 14 ? -15 - rnd(k + 2) * 6 : 5.5);
     scene.add(tr);
   }
   // Boats drawn up at the water's edge.
@@ -2529,14 +2608,18 @@ function vesuvius(aspect: number): EventScene {
     return g;
   });
   // Townspeople running for the boats, cushions tied on their heads against the pumice.
+  // They burst out of the front street (z > 2.6, south of the last houses) and run straight
+  // for the shore, each in his own lane: lanes are assigned in order of x, so none cross.
+  const runOrder = Array.from({ length: 14 }, (_, k) => k).sort((a, b) => (-12 + (a % 7) * 4 + rnd(a) * 1.5) - (-12 + (b % 7) * 4 + rnd(b) * 1.5));
   const runners = Array.from({ length: 14 }, (_, k) => {
     const f = figure(['#FF698F', '#36AEBF', '#F8BB3D', '#ffffff', '#9a5aaa', '#A0BCAC'][k % 6], k % 3 === 0 ? null : '#AA7D55', ['#AA7D55', '#ffffff', '#6C6E68'][k % 3]);
     if (k % 2 === 0) f.group.add(mesh(new BoxGeometry(0.44, 0.14, 0.4), plastic(k % 4 ? '#ffffff' : '#E4ADC8'), 0, 1.6, 0));
     if (k % 5 === 1) f.left.add(mesh(new BoxGeometry(0.3, 0.3, 0.3), plastic('#E4CD9E'), -0.05, -0.4, 0.1));
     scene.add(f.group);
-    const x0 = -12 + (k % 7) * 4 + rnd(k) * 1.5;
-    const z0 = -2 + rnd(k + 9) * 3;
-    return { f, x0, z0, x1: boats[k % 4].position.x + (rnd(k * 3) - 0.5) * 2.6, z1: 13.5 + rnd(k * 5) * 2, start: 2.6 + rnd(k + 1) * 1.6 };
+    const lane = runOrder.indexOf(k);
+    const x0 = -13 + lane * 1.9 + (rnd(k) - 0.5) * 0.4;
+    const z0 = 3.3 + (lane % 2) * 0.7;
+    return { f, x0, z0, x1: -10.5 + lane * 1.6, z1: 13.4 + (lane % 3) * 0.7, start: 2.6 + rnd(k + 1) * 1.6 };
   });
   // Vineyards on Vesuvius's lower terraces, a villa among them, goats above.
   const tread = (k: number, a: number, dr = 1.05) => {
@@ -2544,10 +2627,16 @@ function vesuvius(aspect: number): EventScene {
     return new Vector3(V.x + r * Math.cos(a), (k + 1) * 2.0, V.z + r * Math.sin(a));
   };
   const vineSpots: Vector3[] = [];
+  const pickerA = [0.75, 0.95, 1.3, 1.9];
   for (let k = 0; k < 3; k++) {
     for (const dr of [0.55, 1.5]) {
       const r = 30 - k * 2.1 - dr;
-      for (let a = 0.35; a < 2.6; a += 0.85 / r) if (rnd(a * 50 + k) > 0.12) vineSpots.push(tread(k, a, dr));
+      for (let a = 0.35; a < 2.6; a += 0.85 / r) {
+        if (rnd(a * 50 + k) <= 0.12) continue;
+        if (pickerA.some((pa) => Math.abs(a - pa) * r < 0.75)) continue; // a gap where each picker runs down
+        if (k === 1 && Math.abs(a - 1.05) * r < 2.2) continue; // the villa's plot
+        vineSpots.push(tread(k, a, dr));
+      }
     }
   }
   const vines = new InstancedMesh(new BoxGeometry(0.46, 0.6, 0.46), plastic('#4b8a3c'), vineSpots.length);
@@ -2580,7 +2669,7 @@ function vesuvius(aspect: number): EventScene {
     return { g, a };
   });
   // Farmhands running down from the vines with their baskets.
-  const pickers = [0.75, 0.95, 1.3, 1.9].map((a, k) => {
+  const pickers = pickerA.map((a, k) => {
     const f = figure(['#A0BCAC', '#ffffff', '#F8BB3D', '#E4CD9E'][k], '#E4CD9E', '#AA7D55');
     f.left.add(mesh(new CylinderGeometry(0.2, 0.15, 0.24, 10), plastic('#AA7D55'), -0.05, -0.42, 0.12));
     f.group.scale.setScalar(1.3);
@@ -2624,7 +2713,7 @@ function vesuvius(aspect: number): EventScene {
     const h = hen(k ? '#ffffff' : '#AA7D55');
     h.group.position.set(x, 0, z);
     scene.add(h.group);
-    return { h, x0: x };
+    return { h, z0: z };
   });
   // The eruption: a column of ash, an umbrella spreading at its head, glowing bombs.
   const column1 = smoke(900, '#A0A5A9', 10);
@@ -2679,11 +2768,12 @@ function vesuvius(aspect: number): EventScene {
       fog.color.copy(fogBase).lerp(new Color('#b0a8b8'), 0.6 * af);
       L.sun.intensity = 2.0 - 0.8 * af;
       for (const r of runners) {
-        const u = smooth(r.start, r.start + 3.6, t);
+        const x = Math.min(1, Math.max(0, (t - r.start) / 4.2));
+        const u = smooth(r.start, r.start + 4.2, t);
         const run = t > r.start && u < 1;
         r.f.group.position.set(lerp(r.x0, r.x1, u), 0, lerp(r.z0, r.z1, u));
         r.f.group.rotation.y = Math.atan2(r.x1 - r.x0, r.z1 - r.z0);
-        if (run) walk(r.f, t, 14, 0.9, r.x0);
+        if (run) walk(r.f, t, 16, 0.9 * Math.min(1, 6 * x * (1 - x)), r.x0); // stride grows and shrinks with speed
         else if (u >= 1) {
           r.f.right.rotation.x = -2.6;
           r.f.left.rotation.x = -0.4;
@@ -2691,12 +2781,17 @@ function vesuvius(aspect: number): EventScene {
       }
       for (const { g, a } of goats) {
         const aa = a - 0.45 * smooth(1.2, 6.5, t);
-        g.group.position.copy(tread(2, aa));
+        g.group.position.copy(tread(3, aa)); // the bare terrace above the vines
         g.group.rotation.y = Math.atan2(Math.sin(aa), -Math.cos(aa));
-        if (t > 1.2 && t < 6.5) trot(g.legs, t, 12, 0.5);
+        if (t > 1.2 && t < 6.5) trot(g.legs, t, 18, 0.5);
         else g.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.4 + a * 9)) * 0.2;
       }
-      const stepY = (r: number) => (r >= 30 ? 0 : Math.min(12, Math.floor((30 - r) / 2.1) + 1) * 2.0);
+      // Down the terraces: a short hop off each 2-unit edge, not a teleport.
+      const stepY = (r: number) => {
+        let y = 0;
+        for (let k = 0; k < layers; k++) y += 2.0 * (1 - smooth(30 - k * 2.1 - 0.05, 30 - k * 2.1 + 0.5, r));
+        return y;
+      };
       for (const { f, a, k } of pickers) {
         const u = smooth(1.4 + k * 0.35, 5.6 + k * 0.35, t);
         const r = lerp(30 - 2.1 - 1.05, 33.5, u);
@@ -2705,22 +2800,24 @@ function vesuvius(aspect: number): EventScene {
         if (u > 0 && u < 1) walk(f, t, 14, 0.9, k);
         else if (u === 0) f.right.rotation.x = -1.2 + Math.sin(t * 5 + k) * 0.4; // picking grapes
       }
-      const fx = lerp(-15, 13, smooth(0.6, 8.6, t));
-      flee.position.set(fx, 0, -11.4);
-      trot(fm.legs, t, 9, 0.45);
+      // A hurried but steady pace the family can keep up with on foot.
+      const fx = -15 + 2.2 * t;
+      flee.position.set(fx, 0, -11.55); // the middle of the back street, under no eaves
+      trot(fm.legs, t, 13, 0.45);
       for (const w of fwheels) w.rotation.x = fx / 0.45;
       family.forEach((f, k) => {
-        f.group.position.set(fx - 1.2 - k * 0.9, 0, -12.5 + (k === 2 ? 0.4 : 0));
-        walk(f, t, 11, 0.7, k);
+        f.group.position.set(fx - 1.45 - k * 0.9, 0, -12.6 + (k === 2 ? 0.4 : 0));
+        walk(f, t, 14, 0.7, k);
         if (k === 1) f.left.rotation.x = -1.0; // holding the child's hand
       });
-      fdog.group.position.set(fx - 3.6 + Math.sin(t * 2) * 0.4, 0, -11.2);
+      fdog.group.position.set(fx - 3.9 + Math.sin(t * 2) * 0.3, 0, -11.3);
       trot(fdog.legs, t, 15, 0.5);
       fdog.tail.rotation.y = Math.sin(t * 16) * 0.5;
-      hensV.forEach(({ h, x0 }, k) => {
-        const run = smooth(2.8, 5.0, t);
-        h.group.position.x = x0 + run * (5 + k);
-        h.group.rotation.y = run > 0 ? Math.PI / 2 : k;
+      hensV.forEach(({ h, z0 }, k) => {
+        // They scurry off the street, out of the cart's way, long before it comes by.
+        const run = smooth(1.0 + k * 0.2, 2.4 + k * 0.2, t);
+        h.group.position.z = lerp(z0, -13.8, run);
+        h.group.rotation.y = run > 0 && run < 1 ? Math.PI : k;
         peck(h, t * (1 + run * 3), k);
       });
       const c = smooth(0, 8, t);
@@ -2819,8 +2916,9 @@ function colosseum(aspect: number): EventScene {
   scene.add(people.group);
   const box = new Group();
   box.add(slab(4, 5, 3, '#ffffff'));
-  for (const z of [-0.8, 0.8]) box.add(mesh(new CylinderGeometry(0.06, 0.06, 1.6, 8), gold(), 0.6, 1.3, z));
-  box.add(mesh(new BoxGeometry(1.8, 0.1, 2.2), plastic('#9a5aaa'), 0, 2.1, 0));
+  // The canopy stands high enough to clear the guards' spears.
+  for (const z of [-0.8, 0.8]) box.add(mesh(new CylinderGeometry(0.06, 0.06, 2.9, 8), gold(), 0.6, 0.48 + 1.45, z));
+  box.add(mesh(new BoxGeometry(1.8, 0.1, 2.2), plastic('#9a5aaa'), 0, 3.4, 0));
   const titus = figure('#9a5aaa', null, '#ffffff');
   laurel(titus);
   titus.group.position.set(0, 0.48, 0);
@@ -2896,12 +2994,19 @@ function colosseum(aspect: number): EventScene {
     flagsC.push(p);
   }
   // Romans streaming across the plaza to the arches; food and wine stalls.
-  const arrivals = Array.from({ length: 16 }, (_, k) => {
+  // Each walks his own lane, straight for the middle of an arch, and none passes a stall.
+  const stallA = [1.25, 1.95, 2.55];
+  const lanes: number[] = [];
+  for (let i = 3; lanes.length < 16; i++) {
+    const a = ((i + 0.5) / bays) * Math.PI * 2;
+    if (stallA.every((sa) => Math.abs(a - sa) > 0.17)) lanes.push(a);
+  }
+  const arrivals = lanes.map((a, k) => {
     const f = citizen(k, k % 4 === 0);
     scene.add(f.group);
-    return { f, a: 0.9 + (k / 16) * 2.0 + rnd(k + 90) * 0.08, ph: rnd(k + 91) };
+    return { f, a, ph: rnd(k + 91) };
   });
-  for (const [k, a] of [1.25, 1.95, 2.55].entries()) {
+  for (const [k, a] of stallA.entries()) {
     const s = stall(['#FF698F', '#36AEBF', '#F8BB3D'][k]);
     for (let i = 0; i < 3; i++) {
       const am = amphora(i % 2 ? '#AA7D55' : '#FF9a6a');
@@ -2922,18 +3027,20 @@ function colosseum(aspect: number): EventScene {
     g.group.rotation.y = Math.PI / 2;
     box.add(g.group);
   }
-  const band = [-2.4, 2.4, -1.6].map((z, k) => {
+  const band = [-2.45, -2.45, -2.45].map((z, k) => {
     const f = figure('#ffffff', null, '#FF698F');
     laurel(f);
     if (k < 2) {
       const horn = mesh(new TorusGeometry(0.32, 0.04, 6, 18, Math.PI * 1.6), gold(), 0.07, -0.2, 0.15);
+      horn.rotation.y = Math.PI / 2; // curling forward and up, not out into the gladiators' file
       f.right.add(horn);
     } else {
       const tuba = mesh(new ConeGeometry(0.1, 1.4, 10, 1, true), gold(), 0.07, -0.1, 0.5);
       tuba.rotation.x = -Math.PI / 2 + 0.3;
       f.right.add(tuba);
     }
-    f.group.position.set(-1.2 - (k === 2 ? 0.8 : 0), 0.12, z * (k === 2 ? 1.6 : 1));
+    // Inside the parade's ring, clear of the gladiators' files (z = -1.5 ... 1.5).
+    f.group.position.set([-1.4, -0.5, 0.4][k], 0.12, z); // in a line on the south side, where the keeper never passes
     f.group.rotation.y = Math.PI / 2;
     scene.add(f.group);
     return f;
@@ -2944,7 +3051,7 @@ function colosseum(aspect: number): EventScene {
     rake.rotation.x = 1.0;
     rake.add(mesh(new BoxGeometry(0.5, 0.06, 0.08), plastic('#7a4a28'), 0, -0.8, 0));
     f.right.add(rake);
-    f.group.position.set(5.4, 0.12, z);
+    f.group.position.set(5.55, 0.12, z);
     f.group.rotation.y = Math.PI / 2;
     scene.add(f.group);
     return f;
@@ -2973,24 +3080,26 @@ function colosseum(aspect: number): EventScene {
       const ph = -0.3 + t * 0.32;
       const along = (a: number, r: number) => new Vector3(r * Math.cos(a), 0.12, r * Q * Math.sin(a));
       const face = (a: number) => Math.atan2(-Math.sin(a), Math.cos(a) * Q);
-      ele.group.position.copy(along(ph + 1.4, 4.4));
+      // In file, nose to tail with room between: elephant, two lions (their keeper on the inside), ostriches.
+      ele.group.position.copy(along(ph + 1.4, 4.5));
       ele.group.rotation.y = face(ph + 1.4);
-      trot(ele.legs, t, 4, 0.3);
+      trot(ele.legs, t, 7, 0.3);
       ele.trunk.forEach((p, k) => (p.rotation.x = -smooth(4.4, 5.0, t) * 0.6 * (1 + k * 0.2) + Math.sin(t * 2 + k) * 0.1));
       lions.forEach((l, k) => {
-        l.group.position.copy(along(ph + 0.7 - k * 0.22, 4.6 + k * 0.3));
-        l.group.rotation.y = face(ph + 0.7 - k * 0.22);
-        trot(l.legs, t, 7, 0.4);
+        l.group.position.copy(along(ph + 0.82 - k * 0.62, 4.75));
+        l.group.rotation.y = face(ph + 0.82 - k * 0.62);
+        trot(l.legs, t, 12, 0.4);
         l.tail.rotation.y = Math.sin(t * 4 + k) * 0.4;
       });
-      keeper.group.position.copy(along(ph + 0.45, 4.2));
-      keeper.group.rotation.y = face(ph + 0.45);
-      walk(keeper, t, 8, 0.4);
+      keeper.group.position.copy(along(ph + 0.22, 3.95));
+      keeper.group.rotation.y = face(ph + 0.22);
+      walk(keeper, t, 11, 0.5);
       const halt = smooth(0.0, 3.8, t);
+      const hx = t / 3.8;
       glads.forEach((f, k) => {
-        f.group.position.set(lerp(3.5, -3.2, halt), 0.12, -1.8 + k * 1.2);
+        f.group.position.set(lerp(2.8, -2.0, halt), 0.12, -1.5 + k * 1.0); // halting inside the parade's ring
         f.group.rotation.y = -Math.PI / 2;
-        if (halt < 1) walk(f, t, 8, 0.45, k);
+        if (halt < 1) walk(f, t, 12, 0.5 * Math.min(1, 6 * hx * (1 - hx) + 0.15), k);
         // Ave, imperator: sword arms up together.
         const sal = smooth(4.2, 4.7, t);
         f.right.rotation.x = -2.9 * sal + (1 - sal) * f.right.rotation.x;
@@ -3011,23 +3120,23 @@ function colosseum(aspect: number): EventScene {
         p.rotation.x = 0.12 * Math.sin(t * 6 + k * 2);
       });
       for (const { f, a, ph } of arrivals) {
-        const u = (t * 0.1 + ph) % 1;
-        const s = lerp(1.38, 1.04, u);
-        f.group.visible = u < 0.96;
+        const u = (t * 0.17 + ph) % 1;
+        const s = lerp(1.38, 0.99, u);
+        f.group.visible = u < 0.97; // gone in under the arch
         f.group.position.set(RX * s * Math.cos(a), 0.1, RZ * s * Math.sin(a));
         f.group.rotation.y = Math.atan2(-Math.cos(a) * RX, -Math.sin(a) * RZ);
-        walk(f, t, 8, 0.5, a * 10);
+        walk(f, t, 7, 0.45, a * 10);
       }
       band.forEach((f, k) => (f.right.rotation.x = -1.4 + (k < 2 ? 0.3 : 0) + Math.sin(t * 6 + k) * 0.04));
       rakers.forEach((f, k) => {
         f.right.rotation.x = -0.5 + Math.sin(t * 3 + k) * 0.35;
-        f.group.position.z = (k ? 0.8 : -0.8) + Math.sin(t * 0.5 + k) * 0.3;
+        f.group.position.z = (k ? 0.85 : -0.85) + Math.sin(t * 0.5 + k) * 0.25;
       });
       ostriches.forEach((o, k) => {
-        const oa = ph + 0.18 - k * 0.2;
-        o.group.position.copy(along(oa, 4.5 + k * 0.25));
+        const oa = ph - 0.36 - k * 0.38;
+        o.group.position.copy(along(oa, 4.6 + k * 0.3));
         o.group.rotation.y = face(oa);
-        trot(o.legs, t, 11, 0.6);
+        trot(o.legs, t, 7, 0.5);
         o.group.children[o.group.children.length - 1].position.y = 2.05 + Math.sin(t * 9 + k) * 0.05;
       });
       const c = smooth(0, 8, t);
@@ -3049,6 +3158,8 @@ function hadrian(aspect: number): EventScene {
   const hgt = (x: number, z: number) => 1.8 + 1.6 * Math.sin(x * 0.11 + 0.5) + 1.2 * Math.cos(z * 0.16 + x * 0.05) + 0.6 * Math.sin(x * 0.3 + z * 0.2);
   const cell = 1.6;
   const H = (x: number, z: number) => STEP * Math.round(hgt(Math.round(x / cell) * cell, Math.round(z / cell) * cell) / STEP);
+  // The highest step under a footprint, so nothing wider than a stud column sinks into a riser.
+  const Hmax = (x: number, z: number, rx: number, rz = rx) => Math.max(H(x - rx, z - rz), H(x + rx, z - rz), H(x - rx, z + rz), H(x + rx, z + rz), H(x, z));
   const cells: { x: number; z: number; h: number; color: string; studs?: boolean }[] = [];
   for (let x = -48; x <= 48; x += cell) {
     for (let z = -40; z <= 16; z += cell) {
@@ -3065,7 +3176,8 @@ function hadrian(aspect: number): EventScene {
   const blockGeo = new BoxGeometry(0.78, 0.47, 1.2);
   const white = new MeshStandardMaterial({ color: '#ffffff', roughness: 0.35 });
   const blocks = new InstancedMesh(blockGeo, white, segs.length * COURSES);
-  const merlons = new InstancedMesh(new BoxGeometry(0.5, 0.4, 1.2), plastic('#A0A5A9'), segs.length);
+  // Merlons on the north edge only, leaving the walkway behind them clear for the sentries.
+  const merlons = new InstancedMesh(new BoxGeometry(0.5, 0.4, 0.3), plastic('#A0A5A9'), segs.length);
   const col = new Color();
   const m = new Matrix4();
   segs.forEach((s, i) => {
@@ -3073,7 +3185,7 @@ function hadrian(aspect: number): EventScene {
       blocks.setMatrixAt(i * COURSES + c, m.makeTranslation(s.x, s.base + 0.235 + c * 0.48, WZ));
       blocks.setColorAt(i * COURSES + c, col.set(pastel((i + c) % 2 ? '#A0A5A9' : rnd(i * 5 + c) < 0.3 ? '#E4CD9E' : '#ffffff')));
     }
-    merlons.setMatrixAt(i, m.makeTranslation(s.x, s.base + COURSES * 0.48 + 0.2, WZ));
+    merlons.setMatrixAt(i, m.makeTranslation(s.x, s.base + COURSES * 0.48 + 0.2, WZ - 0.45));
   });
   for (const im of [blocks, merlons]) {
     im.castShadow = im.receiveShadow = true;
@@ -3117,7 +3229,11 @@ function hadrian(aspect: number): EventScene {
   scene.add(turret);
   // Workers: carriers with stones, masons at the head, a mortar mixer, the centurion.
   const pile = new Group();
-  for (let i = 0; i < 9; i++) pile.add(mesh(blockGeo, plastic(i % 2 ? '#A0A5A9' : '#ffffff'), (i % 3) * 0.82 - 0.8, 0.24 + Math.floor(i / 3) * 0.48 * (i < 6 ? 1 : 0.0), Math.floor(i / 3) * 0.3));
+  // Six blocks below, two laid on top: stacked, not intersecting.
+  for (let i = 0; i < 6; i++) pile.add(mesh(blockGeo, plastic(i % 2 ? '#A0A5A9' : '#ffffff'), ((i % 3) - 1) * 0.82, 0.235, Math.floor(i / 3) * 1.22));
+  for (let i = 0; i < 2; i++) pile.add(mesh(blockGeo, plastic(i ? '#ffffff' : '#A0A5A9'), (i - 0.5) * 0.82, 0.235 + 0.48, 0.61));
+  // Fixed behind the work (it does not slide along with the build head).
+  pile.position.set(2.5, Hmax(2.5, 5.2, 1.25, 1.25), 4.6); // far enough back that the lanes run steeply at the wall
   scene.add(pile);
   const masons = [0, 1].map((k) => {
     const f = legionary({ shield: false, crest: null, torso: k ? '#E4CD9E' : '#FF698F', legs: '#AA7D55' });
@@ -3144,7 +3260,7 @@ function hadrian(aspect: number): EventScene {
   scene.add(centurion.group);
   const sentries = [-17, -30].map((x) => {
     const f = legionary({ shield: '#FF698F', spear: true, crest: 'long' });
-    f.group.position.set(x, H(x, WZ) + COURSES * 0.48, WZ);
+    f.group.position.set(x, H(x, WZ) + COURSES * 0.48, WZ + 0.2);
     f.group.rotation.y = Math.PI;
     scene.add(f.group);
     return f;
@@ -3153,10 +3269,11 @@ function hadrian(aspect: number): EventScene {
   const sheep = Array.from({ length: 7 }, (_, k) => {
     const s = beast({ w: 0.5, h: 0.42, l: 0.75, legH: 0.3, legW: 0.1, color: '#ffffff', legColor: '#3a3530' });
     s.group.add(mesh(new BoxGeometry(0.26, 0.26, 0.28), plastic('#3a3530'), 0, 0.68, 0.46));
-    const x = 6 + k * 3.2 + rnd(k) * 2;
-    const z = 4 + rnd(k + 3) * 8;
-    s.group.position.set(x, H(x, z), z);
-    s.group.rotation.y = rnd(k * 7) * 6;
+    // East of the cart's road and north of the patrol's line.
+    const x = 14.5 + k * 2.6 + rnd(k) * 1.2;
+    const z = 9.4 + rnd(k + 3) * 3.4;
+    s.group.position.set(x, Hmax(x, z, 0.4), z);
+    s.group.rotation.y = 2.4 + rnd(k * 7) * 0.9;
     scene.add(s.group);
     return s;
   });
@@ -3172,7 +3289,7 @@ function hadrian(aspect: number): EventScene {
   // The work camp to the south: leather tents, a cooking fire, a stack of timber, the cohort's standard.
   for (const [x, z] of [[-15, 2.6], [-13, 3.2], [-11, 2.6], [-14, 5.6]]) {
     const tn = tent('#AA7D55');
-    tn.position.set(x, H(x, z), z);
+    tn.position.set(x, Hmax(x, z, 0.75, 0.9), z);
     tn.rotation.y = Math.PI;
     tn.scale.setScalar(0.8);
     scene.add(tn);
@@ -3191,7 +3308,7 @@ function hadrian(aspect: number): EventScene {
   scene.add(campSmokeH.points);
   const timber = new Group();
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) timber.add(mesh(new CylinderGeometry(0.14, 0.14, 2.2, 8).rotateZ(Math.PI / 2), plastic(j % 2 ? '#7a4a28' : '#AA7D55'), 0, 0.14 + i * 0.25, j * 0.3 - 0.3 + i * 0.15));
-  timber.position.set(-8.8, H(-8.8, 4.8), 4.8);
+  timber.position.set(-8.8, Hmax(-8.8, 4.9, 1.1, 0.4), 4.8);
   scene.add(timber);
   const cohortStd = vexillum('#FF698F');
   cohortStd.position.set(-9.6, H(-9.6, 2.4), 2.4);
@@ -3237,7 +3354,7 @@ function hadrian(aspect: number): EventScene {
   scene.add(bDog.group);
   const shepH = figure('#AA7D55', '#E4CD9E', '#5c3a21');
   shepH.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
-  shepH.group.position.set(10.5, H(10.5, 9.5), 9.5);
+  shepH.group.position.set(15.0, H(15.0, 13.9), 13.9);
   scene.add(shepH.group);
   // A signal brazier burning on the milecastle wall.
   const beacon = brazier();
@@ -3266,30 +3383,46 @@ function hadrian(aspect: number): EventScene {
       dust.update(dt, 1.6);
       const hb = H(hx, WZ + 1.6);
       masons.forEach((f, k) => {
-        f.group.position.set(hx - 0.6 + k * 1.4, H(hx, WZ + 1.4), WZ + 1.3);
+        f.group.position.set(hx - 0.6 + k * 1.4, H(hx - 0.6 + k * 1.4, WZ + 1.3), WZ + 1.3);
         f.group.rotation.y = Math.PI;
         f.right.rotation.x = -1.8 + Math.abs(Math.sin(t * 6 + k * 1.3)) * 0.9;
         f.left.rotation.x = -1.2;
+        // Side-stepping along the wall as the head advances: legs swing out and in.
+        const side = Math.sin(t * 10 + k) * 0.22 * Math.min(1, (headX(t + 0.05) - hx) * 20 * 0.4);
+        f.group.children[0].rotation.z = side;
+        f.group.children[1].rotation.z = -side;
       });
-      pile.position.set(hx + 4.5, H(hx + 4.5, WZ + 4), WZ + 4);
-      carriers.forEach(({ f, st, ph }) => {
-        const u = 0.5 - 0.5 * Math.cos(t * 1.0 + ph);
-        const toWall = Math.sin(t * 1.0 + ph) > 0;
-        const x = lerp(hx + 3.8, hx + 0.6, u);
-        const z = lerp(WZ + 3.8, WZ + 1.9, u);
+      // Each carrier has his own lane from the pile's north face to his own place beside the
+      // masons (pick-up order = drop order, so lanes never cross), the last stretch straight at
+      // the wall so his stone never swings into a mason; he faces the way he walks.
+      carriers.forEach(({ f, st, ph }, k) => {
+        const u = 0.5 - 0.5 * Math.cos(t * 0.8 + ph);
+        const toWall = Math.sin(t * 0.8 + ph) > 0;
+        const ax = 1.4 + k * 1.1;
+        const az = 3.55;
+        const bx = hx + [-1.3, 0.1, 1.5][k];
+        const bz = WZ + 2.9;
+        const cz2 = WZ + 1.8;
+        const l1 = Math.hypot(bx - ax, bz - az);
+        const l2 = bz - cz2;
+        const d = u * (l1 + l2);
+        const leg1 = d < l1;
+        const x = leg1 ? lerp(ax, bx, d / l1) : bx;
+        const z = leg1 ? lerp(az, bz, d / l1) : bz - (d - l1);
         f.group.position.set(x, H(x, z), z);
-        f.group.rotation.y = toWall ? -2.3 : 0.8;
-        walk(f, t, 9, 0.4, ph);
+        const hd = leg1 ? Math.atan2(bx - ax, bz - az) : Math.PI;
+        f.group.rotation.y = toWall ? hd : hd + Math.PI;
+        walk(f, t, 12, 0.45 * Math.min(1, Math.abs(Math.sin(t * 0.8 + ph)) * 3), ph);
         f.left.rotation.x = f.right.rotation.x = toWall ? -1.4 : f.left.rotation.x;
         st.visible = toWall;
       });
-      tub.position.set(hx - 3.2, H(hx - 3.2, WZ + 3), WZ + 3);
-      mixer.group.position.set(hx - 3.2, tub.position.y, WZ + 3.7);
+      tub.position.set(-3.4, Hmax(-3.4, WZ + 3, 0.5), WZ + 3);
+      mixer.group.position.set(-3.4, H(-3.4, WZ + 3.75), WZ + 3.75);
       mixer.group.rotation.y = Math.PI;
       mixer.right.rotation.x = -1.0 + Math.sin(t * 4) * 0.4;
       mixer.right.rotation.z = Math.cos(t * 4) * 0.3;
-      centurion.group.position.set(hx + 1.6, H(hx + 1.6, WZ + 5.6), WZ + 5.6);
-      centurion.group.rotation.y = Math.PI + 0.5;
+      centurion.group.position.set(5.6, H(5.6, WZ + 6.4), WZ + 6.4);
+      centurion.group.rotation.y = Math.PI + 0.5 * Math.sin(t * 0.5);
       centurion.right.rotation.x = -1.5 + Math.sin(t * 1.6) * 0.25;
       sentries.forEach((f, k) => (f.group.rotation.y = Math.PI + Math.sin(t * 0.7 + k) * 0.4));
       sheep.forEach((s, k) => (s.group.children[s.group.children.length - 1].rotation.x = 0.3 + Math.sin(t * 2 + k) * 0.25));
@@ -3302,23 +3435,25 @@ function hadrian(aspect: number): EventScene {
       cookH.right.rotation.z = Math.cos(t * 3) * 0.25;
       cohortStd.rotation.z = Math.sin(t * 1.5) * 0.03;
       // The cart comes up to the pile, halts, and the drover waves the carriers over.
-      const cu = smooth(0, 4.5, t);
-      const cx0 = hx + 7.2;
-      const cz = lerp(14, WZ + 5.6, cu);
-      cartH.position.set(cx0, H(cx0, cz), cz);
+      const cu = smooth(0, 5.5, t);
+      const cv = Math.min(1, 6 * Math.min(1, t / 5.5) * (1 - Math.min(1, t / 5.5)) + 0.1);
+      const cx0 = 11.8;
+      const cz = lerp(11, WZ + 5.6, cu);
+      cartH.position.set(cx0, Math.max(Hmax(cx0, cz, 1.0, 1.2), Hmax(cx0, cz - 2.2, 0.4, 1.0)), cz);
       cartH.rotation.y = Math.PI;
-      if (cu < 1) trot(oxH.legs, t, 6, 0.35);
-      for (const w of wheelsH) w.rotation.x = cz / 0.55;
-      drover.group.position.set(cx0 - 1.2, H(cx0 - 1.2, cz - 1.6), cz - 1.6);
+      if (cu < 1) trot(oxH.legs, t, 10, 0.4 * cv);
+      for (const w of wheelsH) w.rotation.x = -cz / 0.55; // heading -z: rolling forward
+      drover.group.position.set(cx0 + 1.3, H(cx0 + 1.3, cz - 1.6), cz - 1.6);
       drover.group.rotation.y = cu < 1 ? Math.PI : -Math.PI / 2;
-      if (cu < 1) walk(drover, t, 8, 0.4);
+      if (cu < 1) walk(drover, t, 9, 0.45 * cv);
       else wave(drover, t, 0, smooth(4.5, 5.0, t) - smooth(6.5, 7.0, t));
       patrol.forEach(({ h }, k) => {
-        const x = 16 - 3.4 * t - k * 2.2;
+        // Timed to cross the cart's road (x = 11.8) only after the cart has gone by.
+        const x = 28 - 3.4 * t - k * 2.2;
         const z = 7.0 + k * 0.8;
-        h.group.position.set(x, H(x, z), z);
+        h.group.position.set(x, Hmax(x, z, 0.8, 0.3), z);
         h.group.rotation.y = -Math.PI / 2;
-        trot(h.legs, t, 8, 0.45);
+        trot(h.legs, t, 15, 0.45);
       });
       britons.forEach((f, k) => {
         idle(f, 0.1 * k, t, k, 0.4);
@@ -3412,16 +3547,24 @@ function hagiaSophia(aspect: number): EventScene {
   bld.add(cross);
   // Scaffolding round the drum: posts and plank rings.
   const wood = plastic('#AA7D55');
+  // None where the half-domes (|x| < 4.6, |z| > 4.4) would swallow them.
+  const inHalfDome = (x: number, z: number) => Math.abs(x) < 4.8 && Math.abs(z) > 4.2;
   for (let k = 0; k < 16; k++) {
     const a = (k / 16) * Math.PI * 2;
-    bld.add(mesh(new CylinderGeometry(0.06, 0.06, 6, 6), wood, 6.5 * Math.sin(a), roofY + 3, 6.5 * Math.cos(a)));
+    if (!inHalfDome(6.5 * Math.sin(a), 6.5 * Math.cos(a))) bld.add(mesh(new CylinderGeometry(0.06, 0.06, 6, 6), wood, 6.5 * Math.sin(a), roofY + 3, 6.5 * Math.cos(a)));
+    const pa = a + 0.2;
+    const px = 6.4 * Math.sin(pa);
+    const pz = 6.4 * Math.cos(pa);
+    const tx = Math.cos(pa) * 1.3;
+    const tz = -Math.sin(pa) * 1.3;
+    if (inHalfDome(px, pz) || inHalfDome(px + tx, pz + tz) || inHalfDome(px - tx, pz - tz)) continue;
     for (const y of [2.2, 4.4]) {
-      const plank = mesh(new BoxGeometry(2.6, 0.1, 0.5), wood, 6.4 * Math.sin(a + 0.2), roofY + y, 6.4 * Math.cos(a + 0.2));
-      plank.rotation.y = a + 0.2 + Math.PI / 2;
+      const plank = mesh(new BoxGeometry(2.6, 0.1, 0.5), wood, px, roofY + y, pz);
+      plank.rotation.y = pa + Math.PI / 2;
       bld.add(plank);
     }
   }
-  const masons = [0.5, 1.6, 2.9, 4.4].map((a, k) => {
+  const masons = [1.25, 1.85, 4.45, 5.0].map((a, k) => { // on the planks at the sides, clear of the posts
     const f = figure(['#36AEBF', '#FF698F', '#F8BB3D', '#ffffff'][k], '#AA7D55', '#AA7D55');
     f.group.position.set(6.4 * Math.sin(a), roofY + (k % 2 ? 4.45 : 2.25), 6.4 * Math.cos(a));
     f.group.rotation.y = a + Math.PI;
@@ -3439,15 +3582,22 @@ function hagiaSophia(aspect: number): EventScene {
     jib.rotation.x = 0.0;
     g.add(jib);
     g.add(mesh(new BoxGeometry(0.15, 0.15, 3.0), wood, -s * 1.1, 7.8, 0).rotateY(Math.PI / 2).rotateX(s * 0.7));
+    // Two rims with their spokes either side of the walker, joined by treads; he walks between them.
     const wheel = new Group();
     wheel.position.set(s * 0.8, 1.2, 0);
-    wheel.add(mesh(new TorusGeometry(1.1, 0.08, 6, 20), wood));
-    for (let k = 0; k < 4; k++) wheel.add(mesh(new BoxGeometry(0.08, 2.2, 0.08), wood).rotateZ((k * Math.PI) / 4));
+    for (const side of [-0.42, 0.42]) {
+      wheel.add(mesh(new TorusGeometry(1.1, 0.08, 6, 20), wood, 0, 0, side));
+      for (let k = 0; k < 4; k++) wheel.add(mesh(new BoxGeometry(0.08, 2.2, 0.08), wood, 0, 0, side).rotateZ((k * Math.PI) / 4));
+    }
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2;
+      wheel.add(mesh(new BoxGeometry(0.08, 0.08, 0.84), wood, 1.1 * Math.cos(a), 1.1 * Math.sin(a), 0));
+    }
     wheel.rotation.y = Math.PI / 2;
     g.add(wheel);
     const walker = figure('#A0BCAC', '#AA7D55', '#AA7D55');
-    walker.group.position.set(s * 0.8, 0.12, 0);
-    walker.group.rotation.y = Math.PI / 2;
+    walker.group.position.set(s * 0.8, 1.2 - 1.1 + 0.04, 0); // on the bottom tread
+    walker.group.rotation.y = s > 0 ? 0 : Math.PI; // facing along the rim, which runs back under him
     g.add(walker.group);
     g.position.set(s * 7.0, 52 * PLATE, -6.2 + 0.2);
     bld.add(g);
@@ -3470,14 +3620,14 @@ function hagiaSophia(aspect: number): EventScene {
     const f = figure('#ffffff', null, k ? '#6074A1' : '#AA7D55');
     drape(f, k ? '#36AEBF' : '#FF698F');
     if (k === 0) f.right.add(mesh(new BoxGeometry(0.5, 0.04, 0.4), plastic('#E8D5C0'), 0.07, -0.42, 0.2));
-    f.group.position.set(5.2 + k * 0.1, 0, 15.2 + k * 1.6);
+    f.group.position.set(5.2 + k * 0.1, 0, 15.0 + k * 1.3);
     f.group.rotation.y = Math.PI + 0.6;
     scene.add(f.group);
     return f;
   });
   for (const dx of [-1.6, 1.6]) {
     const g = legionary({ shield: '#F8BB3D', spear: true, crest: 'long', torso: '#F8BB3D', legs: '#ffffff' });
-    g.group.position.set(7 + dx, 0, 17.2);
+    g.group.position.set(7 + dx, 0, 17.7);
     g.group.rotation.y = Math.PI;
     scene.add(g.group);
   }
@@ -3511,7 +3661,7 @@ function hagiaSophia(aspect: number): EventScene {
   noShadow(colC);
   scene.add(colC);
   // Cypresses round the square.
-  for (const [x, z] of [[-22, -4], [-20, 8], [19, -6], [21, 6], [-24, 14], [24, 13]]) {
+  for (const [x, z] of [[-22, -4], [-20, 8], [19, -6], [22, 7.5], [-24, 14], [24, 13]]) {
     const cy = cypress(1.4);
     cy.position.set(x, 0, z);
     scene.add(cy);
@@ -3535,6 +3685,7 @@ function hagiaSophia(aspect: number): EventScene {
       const cr = new Group();
       cr.add(mesh(new CylinderGeometry(0.03, 0.03, 2.4, 6), au, 0, 0.8, 0), mesh(new BoxGeometry(0.5, 0.08, 0.08), au, 0, 1.8, 0));
       cr.position.set(0.07, -0.4, 0.06);
+      cr.rotation.x = 0.6; // held upright while the arm is forward (-0.6)
       f.right.add(cr);
     }
     if (k === 2) {
@@ -3557,7 +3708,13 @@ function hagiaSophia(aspect: number): EventScene {
   const bedS = slab(4, 6, 1, '#7a4a28');
   bedS.position.y = 0.7;
   cartS.add(bedS);
-  for (const s of [-1, 1]) cartS.add(mesh(new CylinderGeometry(0.55, 0.55, 0.14, 16), plastic('#5c3a21'), s * 0.92, 0.6, 0).rotateZ(Math.PI / 2));
+  const wheelsS = [-1, 1].map((s) => {
+    const w = mesh(new CylinderGeometry(0.55, 0.55, 0.14, 16), plastic('#5c3a21'), s * 0.92, 0.6, 0);
+    w.rotation.z = Math.PI / 2;
+    w.add(mesh(new BoxGeometry(0.9, 0.18, 0.1), plastic('#AA7D55'))); // a spoke across the face, so the roll shows
+    cartS.add(w);
+    return w;
+  });
   for (let i = 0; i < 4; i++) cartS.add(mesh(new BoxGeometry(0.7, 0.4, 0.9), plastic(i % 2 ? '#ffffff' : '#E8D5C0'), -0.4 + (i % 2) * 0.8, 1.05, -0.6 + Math.floor(i / 2) * 1.1));
   cartS.rotation.y = -Math.PI / 2;
   scene.add(cartS);
@@ -3574,7 +3731,7 @@ function hagiaSophia(aspect: number): EventScene {
   }
   const pigeons = Array.from({ length: 7 }, (_, k) => {
     const h = hen(k % 3 ? '#A0A5A9' : '#ffffff', '');
-    h.group.position.set(-6 + rnd(k + 500) * 10, 0, 10.4 + rnd(k + 510) * 1.6);
+    h.group.position.set(-6 + rnd(k + 500) * 10, 0, 11.4 + rnd(k + 510) * 1.0); // between the clergy's path and the crowd
     h.group.rotation.y = rnd(k + 520) * 6;
     scene.add(h.group);
     return h;
@@ -3607,7 +3764,7 @@ function hagiaSophia(aspect: number): EventScene {
       cross.scale.setScalar(Math.max(0.001, smooth(capAt, capAt + 0.4, t)));
       for (const [k, c] of cranes.entries()) {
         c.wheel.rotation.z += (lowering ? 1.5 : 0.2) * dt * (k ? 1 : -1);
-        walk(c.walker, t, lowering ? 8 : 2, 0.4);
+        walk(c.walker, t, lowering ? 10 : 2, 0.45);
         const hook = lowering ? new Vector3((k ? 1 : -1) * 1.0, lowering.m.position.y + 0.5, 0) : new Vector3((k ? 1 : -1) * 2, domeTop + 2.5, -1);
         lines.set(k, c.tip, hook);
         lines.set(k + 2, c.tip, c.tip.clone().setY(c.tip.y - 0.01));
@@ -3627,12 +3784,13 @@ function hagiaSophia(aspect: number): EventScene {
       just.left.rotation.x = just.right.rotation.x = -2.6 * smooth(capAt, capAt + 0.6, t);
       archi.forEach((f, k) => (f.right.rotation.x = -(k ? 2.4 : 1.2) * smooth(capAt + 0.2, capAt + 0.8, t) - (k ? 0 : 0.6)));
       people.update(t, 0.15 + 0.85 * smooth(capAt, capAt + 0.6, t));
-      const pu = smooth(0, 6.0, t);
+      // A slow, steady procession to the doors.
+      const pu = Math.min(1, t / 6.0);
       clergy.forEach((f, k) => {
-        const x = lerp(-17, -1.2, pu) - k * 1.05;
+        const x = lerp(-10, -1.2, pu) - k * 1.3;
         f.group.position.set(x, 0, 10.6 - (k % 2) * 0.3);
         f.group.rotation.y = pu < 1 ? Math.PI / 2 : lerp(Math.PI / 2, Math.PI, smooth(6.0, 6.6, t));
-        if (pu < 1) walk(f, t, 6, 0.3, k);
+        if (pu < 1) walk(f, t, 10, 0.4, k);
         if (k === 0) f.right.rotation.x = -1.6 * smooth(capAt, capAt + 0.5, t); // a blessing as the cross goes up
         if (k === 1) f.right.rotation.x = -0.6;
         if (k === 2) {
@@ -3641,12 +3799,17 @@ function hagiaSophia(aspect: number): EventScene {
         }
       });
       censerSmoke.update(dt, 2.5);
-      const cu = smooth(0, 5.5, t);
-      cartS.position.set(lerp(28, 13.5, cu), 0, 4.5);
-      if (cu < 1) trot(oxS.legs, t, 6, 0.35);
-      carter.group.position.set(lerp(28, 13.5, cu) - 0.6, 0, 5.6);
+      // At an ox's pace; the carter walks clear of the near wheel.
+      const cu = smooth(0, 6.5, t);
+      const cs = Math.min(1, t / 6.5);
+      const cv = Math.min(1, 6 * cs * (1 - cs) + 0.1);
+      const cxS = lerp(21, 13.5, cu);
+      cartS.position.set(cxS, 0, 4.5);
+      for (const w of wheelsS) w.rotation.x = (21 - cxS) / 0.55;
+      if (cu < 1) trot(oxS.legs, t, 10, 0.4 * cv);
+      carter.group.position.set(cxS - 0.6, 0, 3.15); // on the side away from the cypresses
       carter.group.rotation.y = -Math.PI / 2;
-      if (cu < 1) walk(carter, t, 8, 0.4);
+      if (cu < 1) walk(carter, t, 10, 0.45 * cv);
       else carter.right.rotation.x = -2.4 * smooth(capAt, capAt + 0.5, t);
       pigeons.forEach((h, k) => peck(h, t, k));
       for (const b of boatsH) {
@@ -3726,7 +3889,7 @@ function fallOfConstantinople(aspect: number): EventScene {
   const flags: Group[] = [];
   for (const x of [-19.5, -6.5, 6.5, 19.5]) {
     const b = banner('#9a5aaa', '#F8BB3D', 2.4);
-    b.group.position.set(x, 6.6 + 0.48, -9);
+    b.group.position.set(x, Math.round(6.6 / PLATE) * PLATE, -9); // standing on the tower roof
     scene.add(b.group);
     flags.push(b.cloth);
   }
@@ -3762,7 +3925,7 @@ function fallOfConstantinople(aspect: number): EventScene {
     scene.add(tnt);
   }
   const camps: Group[] = [];
-  for (const x of [-9, 0, 11]) {
+  for (const x of [-9, -0.6, 11]) {
     const b = banner('#FF698F', '#ffffff', 3.2);
     b.group.position.set(x, 0, 10);
     scene.add(b.group);
@@ -3792,7 +3955,8 @@ function fallOfConstantinople(aspect: number): EventScene {
       const f = figure(i % 2 ? '#36AEBF' : '#FF698F', '#ffffff', '#ffffff');
       f.group.children[f.group.children.length - 1].scale.y = 3; // tall janissary cap
       f.group.children[f.group.children.length - 1].position.y = 1.75;
-      f.group.position.set(gn.g.position.x + (i - 1) * 1.4 + (i === 1 ? 2.2 * gn.scale : 0), 0, gn.g.position.z + 1.6 + gn.scale);
+      // Behind the cradle and clear of the barrel's recoil.
+      f.group.position.set(gn.g.position.x + (i - 1) * 1.4 + (i === 1 ? 2.2 * gn.scale : 0), 0, gn.g.position.z + (k === 0 ? 3.5 : 2.2));
       f.group.rotation.y = Math.PI + (i - 1) * 0.3;
       scene.add(f.group);
       crew.push(f);
@@ -3800,6 +3964,12 @@ function fallOfConstantinople(aspect: number): EventScene {
   }
   // The ship hauled overland on greased rollers, the haulers ahead with their ropes.
   const ship = galley({ hull: '#AA7D55', stripe: '#FF698F', sail: '#ffffff', shields: ['#FF698F', '#ffffff'], sailUp: false });
+  // Oars shipped along the hull for the haul (not dug into the ground).
+  for (const p of ship.oars) {
+    const sd = p.userData.side as number;
+    p.rotation.y = -sd * 1.4;
+    p.rotation.x = sd * 0.05;
+  }
   ship.group.scale.setScalar(0.7);
   ship.group.rotation.y = Math.PI; // bow toward -x, the Horn
   scene.add(ship.group);
@@ -3823,10 +3993,13 @@ function fallOfConstantinople(aspect: number): EventScene {
   });
   const lines = ropes(2, '#5c3a21');
   scene.add(lines.lines);
-  // Defenders on the walls, in Byzantine purple and gold, with shields.
+  // Defenders on the walls, in Byzantine purple and gold, with shields: standing on the wall walks
+  // (the slabs' real heights), behind the merlons, and between the towers.
+  const innerTop = Math.round(4.4 / PLATE) * PLATE;
+  const outerTop = Math.round(2.2 / PLATE) * PLATE;
   const defenders = [
-    [-16, -9.2, 4.4], [-10, -9.2, 4.4], [-3.4, -9.2, 4.4], [4.4, -9.2, 4.4], [9.6, -9.2, 4.4], [16.2, -9.2, 4.4],
-    [-17, -4.6, 2.2], [-9.4, -4.6, 2.2], [5.6, -4.6, 2.2], [10.2, -4.6, 2.2],
+    [-16.25, -9.2, innerTop], [-10, -9.2, innerTop], [-3.4, -9.2, innerTop], [3.25, -9.2, innerTop], [9.6, -9.2, innerTop], [16.2, -9.2, innerTop],
+    [-16.25, -4.72, outerTop], [-9.4, -4.72, outerTop], [4.5, -4.72, outerTop], [9.75, -4.72, outerTop],
   ].map(([x, z, y], k) => {
     const f = legionary({ shield: k % 2 ? '#9a5aaa' : '#F8BB3D', spear: k % 3 !== 1, crest: null, torso: k % 2 ? '#F8BB3D' : '#9a5aaa', legs: '#6C6E68' });
     f.group.position.set(x, y, z);
@@ -3850,7 +4023,7 @@ function fallOfConstantinople(aspect: number): EventScene {
     }
   }
   const sancak = banner('#FF698F', '#F8BB3D', 3.6);
-  sancak.group.position.set(-13.2, 0, 4.2);
+  sancak.group.position.set(-12.0, 0, 4.3); // at the end of the ranks, clear of their spears
   scene.add(sancak.group);
   camps.push(sancak.cloth);
   const drums = [0, 1, 2].map((k) => {
@@ -3901,7 +4074,7 @@ function fallOfConstantinople(aspect: number): EventScene {
   shotPile.castShadow = true;
   scene.add(shotPile);
   const fireC = campfire();
-  fireC.group.position.set(9, 0, 17.5);
+  fireC.group.position.set(11.6, 0, 17.5); // in the lane between the tents
   scene.add(fireC.group);
   const campSmokeC = smoke(60, '#ffffff', 1.2);
   scene.add(campSmokeC.points);
@@ -3985,16 +4158,17 @@ function fallOfConstantinople(aspect: number): EventScene {
       // Each strike sends the defenders ducking behind their shields; between, some pace the wall.
       const duck = Math.max(...shots.map((s) => smooth(s.at + 0.7, s.at + 1.0, t) - smooth(s.at + 1.5, s.at + 2.1, t)));
       for (const d of defenders) {
-        const pace = d.k % 3 === 0 ? Math.sin(t * 0.8 + d.k) * 1.6 : 0;
-        d.f.group.position.set(d.x0 + pace, d.y0 - duck * 0.35, d.f.group.position.z);
+        // Pacing only within the stretch of wall between two towers (inner towers 3.2 wide, outer 2.0).
+        const pace = d.k % 3 === 0 ? Math.sin(t * 0.8 + d.k) * (d.y0 > 3 ? 0.8 : 1.3) : 0;
+        d.f.group.position.set(d.x0 + pace, d.y0, d.f.group.position.z); // they crouch behind raised shields, not into the stone
         d.f.group.rotation.y = pace !== 0 ? (Math.cos(t * 0.8 + d.k) > 0 ? Math.PI / 2 : -Math.PI / 2) * (1 - duck) : Math.sin(t * 0.6 + d.k) * 0.3;
-        if (pace !== 0 && duck < 0.5) walk(d.f, t, 6, 0.3, d.k);
+        if (pace !== 0 && duck < 0.5) walk(d.f, t, 6, 0.3 * Math.min(1, Math.abs(Math.cos(t * 0.8 + d.k)) * 3), d.k);
         d.f.left.rotation.x = -0.4 - duck * 1.4;
         d.f.right.rotation.x = -0.3 - duck * 0.6;
       }
       ranks.forEach((f, k) => {
         f.group.position.y = Math.max(0, Math.sin(t * 7 + k * 0.6)) * 0.04;
-        f.right.rotation.x = -0.4 + Math.sin(t * 1.3 + k) * 0.08;
+        f.right.rotation.x = -0.12 + Math.sin(t * 1.3 + k) * 0.06; // spears held near upright
         f.left.rotation.x = -0.5;
       });
       drums.forEach((f, k) => {
@@ -4007,27 +4181,28 @@ function fallOfConstantinople(aspect: number): EventScene {
       });
       camels.forEach((b, k) => (b.group.rotation.y = -0.6 + Math.sin(t * 0.5 + k * 2) * 0.15));
       fireC.flicker(t);
-      if (Math.random() < 0.25) campSmokeC.emit(new Vector3(9, 0.9, 17.5), 1, new Vector3(0.2, 1.0, 0), 0.2);
+      if (Math.random() < 0.25) campSmokeC.emit(new Vector3(11.6, 0.9, 17.5), 1, new Vector3(0.2, 1.0, 0), 0.2);
       campSmokeC.update(dt, 3.5);
       // The ship slides west over the rollers and noses into the Horn.
-      const sx = lerp(-4, -23, smooth(0, 8, t));
+      // At a steady hauling pace; haulers and oxen walk beside the roller track (rollers span z 17.7-20.3).
+      const sx = lerp(-8, -23, t / 8);
       const inWater = smooth(-25, -28.5, sx);
       ship.group.position.set(sx, lerp(0.7, 0, inWater), 19);
       ship.group.rotation.z = 0.04 * Math.sin(t * 2);
-      for (const r of rollers) if (Math.abs(r.position.x - sx) < 4.5) r.rotation.z = sx / 0.2;
+      for (const r of rollers) if (Math.abs(r.position.x - sx) < 4.5) r.rotation.z = -sx / 0.2; // turning with the hull moving west
       haulers.forEach((f, k) => {
-        f.group.position.set(sx - 6.5 - Math.floor(k / 2) * 1.3, 0, 19 + (k % 2 ? 1.1 : -1.1));
-        walk(f, t, 8, 0.3, k);
+        f.group.position.set(sx - 6.5 - Math.floor(k / 2) * 1.3, 0, 19 + (k % 2 ? 1.9 : -1.9));
+        walk(f, t, 11, 0.45, k);
         f.left.rotation.x = f.right.rotation.x = -1.2;
         f.group.rotation.z = 0;
       });
       oxen.forEach((o, k) => {
-        o.group.position.set(sx - 13.5, 0, 19 + (k ? 0.6 : -0.6));
-        trot(o.legs, t, 5, 0.3);
+        o.group.position.set(sx - 13.5, 0, 19 + (k ? 2.3 : -2.3));
+        trot(o.legs, t, 10, 0.4);
       });
       const bow = v.set(sx - 4.2, 1.2, 19);
-      lines.set(0, bow, new Vector3(sx - 12.8, 1.0, 18.4));
-      lines.set(1, bow, new Vector3(sx - 12.8, 1.0, 19.6));
+      lines.set(0, bow, new Vector3(sx - 12.7, 1.0, 16.7));
+      lines.set(1, bow, new Vector3(sx - 12.7, 1.0, 21.3));
       const c = smooth(0, 8, t);
       cam.position.set(lerp(10, 2, c), lerp(12, 11, c), lerp(39, 37, c));
       cam.lookAt(lerp(-9, -13, c), 2.0, lerp(8, 7, c));

@@ -115,12 +115,86 @@ class Panes {
   }
 }
 
+/**
+ * Mark an object's footprint, a box in its own frame ([x0, x1] x [z0, z1],
+ * heights y0..y1), so a dev-time check can make sure nothing in a scene walks,
+ * rides or drives through anything else. It changes nothing on screen.
+ */
+function solid<T extends Object3D>(o: T, name: string, x0: number, x1: number, z0: number, z1: number, y0 = 0, y1 = 2): T {
+  o.userData.solid = { name, box: [x0, x1, z0, z1, y0, y1] };
+  return o;
+}
+
 type Fig = ReturnType<typeof figure>;
+
+/** Ease from angle `a` toward `b` by `w`, the short way round. */
+function turn(a: number, b: number, w: number): number {
+  const d = ((((b - a + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
+  return a + d * w;
+}
+
+/**
+ * Put a walker on a path: at `path(t)`, turned the way it is going (back to
+ * `rest` when it stands), legs striding with the distance `dist(t)` covered.
+ */
+function follow(f: Fig, path: (t: number) => [number, number], t: number, rest: number, y = 0, k = 0, arms = false): number {
+  const [x, z] = path(t);
+  const [px, pz] = path(t - 0.06);
+  const v = Math.hypot(x - px, z - pz) / 0.06;
+  const pace = Math.min(1, v / 0.5);
+  f.group.rotation.y = v > 0.02 ? turn(rest, Math.atan2(x - px, z - pz), pace) : rest;
+  const d = (f.group.userData.dist ?? 0) + Math.hypot(x - f.group.position.x, z - f.group.position.z) * (f.group.userData.placed ? 1 : 0);
+  f.group.userData.dist = d;
+  f.group.userData.placed = true;
+  f.group.position.set(x, y + walk(f, d, k, 0.42 * pace, arms), z);
+  return v;
+}
+
+/**
+ * Give a minifig hips: its two legs re-hung from pivots so they can swing.
+ * Returns the pivots (also kept on the group, for `walk`).
+ */
+function hips(f: Fig): Group[] {
+  if (f.group.userData.legs) return f.group.userData.legs as Group[];
+  const legs = f.group.children.slice(0, 2).map((leg) => {
+    const p = new Group();
+    p.position.set(leg.position.x, 0.52, 0);
+    leg.position.set(0, -0.26, 0);
+    f.group.add(p);
+    p.add(leg);
+    return p;
+  });
+  f.group.userData.legs = legs;
+  return legs;
+}
+
+const LEG = 0.52;
+/**
+ * A minifig walking: legs swing from the hips, arms swing opposite, keyed to
+ * the distance it has covered so its feet don't skate. `amp` is the swing
+ * (0 standing still). Returns how far to lower the figure so the forward foot
+ * stays on the ground.
+ */
+function walk(f: Fig, dist: number, k = 0, amp = 0.42, arms = true): number {
+  const [l, r] = hips(f);
+  const step = 2 * LEG * Math.sin(0.42);
+  const a = Math.sin((dist / step) * Math.PI + k) * amp;
+  l.rotation.x = a;
+  r.rotation.x = -a;
+  if (arms) {
+    f.left.rotation.x = -a * 0.9;
+    f.right.rotation.x = a * 0.9;
+  }
+  const s = Math.abs(a);
+  return LEG - (LEG * Math.cos(s) + 0.13 * Math.sin(s));
+}
+
 function person(parent: Object3D, torso: string, hat: string | null, legs: string, x: number, y: number, z: number, ry = 0): Fig {
   const f = figure(torso, hat, legs);
   f.group.position.set(x, y, z);
   f.group.rotation.y = ry;
   parent.add(f.group);
+  solid(f.group, 'figure', -0.22, 0.22, -0.14, 0.14, 0, 1.7);
   return f;
 }
 
@@ -190,6 +264,7 @@ function horse(coat: string, mane = '#3a3530', saddle = '#c8102e') {
     g.add(p);
     legs.push(p);
   }
+  solid(g, 'horse', -0.29, 0.29, -0.86, 1.5, 0, 2.2);
   return { group: g, legs, head, seat: 1.48 - 0.58 };
 }
 
@@ -222,7 +297,7 @@ function tree(height = 1, greens = ['#3e7a35', '#4b8a3c', '#5a9a44']): Group {
     b.position.y = 1.1 * height + k * 3 * PLATE;
     g.add(b);
   });
-  return g;
+  return solid(g, 'tree', -0.8, 0.8, -0.8, 0.8, 0, 3 * height);
 }
 
 /** A pitched roof: a triangular prism along x, `w` long, `d` deep, `h` high, base at y. */
@@ -347,7 +422,7 @@ const gold = () => new MeshStandardMaterial({ color: '#f5c542', metalness: 0.35,
 /** A barrel: a round brick with two dark hoops, its base at `y`. */
 function barrel(parent: Object3D, x: number, y: number, z: number, r = 0.36, h = 0.85, wood: Mat = '#AA7D55'): void {
   const hoop = plastic('#6C6E68');
-  parent.add(round(r, h, wood, x, y, z, 14), round(r + 0.025, 0.07, hoop, x, y + h * 0.2, z, 14), round(r + 0.025, 0.07, hoop, x, y + h * 0.72, z, 14));
+  parent.add(solid(round(r, h, wood, x, y, z, 14), 'barrel', -r, r, -r, r, -h / 2, h / 2), round(r + 0.025, 0.07, hoop, x, y + h * 0.2, z, 14), round(r + 0.025, 0.07, hoop, x, y + h * 0.72, z, 14));
 }
 
 /** A spoked wheel, its axle along z, centred on the group's origin. */
@@ -373,6 +448,7 @@ function cart(bed = '#AA7D55') {
     g.add(w);
     return w;
   });
+  solid(g, 'cart', -1.0, 1.0, -1.25, 3.05, 0, 1.6);
   return { group: g, wheels, bed: 0.87 };
 }
 
@@ -391,6 +467,7 @@ function fieldGun(wood = '#AA7D55', bronze = '#6C6E68') {
   const muzzle = new Object3D();
   muzzle.position.set(1.3, 0.82, 0);
   g.add(muzzle);
+  solid(g, 'gun', -1.1, 1.4, -0.48, 0.48, 0, 1.1);
   return { group: g, muzzle };
 }
 
@@ -400,7 +477,7 @@ function lampPost(h = 3.2, lantern: Material = glow('#ffe7a8'), post = '#3a3a3c'
   g.add(round(0.16, 0.3, post, 0, 0, 0, 10), round(0.06, h, post, 0, 0, 0, 8));
   g.add(box(0.34, 0.46, 0.34, lantern, 0, h, 0), box(0.4, 0.06, 0.4, post, 0, h + 0.46, 0));
   g.add(mesh(new ConeGeometry(0.28, 0.3, 4), plastic(post), 0, h + 0.67).rotateY(Math.PI / 4));
-  return g;
+  return solid(g, 'lamp post', -0.18, 0.18, -0.18, 0.18, 0, h + 0.8);
 }
 
 /** A brick dog, facing +z; its tail and head are returned to animate. */
@@ -418,15 +495,21 @@ function dog(coat = '#E4CD9E', patch = '#AA7D55') {
   tail.add(box(0.06, 0.3, 0.06, patch, 0, 0, 0));
   tail.rotation.x = -0.6;
   g.add(tail);
+  solid(g, 'dog', -0.16, 0.16, -0.4, 0.55, 0, 0.7);
   return { group: g, head, tail };
 }
 
-/** A walking minifig: arms swing opposite; returns the bob for its height. */
-function stride(f: Fig, t: number, k: number, rate = 7, amp = 0.45): number {
-  const s = Math.sin(t * rate + k);
-  f.left.rotation.x = s * amp;
-  f.right.rotation.x = -s * amp;
-  return Math.abs(s) * 0.06;
+/** A driver at the wheel of a `car`: seated (legs out of sight under the dash), facing forward, head under the roof. */
+function driverIn(c: Group, f: Fig, y: number): void {
+  for (const m of f.group.children.slice(0, 3)) m.visible = false;
+  f.group.position.set(-0.4, y, 0);
+  f.group.rotation.y = Math.PI / 2;
+  c.add(f.group);
+}
+
+/** Roll a car's wheels for the distance it has driven forward. */
+function roll(c: Group, dist: number): void {
+  for (const w of c.userData.wheels as Group[]) w.rotation.z = -dist / 0.24;
 }
 
 /** A small boxy car facing +x (a Model T, a Trabant), with headlamps that can glow. */
@@ -441,11 +524,24 @@ function car(color: string, opts: { len?: number; tall?: number; lamps?: Materia
   g.add(box(len * 0.55, 0.45, 1.0, body, -len * 0.2, 0.4, 0));
   g.add(box(len * 0.5, tall, 0.96, plastic('#9FC3E9'), -len * 0.2, 0.85, 0), box(len * 0.55, 0.09, 1.02, body, -len * 0.2, 0.85 + tall, 0));
   for (const x of [-len * 0.46, len * 0.04]) g.add(box(0.08, tall, 1.0, body, x, 0.85, 0));
-  for (const x of [-len * 0.32, len * 0.32]) for (const z of [-0.5, 0.5]) g.add(round(0.24, 0.14, black, x, 0.24, z, 12).rotateX(Math.PI / 2));
+  // Wheels with a light hub cross, so they can be seen to turn.
+  const wheels: Group[] = [];
+  const hub = plastic('#A0A5A9');
+  for (const x of [-len * 0.32, len * 0.32]) {
+    for (const z of [-0.5, 0.5]) {
+      const w = new Group();
+      w.position.set(x, 0.24, z);
+      w.add(mesh(new CylinderGeometry(0.24, 0.24, 0.14, 12), black).rotateX(Math.PI / 2));
+      w.add(box(0.36, 0.06, 0.16, hub, 0, -0.03, 0), box(0.06, 0.36, 0.16, hub, 0, -0.18, 0));
+      g.add(w);
+      wheels.push(w);
+    }
+  }
+  g.userData.wheels = wheels;
   const lamps = opts.lamps ?? glow('#ffe7a8');
   for (const z of [-0.32, 0.32]) g.add(box(0.06, 0.14, 0.18, lamps, len * 0.48, 0.6, z));
   if (opts.tail) for (const z of [-0.36, 0.36]) g.add(box(0.06, 0.1, 0.14, opts.tail, -len * 0.48, 0.55, z));
-  return g;
+  return solid(g, 'car', -len / 2, len / 2, -0.56, 0.56, 0, 1.5);
 }
 
 // ------------------------------------------------------- Watt's steam engine
@@ -480,13 +576,13 @@ function wattEngine(aspect: number): EventScene {
   house.add(roof(29, 5, 2.4, '#6C6E68', 0, 7.2, -2));
   house.add(box(28.2, 0.3, 0.9, '#E4CD9E', 0, 7.0, 0));
   house.position.set(0, 0, -6);
-  scene.add(house);
+  scene.add(solid(house, 'engine house', -14, 14, -0.4, 0.6, 0, 7.2));
   // The chimney stack and its smoke.
   const stack = new Group();
   stack.add(box(1.6, 13, 1.6, '#c0533f', 0, 0, 0), box(2.0, 0.5, 2.0, '#E4CD9E', 0, 13, 0), studsOn(5, 5, 13.5, plastic('#E4CD9E')));
   for (let k = 1; k < 6; k++) stack.add(box(1.66, 0.12, 1.66, '#a3392a', 0, k * 2.2, 0));
   stack.position.set(-13, 0, -3.2);
-  scene.add(stack);
+  scene.add(solid(stack, 'chimney', -0.8, 0.8, -0.8, 0.8, 0, 13));
 
   // The boiler: a round wagon boiler on a brick furnace, the fire glowing in its door.
   const boiler = new Group();
@@ -506,10 +602,11 @@ function wattEngine(aspect: number): EventScene {
   fireLight.position.set(0, 0.6, 2.2);
   boiler.add(fireLight);
   boiler.position.set(-9.6, 0, -1.6);
-  scene.add(boiler);
+  scene.add(solid(boiler, 'boiler', -2.0, 2.0, -1.4, 1.45, 0, 3.6));
   // Coal by the furnace door, glowing coals on the shovel.
   const coalMat = plastic('#3a3530');
   for (let k = 0; k < 14; k++) scene.add(box(0.3, 0.24, 0.3, coalMat, -10.6 + (k % 5) * 0.32 + Math.sin(k) * 0.1, Math.floor(k / 5) * 0.2, 0.8 + (k % 3) * 0.3));
+  scene.add(solid(new Object3D(), 'coal heap', -10.85, -9.05, 0.6, 1.6, 0, 0.6));
 
   // The plinth, the lever wall and the beam.
   scene.add(slab(13.2, 4, 0.48, '#A0A5A9', 0.2, 0, 0));
@@ -530,6 +627,7 @@ function wattEngine(aspect: number): EventScene {
 
   // The cylinder, its piston rod, and the separate condenser in a cold-water cistern.
   const CYL = -L;
+  scene.add(solid(new Object3D(), 'cylinder', -1, 1, -1, 1, 0.48, 4.1).translateX(CYL), solid(new Object3D(), 'lever wall', -0.8, 0.8, -1.4, 0.6, 0.48, 6.5));
   scene.add(round(0.9, 3.4, dark, CYL, 0.48), round(1.0, 0.18, iron, CYL, 0.48), round(1.0, 0.18, iron, CYL, 3.75), round(0.4, 0.22, iron, CYL, 3.88));
   const valve = round(0.18, 0.5, '#f2cd37', CYL + 0.95, 2.6);
   scene.add(valve);
@@ -540,7 +638,7 @@ function wattEngine(aspect: number): EventScene {
   const cold = mesh(new BoxGeometry(2.0, 0.05, 1.8), new MeshStandardMaterial({ color: '#36AEBF', roughness: 0.15 }), 0, 1.36);
   cistern.add(cold, round(0.38, 1.9, '#6C6E68', 0, 0.2, 0), round(0.45, 0.12, iron, 0, 2.1, 0));
   cistern.position.set(-6.9, 0, 1.4);
-  scene.add(cistern);
+  scene.add(solid(cistern, 'cistern', -1.1, 1.1, -1.0, 1.0, 0, 2.2));
   const pipe = (a: Vector3, b: Vector3, r = 0.13, m: Material = iron) => {
     const p = mesh(new CylinderGeometry(r, r, 1, 10), m);
     span(p, a, b);
@@ -577,6 +675,7 @@ function wattEngine(aspect: number): EventScene {
   }
   wheel.add(round(0.35, 0.5, '#f2cd37', 0, -0.25, 0).rotateX(Math.PI / 2));
   scene.add(wheel);
+  scene.add(solid(new Object3D(), 'flywheel', -R, R, -0.2, 0.2, -R, R).translateX(FW.x).translateY(FW.y).translateZ(FW.z));
   scene.add(brick(2, 2, 16, '#E4CD9E').translateX(FW.x).translateZ(-0.3).translateY(0.48));
   const axle = mesh(new CylinderGeometry(0.12, 0.12, 1.8, 10), iron, FW.x, FW.y, 0.5);
   axle.rotation.x = Math.PI / 2;
@@ -591,7 +690,7 @@ function wattEngine(aspect: number): EventScene {
   const trough = new Group();
   trough.add(box(1.4, 0.6, 3.0, wood, 0, 0, 0), mesh(new BoxGeometry(1.2, 0.05, 2.8), cold.material as Material, 0, 0.56));
   trough.position.set(9.9, 0, -1.2);
-  scene.add(trough);
+  scene.add(solid(trough, 'trough', -0.7, 0.7, -1.5, 1.5, 0, 0.6));
   const gush = spray(300, '#9FC3E9', 0.16);
   scene.add(gush.points);
 
@@ -603,7 +702,7 @@ function wattEngine(aspect: number): EventScene {
   const shovel = new Group();
   shovel.add(box(0.06, 0.9, 0.06, wood, 0, -0.9, 0), box(0.3, 0.05, 0.36, iron, 0, -0.95, 0.12));
   stoker.right.add(shovel);
-  const oiler = person(scene, '#3d5a80', '#5c3a21', '#3a3530', 2.6, 0.48, 2.0, 0.6);
+  const oiler = person(scene, '#3d5a80', '#5c3a21', '#3a3530', 2.6, 0.48, 1.72, 0.6);
   oiler.right.add(round(0.1, 0.22, '#f2cd37', 0.07, -0.55, 0.08));
   oiler.right.rotation.x = -1.0;
   // Tools on a bench: spanners, a hammer, a lamp.
@@ -613,9 +712,9 @@ function wattEngine(aspect: number): EventScene {
   bench.add(round(0.15, 0.3, '#f2cd37', 1.2, 0.36, 0));
   bench.position.set(8.6, 0.9, 3.0);
   bench.rotation.y = -0.4;
-  scene.add(bench);
-  for (const [x, z] of [[11.5, 2.5], [12.3, 1.6], [7.5, -3.8]]) scene.add(round(0.5, 1.1, '#AA7D55', x, 0, z), round(0.52, 0.1, '#6C6E68', x, 0.25, z), round(0.52, 0.1, '#6C6E68', x, 0.8, z));
-  for (const [x, z] of [[14, -5], [-16, -4], [17, 2]]) scene.add(tree(1.3).translateX(x).translateZ(z));
+  scene.add(solid(bench, 'bench', -1.6, 1.6, -0.6, 0.6, -0.9, 0.8));
+  for (const [x, z] of [[11.5, 2.5], [12.5, 1.4], [7.5, -3.8]]) scene.add(solid(round(0.5, 1.1, '#AA7D55', x, 0, z), 'barrel', -0.5, 0.5, -0.5, 0.5, -0.55, 0.55), round(0.52, 0.1, '#6C6E68', x, 0.25, z), round(0.52, 0.1, '#6C6E68', x, 0.8, z));
+  for (const [x, z] of [[15.6, -7.4], [-16, -4], [17, 2]]) scene.add(tree(1.3).translateX(x).translateZ(z));
 
   // The life of the works around the engine.
   // A labourer wheels a barrow of coal up to the furnace.
@@ -630,9 +729,10 @@ function wattEngine(aspect: number): EventScene {
   barrowMan.group.position.z = -1.75;
   barrowMan.left.rotation.x = barrowMan.right.rotation.x = -0.75;
   barrow.add(barrowMan.group);
-  scene.add(barrow);
+  scene.add(solid(barrow, 'barrow', -0.48, 0.48, -2.0, 0.95, 0, 1.7));
   // A woman bringing water in two pails on a yoke.
   const carrier = person(scene, '#E4ADC8', '#FFFFFF', '#AA7D55', 11, 0, 6.2, -Math.PI / 2);
+  solid(carrier.group, 'water carrier', -0.92, 0.92, -0.22, 0.22, 0, 1.7);
   carrier.group.add(box(1.5, 0.08, 0.08, wood, 0, 1.12, 0));
   for (const x of [-0.7, 0.7]) carrier.group.add(round(0.2, 0.34, iron, x, 0.42, 0, 12), box(0.02, 0.4, 0.02, dark, x, 0.76, 0));
   // Dr Roebuck, Watt's backer, in his tall hat with a cane, and two apprentices at the flywheel.
@@ -653,7 +753,7 @@ function wattEngine(aspect: number): EventScene {
   wagon.group.add(carthorse.group);
   const carter = person(scene, '#6074A1', '#5c3a21', '#3a3530', 11.2, 0, -2.4, -0.5);
   // Crates and a lantern by the engine house, a dog by Watt, hens pecking in the yard.
-  for (const [x, z, s] of [[-5.4, -4.4, 0], [-4.6, -4.5, 0], [-5.0, -4.4, 1]]) scene.add(brick(2, 2, 5, '#E4CD9E').translateX(x).translateZ(z).translateY(s * 0.8));
+  for (const [x, z, s] of [[-5.4, -4.4, 0], [-4.6, -4.5, 0], [-5.0, -4.4, 1]]) scene.add(solid(brick(2, 2, 5, '#E4CD9E'), 'crate', -0.4, 0.4, -0.4, 0.4, 0, 0.8).translateX(x).translateZ(z).translateY(s * 0.8));
   scene.add(round(0.06, 0.5, dark, 6.0, 4.4, -5.45), box(0.3, 0.4, 0.3, glow('#ffd27a'), 6.0, 4.0, -5.3));
   const hound = dog();
   hound.group.position.set(-3.1, 0, 4.6);
@@ -669,7 +769,7 @@ function wattEngine(aspect: number): EventScene {
     h.add(head);
     h.position.set(x, 0, z);
     h.rotation.y = r;
-    scene.add(h);
+    scene.add(solid(h, 'hen', -0.16, 0.16, -0.25, 0.3, 0, 0.6));
     hens.push(head);
   }
 
@@ -699,7 +799,7 @@ function wattEngine(aspect: number): EventScene {
       const pin = a.set(FW.x + 0.95 * Math.cos(phase), FW.y + 0.95 * Math.sin(phase), 0.85);
       crankPin.position.copy(pin).setY(pin.y - 0.15);
       crankPin.rotation.x = Math.PI / 2;
-      span(conRod, b.set(L, rightY - 0.3, 0.5), pin.clone());
+      span(conRod, b.set(L, rightY - 0.3, 0.35), pin.clone());
       // Steam at each stroke, smoke from the stack, the fire flickering.
       if (speed > 0.5 && Math.floor(phase / Math.PI) !== lastStroke) {
         lastStroke = Math.floor(phase / Math.PI);
@@ -716,13 +816,17 @@ function wattEngine(aspect: number): EventScene {
       if (t > 3.2) gush.burst(new Vector3(9.85, 1.95, -1.6), Math.round(3 * Math.max(0, Math.sin(phase)) + 1), 0.8);
       watt.right.rotation.x = -1.6 * smooth(3.4, 4.0, t) * (1 - smooth(5.8, 6.4, t));
       // The barrow comes up to the coal heap and stops; the pails come across the yard.
+      // He pushes it, walking, and slows to a stop.
       const go = smooth(0, 5.5, t);
-      barrow.position.set(-17.5 + 5.6 * go, Math.abs(Math.sin(t * 7)) * 0.04 * (1 - go), 4.6 - 1.7 * go);
-      barrow.rotation.y = Math.PI / 2 + 0.3;
-      barrowWheel.rotation.z = -go * 18;
-      barrowMan.group.position.y = go < 1 ? Math.abs(Math.sin(t * 7)) * 0.05 : 0;
+      const run = Math.hypot(5.6, 1.7) * go;
+      const pace = Math.min(1, (run - Math.hypot(5.6, 1.7) * smooth(0, 5.5, t - 0.1)) / 0.1);
+      barrow.position.set(-17.5 + 5.6 * go, 0, 4.6 - 1.7 * go);
+      barrow.rotation.y = Math.atan2(5.6, -1.7);
+      barrowWheel.rotation.z = run / 0.3;
+      barrowMan.group.position.y = walk(barrowMan, run, 0, 0.42 * pace, false);
+      // She walks steadily across the yard, the yoke on her shoulders.
       carrier.group.position.x = 11 - 1.6 * t;
-      carrier.group.position.y = stride(carrier, t, 0, 6, 0.25);
+      carrier.group.position.y = walk(carrier, 1.6 * t, 0, 0.4, false);
       carrier.left.rotation.x = carrier.right.rotation.x = -0.3;
       roebuck.right.rotation.x = -0.9 - 0.4 * Math.sin(t * 2.4);
       roebuck.group.rotation.y = -1.98 + 0.15 * Math.sin(t * 0.9);
@@ -758,7 +862,7 @@ function bastille(aspect: number): EventScene {
   const moat = water(60, '#36AEBF', 0.03, 30, true);
   moat.mesh.scale.set(1, 1, 0.06);
   moat.mesh.position.set(0, 0.05, -7.4);
-  scene.add(moat.mesh);
+  scene.add(moat.mesh, solid(new Object3D(), 'moat', -30, 30, -9.4, -5.4, 0, 0.4));
   for (const z of [-5.6, -9.2]) scene.add(box(60, 0.4, 0.4, stoneDark, 0, 0, z));
   const fort = new Group();
   fort.add(box(26, 7, 3, stone, 0, 0, 0));
@@ -791,7 +895,7 @@ function bastille(aspect: number): EventScene {
   fort.add(box(2.6, 3.2, 0.1, '#3a3530', 0, 0.4, 1.72));
   fort.add(mesh(new CylinderGeometry(1.3, 1.3, 0.1, 20, 1, false, -Math.PI / 2, Math.PI), plastic('#3a3530'), 0, 3.6, 1.72).rotateX(-Math.PI / 2));
   fort.position.set(0, 0, -11.4);
-  scene.add(fort);
+  scene.add(solid(fort, 'fortress', -14, 14, -1.5, 2.0, 0, 6.9));
   const bridge = new Group();
   bridge.position.set(0, 0.42, -9.6);
   const planks = new Group();
@@ -812,7 +916,7 @@ function bastille(aspect: number): EventScene {
     const x = side * (16 + (k % 5) * 3.3);
     const h = 5 + ((k * 7) % 3) * 1.2;
     const z = -10 - (k % 2) * 1.5;
-    scene.add(box(3.2, h, 4, houseColors[k % 5], x, 0, z));
+    scene.add(solid(box(3.2, h, 4, houseColors[k % 5], x, 0, z), 'house', -1.6, 1.6, -2, 2, -h / 2, h / 2));
     scene.add(roof(3.3, 4.1, 1.6, '#6C6E68', x, h, z));
     scene.add(box(0.4, 1.4, 0.4, '#c0533f', x + 0.8, h + 0.2, z));
     win.grid(x - 0.9, 1.4, z + 2.02, 0, 3, Math.floor(h / 1.6), 0.9, 1.5, 0.5, 0.8);
@@ -888,6 +992,7 @@ function bastille(aspect: number): EventScene {
     return g;
   });
   const drummer = person(scene, '#3d5a80', '#2b2620', '#FFFFFF', 3.0, 0, 4.9, Math.PI + 0.2);
+  solid(drummer.group, 'drummer', -0.3, 0.3, -0.14, 0.62, 0, 1.7);
   drummer.group.add(round(0.28, 0.34, '#FFFFFF', 0, 0.62, 0.32, 16), round(0.29, 0.06, '#e23d3d', 0, 0.6, 0.32, 16), round(0.29, 0.06, '#e23d3d', 0, 0.92, 0.32, 16));
   for (const arm of [drummer.left, drummer.right]) arm.add(round(0.025, 0.5, '#AA7D55', 0, -0.62, 0.15, 6).rotateX(0.9));
   // A cart of powder barrels, its horse stamping.
@@ -913,7 +1018,7 @@ function bastille(aspect: number): EventScene {
     windowFlags.push(fp.children[2] as Group);
   }
   // The garrison's Invalides on the battlements: at the end, a white cloth and hands up.
-  const defenders = [-10.0, -8.4, 7.6, 9.2].map((x) => person(fort, '#3d5a80', '#2b2620', '#FFFFFF', x, 7, 0.9, 0));
+  const defenders = [-6.8, -8.4, 7.6, 9.2].map((x) => person(fort, '#3d5a80', '#2b2620', '#FFFFFF', x, 7, 0.9, 0));
   const truce = box(0.5, 0.36, 0.03, '#FFFFFF', 0.07, -0.85, 0.3);
   truce.visible = false;
   defenders[2].right.add(truce, round(0.025, 0.7, '#8a5a32', 0.07, -1.0, 0.05, 6));
@@ -937,16 +1042,24 @@ function bastille(aspect: number): EventScene {
       span(chainR, new Vector3(1.3, 4.6, -9.7), tip.clone().setX(1.25));
       const surge = smooth(3.6, 6.0, t);
       for (const { f, x, z, k } of crowd) {
-        const bob = Math.abs(Math.sin(t * 6 + k)) * 0.08;
-        // They close in on the gate, and some cross the bridge.
-        const pull = surge * (2.2 + (k % 4) * 0.4);
-        const nx = x * (1 - 0.35 * surge);
+        // They close in on the gate, rank behind rank, and the first three cross the bridge.
+        const rest = Math.PI + Math.sin(k) * 0.3;
         if (k === 4 || k === 5 || k === 15) {
-          // The first across the drawbridge.
-          const cross = smooth(3.8, 7.0, t);
-          const zz = z - cross * (z + 8.6);
-          f.group.position.set(x + (Math.sign(k - 4.5) * 0.6 - x) * smooth(3.6, 4.6, t), bob + (zz < -5.4 ? 0.58 : 0), zz);
-        } else f.group.position.set(nx, bob, Math.max(-4.9 - (k % 3) * 0.2, z - pull));
+          const lane = k === 4 ? -0.6 : 0.6;
+          const end = k === 15 ? -7.6 : -8.9;
+          const path = (u: number): [number, number] => [x + (lane - x) * smooth(3.6, 4.6, u), z + (end - z) * smooth(3.8, 7.0, u)];
+          follow(f, path, t, rest, path(t)[1] < -5.15 ? 0.58 : 0, k);
+        } else {
+          const row = Math.floor(k / 10);
+          const fx = x * 0.65;
+          const fz = -4.75 + row * 1.2 + Math.cos(k * 1.7) * 0.12;
+          const path = (u: number): [number, number] => {
+            const s = smooth(3.6, 6.0, u);
+            return [x + (fx - x) * s, z + (fz - z) * s];
+          };
+          follow(f, path, t, rest, 0, k);
+          if (surge >= 1 || t < 3.6) f.group.position.y = Math.abs(Math.sin(t * 6 + k)) * 0.06 * smooth(3.0, 3.6, t);
+        }
         const up = 0.6 + 0.4 * Math.sin(t * 4 + k);
         f.left.rotation.x = -2.6 * smooth(3.0, 3.6, t) * up - 0.2;
         if (k % 6 !== 2 && k % 5 !== 1) f.right.rotation.x = -2.6 * smooth(3.0, 3.6, t) * (1 - up * 0.3) - 0.2;
@@ -959,9 +1072,11 @@ function bastille(aspect: number): EventScene {
       }
       victory.scale.y = Math.max(0.001, smooth(4.6, 5.6, t));
       victoryFlag.rotation.y = Math.sin(t * 2.4) * 0.2;
-      if (t < 2.6 && Math.random() < 0.12) powder.emit(new Vector3(Math.random() < 0.5 ? -4.4 : 4.4, 9.3, -8.4), 6, new Vector3(0.3, 0.7, 1.0), 0.5);
+      if (t < 2.6 && Math.random() < 0.12) powder.emit(new Vector3(Math.random() < 0.5 ? -4.4 : 4.4, 9.3, -8.1), 6, new Vector3(0.3, 0.7, 1.0), 0.5);
       for (const { f, x, z, k } of sideCrowd) {
-        f.group.position.set(x * (1 - 0.12 * surge), Math.abs(Math.sin(t * 6 + k)) * 0.08, z - surge * 1.2);
+        const path = (u: number): [number, number] => [x * (1 - 0.1 * smooth(3.6, 6.0, u)), z - smooth(3.6, 6.0, u) * 0.7];
+        follow(f, path, t, Math.PI - Math.sign(x) * 0.5, 0, k);
+        if (surge >= 1 || t < 3.6) f.group.position.y = Math.abs(Math.sin(t * 6 + k)) * 0.06 * smooth(3.0, 3.6, t);
         const up = smooth(3.0, 3.6, t) * (0.6 + 0.4 * Math.sin(t * 4 + k));
         f.left.rotation.x = -2.6 * up - 0.2;
         if (k % 4 !== 3) f.right.rotation.x = -2.4 * up - 0.2;
@@ -1021,8 +1136,9 @@ function waterloo(aspect: number): EventScene {
   for (const [x, z] of [[24, -14], [27, -9], [-26, 8], [-24, 12], [22, 10], [14, -18], [-15, -16], [30, 4]]) scene.add(tree(1.1 + Math.abs(Math.sin(x)) * 0.5).translateX(x).translateZ(z).translateY(x < -3 ? 1.44 : 0));
   // A sunken lane along the ridge, and hedges.
   scene.add(slab(2, 40, 0.06, '#E4CD9E', -2, 0, -4));
-  for (const [x, z, n] of [[4, -10, 10], [12, 8, 8]] as [number, number, number][]) {
+  for (const [x, z, n] of [[5.0, -11, 7], [12, 8, 8]] as [number, number, number][]) {
     for (let i = 0; i < n; i++) scene.add(brick(2, 2, 3 + (i % 2) * 3, i % 3 ? '#4f8a3c' : '#DFEEA5').translateX(x + i * 0.8).translateZ(z));
+    scene.add(solid(new Object3D(), 'hedge', x - 0.4, x + n * 0.8 - 0.4, z - 0.4, z + 0.4, 0, 1.0));
   }
   for (let k = 0; k < 14; k++) scene.add(tree(0.9 + (k % 3) * 0.3).translateX(-6 + (k % 7) * 1.6).translateZ(-16 - Math.floor(k / 7) * 1.7));
 
@@ -1037,7 +1153,7 @@ function waterloo(aspect: number): EventScene {
   farm.add(farmWin.build(plastic('#6074A1')));
   farm.position.set(-1, 0, -9);
   farm.rotation.y = 0.15;
-  scene.add(farm);
+  scene.add(solid(farm, 'farm', -4.3, 5.1, -2.2, 3.45, 0, 4.6));
 
   // Two British squares: redcoats facing out, muskets levelled; colours in the middle.
   const squares: Fig[] = [];
@@ -1090,7 +1206,7 @@ function waterloo(aspect: number): EventScene {
     barrel.rotation.z = -Math.PI / 2 + 0.1;
     g.add(barrel);
     g.position.set(-7, RIDGE, z);
-    scene.add(g);
+    scene.add(solid(g, 'gun', -0.5, 1.25, -0.56, 0.56, 0, 1.0));
     guns.push(g);
   }
 
@@ -1130,10 +1246,32 @@ function waterloo(aspect: number): EventScene {
     m.rider.group.add(box(0.06, 0.18, 0.4, '#3a3530', 0, 1.66, -0.05));
     m.rider.right.add(box(0.05, 0.9, 0.04, '#E4E4E4', 0.07, -0.8, 0.05));
     m.group.rotation.y = -Math.PI / 2;
-    const row = k % 3;
-    const col = Math.floor(k / 3);
-    return { m, x0: 12 + col * 2.6 + row * 0.5, z: -1 + row * 2.4 + col * 0.6, k };
+    // Three files, three ranks deep; each rank rides in the track of the one ahead.
+    return { m, file: k % 3, rank: Math.floor(k / 3), k };
   });
+  // Each file's track, by distance s from where it reins in (s < 0 coming up the
+  // slope): the outer files then wheel off along the faces of the squares, out
+  // of reach of their bayonets; the middle file halts.
+  const FILE_Z = [-0.6, 1.4, 3.4];
+  const HALT = [-2.0, -3.6, -2.0];
+  const TURN = 2.4;
+  const track = (file: number, s: number): [number, number, number] => {
+    const z0 = FILE_Z[file];
+    if (s <= 0 || file === 1) return [HALT[file] - Math.min(s, 0), z0, -Math.PI / 2];
+    const side = file === 0 ? -1 : 1;
+    const arc = (TURN * Math.PI) / 2;
+    if (s < arc) {
+      const a = s / TURN;
+      return [HALT[file] - TURN * Math.sin(a), z0 + side * TURN * (1 - Math.cos(a)), Math.atan2(-Math.cos(a), side * Math.sin(a))];
+    }
+    return [HALT[file] - TURN, z0 + side * (TURN + s - arc), side > 0 ? 0 : Math.PI];
+  };
+  const START = [12, 12.4, 12.2];
+  const WHEEL = [(TURN * Math.PI) / 2, 0, 5.5];
+  const RANK = 3.3;
+  const ridden = (file: number, rank: number, t: number) => -(START[file] - HALT[file]) * (1 - smooth(0.2, 4.6, t)) + WHEEL[file] * smooth(4.4, 7.6, t) - RANK * rank;
+  // The ground: the ridge rises in two steps toward the squares.
+  const ground = (x: number) => 0.48 * smooth(-2.8, -3.2, x) + 0.48 * smooth(-5.8, -6.2, x);
   const standard = flagPole(tricolour(['#24305e', '#ffffff', '#e23d3d'], 1.0, 0.7), 2.0, '#8a5a32');
   standard.position.set(0.07, -0.4, 0.05);
   standard.rotation.x = Math.PI;
@@ -1187,8 +1325,9 @@ function waterloo(aspect: number): EventScene {
   const ammoHorse = horse('#8a5a32', '#3a3530', '#4f6b3a');
   ammoHorse.group.position.z = 2.9;
   ammo.group.add(ammoHorse.group);
-  person(scene, '#c8102e', '#2b2620', '#ffffff', -17.8, 1.44, -5.9, 0.4).right.rotation.x = -0.6;
-  for (const [x, z] of [[4, -13], [7.5, -15.2], [9, -12.6], [25, -4], [27.5, 0.5]]) {
+  person(scene, '#c8102e', '#2b2620', '#ffffff', -17.8, 1.44, -5.55, 0.4).right.rotation.x = -0.6;
+  for (const [x, z] of [[4, -13.6], [7.5, -15.6], [8.6, -14.0], [25, -4], [27.5, 0.5]]) {
+    scene.add(solid(new Object3D(), 'haystack', -0.7, 0.7, -0.7, 0.7, 0, 1.7).translateX(x).translateZ(z));
     scene.add(round(0.7, 0.5, '#F8BB3D', x, 0.32, z, 12), mesh(new ConeGeometry(0.7, 0.9, 12), plastic('#F2CD37'), x, 1.27, z));
   }
   const mill = new Group();
@@ -1204,6 +1343,7 @@ function waterloo(aspect: number): EventScene {
   }
   sails.add(round(0.2, 0.3, '#3a3530', 0, -0.15, 0, 10).rotateX(Math.PI / 2));
   mill.add(sails);
+  solid(mill, 'windmill', -1.3, 1.3, -1.3, 1.4, 0, 7);
   mill.position.set(29, 0, -21);
   mill.rotation.y = -0.4;
   scene.add(mill);
@@ -1220,13 +1360,17 @@ function waterloo(aspect: number): EventScene {
     duration: 8,
     update(t, dt) {
       // The charge comes up the slope, slows at the squares and wheels about them.
-      for (const { m, x0, z, k } of cav) {
-        const run = smooth(0.2, 4.6, t);
-        const x = x0 - (x0 - (-4.4 - (k % 3) * 0.3)) * run;
-        const wheel = smooth(4.4, 7.5, t);
-        m.group.position.set(x + wheel * 1.5 * Math.sin(k), (x < -3 ? 0.48 : 0) + Math.abs(Math.sin(t * 11 + k)) * 0.08, z + wheel * (k % 2 ? 2.5 : -2.5));
-        m.group.rotation.y = -Math.PI / 2 + wheel * (k % 2 ? -0.9 : 0.9);
-        gallop(m, t, 1 - 0.5 * wheel, k);
+      for (const { m, file, rank, k } of cav) {
+        const s = ridden(file, rank, t);
+        const [x, z, yaw] = track(file, s);
+        const speed = (s - ridden(file, rank, t - 0.05)) / 0.05;
+        const pace = Math.min(1, speed / 3);
+        // Legs keyed to the ground covered; a stamp and toss of the head once reined in.
+        const stride = s * 2.6 + k;
+        m.group.position.set(x, ground(x) + Math.abs(Math.sin(stride)) * 0.08 * pace, z);
+        m.group.rotation.y = yaw;
+        gallop(m, stride / 11, Math.max(pace, 0.15 * smooth(4.0, 4.8, t)), 0);
+        if (pace < 0.1) m.legs[0].rotation.x = -0.5 * Math.max(0, Math.sin(t * 3 + k));
         m.rider.right.rotation.x = -2.4 + 0.3 * Math.sin(t * 5 + k);
       }
       // The squares level their muskets as the horsemen close in, and fire.
@@ -1245,24 +1389,26 @@ function waterloo(aspect: number): EventScene {
       }
       // Cannon smoke from both sides through the scene.
       for (const g of [...guns, ...fguns]) {
-        if (Math.random() < 0.03) powder.emit(g.position.clone().add(new Vector3(g.rotation.y ? -1.4 : 1.4, 0.9, 0)), 10, new Vector3(g.rotation.y ? -0.8 : 0.8, 0.5, 0.2), 0.6);
+        if (Math.random() < 0.03) powder.emit(g.position.clone().add(new Vector3(g.rotation.y ? -1.25 : 1.25, 0.88, 0)), 10, new Vector3(g.rotation.y ? -0.8 : 0.8, 0.5, 0.2), 0.6);
       }
       for (const [k, h] of [wellington, aide, napoleon, marshal].entries()) h.head.rotation.x = Math.sin(t * 1.5 + k) * 0.1;
       wellington.rider.right.rotation.x = -1.6 + 0.1 * Math.sin(t * 2);
       // The column marches on to the drum.
-      const front = 10.2 - 0.7 * t;
-      const hill = (x: number) => (x > 14 ? 0.96 : x > 12 ? 0.48 : 0);
+      const front = 11.0 - 0.58 * t;
+      const hill = (x: number) => 0.48 * smooth(11.85, 12.15, x) + 0.48 * smooth(13.85, 14.15, x);
       for (const { f, file, rank } of column) {
         const x = front + rank * 1.0;
-        f.group.position.set(x, hill(x) + Math.abs(Math.sin(t * 6 + rank)) * 0.06, -8.6 + file * 0.8);
-        f.left.rotation.x = Math.sin(t * 6 + rank) * 0.4;
+        // In step: every man on the same foot.
+        f.group.position.set(x, hill(x) + walk(f, 0.58 * t, 0, 0.42, false), -8.6 + file * 0.8);
+        f.left.rotation.x = Math.sin(((0.58 * t) / (2 * LEG * Math.sin(0.42))) * Math.PI) * 0.4;
         f.right.rotation.x = -0.25;
       }
       colFlag.rotation.y = Math.sin(t * 2.5) * 0.25;
-      drummerBoy.group.position.set(front - 1.4, Math.abs(Math.sin(t * 6)) * 0.06, -7.4);
+      drummerBoy.group.position.set(front - 1.4, hill(front - 1.4) + walk(drummerBoy, 0.58 * t, 0, 0.42, false), -7.4);
       drummerBoy.left.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 12));
       drummerBoy.right.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 12 + Math.PI));
-      officer.group.position.set(front - 1.5, Math.abs(Math.sin(t * 6 + 1)) * 0.06, -5.6);
+      officer.group.position.set(front - 1.5, hill(front - 1.5) + walk(officer, 0.58 * t, 1, 0.42, false), -5.6);
+      officer.left.rotation.x = -Math.sin(((0.58 * t) / (2 * LEG * Math.sin(0.42))) * Math.PI + 1) * 0.4;
       officer.right.rotation.x = -2.5 + 0.25 * Math.sin(t * 3);
       crews.forEach((f, k) => {
         f.right.rotation.x = k % 2 === 0 ? -1.1 - 0.5 * Math.sin(t * 2.6 + k) : -0.6 - 0.2 * Math.sin(t * 1.7 + k);
@@ -1311,7 +1457,7 @@ function hallOfMirrors(aspect: number): EventScene {
   // Walls: arched mirrors on the left, the garden windows facing them on the right.
   const H = 6.4;
   for (const side of [-1, 1]) {
-    scene.add(box(0.4, H, len, '#FFFFFF', side * (W / 2 + 0.2), 0, zc));
+    scene.add(box(0.4, H, len, '#FFFFFF', side * (W / 2 + 0.2), 0, zc), solid(new Object3D(), 'wall', -0.1, 0.1, -len / 2, len / 2, 0, H).translateX(side * (W / 2 - 0.1)).translateZ(zc));
     for (let k = 0; k < 8; k++) {
       const z = Z0 - 2.4 - k * 2.9;
       const x = side * (W / 2 - 0.02);
@@ -1389,7 +1535,7 @@ function hallOfMirrors(aspect: number): EventScene {
   const duke = person(scene, '#24305e', '#2b2620', '#2b2620', 1.4, DY, DZ - 1.2, -0.25);
   spike(duke);
   // Bismarck, in his white cuirassier's tunic, with the proclamation.
-  const bismarck = person(scene, '#FFFFFF', '#ffffff', '#ffffff', -1.0, 0.32, DZ + 0.9, 0.35);
+  const bismarck = person(scene, '#FFFFFF', '#ffffff', '#ffffff', -1.0, 0.32, DZ + 0.72, 0.35);
   spike(bismarck);
   bismarck.left.add(box(0.45, 0.6, 0.03, '#f2ead6', -0.05, -0.62, 0.25));
   bismarck.left.rotation.x = -1.1;
@@ -1397,7 +1543,8 @@ function hallOfMirrors(aspect: number): EventScene {
   const flags: Group[] = [];
   standards.forEach((cols, k) => {
     const fp = flagPole(bands(cols, 1.1, 0.9), 3.6, '#f2cd37');
-    fp.position.set(-2.6 + k * 1.3, DY, DZ - 2.4 + Math.abs(k - 2) * 0.2);
+    fp.position.set(-2.6 + k * 1.3, DY, DZ - 2.0 + Math.abs(k - 2) * 0.1);
+    solid(fp, 'standard', -0.08, 0.08, -0.08, 0.08, 0, 3.6);
     fp.rotation.z = (k - 2) * 0.1;
     scene.add(fp);
     flags.push(fp.children[2] as Group);
@@ -1445,7 +1592,7 @@ function hallOfMirrors(aspect: number): EventScene {
   }
   easel.position.set(3.92, 0.16, -5.6);
   easel.rotation.y = Math.PI + 0.5;
-  scene.add(easel);
+  scene.add(solid(easel, 'easel', -0.5, 0.5, -0.1, 0.45, 0, 1.7));
   // Trumpeters and a drummer for the fanfare.
   const band: Fig[] = [];
   for (const [x, z] of [[-3.7, -1.0], [-3.7, -2.0], [-2.8, -0.4]]) {
@@ -1455,11 +1602,12 @@ function hallOfMirrors(aspect: number): EventScene {
     band.push(f);
   }
   const kettle = person(scene, '#FFFFFF', '#3a3530', '#24305e', -2.8, 0.16, -1.5, Math.PI + 0.2);
+  solid(kettle.group, 'kettledrummer', -0.3, 0.3, -0.14, 0.62, 0, 1.7);
   spike(kettle);
   kettle.group.add(mesh(new SphereGeometry(0.3, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), goldM, 0, 0.95, 0.32), round(0.3, 0.04, '#FFFFFF', 0, 0.93, 0.32, 16));
   // Orange trees in white tubs from the Orangerie, and gilded torchères.
   for (const side of [-1, 1]) {
-    for (const z of side < 0 ? [3.6, -3.0] : [3.6]) {
+    for (const z of side < 0 ? [3.6, -2.8] : [3.6]) {
       const tub = new Group();
       tub.add(box(0.8, 0.7, 0.8, '#FFFFFF', 0, 0, 0), box(0.86, 0.08, 0.86, goldM, 0, 0.62, 0), round(0.07, 0.6, '#5c3a21', 0, 0.7, 0, 8));
       tub.add(brick(3, 3, 3, '#4b8a3c').translateY(1.2), brick(2, 2, 3, '#5a9a44').translateY(1.68));
@@ -1467,8 +1615,8 @@ function hallOfMirrors(aspect: number): EventScene {
         const a = (i / 6) * Math.PI * 2 + z;
         tub.add(mesh(new SphereGeometry(0.09, 8, 6), plastic('#F8BB3D'), Math.cos(a) * 0.62, 1.42 + (i % 2) * 0.25, Math.sin(a) * 0.62));
       }
-      tub.position.set(side * 4.3, 0.16, z);
-      scene.add(tub);
+      tub.position.set(side * 4.05, 0.16, z);
+      scene.add(solid(tub, 'orange tree', -0.62, 0.62, -0.62, 0.62, 0, 2.2));
     }
     const torch = new Group();
     torch.add(box(0.5, 0.3, 0.5, goldM, 0, 0, 0), round(0.08, 2.6, goldM, 0, 0.3, 0, 10), round(0.3, 0.06, goldM, 0, 2.9, 0, 14));
@@ -1477,7 +1625,7 @@ function hallOfMirrors(aspect: number): EventScene {
       torch.add(round(0.03, 0.2, '#FFFFFF', Math.cos(a) * 0.2, 2.96, Math.sin(a) * 0.2, 6), box(0.06, 0.12, 0.06, flameM, Math.cos(a) * 0.2, 3.16, Math.sin(a) * 0.2));
     }
     torch.position.set(side * 4.3, 0.16, 0.4);
-    scene.add(torch);
+    scene.add(solid(torch, 'torchere', -0.3, 0.3, -0.3, 0.3, 0, 3.2));
   }
 
   const camera = new PerspectiveCamera(42, aspect, 0.1, 200);
@@ -1568,7 +1716,8 @@ function wallStreet(aspect: number): EventScene {
   nyse.position.set(0, 0, -9.6);
   scene.add(nyse);
   // Steps up to it.
-  for (let k = 0; k < 3; k++) scene.add(slab(15.2, 0.6, 0.32 * (3 - k) - 0.16, '#FFFFFF', 0, 0.16, -7.2 + k * 0.6));
+  // Steps up to it: three risers from the pavement to the podium.
+  for (let k = 0; k < 3; k++) scene.add(slab(15.2, 0.5, 1.08 - 0.36 * k, '#FFFFFF', 0, 0.16, -7.15 + k * 0.5));
 
   // Towers of the Financial District around it, windows in rows.
   const towers: [number, number, number, number, string][] = [
@@ -1615,23 +1764,27 @@ function wallStreet(aspect: number): EventScene {
   board.position.set(-7.5, 3.4, -4.0);
   board.rotation.y = 0.35;
   scene.add(board);
-  const boardMan = person(scene, '#FFFFFF', null, '#3a3530', -9.6, 0.16, -3.2, 0.3);
+  for (const x of [-2.8, 2.8]) scene.add(solid(new Object3D(), 'board leg', -0.15, 0.15, -0.15, 0.15, 0, 3.4).translateX(-7.5 + x * Math.cos(0.35) - 0.1 * Math.sin(0.35)).translateZ(-4.0 - x * Math.sin(0.35) - 0.1 * Math.cos(0.35)));
+  const boardMan = person(scene, '#FFFFFF', null, '#3a3530', -8.0, 0.16, -5.3, 0.3);
 
   // Brokers on the steps, the crowd filling Broad Street.
   const coats = ['#3a3a3c', '#6074A1', '#AC78BA', '#AA7D55', '#A0BCAC', '#24305e', '#A0A5A9', '#C8B48A'];
   const hats = ['#2b2620', '#6C6E68', '#5c3a21', '#2b2620'];
-  const crowd: { f: Fig; from: Vector3; to: Vector3; k: number; paper: boolean }[] = [];
+  // They hurry in from both ends of the street, each rank along its own line,
+  // those going furthest in setting off first, so no one walks through anyone.
+  const crowd: { f: Fig; from: Vector3; to: Vector3; k: number; paper: boolean; delay: number }[] = [];
   for (let k = 0; k < 36; k++) {
-    const to = new Vector3(-6 + (k % 9) * 1.5 + Math.sin(k * 2.3) * 0.4, 0, -4.4 + Math.floor(k / 9) * 1.7 + Math.cos(k) * 0.3);
-    const from = to.clone().add(new Vector3((to.x < 0 ? -1 : 1) * (8 + (k % 4) * 2), 0, 4 + (k % 3) * 2));
+    const to = new Vector3(-6 + (k % 9) * 1.5 + Math.sin(k * 2.3) * 0.4, 0, -3.9 + Math.floor(k / 9) * 1.7 + Math.cos(k) * 0.3);
+    const from = to.clone().add(new Vector3((to.x < 0 ? -1 : 1) * 6.5, 0, 0));
     const f = person(scene, coats[k % 8], hats[k % 4], k % 2 ? '#3a3530' : '#6C6E68', from.x, 0, from.z, Math.PI);
     const paper = k % 4 === 1;
     if (paper) f.right.add(box(0.4, 0.5, 0.03, '#FFFFFF', 0.06, -0.62, 0.2));
-    crowd.push({ f, from, to, k, paper });
+    crowd.push({ f, from, to, k, paper, delay: (Math.abs(to.x) / 1.5) * 0.16 });
   }
+  // Brokers on the top step.
   for (let k = 0; k < 6; k++) {
-    const f = person(scene, '#3a3a3c', '#2b2620', '#3a3530', -4.5 + k * 1.8, 1.6, -6.8, k % 2 ? 0.3 : -0.3);
-    crowd.push({ f, from: f.group.position.clone(), to: f.group.position.clone(), k: k + 50, paper: true });
+    const f = person(scene, '#3a3a3c', '#2b2620', '#3a3530', -4.5 + k * 1.8, 1.24, -7.15, k % 2 ? 0.3 : -0.3);
+    crowd.push({ f, from: f.group.position.clone(), to: f.group.position.clone(), k: k + 50, paper: true, delay: 0 });
     f.right.add(box(0.4, 0.5, 0.03, '#FFFFFF', 0.06, -0.62, 0.2));
   }
   // A policeman keeping order.
@@ -1647,38 +1800,39 @@ function wallStreet(aspect: number): EventScene {
     pavement.push({ f, k });
   }
   // A newsboy crying the extra, a bundle of papers at his feet.
-  const newsboy = person(scene, '#AA7D55', '#6C6E68', '#3a3530', 7.6, 0, -1.6, -0.5);
+  const newsboy = person(scene, '#AA7D55', '#6C6E68', '#3a3530', 7.3, 0.16, -5.35, -0.5);
   newsboy.group.add(box(0.5, 0.05, 0.24, '#6C6E68', 0, 1.55, 0.12));
   newsboy.right.add(box(0.5, 0.36, 0.03, '#FFFFFF', 0.06, -0.6, 0.22), box(0.42, 0.06, 0.035, '#3a3530', 0.06, -0.5, 0.235));
   newsboy.left.add(box(0.36, 0.2, 0.46, '#FFFFFF', -0.06, -0.48, 0.05));
   newsboy.left.rotation.x = -0.25;
-  for (let k = 0; k < 4; k++) scene.add(box(0.6, 0.12, 0.42, k % 2 ? '#FFFFFF' : '#E4CD9E', 8.2, k * 0.12, -1.9).rotateY(k * 0.25));
+  for (let k = 0; k < 4; k++) scene.add(box(0.6, 0.12, 0.42, k % 2 ? '#FFFFFF' : '#E4CD9E', 8.0, 0.16 + k * 0.12, -6.0).rotateY(k * 0.25));
+  scene.add(solid(new Object3D(), 'papers', -0.4, 0.4, -0.4, 0.4, 0.16, 0.7).translateX(8.0).translateZ(-6.0));
   // A newsstand, a hydrant, street lamps.
   const stand = new Group();
   stand.add(box(1.8, 1.2, 1.0, '#A0BCAC', 0, 0, 0), box(2.0, 0.12, 1.4, '#FF698F', 0, 2.2, 0.15), box(0.08, 1.0, 0.08, '#6C6E68', -0.9, 1.2, 0.75), box(0.08, 1.0, 0.08, '#6C6E68', 0.9, 1.2, 0.75));
   for (let k = 0; k < 5; k++) stand.add(box(0.28, 0.36, 0.04, k % 2 ? '#FFFFFF' : '#E4CD9E', -0.64 + k * 0.32, 1.25, 0.52).rotateX(-0.3));
   stand.position.set(10.8, 0.16, -6.3);
-  scene.add(stand);
+  scene.add(solid(stand, 'newsstand', -1.0, 1.0, -0.55, 0.85, 0, 2.4));
   person(scene, '#6074A1', '#2b2620', '#3a3530', 10.8, 0.16, -7.2, 0);
+  scene.add(solid(new Object3D(), 'hydrant', -0.2, 0.2, -0.2, 0.36, 0.16, 0.8).translateX(7.6).translateZ(-4.7));
   scene.add(round(0.16, 0.5, '#FF698F', 7.6, 0.16, -4.7, 12), round(0.2, 0.1, '#FF698F', 7.6, 0.66, -4.7, 12), round(0.07, 0.3, '#FF698F', 7.6, 0.4, -4.7, 8).rotateX(Math.PI / 2));
-  for (const x of [-12, 8.5]) scene.add(lampPost(4.2, plastic('#FFFFFF'), '#3a3a3c').translateX(x).translateY(0.16).translateZ(-4.8));
+  for (const x of [-12.6, 8.5]) scene.add(lampPost(4.2, plastic('#FFFFFF'), '#3a3a3c').translateX(x).translateY(0.16).translateZ(-4.8));
   // Model Ts: parked at the kerb, and two more coming down the street.
   const carColors = ['#3a3530', '#24305e', '#4f6b3a', '#6C6E68', '#5c3a21'];
+  // Parked along the far kerb, clear of the lanes and of the crowd.
   for (const [k, [x, ry]] of ([[-15.9, 0], [13.2, Math.PI], [16.4, Math.PI]] as [number, number][]).entries()) {
     const c = car(carColors[k % 5], { len: 2.4, tall: 0.5 });
-    c.position.set(x, 0, x < 0 ? -2.0 : -2.6);
+    c.position.set(x, 0, 6.4);
     c.rotation.y = ry;
     scene.add(c);
   }
   const movers = [
-    { g: car('#24305e', { len: 2.4, tall: 0.5 }), x0: -32, x1: -12.6, z: -2.0, dir: 1 },
-    { g: car('#AA7D55', { len: 2.4, tall: 0.5 }), x0: 32, x1: 10.0, z: -2.6, dir: -1 },
+    { g: car('#24305e', { len: 2.4, tall: 0.5 }), x0: -32, x1: -9.0, z: 3.2, dir: 1 },
+    { g: car('#AA7D55', { len: 2.4, tall: 0.5 }), x0: 32, x1: 9.0, z: 4.8, dir: -1 },
   ];
   for (const m of movers) {
     m.g.rotation.y = m.dir > 0 ? 0 : Math.PI;
-    const driver = figure('#3a3a3c', '#2b2620', '#3a3530');
-    driver.group.position.set(-0.4, -0.25, 0);
-    m.g.add(driver.group);
+    driverIn(m.g, figure('#3a3a3c', '#2b2620', '#3a3530'), -0.4);
     scene.add(m.g);
   }
 
@@ -1696,11 +1850,12 @@ function wallStreet(aspect: number): EventScene {
       arrow.position.y = 0.4 + 0.15 * Math.sin(t * 6);
       boardMan.right.rotation.x = -2.2 + 0.3 * Math.sin(t * 3);
       const crash = smooth(3.4, 4.2, t);
-      for (const { f, from, to, k, paper } of crowd) {
-        const u = smooth(0 + (k % 5) * 0.2, 3.2 + (k % 5) * 0.2, t);
-        f.group.position.lerpVectors(from, to, u);
-        f.group.position.y = from.y + (u > 0 && u < 1 ? Math.abs(Math.sin(t * 9 + k)) * 0.08 : 0);
-        f.group.rotation.y = Math.PI + (1 - u) * (from.x < to.x ? -0.9 : 0.9) + (to.x - 0) * -0.04;
+      for (const { f, from, to, k, paper, delay } of crowd) {
+        const path = (u: number): [number, number] => {
+          const s = smooth(delay, delay + 3.6, u);
+          return [from.x + (to.x - from.x) * s, from.z + (to.z - from.z) * s];
+        };
+        follow(f, path, t, Math.PI - to.x * 0.04, from.y, k);
         // When the board turns, hands go to heads.
         const worry = crash * (0.85 + 0.15 * Math.sin(t * 5 + k));
         f.left.rotation.x = -2.9 * worry;
@@ -1723,6 +1878,7 @@ function wallStreet(aspect: number): EventScene {
       for (const m of movers) {
         const u = smooth(0, 5.5, t);
         m.g.position.set(m.x0 + (m.x1 - m.x0) * u, Math.abs(Math.sin(t * 13)) * 0.02 * (1 - u), m.z);
+        roll(m.g, Math.abs(m.x1 - m.x0) * u);
       }
       // Ticker tape spilling from the windows.
       if (Math.random() < 0.8) {
@@ -1799,6 +1955,7 @@ function berlinWall(aspect: number): EventScene {
   gate.add(quad);
   gate.position.set(0, 0, -11);
   scene.add(gate);
+  for (const x of [-1.2, 1.2]) for (const z of [1.5, -1.5]) scene.add(solid(new Object3D(), 'gate column', -0.42, 0.42, -0.42, 0.42, 0.4, 6).translateX(x).translateZ(-11 + z));
   for (const x of [-5, 0, 5]) {
     const l = new PointLight('#ffd49a', 24, 18, 1.4);
     l.position.set(x, 2.5, -6.5);
@@ -1822,7 +1979,10 @@ function berlinWall(aspect: number): EventScene {
   const segs: Group[] = [];
   for (let k = -12; k <= 12; k++) {
     const g = new Group();
-    g.add(box(SEG - 0.04, WH, 0.36, wallMat, 0, 0, -0.18), box(SEG - 0.04, 0.3, 1.2, wallMat, 0, 0, -0.6));
+    g.add(box(SEG - 0.04, WH, 0.36, wallMat, 0, 0, -0.18));
+    // The foot of the L stays put even where the slab above it topples.
+    scene.add(box(SEG - 0.04, 0.3, 1.2, wallMat, k * SEG, 0, -5.0));
+    if (k !== 0 && k !== 1) scene.add(solid(new Object3D(), 'the Wall', -SEG / 2, SEG / 2, -1.2, 0, 0, WH + 0.45).translateX(k * SEG).translateZ(-4.4));
     const top = mesh(new CylinderGeometry(0.3, 0.3, SEG - 0.02, 14), wallMat, 0, WH + 0.15, -0.18);
     top.rotation.z = Math.PI / 2;
     g.add(top);
@@ -1857,7 +2017,7 @@ function berlinWall(aspect: number): EventScene {
   // People on top of the Wall, waving; others chipping at it with hammers.
   const jackets = ['#3d5a80', '#FF698F', '#DFEEA5', '#AC78BA', '#F8BB3D', '#6C6E68', '#36AEBF', '#FFFFFF', '#8c2f2f'];
   const onTop: Fig[] = [];
-  for (const [k, x] of [-11, -8.6, -6.1, -3.7, 3.6, 5.8, 8.3, 10.5].entries()) onTop.push(person(scene, jackets[k % 9], k % 3 ? null : '#FF698F', k % 2 ? '#3d5a80' : '#3a3530', x, WH + 0.3, -4.55, 0.2 * Math.sin(k)));
+  for (const [k, x] of [-11, -8.6, -6.1, -3.7, 3.6, 5.8, 8.3, 10.5].entries()) onTop.push(person(scene, jackets[k % 9], k % 3 ? null : '#FF698F', k % 2 ? '#3d5a80' : '#3a3530', x, WH + 0.45, -4.55, 0.2 * Math.sin(k)));
   const chips = spray(400, '#E4E4E4', 0.14);
   scene.add(chips.points);
   const choppers: { f: Fig; at: Vector3 }[] = [];
@@ -1877,18 +2037,23 @@ function berlinWall(aspect: number): EventScene {
   }
   const easterners: { f: Fig; k: number }[] = [];
   for (let k = 0; k < 8; k++) {
-    const f = person(scene, jackets[(k + 5) % 9], k % 3 ? null : '#6C6E68', '#3a3530', -0.1 + (k % 4) * 0.5, 0, -6.4 - Math.floor(k / 4) * 1.0, 0);
+    const f = person(scene, jackets[(k + 5) % 9], k % 3 ? null : '#6C6E68', '#3a3530', -0.15 + (k % 4) * 0.52, 0.16, -6.4 - Math.floor(k / 4) * 1.0, 0);
     easterners.push({ f, k });
   }
   // More Berliners up on the Wall, and one climbing a ladder to join them.
-  for (const [k, x] of [-9.8, -7.3, -4.9, -2.4, 2.6, 4.7, 7.1, 9.4].entries()) onTop.push(person(scene, jackets[(k + 4) % 9], k % 4 === 1 ? '#F2CD37' : null, k % 2 ? '#3a3530' : '#3d5a80', x, WH + 0.3, -4.62, -0.2 * Math.sin(k)));
+  for (const [k, x] of [-9.8, -7.3, -4.9, -2.4, 2.6, 4.7, 7.1, 9.4].entries()) onTop.push(person(scene, jackets[(k + 4) % 9], k % 4 === 1 ? '#F2CD37' : null, k % 2 ? '#3a3530' : '#3d5a80', x, WH + 0.45, -4.62, -0.2 * Math.sin(k)));
   const ladder = new Group();
   for (const x of [-0.3, 0.3]) ladder.add(box(0.08, 3.6, 0.08, '#AA7D55', x, 0, 0));
   for (let k = 0; k < 8; k++) ladder.add(box(0.6, 0.06, 0.06, '#AA7D55', 0, 0.3 + k * 0.44, 0));
-  ladder.position.set(-1.6, 0, -3.5);
-  ladder.rotation.x = -0.28;
-  scene.add(ladder);
-  const climber = person(scene, '#F8BB3D', null, '#3d5a80', -1.6, 0, -3.2, Math.PI);
+  // Leaning on the Wall, its top against the rounded coping.
+  const LEAN = 0.505;
+  const ladderFoot = new Vector3(-1.6, 0, -4.24 + 3.6 * Math.sin(LEAN));
+  ladder.position.copy(ladderFoot);
+  ladder.rotation.x = -LEAN;
+  scene.add(solid(ladder, 'ladder', -0.36, 0.36, -0.1, 0.1, 0, 3.6));
+  const climber = person(scene, '#F8BB3D', null, '#3d5a80', -1.6, 0, ladderFoot.z + 0.3, Math.PI);
+  delete climber.group.userData.solid; // on the ladder, checked by hand
+  hips(climber);
   // A border guard's watchtower beyond the Wall, its searchlight sweeping; guards standing by.
   const tower = new Group();
   tower.add(box(1.0, 6, 1.0, '#E4E4E4', 0, 0, 0), round(1.0, 1.3, '#E4E4E4', 0, 6, 0, 8), round(1.1, 0.16, '#6C6E68', 0, 7.3, 0, 8));
@@ -1914,9 +2079,7 @@ function berlinWall(aspect: number): EventScene {
   const trabi = car('#ADC3C0', { len: 2.2, tall: 0.48, lamps: glow('#fff2c0'), tail: glow('#FF698F') });
   trabi.rotation.y = -Math.PI / 2;
   scene.add(trabi);
-  const trabiDriver = figure('#6C6E68', null, '#3a3530');
-  trabiDriver.group.position.set(-0.4, -0.25, 0);
-  trabi.add(trabiDriver.group);
+  driverIn(trabi, figure('#6C6E68', null, '#3a3530'), -0.32);
   const exhaust = smoke(120, '#A0A5A9', 0.8);
   scene.add(exhaust.points);
   // A TV crew filming it all: a camera on a tripod, a light, a reporter with a microphone.
@@ -1972,13 +2135,17 @@ function berlinWall(aspect: number): EventScene {
     update(t, dt) {
       // Two sections tip forward and settle; the East Berliners walk through the gap.
       const fall = smooth(3.4, 4.3, t);
-      segs[0].rotation.x = fall * fall * 1.47;
-      segs[1].rotation.x = smooth(3.55, 4.45, t) ** 2 * 1.47;
+      // They come down almost flat, resting on their rounded tops.
+      segs[0].rotation.x = fall * fall * 1.53;
+      segs[1].rotation.x = smooth(3.55, 4.45, t) ** 2 * 1.53;
       if (t > 4.2 && t < 4.3) chips.burst(new Vector3(0.6, 0.3, -1.2), 60, 4);
+      // Over the Wall's foot, across the fallen slabs and down onto the west side.
+      const tread = (z: number) => (z < -5.7 ? 0.16 : z < -4.46 ? 0.3 : z < -1.6 ? 0.36 + 0.04 * (z + 4.4) : z < -0.9 ? 0.62 : 0);
       for (const { f, k } of easterners) {
-        const walk = smooth(4.4 + k * 0.12, 7.6, t);
-        f.group.position.z = -6.4 - Math.floor(k / 4) * 1.0 + walk * 6.5;
-        f.group.position.y = walk > 0 && walk < 1 ? Math.abs(Math.sin(t * 8 + k)) * 0.06 + (f.group.position.z > -4.7 && f.group.position.z < -1.4 ? 0.3 : 0) : 0;
+        const go = smooth(4.4 + k * 0.12, 7.6, t);
+        const z = -6.4 - Math.floor(k / 4) * 1.0 + go * 7.4;
+        f.group.position.z = z;
+        f.group.position.y = tread(z) + walk(f, go * 7.4, k, go > 0 && go < 1 ? 0.42 : 0, false);
         f.left.rotation.x = -2.8 * smooth(4.4, 4.8, t) * (k % 2);
         f.right.rotation.x = -2.8 * smooth(4.4, 4.8, t);
       }
@@ -1986,7 +2153,7 @@ function berlinWall(aspect: number): EventScene {
         const wave = Math.sin(t * 5 + k * 1.3);
         f.left.rotation.x = -2.8 - 0.3 * wave;
         f.right.rotation.x = -2.6 + 0.3 * wave;
-        f.group.position.y = WH + 0.3 + Math.max(0, Math.sin(t * 6 + k)) * 0.12;
+        f.group.position.y = WH + 0.45 + Math.max(0, Math.sin(t * 6 + k)) * 0.12;
       }
       for (const [k, { f, at }] of choppers.entries()) {
         const s = Math.sin(t * 7 + k * 1.7);
@@ -2011,18 +2178,39 @@ function berlinWall(aspect: number): EventScene {
         fw.burst(new Vector3(x, y, z), 240, c, 6.5);
       }
       // The climber goes up the ladder and onto the Wall.
-      const climb = smooth(0.4, 4.0, t);
-      climber.group.position.set(-1.6, climb * (WH + 0.3), -3.2 - climb * 1.35);
-      climber.left.rotation.x = -2.6 + 0.4 * Math.sin(t * 8) * (climb < 1 ? 1 : 0);
-      climber.right.rotation.x = -2.6 - 0.4 * Math.sin(t * 8) * (climb < 1 ? 1 : 0);
-      if (climb >= 1) climber.left.rotation.x = -2.8 - 0.3 * Math.sin(t * 5);
+      // The climber goes up the ladder a rung at a time, hand over hand, and steps onto the Wall.
+      const q = Math.max(0, Math.min(7, (t - 0.4) / 0.45));
+      const rung = Math.floor(q);
+      const up = q < 7 ? smooth(0.15, 0.85, q - rung) : 0;
+      const along = Math.max(0, 0.36 + 0.44 * (rung + up - 1));
+      const over = smooth(3.6, 4.1, t);
+      const lean = -0.32 * (1 - over);
+      const nz = Math.cos(LEAN) * 0.17;
+      const onLadder = new Vector3(-1.6, ladderFoot.y + along * Math.cos(LEAN) + Math.sin(LEAN) * 0.17 * Math.min(1, along / 0.36), ladderFoot.z - along * Math.sin(LEAN) + nz);
+      const onWall = new Vector3(-1.6, WH + 0.45, -4.58);
+      climber.group.position.lerpVectors(onLadder, onWall, over);
+      climber.group.position.y += Math.sin(over * Math.PI) * 0.35;
+      climber.group.rotation.set(lean, Math.PI, 0);
+      const [cl, cr] = hips(climber);
+      const climbing = t > 0.4 && q < 7 ? 1 : 0;
+      cl.rotation.x = -0.9 * climbing * Math.max(0, Math.sin((q * Math.PI) / 1));
+      cr.rotation.x = -0.9 * climbing * Math.max(0, -Math.sin((q * Math.PI) / 1));
+      climber.left.rotation.x = -2.5 - 0.35 * climbing * Math.sin(q * Math.PI);
+      climber.right.rotation.x = -2.5 + 0.35 * climbing * Math.sin(q * Math.PI);
+      if (over >= 1) {
+        climber.left.rotation.x = -2.8 - 0.3 * Math.sin(t * 5);
+        climber.right.rotation.x = -2.6 + 0.3 * Math.sin(t * 5);
+      }
       lamp.rotation.y = 0.5 + 0.9 * Math.sin(t * 0.6);
       guards.forEach((g, k) => {
         g.group.rotation.y = [0.3, -0.3, -0.5][k] + 0.2 * Math.sin(t * 0.7 + k);
         if (k === 1) g.right.rotation.x = -2.6 * smooth(5.2, 5.6, t) + 0.3 * Math.sin(t * 6) * smooth(5.2, 5.6, t);
       });
+      // The Trabant chugs up through the gate, onto its paving, and stops short of the walkers.
       const drive = smooth(4.8, 8, t);
-      trabi.position.set(0, 0.16 + Math.abs(Math.sin(t * 15)) * 0.02, -15 + 5.6 * drive);
+      const tz = -15 + 5.6 * drive;
+      trabi.position.set(0, 0.16 + 0.24 * smooth(-14.6, -13.8, tz) + Math.abs(Math.sin(t * 15)) * 0.02, tz);
+      roll(trabi, 5.6 * drive);
       if (Math.random() < 0.4) exhaust.emit(new Vector3(-0.3, 0.45, trabi.position.z - 1.2), 1, new Vector3(0, 0.5, -0.4), 0.15);
       exhaust.update(dt, 2);
       reporter.right.rotation.x = -1.2 + 0.1 * Math.sin(t * 4);
@@ -2146,7 +2334,8 @@ function shanghai(aspect: number): EventScene {
 
   // A riverside park along Pudong's bank.
   scene.add(slab(3, 80, 0.16, '#DFEEA5', 7, 0.5, -10));
-  for (let k = 0; k < 14; k++) scene.add(tree(0.8, ['#A0BCAC', '#DFEEA5', '#E4ADC8']).translateX(7 + (k % 2) * 0.8).translateY(0.66).translateZ(26 - k * 4.2));
+  // (No tree where the Pearl Tower's riverside leg comes down.)
+  for (let k = 0; k < 14; k++) if (k !== 8) scene.add(tree(0.8, ['#A0BCAC', '#DFEEA5', '#E4ADC8']).translateX(7 + (k % 2) * 0.8).translateY(0.66).translateZ(26 - k * 4.2));
 
   // The Oriental Pearl Tower: three columns, legs, pink spheres and a spire.
   const pearl = new Group();
@@ -2247,26 +2436,36 @@ function shanghai(aspect: number): EventScene {
   const lamps: Mesh[] = [];
   for (let k = 0; k < 7; k++) {
     const z = 10 - k * 5;
-    scene.add(round(0.07, 2.2, '#3a3a3c', -9.9, 0.66, z, 8));
+    scene.add(solid(round(0.07, 2.2, '#3a3a3c', -9.9, 0.66, z, 8), 'lamp post', -0.08, 0.08, -0.08, 0.08, -1.1, 1.4));
     const l = mesh(new SphereGeometry(0.22, 10, 8), glow('#4a5578'), -9.9, 3.0, z);
     scene.add(l);
     lamps.push(l);
   }
-  scene.add(box(0.12, 0.6, 60, '#FFFFFF', -8.1, 0.66, 0));
+  scene.add(solid(box(0.12, 0.6, 60, '#FFFFFF', -8.1, 0.66, 0), 'railing', -0.06, 0.06, -30, 30, -0.3, 0.3));
+  // The promenade keeps to the right: one lane walking upriver, one down, all
+  // at the same easy pace so no one walks through anyone; a few stand by the lamps.
+  const LANE = { down: -9.45, up: -8.95, still: -10.15 };
+  const PACE = 0.48;
   const walkers: { f: Fig; z0: number; k: number }[] = [];
   const jackets = ['#FF698F', '#3d5a80', '#FFFFFF', '#F8BB3D', '#AC78BA', '#36AEBF', '#DFEEA5', '#6C6E68'];
   for (let k = 0; k < 12; k++) {
     const z0 = 12 - k * 2.6;
-    const f = person(scene, jackets[k % 8], k % 4 === 0 ? '#F2CD37' : null, k % 2 ? '#3d5a80' : '#3a3530', -9.6 + (k % 3) * 0.45, 0.66, z0, k % 3 === 0 ? Math.PI / 2 : k % 2 ? Math.PI : 0);
+    const x = k % 3 === 0 ? LANE.still : k % 2 ? LANE.down : LANE.up;
+    const f = person(scene, jackets[k % 8], k % 4 === 0 ? '#F2CD37' : null, k % 2 ? '#3d5a80' : '#3a3530', x, 0.66, z0, k % 3 === 0 ? Math.PI / 2 : k % 2 ? Math.PI : 0);
     walkers.push({ f, z0, k });
   }
 
   // Boats on the Huangpu: a cruiser strung with lights, a barge, a ferry.
   const boats: { g: Group; z0: number; v: number; x: number }[] = [];
   const bulbs: Mesh[] = [];
+  /** A pointed bow on the +z end of a hull `w` wide whose end is at `z`. */
+  const bow = (w: number, z: number, h: number, color: string) => {
+    const r = w / Math.sqrt(3);
+    return mesh(new CylinderGeometry(r, r, h, 3), plastic(color), 0, -0.2 + h / 2, z + r / 2);
+  };
   const mkBoat = (len: number, hull: string, deck: string, lights: boolean) => {
     const g = new Group();
-    g.add(box(1.6, 0.6, len, hull, 0, -0.2, 0), box(1.3, 0.7, len * 0.55, deck, 0, 0.4, 0), box(1.4, 0.12, len * 0.6, '#FF698F', 0, 1.1, 0));
+    g.add(box(1.6, 0.6, len, hull, 0, -0.2, 0), bow(1.6, len / 2, 0.6, hull), box(1.3, 0.7, len * 0.55, deck, 0, 0.4, 0), box(1.4, 0.12, len * 0.6, '#FF698F', 0, 1.1, 0));
     const pane = new Panes().grid(0.67, 0.55, -len * 0.22, Math.PI / 2, Math.floor(len * 0.8), 1, -0.5, 1, 0.24, 0.3);
     const pm = pane.build(glow('#4a5578'));
     g.add(pm);
@@ -2278,7 +2477,7 @@ function shanghai(aspect: number): EventScene {
         bulbs.push(b);
       }
     }
-    scene.add(g);
+    scene.add(solid(g, 'boat', -0.8, 0.8, -len / 2, len / 2 + 0.92, -0.2, 1.3));
     return g;
   };
   boats.push({ g: mkBoat(4.5, '#FFFFFF', '#E4ADC8', true), z0: 4, v: -1.4, x: -3 });
@@ -2288,12 +2487,14 @@ function shanghai(aspect: number): EventScene {
   // Container barges working up and down the river, a ferry crossing it.
   const boxColors = ['#FF698F', '#36AEBF', '#F8BB3D', '#A0BCAC', '#6074A1', '#E4ADC8'];
   for (const [k, [x, z0, v]] of ([[3.4, -40, 0.8], [-5.6, -10, -0.55]] as [number, number, number][]).entries()) {
+    // Built bow to +z, the wheelhouse aft; turned to face the way it goes.
     const g = new Group();
-    g.add(box(2.0, 0.6, 7.6, '#6C6E68', 0, -0.25, 0), box(1.6, 1.0, 1.2, '#FFFFFF', 0, 0.35, v > 0 ? -3.0 : 3.0), box(1.0, 0.3, 0.9, '#A0A5A9', 0, 1.35, v > 0 ? -3.0 : 3.0));
-    for (let i = 0; i < 4; i++) for (const cx of [-0.42, 0.42]) for (let j = 0; j < 1 + ((i + k) % 2); j++) g.add(box(0.8, 0.56, 1.1, boxColors[(i * 3 + j + k + (cx > 0 ? 1 : 0)) % 6], cx, 0.35 + j * 0.58, (v > 0 ? -1.6 : -2.2) + i * 1.2));
-    scene.add(g);
+    g.add(box(2.0, 0.6, 7.6, '#6C6E68', 0, -0.25, 0), bow(2.0, 3.8, 0.6, '#6C6E68'), box(1.6, 1.0, 1.2, '#FFFFFF', 0, 0.35, -3.0), box(1.0, 0.3, 0.9, '#A0A5A9', 0, 1.35, -3.0));
+    for (let i = 0; i < 4; i++) for (const cx of [-0.42, 0.42]) for (let j = 0; j < 1 + ((i + k) % 2); j++) g.add(box(0.8, 0.56, 1.1, boxColors[(i * 3 + j + k + (cx > 0 ? 1 : 0)) % 6], cx, 0.35 + j * 0.58, -1.6 + i * 1.2));
+    scene.add(solid(g, 'barge', -1.0, 1.0, -3.8, 4.95, -0.25, 1.7));
     boats.push({ g, z0, v, x });
   }
+  for (const b of boats) b.g.rotation.y = b.v < 0 ? Math.PI : 0;
   const ferry = mkBoat(3.0, '#36AEBF', '#FFFFFF', true);
   ferry.rotation.y = Math.PI / 2;
 
@@ -2375,8 +2576,8 @@ function shanghai(aspect: number): EventScene {
   // More strollers on the promenade, and tourists photographing Pudong.
   const strollers: { f: Fig; z0: number; k: number }[] = [];
   for (let k = 0; k < 10; k++) {
-    const z0 = 13 - k * 3.4 - 1.3;
-    const f = person(scene, jackets[(k + 3) % 8], k % 5 === 2 ? '#FFFFFF' : null, k % 2 ? '#3a3530' : '#6074A1', k % 2 ? -9.3 : -8.8, 0.66, z0, k % 2 ? Math.PI : 0);
+    const z0 = 13 - k * 3.4 - 1.3 + (k % 2 ? 0 : 1.0);
+    const f = person(scene, jackets[(k + 3) % 8], k % 5 === 2 ? '#FFFFFF' : null, k % 2 ? '#3a3530' : '#6074A1', k % 2 ? LANE.down : LANE.up, 0.66, z0, k % 2 ? Math.PI : 0);
     strollers.push({ f, z0, k });
   }
   const tourists: { f: Fig; flash: Mesh; k: number }[] = [];
@@ -2412,21 +2613,22 @@ function shanghai(aspect: number): EventScene {
       bulbs.forEach((b) => ((b.material as MeshBasicMaterial).color.copy(off).lerp(on, smooth(2.2, 2.8, t))));
       sun.intensity = 1.3 * (1 - 0.6 * night);
       for (const b of boats) {
-        b.g.position.set(b.x, river.height(b.x, b.z0, t) * 0.5 + 0.1, b.z0 + b.v * t);
+        // Bow first along its lane, a gentle roll.
+        const z = b.z0 + b.v * t;
+        b.g.position.set(b.x, river.height(b.x, z, t) * 0.5 + 0.1, z);
         b.g.rotation.z = Math.sin(t * 1.3 + b.z0) * 0.02;
       }
       for (const { f, z0, k } of walkers) {
         if (k % 3 === 0) continue;
-        f.group.position.z = z0 + (k % 2 ? -1 : 1) * 0.5 * t;
-        f.group.position.y = 0.66 + Math.abs(Math.sin(t * 7 + k)) * 0.05;
-        f.left.rotation.x = Math.sin(t * 7 + k) * 0.4;
-        f.right.rotation.x = -Math.sin(t * 7 + k) * 0.4;
+        f.group.position.z = z0 + (k % 2 ? -1 : 1) * PACE * t;
+        f.group.position.y = 0.66 + walk(f, PACE * t, k);
       }
       jib.rotation.y = 0.4 * Math.sin(t * 0.4);
       // The bridge traffic: two streams, headlamps and tail lights after dusk.
+      // Each lane at one steady speed, cars evenly spaced, so none drives through another.
       for (let i = 0; i < NC; i++) {
         const dir = i % 2 ? 1 : -1;
-        const x = ((((i * 3.1 + t * (3.2 + (i % 3) * 0.4)) % 56) + 56) % 56) * dir - dir * 28;
+        const x = (((((Math.floor(i / 2) * 56) / (NC / 2) + t * (dir > 0 ? 3.6 : 3.2)) % 56) + 56) % 56) * dir - dir * 28;
         const z = BZ + (dir > 0 ? 0.55 : -0.55);
         carBodies.setMatrixAt(i, carM.makeTranslation(x, 3.83, z));
         heads.setMatrixAt(i, carM.makeTranslation(x + dir * 0.46, 4.05, z));
@@ -2439,12 +2641,13 @@ function shanghai(aspect: number): EventScene {
         j.rotation.y = k * 2.1 + 0.5 * Math.sin(t * 0.35 + k);
         l.visible = Math.sin(t * 4 + k * 2) > 0;
       }
-      ferry.position.set(-6 + 1.2 * t, river.height(-6 + 1.2 * t, 12, t) * 0.5 + 0.1, 12);
-      signs.forEach((m, k) => m.color.copy(off).lerp(neon[(Math.floor(t * 1.4) + k * 2) % neon.length], smooth(2.4, 3.0, t)));
+      // The ferry crosses bow first and is still short of the far bank at the end.
+      ferry.position.set(-6 + 1.1 * t, river.height(-6 + 1.1 * t, 12, t) * 0.5 + 0.1, 12);
+      signs.forEach((m, k) => m.color.copy(off).lerp(neon[(((Math.floor(t * 1.4) + k * 2) % neon.length) + neon.length) % neon.length], smooth(2.4, 3.0, t)));
       cnPole.children[2].rotation.y = Math.sin(t * 2.6) * 0.25;
       for (const { f, z0, k } of strollers) {
-        f.group.position.z = z0 + (k % 2 ? -1 : 1) * 0.45 * t;
-        f.group.position.y = 0.66 + stride(f, t, k, 6.5, 0.4);
+        f.group.position.z = z0 + (k % 2 ? -1 : 1) * PACE * t;
+        f.group.position.y = 0.66 + walk(f, PACE * t, k + 1);
       }
       for (const { flash, k } of tourists) flash.visible = Math.sin(t * 2.3 + k * 1.9) > 0.97;
       const c = smooth(0, 8, t);
