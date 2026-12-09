@@ -413,7 +413,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
 
   // ------------------------------------------------------------ wiring
   for (const id of ['quiz-start', 'm-quiz']) {
-    document.getElementById(id)?.addEventListener('click', () => start(id === 'm-quiz' ? 'mobile_button' : 'button'));
+    document.getElementById(id)?.addEventListener('click', () => start(matchMedia('(max-width: 700px)').matches ? 'mobile_button' : 'button'));
   }
   $('quiz-quit').addEventListener('click', () => quit('button'));
   window.addEventListener('keydown', (e) => {

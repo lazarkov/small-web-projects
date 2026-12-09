@@ -259,6 +259,154 @@ export default {
       }
     ]
   },
+  /**
+   * The panel's third view: men under arms, around mid-year (mostly Mark
+   * Harrison, The Economics of World War II).
+   */
+  soldiers: {
+    "unit": "men",
+    "note": "Men under arms in each power's armed forces, around mid-year, read between yearly figures. Mostly from Mark Harrison, The Economics of World War II (1998); China's and the pre-war years' figures are rougher estimates.",
+    "years": [
+      1937,
+      1938,
+      1939,
+      1940,
+      1941,
+      1942,
+      1943,
+      1944,
+      1945
+    ],
+    "powers": [
+      {
+        "name": "Soviet Union",
+        "values": [
+          1500000,
+          1500000,
+          2500000,
+          5000000,
+          7100000,
+          11340000,
+          11858000,
+          12225000,
+          12100000
+        ]
+      },
+      {
+        "name": "United States",
+        "values": [
+          312000,
+          322000,
+          334000,
+          458000,
+          1801000,
+          3859000,
+          9045000,
+          11452000,
+          11858000
+        ]
+      },
+      {
+        "name": "Nazi Germany",
+        "values": [
+          700000,
+          1000000,
+          4522000,
+          5600000,
+          7309000,
+          8410000,
+          9480000,
+          9420000,
+          7830000
+        ],
+        "surrendered": [
+          1945,
+          5,
+          7
+        ]
+      },
+      {
+        "name": "Empire of Japan",
+        "values": [
+          950000,
+          1150000,
+          1620000,
+          1723000,
+          2411000,
+          2829000,
+          3808000,
+          5365000,
+          7193000
+        ],
+        "surrendered": [
+          1945,
+          9,
+          2
+        ]
+      },
+      {
+        "name": "United Kingdom",
+        "values": [
+          400000,
+          420000,
+          480000,
+          2273000,
+          3383000,
+          3784000,
+          4300000,
+          4500000,
+          4653000
+        ]
+      },
+      {
+        "name": "China",
+        "values": [
+          1700000,
+          2000000,
+          2600000,
+          3800000,
+          3800000,
+          3800000,
+          3700000,
+          3500000,
+          3500000
+        ]
+      },
+      {
+        "name": "Fascist Italy",
+        "values": [
+          800000,
+          800000,
+          1740000,
+          2340000,
+          3227000,
+          3810000,
+          3815000,
+          0,
+          0
+        ],
+        "surrendered": [
+          1943,
+          9,
+          8
+        ]
+      },
+      {
+        "name": "France",
+        "values": [
+          700000,
+          700000,
+          5000000,
+          1500000,
+          50000,
+          60000,
+          300000,
+          560000,
+          1250000
+        ]
+      }
+    ]
+  },
   seo: {
     slug: 'world-war-2',
     titleTag: 'WW2 Timeline: Interactive Map of World War II (1939–1945)',

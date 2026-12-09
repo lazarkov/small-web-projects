@@ -4,6 +4,7 @@ import { Lifelines } from '../lifelines';
 import { sequential } from '../palette';
 import { formatYear, momentIn, piecewiseScale } from '../timescale';
 import INDEX from './history-index.json';
+import { FrontLayer, POWER_SIDE, SIDE_COLOR, WarMap } from './ww2-sides';
 import {
   $, bindStateTooltip, paintBorders, placeTooltip, renderKey, renderLegend, renderSources, SHARED_SOURCES,
 } from './common';
@@ -48,6 +49,13 @@ interface HistoryMeta {
     note: string;
     years: number[];
     powers: { name: string; values: number[] }[];
+  };
+  /** The panel's third view (World War II): men under arms, around mid-year, like `territory`. */
+  soldiers?: {
+    unit: string;
+    note: string;
+    years: number[];
+    powers: { name: string; values: number[]; surrendered?: [number, number, number] }[];
   };
 }
 
@@ -107,8 +115,47 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       // The country in focus, within the borders of the time: the polities
       // that were this country softly tinted, every other state outlined.
       const home = { polities: meta.polities, iso: meta.iso, tint: HOME_TINT };
-      paintBorders(painter, globe, home);
-      ctx.onBorders(() => paintBorders(painter, globe, home));
+      // World War II colours the two sides instead: the Allies blue, the Axis
+      // and what it held red, by the date - and shows the armies on the fronts.
+      const sides = meta.id === 'ww2';
+            const fronts = sides ? new FrontLayer(globe, ((): HTMLElement => {
+        const host = document.createElement('div');
+        host.className = 'army-labels';
+        host.setAttribute('aria-hidden', 'true');
+        $('city-labels').after(host);
+        return host;
+      })()) : null;
+      /**
+       * The map's moment holds still between cards: closing a card, dragging
+       * the globe or the tour moving on keeps the last date shown, and a new
+       * year starts from the side it was entered from (1 January going
+       * forward, 31 December going back) - so the colours only ever move the
+       * way time does, never flicking back and forth.
+       */
+      let mapMoment = Number.NaN;
+      const warMoment = (year: number): number => {
+        const card = tour.openStop;
+        if (card && card.year === Math.floor(year)) {
+          mapMoment = momentOf(year);
+        } else if (!(Math.floor(mapMoment) === Math.floor(year))) {
+          mapMoment = Number.isNaN(mapMoment) ? Math.floor(year) + 0.5 : year > mapMoment ? Math.floor(year) + 0.0001 : Math.floor(year) + 0.9999;
+        }
+        return mapMoment;
+      };
+      const war = sides ? new WarMap(painter, globe, (m) => fronts?.set(m)) : null;
+      const paintWar = (force = false) => {
+        const m = warMoment(ctx.year());
+        if (import.meta.env.DEV) Object.assign(window, { __warMoment: m, __painter: painter });
+        if (force) war?.bordersChanged();
+        war?.go(m);
+      };
+      if (sides) {
+        // The first paint comes with the first year (update, below).
+        ctx.onBorders(() => paintWar(true));
+      } else {
+        paintBorders(painter, globe, home);
+        ctx.onBorders(() => paintBorders(painter, globe, home));
+      }
       bindStateTooltip(globe, painter, $('tooltip'));
 
       const strip = new Lifelines(
@@ -136,6 +183,12 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const fracYear = (y: number, m: number, d: number) => y + ((m - 1) * 30.44 + d - 1) / 365.25;
+      /** The moment the panel and the globe show: the open card's date, or mid-year when browsing. */
+      function momentOf(year: number): number {
+        const card = tour.openStop;
+        const onCard = card && card.year === Math.floor(year) ? card : null;
+        return onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
+      }
       /**
        * A power's territory at a moment (fractional year): read between its
        * yearly mid-year figures, and nothing from its surrender on - so the
@@ -170,13 +223,14 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       };
 
       /** Which series the panel shows: land held, or deaths so far. */
-      let view: 'territory' | 'casualties' = 'territory';
+      let view: 'territory' | 'casualties' | 'soldiers' = 'territory';
       if (meta.territory && meta.casualties) {
         const sw = document.createElement('div');
         sw.className = 'panel-switch';
         sw.setAttribute('role', 'group');
         sw.setAttribute('aria-label', 'Show');
-        for (const [v, label] of [['territory', 'Territory'], ['casualties', 'Casualties']] as const) {
+        const views = [['territory', 'Territory'], ['casualties', 'Casualties'], ...(meta.soldiers ? [['soldiers', 'Soldiers']] : [])] as ['territory' | 'casualties' | 'soldiers', string][];
+        for (const [v, label] of views) {
           const b = document.createElement('button');
           b.type = 'button';
           b.textContent = label;
@@ -196,13 +250,14 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       /** Territory held, or deaths so far, at the open card's date (mid-year when browsing), largest first. */
       function renderTerritory(year: number): void {
-        const T = view === 'casualties' && meta.casualties ? meta.casualties : meta.territory!;
+        const T = view === 'casualties' && meta.casualties ? meta.casualties : view === 'soldiers' && meta.soldiers ? meta.soldiers : meta.territory!;
         const deaths = T === meta.casualties;
+        const troops = T === meta.soldiers;
         const card = tour.openStop;
         const onCard = card && card.year === Math.floor(year) ? card : null;
         const at = onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
         const y = Math.floor(at);
-        const label = deaths ? 'Deaths so far' : 'Territory held';
+        const label = deaths ? 'Deaths so far' : troops ? 'Men under arms' : 'Territory held';
         $('ranking-title').textContent = onCard ? `${label}, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `${label}, mid-${y}`;
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
@@ -225,11 +280,15 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           const bar = document.createElement('span');
           bar.className = 'rank-bar';
           bar.style.width = `${Math.max(r.v ? 2 : 0, (r.v / max) * 100)}%`;
-          bar.style.background = sequential(0.25 + 0.75 * (r.v / max));
+          // The two sides in their colours (World War II): blue the Allies, red the Axis.
+          const side = sides ? POWER_SIDE[r.name] : undefined;
+          bar.style.background = side ? SIDE_COLOR[side] : sequential(0.25 + 0.75 * (r.v / max));
+          if (side) bar.style.opacity = String(0.55 + 0.45 * (r.v / max));
+          if (side) name.style.color = side === 'allied' ? '#8fb8ff' : '#ff9a9e';
           main.append(name, bar);
           const value = document.createElement('span');
           value.className = 'rank-value';
-          value.textContent = r.v ? `${bigNumber(r.v)}${deaths ? '' : ` ${T.unit}`}` : deaths ? '-' : 'surrendered';
+          value.textContent = r.v ? `${bigNumber(r.v)}${deaths || troops ? '' : ` ${T.unit}`}` : deaths ? '-' : 'surrendered';
           row.append(ord, document.createElement('span'), main, value);
           li.append(row);
           host.append(li);
@@ -346,6 +405,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       }
 
       function update(year: number): void {
+        if (sides) paintWar();
         const made = events.filter((e) => e.year <= year);
         const pos = scale.toPos(year);
         globe.setCities(
@@ -369,12 +429,26 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         each in turn, sets the clock to its moment where the day is known, and tells its story.</p>`;
       renderLegend('start of their time', 'end of their time');
       renderKey([
-        ['key-life', 'a reign or term in office'],
+        ...(sides
+          ? ([
+              ['key-swatch key-allied', 'the Allies, and lands they held'],
+              ['key-swatch key-axis', 'the Axis, and lands it occupied'],
+              ['key-army', 'an army on a main front, with its strength (approximate)'],
+            ] as [string, string][])
+          : []),
+        ['key-life', sides ? 'a state of the war, over the years it existed' : 'a reign or term in office'],
         ['key-dot key-work', 'an event in that time'],
         ['key-dot', 'event mark - click, or press Play'],
       ]);
       renderSources([
         { label: 'Events and leaders', cite: 'Written for this timeline; early dates are the conventional estimates' },
+        ...(sides
+          ? [
+              { label: 'Sides and occupations', cite: 'Dates of entry, occupation, liberation and surrender from the campaigns’ standard histories; each country is coloured whole' },
+              { label: 'Armies on the fronts', cite: 'Commonly cited strengths of the forces engaged (Wikipedia campaign articles, after Glantz and others); approximate' },
+              { label: 'Men under arms', cite: 'Mark Harrison (ed.), The Economics of World War II (1998); China and pre-war years estimated' },
+            ]
+          : []),
         { label: 'Event images', cite: 'The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons' },
         ...SHARED_SOURCES,
       ]);
@@ -389,7 +463,12 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       ctx.onEscape(() => select(null, 'escape'));
       tour.onPerson = (id) => select(leaders[Number(id)] ?? null, 'story_card');
       // The territory panel follows the open card's date.
-      if (meta.territory) tour.onCard = () => renderList(ctx.year());
+      if (meta.territory) {
+        tour.onCard = () => {
+          renderList(ctx.year());
+          if (sides) paintWar();
+        };
+      }
 
       ctx.onYear(update);
       ctx.setScale(scale, meta.start);

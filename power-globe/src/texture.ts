@@ -245,6 +245,32 @@ export class SurfacePainter {
     return (this.current.byId.get(id) as StateInfo | undefined) ?? null;
   }
 
+  /** The merged outline of some of the drawn polygons (for effects drawn over a paint). */
+  shapeOf(ids: string[]): GeoJSON.MultiPolygon {
+    const set = new Set(ids);
+    return this.regionShape('\u0001shape', this.current.geometries.filter((g) => set.has(String(g.id))));
+  }
+
+  private lastBorders: GeoJSON.MultiLineString | null = null;
+
+  /** Draw the last paint's borders and coastlines again, over anything drawn on top of it since. */
+  restrokeBorders(width = 1.2, alpha = 0.42): void {
+    if (!this.lastBorders) return;
+    this.ctx.save();
+    this.ctx.lineWidth = width;
+    this.ctx.strokeStyle = `rgba(255,240,230,${alpha})`;
+    this.ctx.beginPath();
+    this.path(this.lastBorders);
+    this.ctx.stroke();
+    this.ctx.restore();
+  }
+
+  /** Trace a shape onto the surface's own canvas as the current path. */
+  trace(shape: GeoJSON.MultiPolygon): void {
+    this.ctx.beginPath();
+    this.path(shape);
+  }
+
   /** Ids of every polygon currently drawn. */
   regionIds(): string[] {
     return this.current.pickIds;
@@ -303,7 +329,8 @@ export class SurfacePainter {
     ctx.lineWidth = 1.2;
     ctx.strokeStyle = 'rgba(255,240,230,0.42)';
     ctx.beginPath();
-    this.path(this.borders(keyOf));
+    this.lastBorders = this.borders(keyOf);
+    this.path(this.lastBorders);
     ctx.stroke();
 
     if (input.highlight) {
