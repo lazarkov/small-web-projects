@@ -369,6 +369,8 @@ export function figure(torso: string, hat: string | null = '#2b2620', legs = '#3
   };
   const left = arm(-1);
   const right = arm(1);
+  // So a click can find the minifigure it hit, and make it wave (src/scenes/env.ts).
+  g.userData.fig = { left, right };
   return { group: g, left, right };
 }
 

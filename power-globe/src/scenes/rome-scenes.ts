@@ -721,6 +721,198 @@ function camera(aspect: number, fov = 40) {
   return new PerspectiveCamera(fov, aspect, 0.1, 800);
 }
 
+// ------------------------------------------------------------ set dressing
+
+/** Far things need not cast shadows. */
+function noShadow<T extends Object3D>(o: T): T {
+  o.traverse((c) => (c.castShadow = false));
+  return o;
+}
+
+/** An amphora: a tapering jar with neck and handles. */
+function amphora(color = '#AA7D55', s = 1): Group {
+  const g = new Group();
+  const mat = plastic(color);
+  g.add(mesh(new CylinderGeometry(0.16 * s, 0.07 * s, 0.5 * s, 10), mat, 0, 0.25 * s));
+  g.add(mesh(new CylinderGeometry(0.06 * s, 0.1 * s, 0.18 * s, 8), mat, 0, 0.59 * s));
+  for (const x of [-1, 1]) g.add(mesh(new BoxGeometry(0.04 * s, 0.18 * s, 0.04 * s), mat, x * 0.1 * s, 0.55 * s));
+  return g;
+}
+
+/** A market stall: a plank counter under a striped awning, with wares on it. */
+function stall(awning: string, wares: string[] = ['#F8BB3D', '#FF698F', '#A0BCAC']): Group {
+  const g = new Group();
+  const wood = plastic('#AA7D55');
+  const counter = slab(6, 3, 3, '#AA7D55', false);
+  g.add(counter);
+  for (const x of [-1.1, 1.1]) for (const z of [-0.5, 0.5]) g.add(mesh(new CylinderGeometry(0.04, 0.04, 1.8, 6), wood, x, 0.9, z));
+  for (let k = 0; k < 4; k++) g.add(mesh(new BoxGeometry(0.62, 0.06, 1.3), plastic(k % 2 ? '#ffffff' : awning), -0.9 + k * 0.6, 1.82, 0));
+  for (let k = 0; k < 5; k++) {
+    const c = wares[k % wares.length];
+    g.add(mesh(k % 2 ? new SphereGeometry(0.12, 8, 6) : new BoxGeometry(0.26, 0.18, 0.26), plastic(c), -0.9 + k * 0.45, 0.56, 0.1 * (k % 3) - 0.1));
+  }
+  return g;
+}
+
+/** A dog with a wagging tail, facing +z. */
+function dog(color = '#AA7D55') {
+  const b = beast({ w: 0.28, h: 0.26, l: 0.6, legH: 0.24, legW: 0.08, color });
+  const head = new Group();
+  head.position.set(0, 0.58, 0.34);
+  head.add(mesh(new BoxGeometry(0.24, 0.22, 0.24), b.mat), mesh(new BoxGeometry(0.14, 0.1, 0.16), b.mat, 0, -0.05, 0.16));
+  for (const s of [-1, 1]) head.add(mesh(new BoxGeometry(0.06, 0.12, 0.06), plastic('#5c3a21'), s * 0.09, 0.14, -0.04));
+  head.add(mesh(new BoxGeometry(0.05, 0.04, 0.04), plastic('#1d1d1e'), 0, -0.03, 0.25));
+  b.group.add(head);
+  const tail = new Group();
+  tail.position.set(0, 0.48, -0.3);
+  tail.add(mesh(new BoxGeometry(0.05, 0.05, 0.26), b.mat, 0, 0.06, -0.12).rotateX(-0.6));
+  b.group.add(tail);
+  return { ...b, head, tail };
+}
+
+/** A hen or a pigeon on the ground, pecking. */
+function hen(color = '#ffffff', comb = '#FF698F') {
+  const g = new Group();
+  const mat = plastic(color);
+  g.add(mesh(new BoxGeometry(0.2, 0.18, 0.28), mat, 0, 0.17));
+  const head = new Group();
+  head.position.set(0, 0.28, 0.12);
+  head.add(mesh(new BoxGeometry(0.11, 0.12, 0.11), mat, 0, 0.04, 0.02), mesh(new BoxGeometry(0.04, 0.04, 0.07), plastic('#F8BB3D'), 0, 0.03, 0.1));
+  if (comb) head.add(mesh(new BoxGeometry(0.03, 0.05, 0.08), plastic(comb), 0, 0.12, 0.02));
+  g.add(head);
+  g.add(mesh(new BoxGeometry(0.03, 0.08, 0.03), plastic('#F8BB3D'), 0.05, 0.04, 0), mesh(new BoxGeometry(0.03, 0.08, 0.03), plastic('#F8BB3D'), -0.05, 0.04, 0));
+  return { group: g, head };
+}
+
+function peck(h: { head: Group }, t: number, k: number) {
+  h.head.rotation.x = Math.max(0, Math.sin(t * 3 + k * 1.9)) * 1.1;
+}
+
+/** A sheep (or a goat), facing +z. */
+function sheep(color = '#ffffff', face = '#3a3530') {
+  const s = beast({ w: 0.5, h: 0.42, l: 0.75, legH: 0.3, legW: 0.1, color, legColor: face });
+  const head = mesh(new BoxGeometry(0.26, 0.26, 0.28), plastic(face), 0, 0.68, 0.46);
+  s.group.add(head);
+  return { ...s, head };
+}
+
+/** A pack mule with panniers, facing +z. */
+function mule(color = '#AA7D55', load = '#E4CD9E') {
+  const b = beast({ w: 0.46, h: 0.5, l: 1.1, legH: 0.6, legW: 0.13, color });
+  const neck = mesh(new BoxGeometry(0.24, 0.6, 0.3), b.mat, 0, 1.25, 0.5);
+  neck.rotation.x = 0.5;
+  b.group.add(neck, mesh(new BoxGeometry(0.24, 0.26, 0.48), b.mat, 0, 1.48, 0.76));
+  for (const s of [-1, 1]) b.group.add(mesh(new BoxGeometry(0.06, 0.32, 0.08), b.mat, s * 0.08, 1.74, 0.62));
+  for (const s of [-1, 1]) b.group.add(mesh(new BoxGeometry(0.26, 0.4, 0.6), plastic(load), s * 0.34, 0.95, 0));
+  b.group.add(mesh(new BoxGeometry(0.5, 0.2, 0.5), plastic('#AA7D55'), 0, 1.2, 0));
+  eyes(b.group, 0.13, 1.52, 1.0);
+  return b;
+}
+
+/** A torch or brazier flame that flickers; `f.flicker(t)` animates it. */
+function flame(scale = 1) {
+  const g = new Group();
+  const outer = mesh(new ConeGeometry(0.16 * scale, 0.5 * scale, 8), glow('#ff9a3d'), 0, 0.25 * scale);
+  const inner = mesh(new ConeGeometry(0.09 * scale, 0.32 * scale, 8), glow('#ffe07a'), 0, 0.17 * scale);
+  outer.castShadow = inner.castShadow = false;
+  g.add(outer, inner);
+  return {
+    group: g,
+    flicker(t: number, k = 0) {
+      const s = 1 + Math.sin(t * 17 + k * 3.1) * 0.18 + Math.sin(t * 29 + k) * 0.08;
+      g.scale.set(1, s, 1);
+      g.rotation.z = Math.sin(t * 11 + k) * 0.12;
+    },
+  };
+}
+
+/** A tripod brazier with its fire. */
+function brazier() {
+  const g = new Group();
+  const bronze = gold();
+  for (let k = 0; k < 3; k++) {
+    const a = (k / 3) * Math.PI * 2;
+    const leg = mesh(new CylinderGeometry(0.03, 0.03, 1.1, 6), bronze, Math.cos(a) * 0.18, 0.55, Math.sin(a) * 0.18);
+    leg.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25);
+    g.add(leg);
+  }
+  g.add(mesh(new CylinderGeometry(0.32, 0.18, 0.2, 12), bronze, 0, 1.1));
+  const f = flame(1.3);
+  f.group.position.y = 1.18;
+  g.add(f.group);
+  return { group: g, flicker: f.flicker };
+}
+
+/** A white marble statue of a minifig on a pedestal. */
+function marbleStatue(color = '#ffffff', pedestal = 4) {
+  const g = new Group();
+  g.add(slab(2, 2, pedestal, '#E4CD9E', false));
+  const f = figure(color, null, color);
+  const mat = plastic(color);
+  f.group.traverse((o) => {
+    if ((o as Mesh).isMesh) (o as Mesh).material = mat;
+  });
+  f.group.position.y = pedestal * PLATE;
+  f.right.rotation.x = -2.2;
+  g.add(f.group);
+  return g;
+}
+
+/** A citizen: a minifig, optionally in a toga. */
+function citizen(k: number, toga = false): Fig {
+  const torsos = ['#ffffff', '#FF698F', '#36AEBF', '#F8BB3D', '#9a5aaa', '#A0BCAC', '#E4ADC8', '#E4CD9E'];
+  const hats = [null, '#5c3a21', '#2b2620', '#F2CD37', '#AA7D55'];
+  const f = figure(toga ? '#ffffff' : torsos[k % torsos.length], hats[(k * 3) % hats.length], ['#AA7D55', '#ffffff', '#6C6E68', '#6074A1'][k % 4]);
+  if (toga) drape(f, k % 3 === 0 ? '#9a5aaa' : '#ffffff');
+  return f;
+}
+
+/** Wave one arm overhead. */
+function wave(f: Fig, t: number, k = 0, amt = 1) {
+  f.right.rotation.x = -amt * (2.6 + Math.sin(t * 6 + k) * 0.3);
+  f.right.rotation.z = amt * Math.sin(t * 6 + k) * 0.35;
+}
+
+/** Look around: a slow turn of the whole figure about its base heading. */
+function idle(f: Fig, base: number, t: number, k = 0, amp = 0.35) {
+  f.group.rotation.y = base + Math.sin(t * 0.9 + k * 1.7) * amp;
+}
+
+/** A canvas army tent (a ridge tent of plates). */
+function tent(color = '#E4CD9E') {
+  const g = new Group();
+  const r = roof(1.8, 1.3, 2.2, color, plastic(color));
+  g.add(r);
+  g.add(mesh(new BoxGeometry(0.5, 0.8, 0.04), plastic('#5c3a21'), 0, 0.4, 1.11));
+  return g;
+}
+
+/** A campfire: a ring of stones, logs and a flame. */
+function campfire() {
+  const g = new Group();
+  for (let k = 0; k < 7; k++) {
+    const a = (k / 7) * Math.PI * 2;
+    g.add(mesh(new BoxGeometry(0.2, 0.14, 0.2), plastic('#A0A5A9'), Math.cos(a) * 0.42, 0.07, Math.sin(a) * 0.42));
+  }
+  for (const r of [0.4, -0.5, 1.4]) g.add(mesh(new CylinderGeometry(0.06, 0.06, 0.6, 6), plastic('#5c3a21'), 0, 0.08, 0).rotateZ(Math.PI / 2).rotateX(r));
+  const f = flame(1.4);
+  f.group.position.y = 0.08;
+  g.add(f.group);
+  return { group: g, flicker: f.flicker };
+}
+
+/** A tall pennant streamer for mastheads. */
+function pennant(color: string, len = 1.2): Group {
+  const g = new Group();
+  const geo = new BoxGeometry(len, 0.28, 0.03);
+  geo.translate(len / 2, -0.14, 0);
+  const p = geo.attributes.position as BufferAttribute;
+  for (let i = 0; i < p.count; i++) if (p.getX(i) > len * 0.5) p.setY(i, p.getY(i) * 0.5 - 0.07);
+  geo.computeVertexNormals();
+  g.add(mesh(geo, plastic(color)));
+  return g;
+}
+
 // ================================================================ 1. founding
 
 /** 753 BC: Romulus ploughs the sacred furrow round the Palatine; the she-wolf and the twins; the first huts. */
@@ -856,6 +1048,68 @@ function founding(aspect: number): EventScene {
   });
   const dirt = spray(300, '#AA7D55', 0.16);
   scene.add(dirt.points);
+  // Romulus's companions walk behind the plough, the first citizens; a dog trots with them.
+  const followers = [0, 1, 2, 3, 4, 5].map((k) => {
+    const f = figure(['#E4CD9E', '#AA7D55', '#A0BCAC', '#ffffff', '#E8D5C0', '#F8BB3D'][k], k % 3 === 1 ? null : '#AA7D55', '#AA7D55');
+    if (k % 2 === 0) f.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.5, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
+    else f.left.add(mesh(new CylinderGeometry(0.2, 0.15, 0.24, 10), plastic('#E4CD9E'), -0.05, -0.42, 0.12));
+    scene.add(f.group);
+    return f;
+  });
+  const hound = dog('#AA7D55');
+  scene.add(hound.group);
+  // Life inside the line: a cooking fire, a pot, jars and a log pile; hens; children at play.
+  const fire = campfire();
+  fire.group.position.set(1.2, 0, -2.2);
+  scene.add(fire.group);
+  const pot = mesh(new CylinderGeometry(0.28, 0.2, 0.34, 12), plastic('#6C6E68'), 1.95, 0.17, -2.75);
+  pot.add(mesh(new CylinderGeometry(0.24, 0.24, 0.02, 12), plastic('#E4CD9E'), 0, 0.16, 0));
+  scene.add(pot);
+  const cook = figure('#E4ADC8', '#AA7D55', '#ffffff');
+  cook.group.position.set(2.4, 0, -2.1);
+  cook.group.lookAt(1.95, 0, -2.75);
+  cook.right.add(mesh(new CylinderGeometry(0.025, 0.025, 0.9, 6), plastic('#7a4a28'), 0.07, -0.5, 0.25).rotateX(0.9));
+  scene.add(cook.group);
+  const fireSmoke = smoke(60, '#ffffff', 0.9);
+  scene.add(fireSmoke.points);
+  [[4.6, -3.2], [4.9, -2.7], [-3.9, -1.6], [0.2, -5.6]].forEach(([x, z], k) => {
+    const a = amphora(k % 2 ? '#AA7D55' : '#E4CD9E', 1.2);
+    a.position.set(x, 0, z);
+    scene.add(a);
+  });
+  const logs = new Group();
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) logs.add(mesh(new CylinderGeometry(0.13, 0.13, 1.5, 8).rotateX(Math.PI / 2), plastic(j % 2 ? '#7a4a28' : '#5c3a21'), j * 0.27 - 0.27 + i * 0.13, 0.13 + i * 0.23, 0));
+  logs.position.set(-3.6, 0, -3.0);
+  logs.rotation.y = 0.6;
+  scene.add(logs);
+  const hens = [[2.6, 0.6], [3.0, 0.2], [-1.6, -2.0], [0.4, 1.2], [2.2, 1.0]].map(([x, z], k) => {
+    const h = hen(k % 2 ? '#ffffff' : '#AA7D55');
+    h.group.position.set(x, 0, z);
+    h.group.rotation.y = rnd(k + 40) * 6;
+    scene.add(h.group);
+    return h;
+  });
+  const kids = [0, 1].map((k) => {
+    const f = figure(k ? '#36AEBF' : '#F8BB3D', null, '#AA7D55');
+    f.group.scale.setScalar(0.65);
+    scene.add(f.group);
+    return f;
+  });
+  // Faustulus the shepherd who found the twins, his flock grazing by the furrow.
+  const shepherd = figure('#AA7D55', '#E4CD9E', '#5c3a21');
+  const crook = mesh(new CylinderGeometry(0.03, 0.03, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06);
+  crook.add(mesh(new TorusGeometry(0.12, 0.025, 6, 10, Math.PI), plastic('#7a4a28'), 0.12, 0.9, 0));
+  shepherd.right.add(crook);
+  shepherd.group.position.set(-6.4, 0, 6.0);
+  shepherd.group.rotation.y = -2.4;
+  scene.add(shepherd.group);
+  const flock = Array.from({ length: 9 }, (_, k) => {
+    const s = sheep(k === 4 ? '#3a3530' : '#ffffff', '#3a3530');
+    s.group.position.set(8.0 + (k % 3) * 1.3 + rnd(k + 60) * 0.6, 0, -1.6 + Math.floor(k / 3) * 1.2 + rnd(k + 70) * 0.5);
+    s.group.rotation.y = rnd(k + 80) * 6;
+    scene.add(s.group);
+    return s;
+  });
   const cam = camera(aspect);
   return {
     scene,
@@ -909,6 +1163,33 @@ function founding(aspect: number): EventScene {
         b.wings[0].rotation.z = flap;
         b.wings[1].rotation.z = -flap;
       }
+      followers.forEach((f, k) => {
+        const fth = th - 0.22 - Math.floor(k / 2) * 0.13;
+        f.group.position.copy(at(fth, k % 2 ? -0.5 : -1.1));
+        f.group.rotation.y = heading(fth);
+        walk(f, t, 6, 0.45, k);
+        if (k === 5) wave(f, t, k, smooth(2.4, 3.0, t) - smooth(5.0, 5.6, t)); // pointing up at the vultures
+      });
+      const hth = th - 0.7 + Math.sin(t * 1.3) * 0.08;
+      hound.group.position.copy(at(hth, -1.8 + Math.sin(t * 2.1) * 0.3));
+      hound.group.rotation.y = heading(hth);
+      trot(hound.legs, t, 12, 0.5);
+      hound.tail.rotation.y = Math.sin(t * 14) * 0.6;
+      fire.flicker(t);
+      if (Math.random() < 0.25) fireSmoke.emit(new Vector3(1.2, 0.8, -2.2), 1, new Vector3(0.15, 0.9, 0), 0.2);
+      fireSmoke.update(dt, 3.5);
+      cook.right.rotation.x = -0.9 + Math.sin(t * 3) * 0.15;
+      cook.right.rotation.z = Math.cos(t * 3) * 0.25;
+      hens.forEach((h, k) => peck(h, t, k));
+      kids.forEach((f, k) => {
+        const a = t * 1.6 + k * Math.PI;
+        f.group.position.set(1.2 + Math.cos(a) * 1.05, 0, -2.2 + Math.sin(a) * 1.05);
+        f.group.rotation.y = -a;
+        walk(f, t, 13, 0.8, k);
+      });
+      shepherd.right.rotation.x = -0.5 + Math.sin(t * 0.8) * 0.1;
+      idle(shepherd, -2.4, t, 0, 0.25);
+      flock.forEach((s, k) => (s.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.4 + k * 2.3)) * 0.22));
       const c = smooth(0, 7.5, t);
       cam.position.set(lerp(8, -5, c), lerp(8.5, 7.5, c), lerp(19, 19.5, c));
       cam.lookAt(lerp(-2.5, -2.5, c), lerp(1.5, 2.6, c), 0);
@@ -1065,6 +1346,91 @@ function appianWay(aspect: number): EventScene {
   });
   const dust = smoke(200, '#E4CD9E', 1.0);
   scene.add(dust.points);
+  // A surveyor sighting along his groma beside the head of the road.
+  const surveyor = figure('#ffffff', '#AA7D55', '#AA7D55');
+  drape(surveyor, '#36AEBF');
+  scene.add(surveyor.group);
+  const groma = new Group();
+  groma.add(mesh(new CylinderGeometry(0.035, 0.035, 2.2, 6), plastic('#7a4a28'), 0, 1.1, 0));
+  for (const r of [0, Math.PI / 2]) {
+    const arm = mesh(new BoxGeometry(1.0, 0.04, 0.04), plastic('#7a4a28'), 0, 2.15, 0);
+    arm.rotation.y = r;
+    groma.add(arm);
+  }
+  const plumbs: Group[] = [];
+  for (const [x, z] of [[0.48, 0], [-0.48, 0], [0, 0.48], [0, -0.48]]) {
+    const p = new Group();
+    p.position.set(x, 2.15, z);
+    p.add(mesh(new CylinderGeometry(0.006, 0.006, 0.7, 4), plastic('#3a3530'), 0, -0.35, 0), mesh(new ConeGeometry(0.05, 0.12, 6), plastic('#6C6E68'), 0, -0.72, 0).rotateX(Math.PI));
+    groma.add(p);
+    plumbs.push(p);
+  }
+  scene.add(groma);
+  // The legion's standard planted by the work, and a second cart unloading paving stones.
+  const camVex = vexillum('#FF698F');
+  scene.add(camVex);
+  const cart2 = new Group();
+  const ox2 = ox('#ffffff');
+  ox2.group.position.z = 2.2;
+  cart2.add(ox2.group);
+  const bed2 = slab(4, 6, 1, '#7a4a28');
+  bed2.position.y = 0.7;
+  cart2.add(bed2);
+  for (const s of [-1, 1]) cart2.add(mesh(new CylinderGeometry(0.55, 0.55, 0.14, 16), plastic('#5c3a21'), s * 0.92, 0.6, 0).rotateZ(Math.PI / 2));
+  for (let k = 0; k < 4; k++) cart2.add(mesh(new BoxGeometry(0.6, 0.18, 0.6), plastic(k % 2 ? '#A0A5A9' : '#6C6E68'), -0.35 + (k % 2) * 0.7, 0.95, -0.6 + Math.floor(k / 2) * 0.8));
+  cart2.rotation.y = Math.PI;
+  scene.add(cart2);
+  // A roadside taberna: a stall of wine and oil, a stack of amphorae, a hen or two.
+  const tab = new Group();
+  const st = stall('#FF698F', ['#F8BB3D', '#A0BCAC', '#FF698F']);
+  tab.add(st);
+  for (let k = 0; k < 6; k++) {
+    const a = amphora(k % 2 ? '#AA7D55' : '#FF9a6a');
+    a.position.set(1.7 + (k % 3) * 0.36, 0, -0.4 + Math.floor(k / 3) * 0.4);
+    tab.add(a);
+  }
+  const keeper = figure('#F8BB3D', null, '#AA7D55');
+  keeper.group.position.set(0, 0, -0.9);
+  tab.add(keeper.group);
+  tab.position.set(-4.6, 0, -9);
+  tab.rotation.y = Math.PI / 2;
+  scene.add(tab);
+  const hens = [[-3.6, -7.6], [-3.9, -10.4], [-5.8, -7.4]].map(([x, z], k) => {
+    const h = hen(k ? '#ffffff' : '#AA7D55');
+    h.group.position.set(x, 0, z);
+    h.group.rotation.y = k * 2.1;
+    scene.add(h.group);
+    return h;
+  });
+  // A merchant leading two pack mules, with his dog, behind the travellers.
+  const merchant = figure('#9a5aaa', '#E4CD9E', '#AA7D55');
+  scene.add(merchant.group);
+  const mules = [0, 1].map((k) => {
+    const m2 = mule(k ? '#AA7D55' : '#6C6E68', k ? '#FF698F' : '#E4CD9E');
+    scene.add(m2.group);
+    return m2;
+  });
+  const pup = dog('#ffffff');
+  scene.add(pup.group);
+  // A courier of the cursus publicus rides in along the verge.
+  const courierH = horse('#AA7D55', '#5c3a21');
+  const courier = figure('#36AEBF', '#AA7D55', '#AA7D55');
+  courier.group.add(mesh(new BoxGeometry(0.4, 0.5, 0.05), plastic('#36AEBF'), 0, 0.85, -0.16));
+  mount(courier, courierH.group, courierH.top, '#AA7D55');
+  scene.add(courierH.group);
+  // A shepherd and his flock in the field.
+  const flock = Array.from({ length: 7 }, (_, k) => {
+    const s = sheep('#ffffff');
+    s.group.position.set(5.6 + (k % 4) * 1.2 + rnd(k) * 0.5, 0, -13.6 - Math.floor(k / 4) * 1.4 - rnd(k + 3) * 0.6);
+    s.group.rotation.y = rnd(k + 9) * 6;
+    scene.add(s.group);
+    return s;
+  });
+  const shepherd = figure('#AA7D55', '#E4CD9E', '#5c3a21');
+  shepherd.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
+  shepherd.group.position.set(10.6, 0, -13.2);
+  shepherd.group.rotation.y = -2.6;
+  scene.add(shepherd.group);
   const cam = camera(aspect);
   let tamp = 0;
   return {
@@ -1124,6 +1490,34 @@ function appianWay(aspect: number): EventScene {
         walk(f, t, 8, 0.5, k);
       });
       dust.update(dt, 2.5);
+      surveyor.group.position.set(-3.4, 0, F + 0.6);
+      surveyor.group.rotation.y = Math.PI + Math.sin(t * 0.7) * 0.3;
+      surveyor.right.rotation.x = -1.5 + Math.sin(t * 1.3) * 0.2;
+      groma.position.set(-3.4, 0, F - 0.1);
+      plumbs.forEach((p, k) => (p.rotation.x = Math.sin(t * 2 + k) * 0.08));
+      camVex.position.set(-2.9, 0, F + 2.9);
+      camVex.rotation.z = Math.sin(t * 1.7) * 0.03;
+      cart2.position.set(6.4, 0, F - 2.2);
+      ox2.group.children[ox2.group.children.length - 1].rotation.z = Math.sin(t * 3) * 0.3; // tail swish
+      keeper.right.rotation.x = -0.6 - Math.max(0, Math.sin(t * 2)) * 1.6;
+      hens.forEach((h, k) => peck(h, t, k));
+      const mz = lerp(F - 26, F - 13, smooth(0, 7.5, t));
+      merchant.group.position.set(-0.9, bedTop + 0.34, mz);
+      walk(merchant, t, 8, 0.5);
+      merchant.left.rotation.x = -0.8;
+      mules.forEach((m2, k) => {
+        m2.group.position.set(-0.9 - k * 0.15, bedTop + 0.34, mz - 1.6 - k * 1.6);
+        trot(m2.legs, t + k * 0.3, 8, 0.4);
+      });
+      pup.group.position.set(-1.8 + Math.sin(t * 1.5) * 0.3, bedTop + 0.34, mz + 0.8 + Math.sin(t * 2.3) * 0.4);
+      trot(pup.legs, t, 14, 0.5);
+      pup.tail.rotation.y = Math.sin(t * 15) * 0.6;
+      const ride = smooth(0.5, 6.0, t);
+      courierH.group.position.set(2.6, 0, lerp(F - 60, F - 9, ride));
+      trot(courierH.legs, t, ride < 1 ? 13 : 0, 0.55);
+      courier.right.rotation.x = -2.4 * smooth(5.4, 6.0, t);
+      flock.forEach((sh, k) => (sh.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.4 + k * 2.3)) * 0.22));
+      idle(shepherd, -2.6, t);
       const c = smooth(0, 7.5, t);
       cam.position.set(lerp(10, 7, c), lerp(6.5, 5.5, c), F + lerp(11, 10, c));
       cam.lookAt(-0.5, 1.0, F - 4);
@@ -1225,6 +1619,84 @@ function hannibal(aspect: number): EventScene {
     scene.add(g);
     units.push({ g, x0: -23.5 - k * 2.2, z: k ? 0.6 : -0.6, kind: 'horse', h, f: r });
   }
+  // Ground heights of the slopes either side of the path (the same rule the cells use).
+  const gx = (x: number) => -40 + 1.6 * Math.round((x + 40) / 1.6);
+  const upH = (x: number, j: number) => {
+    const xs = gx(x);
+    const n = rnd(xs * 3 + j * 17);
+    return PLATE * 3 * Math.round(Math.min(pathTop(xs) + 4.5 + n, pathTop(xs) + 0.5 + j * 0.6 + n * 0.8) / (PLATE * 3));
+  };
+  const downH = (x: number, j: number) => {
+    const xs = gx(x);
+    const n = rnd(xs * 5 + j * 31);
+    return PLATE * 3 * Math.round((pathTop(xs) - 0.3 - j * 0.6 - n * 0.5) / (PLATE * 3));
+  };
+  // Snowy firs on both slopes.
+  const fir = (h: number) => {
+    const g = new Group();
+    g.add(mesh(new CylinderGeometry(0.12, 0.14, 0.6, 8), plastic('#5c3a21'), 0, 0.3));
+    for (let k = 0; k < 4; k++) {
+      const r = (1.0 - k * 0.22) * h;
+      g.add(mesh(new ConeGeometry(r, 0.8 * h, 10), plastic('#3e6b35'), 0, 0.6 + k * 0.5 * h + 0.4 * h));
+      g.add(mesh(new ConeGeometry(r * 0.55, 0.36 * h, 10), plastic('#ffffff'), 0, 0.6 + k * 0.5 * h + 0.68 * h));
+    }
+    return g;
+  };
+  for (let k = 0; k < 16; k++) {
+    const up = k % 2 === 0;
+    const j = up ? 2 + (k % 3) : 2 + (k % 4);
+    const x = -18 + k * 2.3 + rnd(k + 300) * 1.2;
+    const f = fir(0.8 + rnd(k + 310) * 0.5);
+    f.position.set(gx(x), up ? upH(x, j) : downH(x, j), up ? -2.4 - j * 1.6 : 2.4 + j * 1.6);
+    if (!up) f.traverse((o) => (o.castShadow = false));
+    scene.add(f);
+  }
+  // A Gallic guide and a standard-bearer lead the way; a mule train between the elephants.
+  const lead: { f: Fig; x0: number; z: number; kind: 'guide' | 'std' | 'driver' }[] = [];
+  const guide = figure('#A0BCAC', '#AA7D55', '#AA7D55');
+  guide.group.add(mesh(new BoxGeometry(0.5, 0.7, 0.05), plastic('#AA7D55'), 0, 0.8, -0.16));
+  guide.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.7, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
+  lead.push({ f: guide, x0: 2.4, z: 0.3, kind: 'guide' });
+  const bearer = figure('#F8BB3D', null, '#AA7D55');
+  bearer.group.add(mesh(new SphereGeometry(0.175, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), plastic('#A0A5A9'), 0, 1.42));
+  const tanit = new Group();
+  tanit.add(mesh(new CylinderGeometry(0.035, 0.035, 2.8, 8), plastic('#7a4a28'), 0, 1.0));
+  tanit.add(mesh(new CylinderGeometry(0.2, 0.2, 0.05, 16).rotateX(Math.PI / 2), gold(), 0, 2.5));
+  tanit.add(mesh(new TorusGeometry(0.22, 0.05, 6, 14, Math.PI), gold(), 0, 2.2).rotateZ(Math.PI));
+  tanit.add(mesh(new BoxGeometry(0.6, 0.5, 0.04), plastic('#9a5aaa'), 0, 1.85));
+  tanit.position.set(0.07, -0.4, 0.06);
+  bearer.right.add(tanit);
+  lead.push({ f: bearer, x0: 0.9, z: -0.5, kind: 'std' });
+  const driver = figure('#E4CD9E', '#AA7D55', '#AA7D55');
+  driver.right.add(mesh(new CylinderGeometry(0.025, 0.025, 1.0, 6), plastic('#7a4a28'), 0.07, -0.4, 0.2).rotateX(0.6));
+  lead.push({ f: driver, x0: -12.9, z: 0.8, kind: 'driver' });
+  for (const l of lead) scene.add(l.f.group);
+  const packMule = mule('#6C6E68', '#E4CD9E');
+  scene.add(packMule.group);
+  // Ibex on the crags above, and Allobroges warily watching the column pass.
+  const ibex = [[-2, 4], [5.5, 5], [7, 6]].map(([x, j], k) => {
+    const s = sheep('#AA7D55', '#AA7D55');
+    for (const sd of [-1, 1]) {
+      const horn = mesh(new TorusGeometry(0.22, 0.04, 6, 10, Math.PI * 0.9), plastic('#5c3a21'), sd * 0.08, 0.78, 0.36);
+      horn.rotation.y = Math.PI / 2;
+      s.group.add(horn);
+    }
+    s.group.position.set(gx(x), upH(x, j), -2.4 - j * 1.6);
+    s.group.rotation.y = k % 2 ? 0.8 : -0.6;
+    scene.add(s.group);
+    return s;
+  });
+  const gauls = [[1.0, 5, '#36AEBF'], [2.6, 6, '#A0BCAC'], [10.5, 5, '#F8BB3D'], [12, 6, '#FF698F']].map(([x, j, c], k) => {
+    const f = figure(c as string, k % 2 ? '#F2CD37' : '#AA7D55', '#6074A1');
+    f.left.add(mesh(new BoxGeometry(0.4, 0.66, 0.06), plastic(k % 2 ? '#4b8a3c' : '#F8BB3D'), -0.08, -0.28, 0.16));
+    f.right.add(mesh(new CylinderGeometry(0.025, 0.025, 2.0, 6), plastic('#7a4a28'), 0.07, 0.2, 0.06));
+    const xx = x as number;
+    const jj = j as number;
+    f.group.position.set(gx(xx), upH(xx, jj), -2.4 - jj * 1.6);
+    f.group.rotation.y = 0.2;
+    scene.add(f.group);
+    return f;
+  });
   const snow = fall(2600, '#ffffff', 0.3, { x: [-40, 30], y: [-2, 22], z: [-16, 22] }, 1.8);
   scene.add(snow.points);
   const puff = spray(300, '#ffffff', 0.2);
@@ -1263,6 +1735,30 @@ function hannibal(aspect: number): EventScene {
           u.f.right.rotation.x = -0.4 + Math.sin(t * 7 + u.x0) * 0.1;
         }
       }
+      for (const l of lead) {
+        const x = l.x0 + speed * t;
+        l.f.group.position.set(x, pathTop(x), l.z);
+        l.f.group.rotation.y = Math.PI / 2;
+        walk(l.f, t, 7, 0.45, l.x0);
+        if (l.kind === 'guide') {
+          // He turns back to point the way over the pass.
+          const point = smooth(1.5, 2.0, t) - smooth(3.2, 3.7, t);
+          l.f.left.rotation.x = -2.0 * point;
+          l.f.group.rotation.y = Math.PI / 2 - 1.2 * point;
+        } else if (l.kind === 'std') l.f.right.rotation.x = -0.5 + Math.sin(t * 7) * 0.05;
+        else l.f.right.rotation.x = -0.8 + Math.sin(t * 3) * 0.4;
+        if (Math.random() < 0.03) breath.emit(new Vector3(x + 0.4, pathTop(x) + 1.4, l.z), 1, new Vector3(0.5, 0.3, 0), 0.1);
+      }
+      const mx = -12.9 + speed * t;
+      packMule.group.position.set(mx, pathTop(mx), 0);
+      packMule.group.rotation.y = Math.PI / 2;
+      trot(packMule.legs, t, 7, 0.35);
+      ibex.forEach((s, k) => (s.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.2 + k * 2.1)) * 0.2));
+      gauls.forEach((f, k) => {
+        idle(f, 0.2, t, k, 0.6);
+        f.right.rotation.x = -0.4 + Math.sin(t * 1.1 + k) * 0.1;
+        if (k === 1) f.left.rotation.x = -1.6 * (smooth(3.0, 3.5, t) - smooth(5.5, 6.0, t));
+      });
       snow.update(dt, t);
       puff.update(dt, -10);
       breath.update(dt, 2.0);
@@ -1359,6 +1855,70 @@ function rubicon(aspect: number): EventScene {
     }
   }
   for (const s of men.slice(0, 3)) scene.add(s.f.group);
+  // Two more ranks, and a centurion pacing beside the column.
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 4; c++) {
+      const f = legionary({ shield: '#FF698F', spear: true, crest: 'long' });
+      men.push({ f, dx: -1.8 + c * 1.2, dz: -10.0 - r * 1.4 });
+      scene.add(f.group);
+    }
+  }
+  const cent = legionary({ crest: 'cross', shield: false });
+  cent.group.add(mesh(new BoxGeometry(0.5, 0.75, 0.05), plastic('#FF698F'), 0, 0.78, -0.16));
+  cent.right.add(mesh(new CylinderGeometry(0.03, 0.03, 0.9, 6), plastic('#5c3a21'), 0.07, -0.5, 0.1));
+  men.push({ f: cent, dx: -3.0, dz: -6.0 });
+  scene.add(cent.group);
+  // Mounted escorts at Caesar's flanks.
+  const escorts = [-1, 1].map((s) => {
+    const h = horse(s < 0 ? '#AA7D55' : '#6C6E68', '#5c3a21');
+    const r = legionary({ shield: false, spear: true, crest: 'long' });
+    mount(r, h.group, h.top, '#FF698F');
+    scene.add(h.group);
+    return { h, r, dx: s * 2.4, dz: -1.6 };
+  });
+  // A baggage mule at the rear.
+  const bag = mule('#AA7D55', '#E4CD9E');
+  scene.add(bag.group);
+  const muleteer = figure('#E4CD9E', '#AA7D55', '#AA7D55');
+  men.push({ f: muleteer, dx: 1.2, dz: -13.6 });
+  scene.add(muleteer.group);
+  // The camp they leave behind on the far bank: tents, a fire, a planted standard.
+  const fires: ReturnType<typeof campfire>[] = [];
+  for (let k = 0; k < 6; k++) {
+    const tn = tent(k % 2 ? '#E4CD9E' : '#ffffff');
+    tn.position.set(-13 + k * 2.6 + (k > 2 ? 9 : 0), 0.32, -13 - (k % 2) * 2.6);
+    scene.add(tn);
+  }
+  for (const [x, z] of [[-6, -15.5], [9, -12.5]]) {
+    const cf = campfire();
+    cf.group.position.set(x, 0.32, z);
+    scene.add(cf.group);
+    fires.push(cf);
+  }
+  const campSmoke = smoke(80, '#ffffff', 1.4);
+  scene.add(campSmoke.points);
+  const camStd = vexillum('#FF698F');
+  camStd.position.set(-4.2, 0.32, -9.5);
+  scene.add(camStd);
+  // Ducks paddling on the river, scattering from the crossing; locals watching from the bank.
+  const ducks = Array.from({ length: 5 }, (_, k) => {
+    const d = hen(k % 2 ? '#ffffff' : '#A0BCAC', '');
+    d.group.position.set(-6 + k * 2.6, -0.05, -1.5 + rnd(k + 7) * 3);
+    scene.add(d.group);
+    return { d, x0: d.group.position.x, z0: d.group.position.z };
+  });
+  const locals = [[-6.6, -5.0, '#AA7D55'], [-7.6, -5.6, '#36AEBF'], [5.8, -5.4, '#F8BB3D']].map(([x, z, c], k) => {
+    const f = figure(c as string, k === 1 ? null : '#E4CD9E', '#AA7D55');
+    if (k === 0) {
+      const rod = mesh(new CylinderGeometry(0.015, 0.02, 2.6, 5), plastic('#7a4a28'), 0.07, -0.3, 1.2);
+      rod.rotation.x = 1.1;
+      f.right.add(rod);
+    }
+    if (k === 1) f.group.scale.setScalar(0.7);
+    f.group.position.set(x as number, 0.32, z as number);
+    scene.add(f.group);
+    return f;
+  });
   const splash = spray(900, '#ffffff', 0.2);
   scene.add(splash.points);
   const mist = smoke(80, '#ffffff', 5);
@@ -1389,6 +1949,34 @@ function rubicon(aspect: number): EventScene {
         else s.f.left.rotation.x = -0.5;
         if (Math.abs(z) < 3.8 && Math.random() < 0.15) splash.burst(new Vector3(s.dx, 0.05, z + 0.2), 4, 1.8);
       }
+      for (const e of escorts) {
+        const z = zc + e.dz;
+        e.h.group.position.set(e.dx, yAt(z), z);
+        trot(e.h.legs, t + e.dx, 7, 0.5);
+        e.r.right.rotation.x = -0.4;
+        if (Math.abs(z) < 4 && Math.random() < 0.4) splash.burst(new Vector3(e.dx, 0.05, z + 0.5), 4, 2.0);
+      }
+      const bz = zc - 15.2;
+      bag.group.position.set(1.2, yAt(bz), bz);
+      trot(bag.legs, t, 7, 0.35);
+      fires.forEach((f, k) => {
+        f.flicker(t, k);
+        if (Math.random() < 0.2) campSmoke.emit(f.group.position.clone().setY(1.0), 1, new Vector3(0.3, 0.8, 0), 0.2);
+      });
+      campSmoke.update(dt, 4);
+      ducks.forEach(({ d, x0, z0 }, k) => {
+        // They paddle about, then scatter downstream as the horses splash in.
+        const flee = smooth(2.4 + k * 0.15, 4.5 + k * 0.15, t) * (x0 < 0 ? -7 : 7);
+        d.group.position.set(x0 + flee + Math.sin(t * 0.6 + k) * 0.4, -0.05 + Math.sin(t * 3 + k) * 0.02, z0 + Math.cos(t * 0.5 + k) * 0.3);
+        d.group.rotation.y = flee !== 0 && t > 2.4 ? (x0 < 0 ? -Math.PI / 2 : Math.PI / 2) : Math.sin(t * 0.6 + k);
+        d.head.rotation.x = Math.max(0, Math.sin(t * 2 + k * 1.7)) * 0.6;
+      });
+      // The fisherman on the far bank turns to watch; the child waves at the passing legion.
+      locals[0].group.rotation.y = 0.2 + smooth(1.5, 2.5, t) * 0.9;
+      locals[0].right.rotation.x = -0.9 + Math.sin(t * 1.5) * 0.05;
+      wave(locals[1], t, 1, smooth(2.5, 3.0, t));
+      locals[1].group.rotation.y = 0.8;
+      locals[2].group.rotation.y = -0.9 + Math.sin(t * 0.7) * 0.4;
       splash.update(dt, 0);
       mist.update(dt, 99);
       const c = smooth(0, 7.5, t);
@@ -1453,6 +2041,61 @@ function actium(aspect: number): EventScene {
   const bCrew = crewOf(B1, 4, { shield: '#FF698F', spear: true, crest: 'long', legs: '#F8BB3D' });
   crewOf(B2, 3, { shield: '#FF698F', crest: 'long', legs: '#F8BB3D' });
   const archer = aCrew[2];
+  // Every ship: a helmsman at the steering oar, a pennant streaming from the masthead.
+  const helms: Fig[] = [];
+  const pennants: Group[] = [];
+  ships.forEach((s, k) => {
+    const h = figure(k < 2 ? '#36AEBF' : k < 4 ? '#FF698F' : '#9a5aaa', '#AA7D55', '#AA7D55');
+    h.group.position.set(-4.5, s.deck, 0.4);
+    h.group.rotation.y = Math.PI / 2;
+    s.group.add(h.group);
+    const oar = mesh(new CylinderGeometry(0.05, 0.05, 2.6, 6), plastic('#AA7D55'), -4.9, s.deck - 0.4, 1.4);
+    oar.rotation.x = 0.7;
+    oar.add(mesh(new BoxGeometry(0.06, 0.7, 0.3), plastic('#AA7D55'), 0, -1.3, 0));
+    s.group.add(oar);
+    helms.push(h);
+    const p = pennant(k < 2 ? '#6074A1' : k < 4 ? '#F8BB3D' : '#9a5aaa', 1.4);
+    p.position.set(0.4, s.deck + 4.6, 0);
+    s.group.add(p);
+    pennants.push(p);
+  });
+  // A tubicen sounds the attack from A1's bow; marines cheer once the ram strikes.
+  const tubicen = legionary({ shield: false, crest: 'cross' });
+  const tuba = mesh(new ConeGeometry(0.1, 1.4, 10, 1, true), gold(), 0.07, -0.1, 0.5);
+  tuba.rotation.x = -Math.PI / 2 + 0.3;
+  tubicen.right.add(tuba);
+  tubicen.group.position.set(3.6, A1.deck, 0);
+  tubicen.group.rotation.y = Math.PI / 2;
+  A1.group.add(tubicen.group);
+  const marines = crewOf(A1, 3, { shield: '#6074A1', crest: 'long' });
+  marines.forEach((f, k) => f.group.position.set(-3.4 + k * 1.1, A1.deck, k % 2 ? -0.9 : 0.9));
+  // Cleopatra's attendants with their feather fans.
+  const fans = [-1, 1].map((s) => {
+    const f = figure('#ffffff', '#2b2620', '#F8BB3D');
+    const fan = new Group();
+    fan.add(mesh(new CylinderGeometry(0.025, 0.025, 1.4, 6), gold(), 0, 0.5, 0));
+    fan.add(mesh(new CylinderGeometry(0.34, 0.34, 0.04, 14, 1, false, 0, Math.PI).rotateX(Math.PI / 2), plastic('#F8BB3D'), 0, 1.2, 0));
+    fan.position.set(0.07, -0.4, 0.06);
+    f.right.add(fan);
+    f.group.position.set(-2.4, cleo.deck, s * 0.75);
+    f.group.rotation.y = Math.PI / 2;
+    cleo.group.add(f.group);
+    return f;
+  });
+  // Dolphins arching through the swell.
+  const dolphins = [0, 1, 2].map((k) => {
+    const g = new Group();
+    const body = new Group();
+    const mat = plastic('#A0A5A9');
+    body.add(mesh(new BoxGeometry(1.1, 0.3, 0.3), mat), mesh(new BoxGeometry(0.3, 0.12, 0.12), mat, 0.68, -0.04, 0));
+    body.add(mesh(new BoxGeometry(0.2, 0.26, 0.06), mat, 0, 0.24, 0).rotateZ(-0.5), mesh(new BoxGeometry(0.1, 0.06, 0.5), mat, -0.62, 0, 0));
+    body.add(mesh(new BoxGeometry(0.06, 0.06, 0.06), plastic('#1d1d1e'), 0.42, 0.06, 0.15), mesh(new BoxGeometry(0.06, 0.06, 0.06), plastic('#1d1d1e'), 0.42, 0.06, -0.15));
+    body.position.y = 1.2;
+    g.add(body);
+    g.position.set(-4 + k * 1.5, -0.6, 4.6 + k * 0.6);
+    scene.add(g);
+    return { g, ph: k * 0.7 };
+  });
   // Flames on Antony's flagship deck (the fire arrows' work), and their smoke.
   const flames = [[-1.5, 0.4], [1.8, -0.3], [3.2, 0.5]].map(([x, z]) => {
     const f = mesh(new ConeGeometry(0.26, 0.7, 8), glow('#ff7a2a'), x, B1.deck + 0.35, z) as Mesh;
@@ -1535,6 +2178,30 @@ function actium(aspect: number): EventScene {
         row(e.oars, t, 4);
       });
       bCrew.forEach((f, k) => (f.right.rotation.x = -0.6 - Math.max(0, Math.sin(t * 4 + k)) * 0.5));
+      helms.forEach((h, k) => {
+        h.left.rotation.x = h.right.rotation.x = -1.0 + Math.sin(t * 1.2 + k) * 0.15;
+      });
+      pennants.forEach((p, k) => {
+        p.rotation.y = Math.PI + 0.25 * Math.sin(t * 5 + k);
+        p.rotation.x = 0.15 * Math.sin(t * 7 + k * 2);
+      });
+      tubicen.right.rotation.x = -1.3 + (t < 3.6 ? Math.sin(t * 8) * 0.05 : 0);
+      marines.forEach((f, k) => {
+        const cheer = smooth(3.8, 4.2, t);
+        f.right.rotation.x = -0.4 - cheer * (2.3 + Math.sin(t * 8 + k) * 0.3);
+        f.left.rotation.x = -0.6;
+      });
+      fans.forEach((f, k) => {
+        f.right.rotation.x = -0.6 + Math.sin(t * 2.5 + k * Math.PI) * 0.35;
+      });
+      dolphins.forEach(({ g, ph }) => {
+        const cyc = ((t + ph) % 2.4) / 0.9;
+        const a = cyc < 1 ? lerp(1.25, -1.25, cyc) : 1.25;
+        g.rotation.z = a;
+        g.visible = cyc < 1;
+        g.position.x += dt * 1.8;
+        if (cyc < 1 && Math.abs(a) > 1.1 && Math.random() < 0.4) wake.burst(v.set(g.position.x - Math.sin(a) * 1.2, 0.1, g.position.z), 4, 1.6);
+      });
       const c = smooth(0, 8, t);
       cam.position.set(lerp(-3, 3, c), lerp(7.5, 8.5, c), lerp(20, 19, c));
       cam.lookAt(lerp(-2, 1, c), 1.2, lerp(-3, -6, c));
@@ -1576,12 +2243,14 @@ function augustus(aspect: number): EventScene {
   });
   // Garlands between poles along the route.
   const garland = plastic('#4b8a3c');
+  const cloths: Group[] = [];
   for (const s of [-1, 1]) {
     for (let z = -26; z <= 6; z += 6) {
       const ban = banner(['#FF698F', '#F8BB3D', '#9a5aaa'][((z + 26) / 6) % 3], '#ffffff', 3.6);
       ban.group.position.set(s * 7.2, 0, z);
       ban.group.rotation.y = s > 0 ? Math.PI : 0;
       scene.add(ban.group);
+      cloths.push(ban.cloth);
       scene.add(mesh(new TorusGeometry(0.4, 0.06, 6, 14), garland, s * 7.2, 3.0, z + 0.06));
     }
   }
@@ -1649,7 +2318,51 @@ function augustus(aspect: number): EventScene {
     }
     proc.push({ f, dx: k % 2 ? 0.8 : -0.8, dz: -3 - Math.floor(k / 2) * 1.3 });
   }
+  // Ahead of the trumpets, pipers; then the garlanded white bull led by its attendants.
+  for (let k = 0; k < 2; k++) {
+    const f = figure('#ffffff', null, '#ffffff');
+    laurel(f);
+    const pipe = mesh(new CylinderGeometry(0.03, 0.05, 0.6, 6), plastic('#E4CD9E'), 0.07, -0.35, 0.25);
+    pipe.rotation.x = 1.0;
+    f.right.add(pipe);
+    proc.push({ f, dx: k ? 0.6 : -0.6, dz: 13.4 });
+  }
+  const bullDz = 9.6;
+  const bull = ox('#ffffff');
+  const wreath = mesh(new TorusGeometry(0.3, 0.07, 6, 14), plastic('#4b8a3c'), 0, 0.98, 0.9);
+  bull.group.add(wreath);
+  bull.group.add(mesh(new BoxGeometry(0.84, 0.3, 0.6), plastic('#FF698F'), 0, 1.2, 0));
+  scene.add(bull.group);
+  for (const s of [-1, 1]) {
+    const f = figure('#ffffff', null, '#E4CD9E');
+    laurel(f);
+    proc.push({ f, dx: s * 1.0, dz: bullDz + 0.6 });
+  }
   for (const p of proc) scene.add(p.f.group);
+  // Senators in their togas on the temple steps, and the city's statues along the route.
+  const senators = [[-6.3, -5], [-6.4, -7.2], [-6.2, -19.5], [6.3, -3.6], [6.4, -6.0], [6.3, -17.6], [6.2, -20.0], [-6.3, -2.4]].map(([x, z], k) => {
+    const f = citizen(k, true);
+    if (k % 3 === 0) f.group.add(mesh(new BoxGeometry(0.06, 0.6, 0.02), plastic('#9a5aaa'), 0.12, 0.9, 0.13));
+    f.group.position.set(x, 0, z);
+    f.group.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+    scene.add(f.group);
+    return { f, base: f.group.rotation.y };
+  });
+  for (const [x, z] of [[-6.6, -24.5], [6.6, -24.5], [-6.6, 0.6], [6.6, 0.6]]) {
+    const st = marbleStatue(z > 0 ? '#ffffff' : '#F8BB3D', 6);
+    st.position.set(x, 0, z);
+    st.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+    scene.add(st);
+  }
+  // Braziers of incense either side of the arch.
+  const braziers = [-1, 1].map((s) => {
+    const b = brazier();
+    b.group.position.set(s * 3.0, 0, -10.2);
+    scene.add(b.group);
+    return b;
+  });
+  const incense = smoke(80, '#ffffff', 0.9);
+  scene.add(incense.points);
   const quad = new Group();
   const horses = [-1.05, -0.35, 0.35, 1.05].map((x) => {
     const h = horse('#ffffff', '#E8D5C0');
@@ -1717,6 +2430,20 @@ function augustus(aspect: number): EventScene {
         for (let k = 0; k < 8; k++) toss.burst(new Vector3(k % 2 ? 3.4 : -3.4, 2, zc - 2 + k), 25, 5);
       }
       toss.update(dt, 0);
+      bull.group.position.set(0, 0, zc + bullDz - 0.6);
+      trot(bull.legs, t, 6, 0.3);
+      bull.group.rotation.y = Math.sin(t * 1.3) * 0.08;
+      cloths.forEach((cl, k) => (cl.rotation.y = Math.sin(t * 2.2 + k * 0.9) * 0.3));
+      senators.forEach(({ f, base }, k) => {
+        idle(f, base, t, k, 0.3);
+        if (k % 2 === 0) wave(f, t, k, smooth(3.3 + k * 0.05, 3.9 + k * 0.05, t));
+        else f.right.rotation.x = -1.8 * smooth(3.5, 4.0, t);
+      });
+      braziers.forEach((b, k) => {
+        b.flicker(t, k);
+        if (Math.random() < 0.3) incense.emit(b.group.position.clone().setY(1.7), 1, new Vector3(0, 0.8, 0.1), 0.2);
+      });
+      incense.update(dt, 3.5);
       const c = smooth(0, 7.5, t);
       cam.position.set(lerp(7, 5, c), lerp(7.5, 5, c), lerp(14, 16, c));
       cam.lookAt(lerp(-1, 0, c), 1.6, lerp(-14, zc * 0.5 - 4, c));
@@ -1811,6 +2538,94 @@ function vesuvius(aspect: number): EventScene {
     const z0 = -2 + rnd(k + 9) * 3;
     return { f, x0, z0, x1: boats[k % 4].position.x + (rnd(k * 3) - 0.5) * 2.6, z1: 13.5 + rnd(k * 5) * 2, start: 2.6 + rnd(k + 1) * 1.6 };
   });
+  // Vineyards on Vesuvius's lower terraces, a villa among them, goats above.
+  const tread = (k: number, a: number, dr = 1.05) => {
+    const r = 30 - k * 2.1 - dr;
+    return new Vector3(V.x + r * Math.cos(a), (k + 1) * 2.0, V.z + r * Math.sin(a));
+  };
+  const vineSpots: Vector3[] = [];
+  for (let k = 0; k < 3; k++) {
+    for (const dr of [0.55, 1.5]) {
+      const r = 30 - k * 2.1 - dr;
+      for (let a = 0.35; a < 2.6; a += 0.85 / r) if (rnd(a * 50 + k) > 0.12) vineSpots.push(tread(k, a, dr));
+    }
+  }
+  const vines = new InstancedMesh(new BoxGeometry(0.46, 0.6, 0.46), plastic('#4b8a3c'), vineSpots.length);
+  const grapes = new InstancedMesh(new SphereGeometry(0.11, 6, 5), plastic('#9a5aaa'), vineSpots.length);
+  const vm = new Matrix4();
+  vineSpots.forEach((p, i) => {
+    vines.setMatrixAt(i, vm.makeTranslation(p.x, p.y + 0.3, p.z));
+    grapes.setMatrixAt(i, vm.makeTranslation(p.x + 0.2, p.y + 0.3, p.z + 0.2));
+  });
+  vines.receiveShadow = true;
+  vines.castShadow = grapes.castShadow = false;
+  scene.add(vines, grapes);
+  const villa = new Group();
+  villa.add(mesh(new BoxGeometry(3.0, 1.2, 1.4), plastic('#ffffff'), 0, 0.6, 0));
+  const vr = roof(1.6, 0.6, 3.2, '#ffffff', tiles);
+  vr.rotation.y = Math.PI / 2;
+  vr.position.y = 1.2;
+  villa.add(vr);
+  villa.add(mesh(new BoxGeometry(0.5, 0.8, 0.05), plastic('#AA7D55'), 0, 0.4, 0.72));
+  const vp = tread(1, 1.05);
+  villa.position.copy(vp);
+  villa.rotation.y = -1.05 + Math.PI / 2;
+  noShadow(villa);
+  scene.add(villa);
+  const goats = [1.45, 1.6, 1.75].map((a, k) => {
+    const g = sheep(k === 1 ? '#ffffff' : '#AA7D55', '#AA7D55');
+    for (const s of [-1, 1]) g.group.add(mesh(new ConeGeometry(0.05, 0.25, 6), plastic('#5c3a21'), s * 0.08, 0.9, 0.42).rotateX(-0.5));
+    g.group.scale.setScalar(1.3);
+    scene.add(g.group);
+    return { g, a };
+  });
+  // Farmhands running down from the vines with their baskets.
+  const pickers = [0.75, 0.95, 1.3, 1.9].map((a, k) => {
+    const f = figure(['#A0BCAC', '#ffffff', '#F8BB3D', '#E4CD9E'][k], '#E4CD9E', '#AA7D55');
+    f.left.add(mesh(new CylinderGeometry(0.2, 0.15, 0.24, 10), plastic('#AA7D55'), -0.05, -0.42, 0.12));
+    f.group.scale.setScalar(1.3);
+    scene.add(f.group);
+    return { f, a, k };
+  });
+  // A family flees east along the back street with their mule cart, a dog at their heels.
+  const flee = new Group();
+  const fm = mule('#6C6E68', '#E4CD9E');
+  fm.group.position.z = 1.6;
+  flee.add(fm.group);
+  const fbed = slab(4, 5, 1, '#7a4a28');
+  fbed.position.y = 0.6;
+  flee.add(fbed);
+  const fwheels = [-1, 1].map((s) => {
+    const w = mesh(new CylinderGeometry(0.45, 0.45, 0.12, 14), plastic('#5c3a21'), s * 0.86, 0.45, -0.1);
+    w.rotation.z = Math.PI / 2;
+    flee.add(w);
+    return w;
+  });
+  for (let k = 0; k < 4; k++) {
+    const a = amphora(k % 2 ? '#AA7D55' : '#FF9a6a');
+    a.position.set(-0.4 + (k % 2) * 0.8, 0.8, -0.7 + Math.floor(k / 2) * 0.7);
+    flee.add(a);
+  }
+  flee.add(mesh(new BoxGeometry(0.8, 0.4, 0.6), plastic('#E4ADC8'), 0, 1.0, 0.5));
+  flee.rotation.y = Math.PI / 2;
+  scene.add(flee);
+  const family = [0, 1, 2].map((k) => {
+    const f = figure(['#36AEBF', '#E4ADC8', '#F8BB3D'][k], k === 1 ? '#2b2620' : null, '#AA7D55');
+    if (k === 2) f.group.scale.setScalar(0.65);
+    f.group.add(mesh(new BoxGeometry(0.44, 0.14, 0.4), plastic('#ffffff'), 0, 1.6, 0)); // cushions against the pumice
+    f.group.rotation.y = Math.PI / 2;
+    scene.add(f.group);
+    return f;
+  });
+  const fdog = dog('#ffffff');
+  fdog.group.rotation.y = Math.PI / 2;
+  scene.add(fdog.group);
+  const hensV = [[-6, -11.4], [-5.4, -11.9], [6, -11.2]].map(([x, z], k) => {
+    const h = hen(k ? '#ffffff' : '#AA7D55');
+    h.group.position.set(x, 0, z);
+    scene.add(h.group);
+    return { h, x0: x };
+  });
   // The eruption: a column of ash, an umbrella spreading at its head, glowing bombs.
   const column1 = smoke(900, '#A0A5A9', 10);
   const column2 = smoke(900, '#6C6E68', 14);
@@ -1874,6 +2689,40 @@ function vesuvius(aspect: number): EventScene {
           r.f.left.rotation.x = -0.4;
         }
       }
+      for (const { g, a } of goats) {
+        const aa = a - 0.45 * smooth(1.2, 6.5, t);
+        g.group.position.copy(tread(2, aa));
+        g.group.rotation.y = Math.atan2(Math.sin(aa), -Math.cos(aa));
+        if (t > 1.2 && t < 6.5) trot(g.legs, t, 12, 0.5);
+        else g.head.position.y = 0.62 - Math.max(0, Math.sin(t * 1.4 + a * 9)) * 0.2;
+      }
+      const stepY = (r: number) => (r >= 30 ? 0 : Math.min(12, Math.floor((30 - r) / 2.1) + 1) * 2.0);
+      for (const { f, a, k } of pickers) {
+        const u = smooth(1.4 + k * 0.35, 5.6 + k * 0.35, t);
+        const r = lerp(30 - 2.1 - 1.05, 33.5, u);
+        f.group.position.set(V.x + r * Math.cos(a), stepY(r), V.z + r * Math.sin(a));
+        f.group.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
+        if (u > 0 && u < 1) walk(f, t, 14, 0.9, k);
+        else if (u === 0) f.right.rotation.x = -1.2 + Math.sin(t * 5 + k) * 0.4; // picking grapes
+      }
+      const fx = lerp(-15, 13, smooth(0.6, 8.6, t));
+      flee.position.set(fx, 0, -11.4);
+      trot(fm.legs, t, 9, 0.45);
+      for (const w of fwheels) w.rotation.x = fx / 0.45;
+      family.forEach((f, k) => {
+        f.group.position.set(fx - 1.2 - k * 0.9, 0, -12.5 + (k === 2 ? 0.4 : 0));
+        walk(f, t, 11, 0.7, k);
+        if (k === 1) f.left.rotation.x = -1.0; // holding the child's hand
+      });
+      fdog.group.position.set(fx - 3.6 + Math.sin(t * 2) * 0.4, 0, -11.2);
+      trot(fdog.legs, t, 15, 0.5);
+      fdog.tail.rotation.y = Math.sin(t * 16) * 0.5;
+      hensV.forEach(({ h, x0 }, k) => {
+        const run = smooth(2.8, 5.0, t);
+        h.group.position.x = x0 + run * (5 + k);
+        h.group.rotation.y = run > 0 ? Math.PI / 2 : k;
+        peck(h, t * (1 + run * 3), k);
+      });
       const c = smooth(0, 8, t);
       cam.position.set(lerp(24, 15, c), lerp(7, 9, c), lerp(36, 31, c));
       cam.lookAt(lerp(-3, -5, c), lerp(13, 16, c), -12);
@@ -2022,6 +2871,93 @@ function colosseum(aspect: number): EventScene {
   });
   const keeper = figure('#36AEBF', '#ffffff', '#ffffff');
   scene.add(keeper.group);
+  // Statues stand in the arches of the second and third storeys.
+  const sBody = new InstancedMesh(new CylinderGeometry(0.15, 0.22, 1.0, 10), plastic('#ffffff'), bays * 2);
+  const sHead = new InstancedMesh(new SphereGeometry(0.14, 10, 8), plastic('#ffffff'), bays * 2);
+  for (let k = 0; k < bays; k++) {
+    const a = ((k + 0.5) / bays) * Math.PI * 2;
+    const c0 = Math.cos(Math.PI / bays);
+    for (let tier = 1; tier < 3; tier++) {
+      const x = RX * Math.cos(a) * c0;
+      const z = RZ * Math.sin(a) * c0;
+      sBody.setMatrixAt(k * 2 + tier - 1, new Matrix4().makeTranslation(x, tier * 2.5 + 0.55, z));
+      sHead.setMatrixAt(k * 2 + tier - 1, new Matrix4().makeTranslation(x, tier * 2.5 + 1.17, z));
+    }
+  }
+  sBody.castShadow = sHead.castShadow = false;
+  scene.add(sBody, sHead);
+  // Pennants streaming from the velarium masts.
+  const flagsC: Group[] = [];
+  for (let k = 0; k < 8; k++) {
+    const a = ((k * 6 + 0.5) / bays) * Math.PI * 2;
+    const p = pennant(k % 2 ? '#F8BB3D' : '#9a5aaa', 1.6);
+    p.position.set(RX * Math.cos(a) * 1.01, tierTop + 3.5, RZ * Math.sin(a) * 1.01);
+    scene.add(p);
+    flagsC.push(p);
+  }
+  // Romans streaming across the plaza to the arches; food and wine stalls.
+  const arrivals = Array.from({ length: 16 }, (_, k) => {
+    const f = citizen(k, k % 4 === 0);
+    scene.add(f.group);
+    return { f, a: 0.9 + (k / 16) * 2.0 + rnd(k + 90) * 0.08, ph: rnd(k + 91) };
+  });
+  for (const [k, a] of [1.25, 1.95, 2.55].entries()) {
+    const s = stall(['#FF698F', '#36AEBF', '#F8BB3D'][k]);
+    for (let i = 0; i < 3; i++) {
+      const am = amphora(i % 2 ? '#AA7D55' : '#FF9a6a');
+      am.position.set(1.6, 0, -0.4 + i * 0.4);
+      s.add(am);
+    }
+    const seller = figure(['#F8BB3D', '#ffffff', '#A0BCAC'][k], '#AA7D55', '#AA7D55');
+    seller.group.position.set(0, 0, -0.9);
+    s.add(seller.group);
+    s.position.set(RX * 1.32 * Math.cos(a), 0.1, RZ * 1.32 * Math.sin(a));
+    s.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)) + Math.PI;
+    scene.add(s);
+  }
+  // Praetorians flank the emperor; musicians play the parade in; attendants rake the sand.
+  for (const z of [-0.75, 0.75]) {
+    const g = legionary({ shield: '#9a5aaa', spear: true, crest: 'long', torso: '#F8BB3D' });
+    g.group.position.set(-0.5, 0.48, z);
+    g.group.rotation.y = Math.PI / 2;
+    box.add(g.group);
+  }
+  const band = [-2.4, 2.4, -1.6].map((z, k) => {
+    const f = figure('#ffffff', null, '#FF698F');
+    laurel(f);
+    if (k < 2) {
+      const horn = mesh(new TorusGeometry(0.32, 0.04, 6, 18, Math.PI * 1.6), gold(), 0.07, -0.2, 0.15);
+      f.right.add(horn);
+    } else {
+      const tuba = mesh(new ConeGeometry(0.1, 1.4, 10, 1, true), gold(), 0.07, -0.1, 0.5);
+      tuba.rotation.x = -Math.PI / 2 + 0.3;
+      f.right.add(tuba);
+    }
+    f.group.position.set(-1.2 - (k === 2 ? 0.8 : 0), 0.12, z * (k === 2 ? 1.6 : 1));
+    f.group.rotation.y = Math.PI / 2;
+    scene.add(f.group);
+    return f;
+  });
+  const rakers = [-0.8, 0.8].map((z) => {
+    const f = figure('#E4CD9E', '#AA7D55', '#AA7D55');
+    const rake = mesh(new CylinderGeometry(0.025, 0.025, 1.6, 6), plastic('#7a4a28'), 0.07, -0.5, 0.4);
+    rake.rotation.x = 1.0;
+    rake.add(mesh(new BoxGeometry(0.5, 0.06, 0.08), plastic('#7a4a28'), 0, -0.8, 0));
+    f.right.add(rake);
+    f.group.position.set(5.4, 0.12, z);
+    f.group.rotation.y = Math.PI / 2;
+    scene.add(f.group);
+    return f;
+  });
+  // A pair of ostriches trotting in the parade.
+  const ostriches = [0, 1].map(() => {
+    const b = beast({ w: 0.5, h: 0.5, l: 0.7, legH: 0.8, legW: 0.07, color: '#3a3530', legColor: '#E4ADC8' });
+    b.group.add(mesh(new BoxGeometry(0.52, 0.2, 0.3), plastic('#ffffff'), 0, 1.25, -0.3));
+    const neck = mesh(new BoxGeometry(0.1, 0.8, 0.1), plastic('#E4ADC8'), 0, 1.6, 0.3);
+    b.group.add(neck, mesh(new BoxGeometry(0.16, 0.14, 0.24), plastic('#E4ADC8'), 0, 2.05, 0.38));
+    scene.add(b.group);
+    return b;
+  });
   const petals = spray(600, '#E4ADC8', 0.22);
   scene.add(petals.points);
   const cam = camera(aspect);
@@ -2070,6 +3006,30 @@ function colosseum(aspect: number): EventScene {
         }
       }
       petals.update(dt, 0.2);
+      flagsC.forEach((p, k) => {
+        p.rotation.y = Math.atan2(-Math.sin(t * 0.2), 1) + 2.2 + 0.3 * Math.sin(t * 4 + k);
+        p.rotation.x = 0.12 * Math.sin(t * 6 + k * 2);
+      });
+      for (const { f, a, ph } of arrivals) {
+        const u = (t * 0.1 + ph) % 1;
+        const s = lerp(1.38, 1.04, u);
+        f.group.visible = u < 0.96;
+        f.group.position.set(RX * s * Math.cos(a), 0.1, RZ * s * Math.sin(a));
+        f.group.rotation.y = Math.atan2(-Math.cos(a) * RX, -Math.sin(a) * RZ);
+        walk(f, t, 8, 0.5, a * 10);
+      }
+      band.forEach((f, k) => (f.right.rotation.x = -1.4 + (k < 2 ? 0.3 : 0) + Math.sin(t * 6 + k) * 0.04));
+      rakers.forEach((f, k) => {
+        f.right.rotation.x = -0.5 + Math.sin(t * 3 + k) * 0.35;
+        f.group.position.z = (k ? 0.8 : -0.8) + Math.sin(t * 0.5 + k) * 0.3;
+      });
+      ostriches.forEach((o, k) => {
+        const oa = ph + 0.18 - k * 0.2;
+        o.group.position.copy(along(oa, 4.5 + k * 0.25));
+        o.group.rotation.y = face(oa);
+        trot(o.legs, t, 11, 0.6);
+        o.group.children[o.group.children.length - 1].position.y = 2.05 + Math.sin(t * 9 + k) * 0.05;
+      });
       const c = smooth(0, 8, t);
       const cc = smooth(0, 5.2, t);
       cam.position.set(lerp(-8, 1, cc) + 2 * c, lerp(10, 26, cc), lerp(32, 14, cc) - c);
@@ -2209,6 +3169,80 @@ function hadrian(aspect: number): EventScene {
   }
   const dust = smoke(200, '#E4CD9E', 0.9);
   scene.add(dust.points);
+  // The work camp to the south: leather tents, a cooking fire, a stack of timber, the cohort's standard.
+  for (const [x, z] of [[-15, 2.6], [-13, 3.2], [-11, 2.6], [-14, 5.6]]) {
+    const tn = tent('#AA7D55');
+    tn.position.set(x, H(x, z), z);
+    tn.rotation.y = Math.PI;
+    tn.scale.setScalar(0.8);
+    scene.add(tn);
+  }
+  const fireH = campfire();
+  fireH.group.position.set(-12.2, H(-12.2, 5.8), 5.8);
+  scene.add(fireH.group);
+  const potH = mesh(new CylinderGeometry(0.26, 0.2, 0.3, 12), plastic('#6C6E68'), -11.5, H(-11.5, 6.1) + 0.15, 6.1);
+  scene.add(potH);
+  const cookH = legionary({ shield: false, crest: null, torso: '#E4CD9E', legs: '#AA7D55' });
+  cookH.group.position.set(-10.9, H(-10.9, 6.1), 6.1);
+  cookH.group.rotation.y = -Math.PI / 2;
+  cookH.right.add(mesh(new CylinderGeometry(0.025, 0.025, 0.9, 6), plastic('#7a4a28'), 0.07, -0.5, 0.25).rotateX(0.9));
+  scene.add(cookH.group);
+  const campSmokeH = smoke(60, '#ffffff', 1.0);
+  scene.add(campSmokeH.points);
+  const timber = new Group();
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) timber.add(mesh(new CylinderGeometry(0.14, 0.14, 2.2, 8).rotateZ(Math.PI / 2), plastic(j % 2 ? '#7a4a28' : '#AA7D55'), 0, 0.14 + i * 0.25, j * 0.3 - 0.3 + i * 0.15));
+  timber.position.set(-8.8, H(-8.8, 4.8), 4.8);
+  scene.add(timber);
+  const cohortStd = vexillum('#FF698F');
+  cohortStd.position.set(-9.6, H(-9.6, 2.4), 2.4);
+  scene.add(cohortStd);
+  // An ox cart hauling stone from the quarry to the pile.
+  const cartH = new Group();
+  const oxH = ox('#ffffff');
+  oxH.group.position.z = 2.2;
+  cartH.add(oxH.group);
+  const bedH = slab(4, 6, 1, '#7a4a28');
+  bedH.position.y = 0.7;
+  cartH.add(bedH);
+  const wheelsH = [-1, 1].map((s) => {
+    const w = mesh(new CylinderGeometry(0.55, 0.55, 0.14, 16), plastic('#5c3a21'), s * 0.92, 0.6, 0);
+    w.rotation.z = Math.PI / 2;
+    cartH.add(w);
+    return w;
+  });
+  for (let i = 0; i < 4; i++) cartH.add(mesh(blockGeo, plastic(i % 2 ? '#ffffff' : '#A0A5A9'), -0.4 + (i % 2) * 0.8, 1.1, -0.6 + Math.floor(i / 2) * 1.2));
+  const drover = legionary({ shield: false, crest: null, torso: '#A0BCAC', legs: '#AA7D55' });
+  drover.right.add(mesh(new CylinderGeometry(0.025, 0.025, 1.2, 6), plastic('#7a4a28'), 0.07, -0.4, 0.25).rotateX(0.6));
+  scene.add(cartH, drover.group);
+  // A cavalry patrol riding the line, and Britons watching the wall rise from the north.
+  const patrol = [0, 1].map((k) => {
+    const h = horse(k ? '#AA7D55' : '#6C6E68', '#3a3530');
+    const r = legionary({ shield: '#6074A1', spear: true, crest: 'long', legs: '#AA7D55' });
+    mount(r, h.group, h.top, '#AA7D55');
+    scene.add(h.group);
+    return { h, r };
+  });
+  const britons = [[3.2, -9.2, '#6074A1'], [4.6, -9.8, '#4b8a3c'], [5.8, -9.0, '#FF698F']].map(([x, z, c], k) => {
+    const f = figure(c as string, k === 1 ? '#F2CD37' : '#AA7D55', '#AA7D55');
+    f.group.add(mesh(new BoxGeometry(0.5, 0.7, 0.05), plastic(k % 2 ? '#FF698F' : '#4b8a3c'), 0, 0.8, -0.16));
+    if (k !== 1) f.right.add(mesh(new CylinderGeometry(0.025, 0.025, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
+    const xx = x as number;
+    const zz = z as number;
+    f.group.position.set(xx, H(xx, zz), zz);
+    scene.add(f.group);
+    return f;
+  });
+  const bDog = dog('#3a3530');
+  bDog.group.position.set(4.0, H(4.0, -8.4), -8.4);
+  scene.add(bDog.group);
+  const shepH = figure('#AA7D55', '#E4CD9E', '#5c3a21');
+  shepH.right.add(mesh(new CylinderGeometry(0.03, 0.03, 1.8, 6), plastic('#7a4a28'), 0.07, -0.1, 0.06));
+  shepH.group.position.set(10.5, H(10.5, 9.5), 9.5);
+  scene.add(shepH.group);
+  // A signal brazier burning on the milecastle wall.
+  const beacon = brazier();
+  beacon.group.position.set(MCX - 2.6, mb + 13 * PLATE, WZ + 0.4 - 5.2);
+  scene.add(beacon.group);
   const cam = camera(aspect);
   let lastCount = 0;
   return {
@@ -2261,6 +3295,39 @@ function hadrian(aspect: number): EventScene {
       sheep.forEach((s, k) => (s.group.children[s.group.children.length - 1].rotation.x = 0.3 + Math.sin(t * 2 + k) * 0.25));
       flagM.cloth.rotation.y = Math.sin(t * 2) * 0.25;
       void hb;
+      fireH.flicker(t);
+      if (Math.random() < 0.25) campSmokeH.emit(new Vector3(-12.2, H(-12.2, 5.8) + 0.8, 5.8), 1, new Vector3(0.2, 0.9, 0), 0.2);
+      campSmokeH.update(dt, 3.5);
+      cookH.right.rotation.x = -0.9 + Math.sin(t * 3) * 0.15;
+      cookH.right.rotation.z = Math.cos(t * 3) * 0.25;
+      cohortStd.rotation.z = Math.sin(t * 1.5) * 0.03;
+      // The cart comes up to the pile, halts, and the drover waves the carriers over.
+      const cu = smooth(0, 4.5, t);
+      const cx0 = hx + 7.2;
+      const cz = lerp(14, WZ + 5.6, cu);
+      cartH.position.set(cx0, H(cx0, cz), cz);
+      cartH.rotation.y = Math.PI;
+      if (cu < 1) trot(oxH.legs, t, 6, 0.35);
+      for (const w of wheelsH) w.rotation.x = cz / 0.55;
+      drover.group.position.set(cx0 - 1.2, H(cx0 - 1.2, cz - 1.6), cz - 1.6);
+      drover.group.rotation.y = cu < 1 ? Math.PI : -Math.PI / 2;
+      if (cu < 1) walk(drover, t, 8, 0.4);
+      else wave(drover, t, 0, smooth(4.5, 5.0, t) - smooth(6.5, 7.0, t));
+      patrol.forEach(({ h }, k) => {
+        const x = 16 - 3.4 * t - k * 2.2;
+        const z = 7.0 + k * 0.8;
+        h.group.position.set(x, H(x, z), z);
+        h.group.rotation.y = -Math.PI / 2;
+        trot(h.legs, t, 8, 0.45);
+      });
+      britons.forEach((f, k) => {
+        idle(f, 0.1 * k, t, k, 0.4);
+        if (k === 1) f.right.rotation.x = -1.6 * (smooth(2.5, 3.0, t) - smooth(5.0, 5.5, t)); // pointing at the wall
+      });
+      bDog.tail.rotation.y = Math.sin(t * 12) * 0.5;
+      bDog.head.rotation.y = Math.sin(t * 0.9) * 0.4;
+      idle(shepH, Math.PI, t, 0, 0.4);
+      beacon.flicker(t);
       const c = smooth(0, 7.5, t);
       cam.position.set(lerp(-8, 8, c), lerp(12, 11, c), lerp(22, 21, c));
       cam.lookAt(lerp(-6, 1, c), 2.4, WZ);
@@ -2422,6 +3489,96 @@ function hagiaSophia(aspect: number): EventScene {
   }
   const people = crowd(spots, ['#ffffff', '#FF698F', '#36AEBF', '#F8BB3D', '#9a5aaa', '#A0BCAC', '#E4ADC8']);
   scene.add(people.group);
+  // The porphyry Column of Constantine on its plinth, gilded statue atop.
+  const colC = new Group();
+  colC.add(slab(6, 6, 6, '#ffffff'));
+  for (let k = 0; k < 7; k++) {
+    colC.add(mesh(new CylinderGeometry(0.75, 0.75, 1.3, 18), plastic('#9a5aaa'), 0, 6 * PLATE + 0.65 + k * 1.4, 0));
+    colC.add(mesh(new TorusGeometry(0.76, 0.08, 6, 18), gold(), 0, 6 * PLATE + 1.35 + k * 1.4, 0).rotateX(Math.PI / 2));
+  }
+  const capY = 6 * PLATE + 7 * 1.4;
+  colC.add(mesh(new BoxGeometry(1.8, 0.3, 1.8), plastic('#ffffff'), 0, capY + 0.15, 0));
+  const emp = figure('#F8BB3D', null, '#F8BB3D');
+  const au2 = gold();
+  emp.group.traverse((o) => {
+    if ((o as Mesh).isMesh) (o as Mesh).material = au2;
+  });
+  emp.group.position.y = capY + 0.3;
+  emp.group.scale.setScalar(1.4);
+  emp.right.rotation.x = -2.4;
+  colC.add(emp.group);
+  colC.position.set(-17, 0, 3);
+  noShadow(colC);
+  scene.add(colC);
+  // Cypresses round the square.
+  for (const [x, z] of [[-22, -4], [-20, 8], [19, -6], [21, 6], [-24, 14], [24, 13]]) {
+    const cy = cypress(1.4);
+    cy.position.set(x, 0, z);
+    scene.add(cy);
+  }
+  // Ships coming and going on the Bosporus.
+  const boatsH = [-38, -12, 22, 44].map((x, k) => {
+    const g = new Group();
+    g.add(slab(9, 3, 3, k % 2 ? '#AA7D55' : '#7a4a28', false));
+    g.add(mesh(new CylinderGeometry(0.06, 0.06, 3.4, 8), plastic('#5c3a21'), 0, 2.0, 0));
+    g.add(mesh(new BoxGeometry(1.8, 2.0, 0.05), plastic(k % 2 ? '#ffffff' : '#FF698F'), 0.2, 2.4, 0).rotateY(0.2));
+    g.position.set(x, -0.1, -50 + (k % 2) * 6);
+    noShadow(g);
+    scene.add(g);
+    return { g, x0: x, dir: k % 2 ? -1 : 1 };
+  });
+  // The patriarch and his clergy process to the doors, a censer swinging.
+  const clergy = [0, 1, 2, 3, 4].map((k) => {
+    const f = figure(k === 0 ? '#F8BB3D' : '#ffffff', k === 0 ? '#F8BB3D' : '#2b2620', k === 0 ? '#F8BB3D' : '#2b2620');
+    if (k === 0) f.group.children[f.group.children.length - 1].scale.y = 2.4;
+    if (k === 1) {
+      const cr = new Group();
+      cr.add(mesh(new CylinderGeometry(0.03, 0.03, 2.4, 6), au, 0, 0.8, 0), mesh(new BoxGeometry(0.5, 0.08, 0.08), au, 0, 1.8, 0));
+      cr.position.set(0.07, -0.4, 0.06);
+      f.right.add(cr);
+    }
+    if (k === 2) {
+      const ch = new Group();
+      ch.add(mesh(new CylinderGeometry(0.008, 0.008, 0.6, 4), au, 0, -0.3, 0), mesh(new SphereGeometry(0.1, 8, 6), au, 0, -0.62, 0));
+      ch.position.set(0.07, -0.38, 0.06);
+      f.right.add(ch);
+      f.group.userData.censer = ch;
+    }
+    scene.add(f.group);
+    return f;
+  });
+  const censerSmoke = smoke(80, '#ffffff', 0.7);
+  scene.add(censerSmoke.points);
+  // Stone arriving by ox cart; stalls and pigeons in the square.
+  const cartS = new Group();
+  const oxS = ox('#E4CD9E');
+  oxS.group.position.z = 2.2;
+  cartS.add(oxS.group);
+  const bedS = slab(4, 6, 1, '#7a4a28');
+  bedS.position.y = 0.7;
+  cartS.add(bedS);
+  for (const s of [-1, 1]) cartS.add(mesh(new CylinderGeometry(0.55, 0.55, 0.14, 16), plastic('#5c3a21'), s * 0.92, 0.6, 0).rotateZ(Math.PI / 2));
+  for (let i = 0; i < 4; i++) cartS.add(mesh(new BoxGeometry(0.7, 0.4, 0.9), plastic(i % 2 ? '#ffffff' : '#E8D5C0'), -0.4 + (i % 2) * 0.8, 1.05, -0.6 + Math.floor(i / 2) * 1.1));
+  cartS.rotation.y = -Math.PI / 2;
+  scene.add(cartS);
+  const carter = figure('#A0BCAC', '#AA7D55', '#AA7D55');
+  scene.add(carter.group);
+  for (const [x, z, c] of [[13, 10.5, '#FF698F'], [16.4, 9.5, '#36AEBF']] as [number, number, string][]) {
+    const s = stall(c);
+    s.position.set(x, 0, z);
+    s.rotation.y = -0.4;
+    const seller = figure('#F8BB3D', '#ffffff', '#AA7D55');
+    seller.group.position.set(0, 0, -0.9);
+    s.add(seller.group);
+    scene.add(s);
+  }
+  const pigeons = Array.from({ length: 7 }, (_, k) => {
+    const h = hen(k % 3 ? '#A0A5A9' : '#ffffff', '');
+    h.group.position.set(-6 + rnd(k + 500) * 10, 0, 10.4 + rnd(k + 510) * 1.6);
+    h.group.rotation.y = rnd(k + 520) * 6;
+    scene.add(h.group);
+    return h;
+  });
   const glints = spray(600, '#F8BB3D', 0.3);
   scene.add(glints.points);
   const sunDisc = mesh(new SphereGeometry(4, 16, 12), new MeshBasicMaterial({ color: '#fff2c8', fog: false }), 60, 26, -140);
@@ -2470,6 +3627,32 @@ function hagiaSophia(aspect: number): EventScene {
       just.left.rotation.x = just.right.rotation.x = -2.6 * smooth(capAt, capAt + 0.6, t);
       archi.forEach((f, k) => (f.right.rotation.x = -(k ? 2.4 : 1.2) * smooth(capAt + 0.2, capAt + 0.8, t) - (k ? 0 : 0.6)));
       people.update(t, 0.15 + 0.85 * smooth(capAt, capAt + 0.6, t));
+      const pu = smooth(0, 6.0, t);
+      clergy.forEach((f, k) => {
+        const x = lerp(-17, -1.2, pu) - k * 1.05;
+        f.group.position.set(x, 0, 10.6 - (k % 2) * 0.3);
+        f.group.rotation.y = pu < 1 ? Math.PI / 2 : lerp(Math.PI / 2, Math.PI, smooth(6.0, 6.6, t));
+        if (pu < 1) walk(f, t, 6, 0.3, k);
+        if (k === 0) f.right.rotation.x = -1.6 * smooth(capAt, capAt + 0.5, t); // a blessing as the cross goes up
+        if (k === 1) f.right.rotation.x = -0.6;
+        if (k === 2) {
+          f.right.rotation.x = -0.7 + Math.sin(t * 4) * 0.5;
+          if (Math.random() < 0.35) censerSmoke.emit((f.group.userData.censer as Group).getWorldPosition(v), 1, new Vector3(0, 0.6, 0), 0.1);
+        }
+      });
+      censerSmoke.update(dt, 2.5);
+      const cu = smooth(0, 5.5, t);
+      cartS.position.set(lerp(28, 13.5, cu), 0, 4.5);
+      if (cu < 1) trot(oxS.legs, t, 6, 0.35);
+      carter.group.position.set(lerp(28, 13.5, cu) - 0.6, 0, 5.6);
+      carter.group.rotation.y = -Math.PI / 2;
+      if (cu < 1) walk(carter, t, 8, 0.4);
+      else carter.right.rotation.x = -2.4 * smooth(capAt, capAt + 0.5, t);
+      pigeons.forEach((h, k) => peck(h, t, k));
+      for (const b of boatsH) {
+        b.g.position.x = b.x0 + b.dir * t * 1.2;
+        b.g.rotation.z = Math.sin(t * 1.2 + b.x0) * 0.03;
+      }
       const c = smooth(0, 8, t);
       cam.position.set(lerp(-12, 14, c), lerp(8, 11, c), lerp(42, 40, c));
       cam.lookAt(lerp(0, 1, c), lerp(7.5, 7.5, c), 4);
@@ -2640,6 +3823,88 @@ function fallOfConstantinople(aspect: number): EventScene {
   });
   const lines = ropes(2, '#5c3a21');
   scene.add(lines.lines);
+  // Defenders on the walls, in Byzantine purple and gold, with shields.
+  const defenders = [
+    [-16, -9.2, 4.4], [-10, -9.2, 4.4], [-3.4, -9.2, 4.4], [4.4, -9.2, 4.4], [9.6, -9.2, 4.4], [16.2, -9.2, 4.4],
+    [-17, -4.6, 2.2], [-9.4, -4.6, 2.2], [5.6, -4.6, 2.2], [10.2, -4.6, 2.2],
+  ].map(([x, z, y], k) => {
+    const f = legionary({ shield: k % 2 ? '#9a5aaa' : '#F8BB3D', spear: k % 3 !== 1, crest: null, torso: k % 2 ? '#F8BB3D' : '#9a5aaa', legs: '#6C6E68' });
+    f.group.position.set(x, y, z);
+    scene.add(f.group);
+    return { f, x0: x, y0: y, k };
+  });
+  // The Ottoman assault troops wait in ranks before the moat; the mehter band plays behind them.
+  const ranks: Fig[] = [];
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 6; c++) {
+      const f = figure(r ? '#36AEBF' : '#FF698F', '#ffffff', '#ffffff');
+      const cap = f.group.children[f.group.children.length - 1];
+      cap.scale.y = 3;
+      cap.position.y = 1.75;
+      f.right.add(mesh(new CylinderGeometry(0.025, 0.025, 2.2, 6), plastic('#7a4a28'), 0.07, 0.3, 0.03).add(mesh(new ConeGeometry(0.06, 0.22, 8), plastic('#d6d6d6'), 0, 1.2, 0)));
+      f.left.add(mesh(new CylinderGeometry(0.28, 0.28, 0.06, 14).rotateX(Math.PI / 2), plastic(r ? '#F8BB3D' : '#FF698F'), -0.08, -0.28, 0.16));
+      f.group.position.set(-20 + c * 1.3 + r * 0.6, 0, 3.6 + r * 1.4);
+      f.group.rotation.y = Math.PI;
+      scene.add(f.group);
+      ranks.push(f);
+    }
+  }
+  const sancak = banner('#FF698F', '#F8BB3D', 3.6);
+  sancak.group.position.set(-13.2, 0, 4.2);
+  scene.add(sancak.group);
+  camps.push(sancak.cloth);
+  const drums = [0, 1, 2].map((k) => {
+    const f = figure(['#FF698F', '#F8BB3D', '#36AEBF'][k], '#ffffff', '#ffffff');
+    const cap = f.group.children[f.group.children.length - 1];
+    cap.scale.y = 2;
+    cap.position.y = 1.66;
+    const drum = mesh(new CylinderGeometry(0.32, 0.32, 0.4, 14), plastic(k === 1 ? '#F8BB3D' : '#AA7D55'), 0, 0.75, 0.38);
+    if (k !== 1) drum.rotation.x = Math.PI / 2;
+    f.group.add(drum);
+    f.right.add(mesh(new CylinderGeometry(0.02, 0.02, 0.5, 5), plastic('#7a4a28'), 0.07, -0.5, 0.15).rotateX(0.8));
+    f.group.position.set(-16 + k * 1.3, 0, 8.6);
+    f.group.rotation.y = Math.PI;
+    scene.add(f.group);
+    return f;
+  });
+  // Sipahi horsemen, camels with the supplies, a pyramid of stone shot by the great gun.
+  const sipahis = [0, 1].map((k) => {
+    const h = horse(k ? '#AA7D55' : '#ffffff', '#3a3530');
+    const r = figure('#FF698F', '#ffffff', '#ffffff');
+    r.right.add(mesh(new CylinderGeometry(0.025, 0.025, 2.4, 6), plastic('#7a4a28'), 0.07, 0.4, 0.03));
+    mount(r, h.group, h.top, '#ffffff');
+    h.group.position.set(7.6 + k * 1.6, 0, 3.0 + k * 0.6);
+    h.group.rotation.y = Math.PI + 0.3;
+    scene.add(h.group);
+    return { h, r };
+  });
+  const camels = [0, 1].map((k) => {
+    const b = beast({ w: 0.6, h: 0.6, l: 1.4, legH: 1.1, legW: 0.16, color: '#E4CD9E' });
+    b.group.add(mesh(new BoxGeometry(0.5, 0.45, 0.6), b.mat, 0, 1.95, 0));
+    const neck = mesh(new BoxGeometry(0.22, 0.9, 0.24), b.mat, 0, 1.9, 0.8);
+    neck.rotation.x = 0.6;
+    b.group.add(neck, mesh(new BoxGeometry(0.26, 0.24, 0.46), b.mat, 0, 2.3, 1.1));
+    for (const s of [-1, 1]) b.group.add(mesh(new BoxGeometry(0.22, 0.4, 0.7), plastic(k ? '#FF698F' : '#36AEBF'), s * 0.4, 1.6, -0.2));
+    eyes(b.group, 0.14, 2.36, 1.3);
+    b.group.position.set(16 + k * 2.2, 0, 12.0 - k * 0.6);
+    b.group.rotation.y = -0.6;
+    scene.add(b.group);
+    return b;
+  });
+  const shotPile = new InstancedMesh(new SphereGeometry(0.3, 10, 8), plastic('#A0A5A9'), 14);
+  {
+    let i = 0;
+    const m4 = new Matrix4();
+    for (let l = 0; l < 3; l++) for (let a = 0; a < 3 - l; a++) for (let b = 0; b < 3 - l; b++) if (i < 14) shotPile.setMatrixAt(i++, m4.makeTranslation(5.0 + (a - (2 - l) / 2) * 0.6, 0.3 + l * 0.48, 8.6 + (b - (2 - l) / 2) * 0.6));
+    shotPile.count = i;
+  }
+  shotPile.castShadow = true;
+  scene.add(shotPile);
+  const fireC = campfire();
+  fireC.group.position.set(9, 0, 17.5);
+  scene.add(fireC.group);
+  const campSmokeC = smoke(60, '#ffffff', 1.2);
+  scene.add(campSmokeC.points);
   // Shots, smoke, dust.
   const ballGeo = new SphereGeometry(0.32, 12, 10);
   const ballMat = plastic('#A0A5A9');
@@ -2717,6 +3982,33 @@ function fallOfConstantinople(aspect: number): EventScene {
       bits.update(dt, 0);
       sparks.update(dt, 0);
       for (const c of [...flags, ...camps]) c.rotation.y = Math.sin(t * 2 + c.id) * 0.25;
+      // Each strike sends the defenders ducking behind their shields; between, some pace the wall.
+      const duck = Math.max(...shots.map((s) => smooth(s.at + 0.7, s.at + 1.0, t) - smooth(s.at + 1.5, s.at + 2.1, t)));
+      for (const d of defenders) {
+        const pace = d.k % 3 === 0 ? Math.sin(t * 0.8 + d.k) * 1.6 : 0;
+        d.f.group.position.set(d.x0 + pace, d.y0 - duck * 0.35, d.f.group.position.z);
+        d.f.group.rotation.y = pace !== 0 ? (Math.cos(t * 0.8 + d.k) > 0 ? Math.PI / 2 : -Math.PI / 2) * (1 - duck) : Math.sin(t * 0.6 + d.k) * 0.3;
+        if (pace !== 0 && duck < 0.5) walk(d.f, t, 6, 0.3, d.k);
+        d.f.left.rotation.x = -0.4 - duck * 1.4;
+        d.f.right.rotation.x = -0.3 - duck * 0.6;
+      }
+      ranks.forEach((f, k) => {
+        f.group.position.y = Math.max(0, Math.sin(t * 7 + k * 0.6)) * 0.04;
+        f.right.rotation.x = -0.4 + Math.sin(t * 1.3 + k) * 0.08;
+        f.left.rotation.x = -0.5;
+      });
+      drums.forEach((f, k) => {
+        f.right.rotation.x = -0.6 - Math.max(0, Math.sin(t * 9 + k * 1.1)) * 0.9;
+        f.left.rotation.x = -0.6 - Math.max(0, Math.sin(t * 9 + k * 1.1 + Math.PI)) * 0.6;
+      });
+      sipahis.forEach(({ h, r }, k) => {
+        h.legs[k ? 0 : 1].rotation.x = Math.max(0, Math.sin(t * 2.5 + k)) * 0.5; // pawing the ground
+        r.right.rotation.x = -0.4 - smooth(4.0, 4.6, t) * 1.0;
+      });
+      camels.forEach((b, k) => (b.group.rotation.y = -0.6 + Math.sin(t * 0.5 + k * 2) * 0.15));
+      fireC.flicker(t);
+      if (Math.random() < 0.25) campSmokeC.emit(new Vector3(9, 0.9, 17.5), 1, new Vector3(0.2, 1.0, 0), 0.2);
+      campSmokeC.update(dt, 3.5);
       // The ship slides west over the rollers and noses into the Horn.
       const sx = lerp(-4, -23, smooth(0, 8, t));
       const inWater = smooth(-25, -28.5, sx);

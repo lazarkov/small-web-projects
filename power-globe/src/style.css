@@ -3371,3 +3371,37 @@ body.scene-playing .timeline {
     height: 100%;
   }
 }
+
+/* Event scenes are playable: drag to look around, click a minifigure. */
+.scene-stage.is-in .scene-canvas canvas {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.scene-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(150px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: rgba(8, 10, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  animation: hint-in 0.5s ease-out both;
+}
+
+.scene-hint[hidden] {
+  display: none;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}

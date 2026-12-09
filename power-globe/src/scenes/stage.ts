@@ -4,6 +4,7 @@ import { track } from '../analytics';
 import type { Globe } from '../globe';
 import { MOBILE_QUERY } from '../mobile';
 import { STOP_ZOOM, type Tour, type TourStop } from '../tour';
+import { enrich } from './env';
 import { dispose } from './kit';
 import { sceneFor, type SceneEntry } from './index';
 import type { EventScene } from './types';
@@ -47,11 +48,18 @@ export function setupScenes(globe: Globe, tour: Tour): void {
   const stage = document.getElementById('scene-stage')!;
   const canvasHost = document.getElementById('scene-canvas')!;
   const caption = document.getElementById('scene-caption')!;
+  // Once a visit: how to play with a scene.
+  const hint = document.createElement('p');
+  hint.className = 'scene-hint';
+  hint.textContent = 'Drag to look around · click a figure';
+  hint.hidden = true;
+  stage.append(hint);
+  let hintShown = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   let shownFor: TourStop | null = null;
   let token = 0;
-  let playing: { stop: TourStop; renderer: WebGLRenderer; event: EventScene; baseFov: number; frame: number; ending: boolean } | null = null;
+  let playing: { stop: TourStop; renderer: WebGLRenderer; event: EventScene; baseFov: number; env: ReturnType<typeof enrich>; frame: number; ending: boolean } | null = null;
 
   function end(how: 'done' | 'skip' | 'left', flyBack = true): void {
     if (!playing || playing.ending) return;
@@ -64,6 +72,7 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     if (flyBack) void globe.flyTo(p.stop.lon, p.stop.lat, p.stop.zoom ?? STOP_ZOOM, OUT_MS + 300);
     window.setTimeout(() => {
       cancelAnimationFrame(p.frame);
+      p.env.dispose();
       dispose(p.event.scene);
       p.renderer.dispose();
       p.renderer.forceContextLoss();
@@ -98,6 +107,14 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     const event = entry.build(w / h);
     const baseFov = event.camera.fov;
     fitCamera(event, baseFov, w / h);
+    // Its first frame poses the camera; then the LEGO sky and the play go on top.
+    event.update(0, 0);
+    const env = enrich(event, stop.title, renderer.domElement);
+    if (!hintShown) {
+      hintShown = true;
+      hint.hidden = false;
+      window.setTimeout(() => (hint.hidden = true), 4200);
+    }
     caption.textContent = entry.caption;
     stage.hidden = false;
     stage.classList.remove('is-out');
@@ -106,7 +123,7 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     // The card steps aside: no picture, a narrow panel on the right.
     document.body.classList.add('scene-playing');
 
-    const p = { stop, renderer, event, baseFov, frame: 0, ending: false };
+    const p = { stop, renderer, event, baseFov, env, frame: 0, ending: false };
     playing = p;
     let t = 0;
     let last = performance.now();
@@ -116,8 +133,10 @@ export function setupScenes(globe: Globe, tour: Tour): void {
       const dt = tour.paused ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now;
       t += dt;
+      env.before();
       if (dt > 0 || t === 0) event.update(Math.min(t, event.duration), dt);
-      if (import.meta.env.DEV) Object.assign(window, { __sceneT: t });
+      env.after(t, dt);
+      if (import.meta.env.DEV) Object.assign(window, { __sceneT: t, __scene: event });
       renderer.toneMappingExposure = event.exposure?.() ?? 1;
       renderer.render(event.scene, event.camera);
       if (t >= event.duration && !p.ending) end('done');

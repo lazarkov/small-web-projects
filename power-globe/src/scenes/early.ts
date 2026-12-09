@@ -19,6 +19,7 @@ import {
 } from 'three';
 
 import { baseplate, brick, brickShip, figure, mesh, PLATE, plastic, ridge, sky, smoke, smooth, spray, std, studsOn, water } from './kit';
+import { barrel, clothFlag, crate, dog, facing, FLAGS, graze, horse, idle, kneel, person, row, rowboat, stride as walk, tent, tool, wagon, wave, type Fig } from './more';
 import type { EventScene } from './types';
 
 function sun(scene: Scene, color: string, intensity: number, at: [number, number, number]): DirectionalLight {
@@ -62,13 +63,57 @@ export function mayflower(aspect: number): EventScene {
     scene.add(g);
     return g;
   });
+  // On deck: the Pilgrims crowding the port rail to see land, the master at
+  // the whipstaff on the stern castle, a seaman in the bow, casks and a crate.
+  const castle = 0.4 + 6 * 3 * PLATE;
+  const pilgrims: Fig[] = [];
+  [[-3.4, -1.5], [-2.4, -1.7], [-1.3, -1.5], [0.2, -1.7], [1.4, -1.5], [2.6, -1.4], [-2.0, -0.6], [0.9, -0.5]].forEach(([x, z], k) => {
+    const f = person(s.group, ['#3a3530', '#6C6E68', '#FFFFFF', '#AA7D55', '#3a3530', '#6074A1', '#FFFFFF', '#AA7D55'][k], k % 3 === 2 ? '#FFFFFF' : '#2b2620', '#3a3530', x, s.deck + 0.03, z, Math.PI / 2 + (k % 2 ? 0.5 : -0.6));
+    if (k === 6) f.group.scale.setScalar(0.72); // a child
+    pilgrims.push(f);
+  });
+  const master = person(s.group, '#24305e', '#2b2620', '#3a3530', -6.2, castle + 0.03, 0, Math.PI / 2);
+  const bosun = person(s.group, '#FF698F', null, '#6074A1', 5.4, s.deck + 0.03, 0.4, Math.PI / 2);
+  for (const [x, z] of [[-4.4, 1.2], [-4.4, 0.4], [3.6, 1.4]]) {
+    const b = barrel();
+    b.position.set(x, s.deck, z);
+    s.group.add(b);
+  }
+  const box = crate(2, 2, '#E4CD9E');
+  box.position.set(2.4, s.deck, 1.3);
+  s.group.add(box);
+  // The red-cross ensign on the stern, and a long pennant at the main truck.
+  const ensign = clothFlag(FLAGS.george(), 1.8, 1.1, 2.6);
+  ensign.group.position.set(-7.0, castle, 0);
+  ensign.group.rotation.y = Math.PI;
+  s.group.add(ensign.group);
+  const pennant = clothFlag(FLAGS.plain('#FF698F'), 3.2, 0.3, 0);
+  pennant.group.position.set(-0.6, s.deck + 12, 0);
+  pennant.group.rotation.y = Math.PI;
+  s.group.add(pennant.group);
+  // Dolphins leaping alongside: grey brick bodies with a dorsal fin.
+  const dolphins = [0, 1, 2].map((k) => {
+    const d = new Group();
+    const body = mesh(new BoxGeometry(0.5, 0.42, 1.7), plastic('#A0A5A9'), 0, 0, 0);
+    body.add(mesh(new BoxGeometry(0.12, 0.4, 0.4), plastic('#A0A5A9'), 0, 0.36, -0.1).rotateX(-0.5));
+    body.add(mesh(new BoxGeometry(0.7, 0.1, 0.32), plastic('#A0A5A9'), 0, 0, -0.95));
+    body.add(mesh(new BoxGeometry(0.22, 0.18, 0.4), plastic('#A0A5A9'), 0, -0.04, 1.0));
+    body.add(mesh(new BoxGeometry(0.42, 0.1, 1.5), plastic('#FFFFFF'), 0, -0.2, 0.05));
+    d.add(body);
+    d.userData.phase = k * 0.7;
+    scene.add(d);
+    return d;
+  });
+  // Bow spray as she shoulders into the swell.
+  const bowSpray = spray(240, '#eef6f8', 0.22);
+  scene.add(bowSpray.points);
   const camera = new PerspectiveCamera(42, aspect, 0.1, 600);
   const fog = scene.fog as { far: number; color: Color };
   return {
     scene,
     camera,
     duration: 7,
-    update(t) {
+    update(t, dt) {
       sea.update(t);
       const z = -t * 2.2;
       const h = (x: number, zz: number) => sea.height(x, zz, t);
@@ -84,6 +129,29 @@ export function mayflower(aspect: number): EventScene {
       }
       // The weather clears and the coast comes out of the haze.
       const clear = smooth(2.5, 6.5, t);
+      // Land sighted: they turn to it, point, and wave hats.
+      idle(pilgrims, t, 0.4 * (1 - clear) + 0.1);
+      for (const [k, f] of pilgrims.entries()) {
+        if (k % 3 === 0) wave(f, t, smooth(3.4 + k * 0.1, 3.9 + k * 0.1, t));
+        else if (k % 3 === 1) f.right.rotation.x = -1.6 * smooth(3.2, 3.8, t); // pointing
+      }
+      master.left.rotation.x = master.right.rotation.x = -1.2 + 0.1 * Math.sin(t * 1.3);
+      master.group.rotation.y = Math.PI / 2 + 0.2 * Math.sin(t * 0.6);
+      bosun.right.rotation.x = -0.8 + 0.8 * Math.sin(t * 2.4);
+      ensign.update(t, 1.3);
+      pennant.update(t * 1.4, 1.5);
+      for (const d of dolphins) {
+        // Leaps in arcs beside the bow, under and up again.
+        const ph = ((t * 0.7 + d.userData.phase) % 1.6) / 1.6;
+        const dzz = z - 4 - ph * 10 - d.userData.phase * 2;
+        const dx = -4.6 - d.userData.phase * 2.2;
+        const lift = Math.sin(ph * Math.PI);
+        d.position.set(dx, h(dx, dzz) - 0.9 + 1.5 * lift, dzz);
+        d.rotation.set(Math.cos(ph * Math.PI) * 0.55, Math.PI, 0);
+        d.visible = ph < 0.98;
+      }
+      if (Math.random() < 0.5) bowSpray.burst(new Vector3((Math.random() - 0.5) * 2, h(0, z - 7) + 0.3, z - 7.6), 4, 2.2);
+      bowSpray.update(dt, h(0, z - 7) - 0.3);
       fog.far = 130 + 120 * clear;
       light.intensity = 0.6 + 1.6 * clear;
       camera.position.set(-16 + t * 0.6, 7.5 - t * 0.2, z + 22);
@@ -126,11 +194,91 @@ export function teaParty(aspect: number): EventScene {
     if (z < -3) scene.add(mesh(new CylinderGeometry(0.06, 0.06, 1.8, 8), plastic('#2a2018'), x, y - 1.05, z));
     lanterns.push(l);
   }
+  const onlookers: Fig[] = [];
   for (let k = 0; k < 10; k++) {
     const f = figure(['#7a4b2a', '#3d5a80', '#8c2f2f', '#4f6b3a'][k % 4]);
     f.group.position.set(-12 + k * 2.6 + Math.sin(k) * 0.6, 1.92, -6.6 - (k % 3) * 0.7);
+    f.group.userData.ry = 0;
+    f.group.userData.phase = k * 1.3;
     scene.add(f.group);
+    onlookers.push(f);
   }
+  // More of Boston come down to watch, quietly - a few with lanterns of their own.
+  for (let k = 0; k < 8; k++) {
+    const x = -15 + k * 4.1;
+    const f = person(scene, ['#E4ADC8', '#AC78BA', '#6074A1', '#AA7D55'][k % 4], k % 2 ? '#2b2620' : null, '#3a3530', x, 1.92, -4.2 - (k % 2) * 0.5, 0);
+    if (k % 3 === 0) {
+      const lamp = mesh(new BoxGeometry(0.16, 0.22, 0.16), new MeshBasicMaterial({ color: '#ffd48a' }), 0.07, -0.5, 0.12);
+      f.right.add(lamp);
+    }
+    onlookers.push(f);
+  }
+  // Warehouses along the wharf: brick fronts, lit windows, smoking chimneys.
+  const chimneys: Vector3[] = [];
+  const litMat = new MeshBasicMaterial({ color: '#F8BB3D' });
+  const darkPane = plastic('#2a3140');
+  for (let k = 0; k < 5; k++) {
+    const x = -14 + k * 7;
+    const w = 14 + (k % 2) * 2;
+    const hp = 18 + (k % 3) * 3;
+    const shop = brick(w, 10, hp, ['#FF698F', '#AA7D55', '#E4CD9E', '#FF698F', '#AA7D55'][k], false);
+    shop.position.set(x, 1.78, -10.6);
+    scene.add(shop);
+    const roof = mesh(new CylinderGeometry(2.4, 2.4, w * 0.4, 3), plastic('#6C6E68'), x, 1.78 + hp * PLATE + 0.9, -10.6);
+    roof.rotation.z = Math.PI / 2;
+    roof.rotation.x = Math.PI / 6;
+    roof.scale.set(1, 1, 0.55);
+    scene.add(roof);
+    for (let j = 0; j < 3; j++) {
+      for (let r = 0; r < 2; r++) {
+        scene.add(mesh(new BoxGeometry(0.6, 0.8, 0.06), (j + r + k) % 3 ? litMat : darkPane, x - 1.8 + j * 1.8, 2.8 + r * 1.3, -8.58));
+      }
+    }
+    const ch = brick(2, 2, 6, '#6C6E68', false);
+    ch.position.set(x + 1.6, 1.78 + hp * PLATE + 0.8, -11.4);
+    scene.add(ch);
+    chimneys.push(new Vector3(x + 1.6, 1.78 + hp * PLATE + 1.9, -11.4));
+  }
+  const chimneySmoke = smoke(150, '#9a97a8', 1.6);
+  scene.add(chimneySmoke.points);
+  // Barrels and crates on the wharf, a handcart, a dog.
+  for (const [x, z] of [[-9, -7.6], [-8.3, -7.9], [6.4, -7.8], [13, -7.4], [13.7, -7.8]]) {
+    const b = barrel(x > 0 ? '#AA7D55' : '#E4CD9E');
+    b.position.set(x, 1.78, z);
+    scene.add(b);
+  }
+  for (const [x, z] of [[-4.5, -7.8], [10, -7.6]]) {
+    const c = crate(2, 2, '#AA7D55');
+    c.position.set(x, 1.78, z);
+    scene.add(c);
+  }
+  const cart = wagon('#AA7D55');
+  cart.group.position.set(-17, 1.78, -6.2);
+  cart.group.rotation.y = 0.3;
+  scene.add(cart.group);
+  const hound = dog('#F6D7B3');
+  hound.group.position.set(1.5, 1.78, -3.9);
+  scene.add(hound.group);
+  // The other tea ships, Eleanor and Beaver, moored along the wharf; a skiff between.
+  for (const x of [-26, 26]) {
+    const o = brickShip({ sails: 'furled', hull: '#7a4a28' });
+    o.group.position.set(x, 0, 0.6);
+    o.group.scale.setScalar(0.85);
+    scene.add(o.group);
+  }
+  const skiff = rowboat();
+  skiff.group.position.set(9, 0, 5.2);
+  skiff.group.rotation.y = 0.4;
+  scene.add(skiff.group);
+  const skiffMen = [-0.4, 0.5].map((x) => {
+    const f = figure(x < 0 ? '#3a3530' : '#6074A1', '#2b2620');
+    kneel(f);
+    f.group.children[0].visible = f.group.children[1].visible = false; // seated, legs in the boat
+    f.group.position.set(x, skiff.seat - 0.36, 0);
+    f.group.rotation.y = -Math.PI / 2;
+    skiff.group.add(f.group);
+    return f;
+  });
   // The men on deck, and the chests they hoist.
   const crew = Array.from({ length: 5 }, (_, k) => {
     const f = figure(['#8a5a32', '#4f6b3a', '#8c2f2f', '#3d5a80', '#6b4a2b'][k], k % 2 ? null : '#2b2620');
@@ -172,6 +320,18 @@ export function teaParty(aspect: number): EventScene {
       s.group.position.y = sea.height(0, 0, t) * 0.4;
       s.group.rotation.x = Math.sin(t * 0.8) * 0.015;
       for (const [i, l] of lanterns.entries()) l.intensity = 17 + Math.sin(t * 9 + i * 2) * 2;
+      idle(onlookers, t, 0.45);
+      // Each splash draws a cheer from some of the watchers.
+      for (const [k, f] of onlookers.entries()) if (k % 3 === 1) wave(f, t, smooth(1.4 + k * 0.15, 1.8 + k * 0.15, t));
+      if (Math.floor(t * 4) !== Math.floor((t - dt) * 4)) for (const c of chimneys) chimneySmoke.emit(c, 1, new Vector3(0.5, 1.0, 0.2), 0.3);
+      chimneySmoke.update(dt, 5);
+      hound.tail.rotation.y = Math.sin(t * 12) * 0.5;
+      hound.head.rotation.y = Math.sin(t * 0.9) * 0.5;
+      skiff.group.position.y = sea.height(9, 5.2, t) * 0.5 - 0.05;
+      skiff.group.rotation.z = Math.sin(t * 1.3) * 0.06;
+      row(skiff.oars, t, 3);
+      for (const [k, f] of skiffMen.entries()) f.left.rotation.x = f.right.rotation.x = -1.2 + 0.5 * Math.sin(t * 3 + k * 0.2);
+      skiff.group.position.x = 9 + Math.sin(t * 0.3) * 0.6;
       for (const c of thrown) {
         const since = t - c.start;
         const arm = c.who.right;
@@ -322,12 +482,97 @@ export function goldenSpike(aspect: number): EventScene {
   const puffs = smoke(500, '#e9e9ea', 1.4);
   scene.add(puffs.points);
   // The crowd, and the man with the maul.
+  const crowd: Fig[] = [];
   for (let k = 0; k < 16; k++) {
     const f = figure(['#3a3a3c', '#6b4a2b', '#3d5a80', '#7a2e2e'][k % 4], k % 3 ? '#1f1c18' : '#6b5a3c');
     const side = k % 2 ? 1 : -1;
     f.group.position.set(-6 + (k % 8) * 1.7, 0, side * (3 + (k % 3) * 0.8));
     f.group.rotation.y = side > 0 ? Math.PI : 0;
+    f.group.userData.ry = f.group.rotation.y;
+    f.group.userData.phase = k * 1.1;
     scene.add(f.group);
+    crowd.push(f);
+  }
+  // More railroaders and onlookers further along, and the work gangs who laid the track
+  // (Central Pacific's Chinese crews on one side, Union Pacific's Irish on the other).
+  const gangs: Fig[] = [];
+  for (let k = 0; k < 10; k++) {
+    const side = k < 5 ? -1 : 1;
+    const x = side < 0 ? 8 + (k % 5) * 1.3 : -14 + (k % 5) * 1.3;
+    const z = side * (3.4 + (k % 2) * 0.9);
+    const f = person(scene, side < 0 ? '#6074A1' : '#AA7D55', side < 0 ? '#E4CD9E' : '#3a3530', '#3a3530', x, 0, z, facing(x, z, 0, 0));
+    if (side < 0) {
+      // Wide conical hats of woven straw.
+      f.group.add(mesh(new CylinderGeometry(0.06, 0.42, 0.22, 14), plastic('#E4CD9E'), 0, 1.62));
+    }
+    tool(f, k % 2 ? 'shovel' : 'pick');
+    f.right.rotation.x = -0.4;
+    gangs.push(f);
+  }
+  // Andrew Russell, the photographer, at his tripod camera.
+  const russell = person(scene, '#3a3530', '#3a3530', '#3a3530', 7.6, 0, 6.2, facing(7.6, 6.2, 0, 0));
+  const cam = new Group();
+  for (const r of [0, 2.1, 4.2]) {
+    const leg = mesh(new CylinderGeometry(0.03, 0.03, 1.4, 6), plastic('#AA7D55'), Math.cos(r) * 0.25, 0.68, Math.sin(r) * 0.25);
+    leg.rotation.set(Math.sin(r) * 0.3, 0, -Math.cos(r) * 0.3);
+    cam.add(leg);
+  }
+  cam.add(mesh(new BoxGeometry(0.5, 0.45, 0.6), plastic('#3a3530'), 0, 1.5, 0), mesh(new CylinderGeometry(0.12, 0.12, 0.2, 10), plastic('#6C6E68'), 0, 1.5, -0.38).rotateX(Math.PI / 2));
+  cam.position.set(7.1, 0, 5.5);
+  cam.rotation.y = facing(7.6, 6.2, 0, 0);
+  scene.add(cam);
+  russell.left.rotation.x = russell.right.rotation.x = -1.3;
+  // The telegrapher at his table by the track: one word, DONE, to the nation.
+  const table = brick(3, 2, 5, '#AA7D55');
+  table.position.set(-3.6, 0, 5.4);
+  scene.add(table);
+  const operator = person(scene, '#FFFFFF', null, '#3a3530', -3.6, 0, 6.3, Math.PI);
+  const key = mesh(new BoxGeometry(0.3, 0.1, 0.2), plastic('#6C6E68'), -3.6, 5 * PLATE + 0.12, 5.4);
+  scene.add(key);
+  // Telegraph poles beside the line, with their wires.
+  const wire: number[] = [];
+  for (let x = -40; x <= 40; x += 8) {
+    const pole = new Group();
+    pole.add(mesh(new CylinderGeometry(0.1, 0.12, 5, 8), plastic('#5c3a21'), 0, 2.5));
+    pole.add(brick(1, 5, 1, '#5c3a21', false).translateY(4.6));
+    pole.position.set(x, 0, -6.5);
+    scene.add(pole);
+    if (x < 40) for (const dz of [-0.6, 0.6]) wire.push(x, 4.75, -6.5 + dz, x + 8, 4.75, -6.5 + dz);
+  }
+  const wireGeo = new BufferGeometry();
+  wireGeo.setAttribute('position', new Float32BufferAttribute(wire, 3));
+  scene.add(new LineSegments(wireGeo, new LineBasicMaterial({ color: '#2b2620' })));
+  // Flags on both engines' headlamps, and a big one on a pole by the spike.
+  const flags = [jupiter, no119].map((loco) => {
+    const fl = clothFlag(FLAGS.stars(5, 7), 0.9, 0.55, 1.2);
+    fl.group.position.set(3.4, 2.9, 0.6);
+    loco.add(fl.group);
+    return fl;
+  });
+  const bigFlag = clothFlag(FLAGS.stars(5, 7), 2.4, 1.5, 6);
+  bigFlag.group.position.set(-1.2, 0, -4.4);
+  scene.add(bigFlag.group);
+  // Horses, a wagon, and the tent town behind.
+  const mounts = [[-10, 7, 2.8], [12, -8, 0.4]].map(([x, z, r], k) => {
+    const h = horse(k ? '#3a3530' : '#AA7D55', k ? '#3a3530' : '#F6D7B3');
+    h.group.position.set(x, 0, z);
+    h.group.rotation.y = r;
+    scene.add(h.group);
+    return h;
+  });
+  const cart = wagon('#AA7D55', true);
+  cart.group.position.set(-12, 0, 9.5);
+  cart.group.rotation.y = 0.2;
+  scene.add(cart.group);
+  for (let k = 0; k < 6; k++) {
+    const tn = tent(k % 2 ? '#FFFFFF' : '#F6D7B3', 2.2, 2.8);
+    tn.position.set(-18 + k * 5.5, 0, -13 - (k % 2) * 2.5);
+    scene.add(tn);
+  }
+  for (let k = 0; k < 4; k++) {
+    const b = barrel();
+    b.position.set(10.5 + (k % 2) * 0.75, 0, 5.6 + Math.floor(k / 2) * 0.7);
+    scene.add(b);
   }
   const driver = figure('#1e1c1a', '#1e1c1a');
   driver.group.position.set(0.2, 0, 1.4);
@@ -369,6 +614,23 @@ export function goldenSpike(aspect: number): EventScene {
       }
       glint.update(dt, 0);
       hats.update(dt, 0);
+      // Before the blow, the crowd shuffles and looks round; after it, they cheer.
+      const cheer = smooth(4.45, 4.8, t);
+      idle(crowd, t, 0.4 * (1 - cheer));
+      idle(gangs, t, 0.3);
+      for (const [k, f] of crowd.entries()) wave(f, t, cheer, k % 2 === 0);
+      for (const [k, f] of gangs.entries()) {
+        f.right.rotation.x = cheer > 0.5 ? -2.6 : -0.4;
+        if (cheer > 0.5) f.right.rotation.z = 0.3 * Math.sin(t * 8 + k);
+      }
+      // Russell takes the picture as the engines meet; the telegrapher taps out DONE.
+      russell.group.rotation.y = russell.group.userData.ry + 0.15 * Math.sin(t * 0.8);
+      operator.right.rotation.x = -1.3 + (t > 4.45 && t < 6 ? 0.15 * Math.max(0, Math.sin(t * 30)) : 0);
+      operator.left.rotation.x = -1.3;
+      key.rotation.z = t > 4.45 && t < 6 ? 0.06 * Math.max(0, Math.sin(t * 30)) : 0;
+      for (const f of flags) f.update(t, 1.2);
+      bigFlag.update(t);
+      for (const [k, h] of mounts.entries()) graze(h, t, k * 2);
       const c = smooth(0, 7, t);
       camera.position.set(-4 + 12 * c, 6 - 2.2 * c, 24 - 10 * c);
       camera.lookAt(0, 1.6, 0);
@@ -463,6 +725,72 @@ export function firstFlight(aspect: number): EventScene {
   scene.add(flyer.group);
   const wilbur = figure('#3d4f6b', '#2a2622', '#2f2a26');
   scene.add(wilbur.group);
+  // The camp at Kill Devil Hills: the hangar for the Flyer, the living shed
+  // with its stovepipe, a woodpile and a water barrel.
+  const camp = new Group();
+  const hangar = brick(30, 12, 15, '#AA7D55', false);
+  hangar.position.set(-14, 0, 12);
+  const hangarRoof = mesh(new CylinderGeometry(3.4, 3.4, 12.6, 3), plastic('#6C6E68'), -14, 15 * PLATE + 1.2, 12);
+  hangarRoof.rotation.z = Math.PI / 2;
+  hangarRoof.rotation.x = Math.PI / 6;
+  hangarRoof.scale.set(1, 1, 0.5);
+  const shed = brick(16, 10, 15, '#E4CD9E', false);
+  shed.position.set(-4, 0, 13);
+  const shedRoof = brick(18, 12, 1, '#6C6E68');
+  shedRoof.position.set(-4, 15 * PLATE, 13);
+  const pipe = mesh(new CylinderGeometry(0.12, 0.12, 1.4, 8), plastic('#3a3530'), -2.2, 15 * PLATE + 0.8, 13.6);
+  camp.add(hangar, hangarRoof, shed, shedRoof, pipe);
+  for (const x of [-12, -16]) camp.add(mesh(new BoxGeometry(3, 2, 0.08), plastic('#5c3a21'), x, 1.1, 9.6)); // hangar doors
+  camp.add(mesh(new BoxGeometry(0.9, 0.8, 0.08), plastic('#2a3140'), -5.6, 1.4, 11.0), mesh(new BoxGeometry(0.9, 1.6, 0.08), plastic('#5c3a21'), -3, 0.8, 11.0));
+  const pile = barrel('#AA7D55');
+  pile.position.set(-6.6, 0, 10.4);
+  camp.add(pile);
+  scene.add(camp);
+  const stove = smoke(80, '#d8d8d8', 0.9);
+  scene.add(stove.points);
+  // The five witnesses from the lifesaving station, John Daniels at Orville's
+  // camera on its tripod - he took the famous photograph.
+  const witnesses = [[-9, 6.5], [-7.6, 7.4], [-6.2, 6.8], [-10.4, 7.6]].map(([x, z], k) =>
+    person(scene, ['#6074A1', '#3a3530', '#6074A1', '#AA7D55'][k], k % 2 ? '#3a3530' : '#6074A1', '#3a3530', x, 0, z, facing(x, z, -2, 0))
+  );
+  const daniels = person(scene, '#6074A1', '#6074A1', '#3a3530', -2.6, 0, 7.4, Math.PI);
+  daniels.left.rotation.x = daniels.right.rotation.x = -1.3;
+  const tripod = new Group();
+  for (const r of [0, 2.1, 4.2]) {
+    const leg = mesh(new CylinderGeometry(0.03, 0.03, 1.4, 6), plastic('#AA7D55'), Math.cos(r) * 0.25, 0.68, Math.sin(r) * 0.25);
+    leg.rotation.set(Math.sin(r) * 0.3, 0, -Math.cos(r) * 0.3);
+    tripod.add(leg);
+  }
+  tripod.add(mesh(new BoxGeometry(0.45, 0.4, 0.5), plastic('#3a3530'), 0, 1.5, 0));
+  tripod.position.set(-2.6, 0, 6.6);
+  scene.add(tripod);
+  // Along the flight path: tufts of beach grass, a sand fence, and the
+  // Kill Devil Hills lifesaving station the witnesses came from.
+  for (let k = 0; k < 36; k++) {
+    const tuft = brick(1, 1, 2 + (k % 3), k % 2 ? '#A0BCAC' : '#DFEEA5', false);
+    tuft.position.set(-16 + ((k * 23) % 64) + Math.sin(k) * 1.5, 0, 3 + ((k * 7) % 11));
+    scene.add(tuft);
+  }
+  for (let x = 4; x < 46; x += 1.1) {
+    const post = brick(1, 1, 4 + (Math.round(x) % 2), '#AA7D55', false);
+    post.position.set(x, 0, 10.5 + Math.sin(x * 0.3) * 0.6);
+    scene.add(post);
+  }
+  const station = new Group();
+  station.add(brick(20, 14, 15, '#FFFFFF', false));
+  // A stepped roof of dark bricks, and the lookout tower.
+  for (let k = 0; k < 3; k++) station.add(brick(22, 14 - k * 4, 3, '#6C6E68', k === 2).translateY((15 + k * 3) * PLATE));
+  station.add(brick(3, 3, 12, '#FFFFFF', false).translateY(24 * PLATE).translateX(2.5));
+  station.add(mesh(new BoxGeometry(2.4, 2, 0.08), plastic('#FF698F'), -1.5, 1, 2.82));
+  station.position.set(40, 0, 24);
+  scene.add(station);
+  const flagStation = clothFlag(FLAGS.stars(4, 5), 1.4, 0.9, 6);
+  flagStation.group.position.set(35, 0, 21);
+  scene.add(flagStation.group);
+  // The starting dolly at the head of the rail, and the bench the wing rested on.
+  const bench = brick(2, 3, 3, '#AA7D55');
+  bench.position.set(-9.5, 0, -6.4);
+  scene.add(bench);
   const sand = smoke(300, '#d9c79f', 0.7);
   scene.add(sand.points);
   const camera = new PerspectiveCamera(40, aspect, 0.1, 700);
@@ -481,6 +809,27 @@ export function firstFlight(aspect: number): EventScene {
       flyer.group.rotation.z = (Math.cos(t * 3.1) * 0.08 + 0.05) * air;
       if (air > 0.05 && air < 0.5 && Math.random() < 0.6) sand.emit(new Vector3(x - 2, 0.2, (Math.random() - 0.5) * 6), 2, new Vector3(-2, 0.6, 0));
       sand.update(dt, 2);
+      if (Math.floor(t * 5) !== Math.floor((t - dt) * 5)) stove.emit(new Vector3(-2.2, 15 * PLATE + 1.6, 13.6), 1, new Vector3(-0.8, 0.9, 0), 0.1);
+      stove.update(dt, 4);
+      // The witnesses watch it go - then wave their hats as it flies.
+      const flying = smooth(1.8, 2.4, t);
+      idle(witnesses, t, 0.2);
+      flagStation.update(t);
+      for (const [k, f] of witnesses.entries()) {
+        // Two of them run along after it, the others stay and wave.
+        if (k < 2 && t > 2.2) {
+          const home = k ? -7.6 : -9;
+          const fx = Math.min(x - 3 - k * 1.5, home + (t - 2.2) * 4.2);
+          f.group.position.x = fx;
+          f.group.rotation.y = Math.PI / 2;
+          walk(f, t, 13, 0.7);
+          if (k) wave(f, t, 1);
+          continue;
+        }
+        f.group.rotation.y = facing(f.group.position.x, f.group.position.z, x, 0);
+        wave(f, t, flying, k % 2 === 1);
+      }
+      daniels.right.rotation.x = -1.3 + (t > 2.0 && t < 2.3 ? 0.3 : 0); // squeezes the bulb
       // Wilbur runs alongside at the wingtip, then stops to watch.
       const run = Math.min(x, 2 + t * 1.2);
       wilbur.group.position.set(run, 0, -7.2);

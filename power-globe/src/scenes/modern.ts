@@ -1,6 +1,10 @@
 import {
   AdditiveBlending,
   BoxGeometry,
+  BufferGeometry,
+  Float32BufferAttribute,
+  LineBasicMaterial,
+  LineSegments,
   CanvasTexture,
   Color,
   CylinderGeometry,
@@ -52,6 +56,20 @@ export function trinity(aspect: number): EventScene {
   for (let y = 1; y < 9; y += 1.6) tower.add(mesh(new BoxGeometry(1.4 - y * 0.05, 0.06, 1.4 - y * 0.05), steel, 0, y));
   tower.add(mesh(new BoxGeometry(1.2, 0.9, 1.2), std('#77777a'), 0, 9.5)); // the shack with the Gadget
   scene.add(tower);
+  // Plain wooden poles carrying the firing and instrument cables from the
+  // tower back toward the bunker, and a couple of instrument shelters.
+  const wood = std('#3a2c20', 0.9);
+  const cable: number[] = [];
+  for (let k = 1; k < 12; k++) {
+    const z = k * 7.5;
+    const x = -6 - k * 0.9;
+    scene.add(mesh(new CylinderGeometry(0.08, 0.1, 3.2, 6), wood, x, 1.6, z), mesh(new BoxGeometry(1.0, 0.08, 0.08), wood, x, 3.0, z));
+    if (k < 11) cable.push(x, 2.95, z, x - 0.9, 2.95, z + 7.5);
+  }
+  const cableGeo = new BufferGeometry();
+  cableGeo.setAttribute('position', new Float32BufferAttribute(cable, 3));
+  scene.add(new LineSegments(cableGeo, new LineBasicMaterial({ color: '#141210' })));
+  for (const [x, z] of [[18, 30], [-26, 42]]) scene.add(mesh(new BoxGeometry(3, 1.2, 2.2), std('#4a4038', 0.95), x, 0.6, z));
   // The fireball and what follows.
   const fireMat = new MeshBasicMaterial({ color: '#ffffff', transparent: true, fog: false });
   const fireball = mesh(new SphereGeometry(1, 32, 24), fireMat, 0, 9.5);

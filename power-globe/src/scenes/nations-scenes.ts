@@ -12,6 +12,8 @@ import {
   Group,
   HemisphereLight,
   InstancedMesh,
+  LineBasicMaterial,
+  LineSegments,
   Matrix4,
   Mesh,
   MeshBasicMaterial,
@@ -29,7 +31,7 @@ import {
   type Material,
 } from 'three';
 
-import { baseplate, brick, figure, mesh, PLATE, plastic, sky, smoke, smooth, softDot, spray, STUD, studTexture, studsOn, water } from './kit';
+import { baseplate, brick, figure, mesh, pastel, PLATE, plastic, sky, smoke, smooth, softDot, spray, STUD, studTexture, studsOn, water } from './kit';
 import type { EventScene, SceneDef } from './types';
 
 /**
@@ -340,6 +342,112 @@ function tape(count: number, colors: string[]) {
 const glow = (color: string, extra: object = {}) => new MeshBasicMaterial({ color, ...extra });
 const gold = () => new MeshStandardMaterial({ color: '#f5c542', metalness: 0.35, roughness: 0.25, emissive: '#b37a00', emissiveIntensity: 0.5 });
 
+// ------------------------------------------------------- props and crowd life
+
+/** A barrel: a round brick with two dark hoops, its base at `y`. */
+function barrel(parent: Object3D, x: number, y: number, z: number, r = 0.36, h = 0.85, wood: Mat = '#AA7D55'): void {
+  const hoop = plastic('#6C6E68');
+  parent.add(round(r, h, wood, x, y, z, 14), round(r + 0.025, 0.07, hoop, x, y + h * 0.2, z, 14), round(r + 0.025, 0.07, hoop, x, y + h * 0.72, z, 14));
+}
+
+/** A spoked wheel, its axle along z, centred on the group's origin. */
+function spokedWheel(r: number, color: string, spokes = 6): Group {
+  const g = new Group();
+  const m = plastic(color);
+  g.add(mesh(new TorusGeometry(r - 0.05, 0.06, 6, 18), m));
+  for (let k = 0; k < spokes / 2; k++) g.add(mesh(new BoxGeometry(0.06, r * 2 - 0.1, 0.06), m).rotateZ((k * Math.PI * 2) / spokes));
+  g.add(mesh(new CylinderGeometry(0.09, 0.09, 0.16, 10), plastic('#6C6E68')).rotateX(Math.PI / 2));
+  return g;
+}
+
+/** A two-wheeled wooden cart, its bed along z and its shafts forward (+z) for a horse at z = 2.9. */
+function cart(bed = '#AA7D55') {
+  const g = new Group();
+  g.add(brick(4, 6, 2, bed).translateY(0.55));
+  g.add(box(0.1, 0.4, 2.4, bed, -0.78, 0.87, 0), box(0.1, 0.4, 2.4, bed, 0.78, 0.87, 0), box(1.6, 0.4, 0.1, bed, 0, 0.87, -1.18));
+  for (const x of [-0.45, 0.45]) g.add(box(0.08, 0.08, 1.9, '#5c3a21', x, 0.66, 2.1));
+  const wheels = [-0.92, 0.92].map((x) => {
+    const w = spokedWheel(0.55, '#5c3a21');
+    w.position.set(x, 0.55, -0.2);
+    w.rotation.y = Math.PI / 2;
+    g.add(w);
+    return w;
+  });
+  return { group: g, wheels, bed: 0.87 };
+}
+
+/** A field gun on its carriage, the barrel toward +x; `muzzle` sits at the barrel's mouth. */
+function fieldGun(wood = '#AA7D55', bronze = '#6C6E68') {
+  const g = new Group();
+  g.add(box(1.5, 0.22, 0.5, wood, -0.35, 0.35, 0).rotateZ(-0.18));
+  for (const z of [-0.36, 0.36]) {
+    const w = spokedWheel(0.42, '#5c3a21');
+    w.position.set(0.15, 0.42, z);
+    g.add(w);
+  }
+  const barrel = mesh(new CylinderGeometry(0.11, 0.17, 1.4, 12), plastic(bronze), 0.55, 0.78, 0);
+  barrel.rotation.z = -Math.PI / 2 + 0.06;
+  g.add(barrel, round(0.19, 0.12, bronze, -0.15, 0.72, 0).rotateZ(Math.PI / 2));
+  const muzzle = new Object3D();
+  muzzle.position.set(1.3, 0.82, 0);
+  g.add(muzzle);
+  return { group: g, muzzle };
+}
+
+/** A street lamp on a post, `h` tall; the lantern's material is returned so it can light up. */
+function lampPost(h = 3.2, lantern: Material = glow('#ffe7a8'), post = '#3a3a3c'): Group {
+  const g = new Group();
+  g.add(round(0.16, 0.3, post, 0, 0, 0, 10), round(0.06, h, post, 0, 0, 0, 8));
+  g.add(box(0.34, 0.46, 0.34, lantern, 0, h, 0), box(0.4, 0.06, 0.4, post, 0, h + 0.46, 0));
+  g.add(mesh(new ConeGeometry(0.28, 0.3, 4), plastic(post), 0, h + 0.67).rotateY(Math.PI / 4));
+  return g;
+}
+
+/** A brick dog, facing +z; its tail and head are returned to animate. */
+function dog(coat = '#E4CD9E', patch = '#AA7D55') {
+  const g = new Group();
+  const c = plastic(coat);
+  g.add(box(0.3, 0.26, 0.7, c, 0, 0.26, 0));
+  for (const [x, z] of [[-0.1, 0.25], [0.1, 0.25], [-0.1, -0.25], [0.1, -0.25]]) g.add(box(0.09, 0.26, 0.09, c, x, 0, z));
+  const head = new Group();
+  head.position.set(0, 0.5, 0.36);
+  head.add(box(0.26, 0.24, 0.26, c, 0, -0.08, 0), box(0.16, 0.12, 0.16, patch, 0, -0.08, 0.18), box(0.06, 0.12, 0.08, patch, -0.1, 0.12, -0.04), box(0.06, 0.12, 0.08, patch, 0.1, 0.12, -0.04));
+  g.add(head);
+  const tail = new Group();
+  tail.position.set(0, 0.48, -0.35);
+  tail.add(box(0.06, 0.3, 0.06, patch, 0, 0, 0));
+  tail.rotation.x = -0.6;
+  g.add(tail);
+  return { group: g, head, tail };
+}
+
+/** A walking minifig: arms swing opposite; returns the bob for its height. */
+function stride(f: Fig, t: number, k: number, rate = 7, amp = 0.45): number {
+  const s = Math.sin(t * rate + k);
+  f.left.rotation.x = s * amp;
+  f.right.rotation.x = -s * amp;
+  return Math.abs(s) * 0.06;
+}
+
+/** A small boxy car facing +x (a Model T, a Trabant), with headlamps that can glow. */
+function car(color: string, opts: { len?: number; tall?: number; lamps?: Material; tail?: Material } = {}) {
+  const len = opts.len ?? 2.4;
+  const tall = opts.tall ?? 0.55;
+  const g = new Group();
+  const black = plastic('#3a3530');
+  const body = plastic(color);
+  g.add(box(len, 0.1, 1.1, black, 0, 0.3, 0));
+  g.add(box(len * 0.42, 0.42, 0.9, body, len * 0.26, 0.4, 0));
+  g.add(box(len * 0.55, 0.45, 1.0, body, -len * 0.2, 0.4, 0));
+  g.add(box(len * 0.5, tall, 0.96, plastic('#9FC3E9'), -len * 0.2, 0.85, 0), box(len * 0.55, 0.09, 1.02, body, -len * 0.2, 0.85 + tall, 0));
+  for (const x of [-len * 0.46, len * 0.04]) g.add(box(0.08, tall, 1.0, body, x, 0.85, 0));
+  for (const x of [-len * 0.32, len * 0.32]) for (const z of [-0.5, 0.5]) g.add(round(0.24, 0.14, black, x, 0.24, z, 12).rotateX(Math.PI / 2));
+  const lamps = opts.lamps ?? glow('#ffe7a8');
+  for (const z of [-0.32, 0.32]) g.add(box(0.06, 0.14, 0.18, lamps, len * 0.48, 0.6, z));
+  if (opts.tail) for (const z of [-0.36, 0.36]) g.add(box(0.06, 0.1, 0.14, opts.tail, -len * 0.48, 0.55, z));
+  return g;
+}
+
 // ------------------------------------------------------- Watt's steam engine
 
 /** Glasgow, 1769: Watt's beam engine with its separate condenser, rocking and turning its flywheel. */
@@ -509,6 +617,62 @@ function wattEngine(aspect: number): EventScene {
   for (const [x, z] of [[11.5, 2.5], [12.3, 1.6], [7.5, -3.8]]) scene.add(round(0.5, 1.1, '#AA7D55', x, 0, z), round(0.52, 0.1, '#6C6E68', x, 0.25, z), round(0.52, 0.1, '#6C6E68', x, 0.8, z));
   for (const [x, z] of [[14, -5], [-16, -4], [17, 2]]) scene.add(tree(1.3).translateX(x).translateZ(z));
 
+  // The life of the works around the engine.
+  // A labourer wheels a barrow of coal up to the furnace.
+  const barrow = new Group();
+  barrow.add(box(0.9, 0.42, 1.1, wood, 0, 0.34, 0), box(0.8, 0.14, 1.0, coalMat, 0, 0.76, 0));
+  for (const x of [-0.32, 0.32]) barrow.add(box(0.07, 0.07, 1.2, '#5c3a21', x, 0.52, -1.05), box(0.08, 0.34, 0.08, '#5c3a21', x, 0, -0.35));
+  const barrowWheel = spokedWheel(0.3, '#5c3a21', 4);
+  barrowWheel.position.set(0, 0.3, 0.65);
+  barrowWheel.rotation.y = Math.PI / 2;
+  barrow.add(barrowWheel);
+  const barrowMan = figure('#AA7D55', null, '#5c3a21');
+  barrowMan.group.position.z = -1.75;
+  barrowMan.left.rotation.x = barrowMan.right.rotation.x = -0.75;
+  barrow.add(barrowMan.group);
+  scene.add(barrow);
+  // A woman bringing water in two pails on a yoke.
+  const carrier = person(scene, '#E4ADC8', '#FFFFFF', '#AA7D55', 11, 0, 6.2, -Math.PI / 2);
+  carrier.group.add(box(1.5, 0.08, 0.08, wood, 0, 1.12, 0));
+  for (const x of [-0.7, 0.7]) carrier.group.add(round(0.2, 0.34, iron, x, 0.42, 0, 12), box(0.02, 0.4, 0.02, dark, x, 0.76, 0));
+  // Dr Roebuck, Watt's backer, in his tall hat with a cane, and two apprentices at the flywheel.
+  const roebuck = person(scene, '#AA7D55', '#3a3530', '#3a3530', -0.4, 0, 4.1, -1.98);
+  roebuck.group.add(round(0.15, 0.3, '#3a3530', 0, 1.62, 0, 16));
+  roebuck.left.add(box(0.04, 1.0, 0.04, '#5c3a21', -0.07, -0.85, 0.06));
+  roebuck.left.rotation.x = -0.2;
+  const apprentices = [person(scene, '#36AEBF', null, '#AA7D55', 3.2, 0, 4.9, Math.PI - 0.5), person(scene, '#DFEEA5', '#AA7D55', '#3a3530', 4.2, 0, 4.6, Math.PI - 0.2)];
+  // The carter with a load of barrels, his horse waiting behind the engine.
+  const wagon = cart();
+  wagon.group.position.set(9.5, 0, -4.2);
+  wagon.group.rotation.y = Math.PI / 2;
+  scene.add(wagon.group);
+  for (const z of [-0.6, 0.4]) barrel(wagon.group, -0.35, wagon.bed, z, 0.32, 0.76);
+  barrel(wagon.group, 0.35, wagon.bed, -0.1, 0.32, 0.76);
+  const carthorse = horse('#AA7D55', '#3a3530', '#6C6E68');
+  carthorse.group.position.z = 2.9;
+  wagon.group.add(carthorse.group);
+  const carter = person(scene, '#6074A1', '#5c3a21', '#3a3530', 11.2, 0, -2.4, -0.5);
+  // Crates and a lantern by the engine house, a dog by Watt, hens pecking in the yard.
+  for (const [x, z, s] of [[-5.4, -4.4, 0], [-4.6, -4.5, 0], [-5.0, -4.4, 1]]) scene.add(brick(2, 2, 5, '#E4CD9E').translateX(x).translateZ(z).translateY(s * 0.8));
+  scene.add(round(0.06, 0.5, dark, 6.0, 4.4, -5.45), box(0.3, 0.4, 0.3, glow('#ffd27a'), 6.0, 4.0, -5.3));
+  const hound = dog();
+  hound.group.position.set(-3.1, 0, 4.6);
+  hound.group.rotation.y = 0.9;
+  scene.add(hound.group);
+  const hens: Group[] = [];
+  for (const [x, z, r] of [[-6, 5.0, 0.4], [-5.1, 5.6, 2.2], [-6.7, 5.9, -1.3]]) {
+    const h = new Group();
+    h.add(box(0.3, 0.26, 0.4, '#FFFFFF', 0, 0.14, 0), box(0.04, 0.14, 0.04, '#F8BB3D', -0.06, 0, 0), box(0.04, 0.14, 0.04, '#F8BB3D', 0.06, 0, 0), box(0.12, 0.16, 0.08, '#FFFFFF', 0, 0.34, -0.2));
+    const head = new Group();
+    head.position.set(0, 0.42, 0.16);
+    head.add(box(0.16, 0.18, 0.16, '#FFFFFF', 0, 0, 0), box(0.06, 0.06, 0.1, '#F8BB3D', 0, 0.06, 0.12), box(0.04, 0.08, 0.1, '#FF698F', 0, 0.18, 0));
+    h.add(head);
+    h.position.set(x, 0, z);
+    h.rotation.y = r;
+    scene.add(h);
+    hens.push(head);
+  }
+
   const puffs = smoke(500, '#f4f4f4', 1.1);
   const soot = smoke(300, '#8a8580', 2.2);
   scene.add(puffs.points, soot.points);
@@ -551,6 +715,25 @@ function wattEngine(aspect: number): EventScene {
       stoker.left.rotation.x = stoker.right.rotation.x + 0.2;
       if (t > 3.2) gush.burst(new Vector3(9.85, 1.95, -1.6), Math.round(3 * Math.max(0, Math.sin(phase)) + 1), 0.8);
       watt.right.rotation.x = -1.6 * smooth(3.4, 4.0, t) * (1 - smooth(5.8, 6.4, t));
+      // The barrow comes up to the coal heap and stops; the pails come across the yard.
+      const go = smooth(0, 5.5, t);
+      barrow.position.set(-17.5 + 5.6 * go, Math.abs(Math.sin(t * 7)) * 0.04 * (1 - go), 4.6 - 1.7 * go);
+      barrow.rotation.y = Math.PI / 2 + 0.3;
+      barrowWheel.rotation.z = -go * 18;
+      barrowMan.group.position.y = go < 1 ? Math.abs(Math.sin(t * 7)) * 0.05 : 0;
+      carrier.group.position.x = 11 - 1.6 * t;
+      carrier.group.position.y = stride(carrier, t, 0, 6, 0.25);
+      carrier.left.rotation.x = carrier.right.rotation.x = -0.3;
+      roebuck.right.rotation.x = -0.9 - 0.4 * Math.sin(t * 2.4);
+      roebuck.group.rotation.y = -1.98 + 0.15 * Math.sin(t * 0.9);
+      apprentices[0].right.rotation.x = -1.5 * smooth(2.0, 2.6, t) + 0.15 * Math.sin(t * 3);
+      apprentices[1].group.rotation.y = Math.PI - 0.2 + 0.25 * Math.sin(t * 1.3);
+      carthorse.head.rotation.x = 0.15 + 0.12 * Math.sin(t * 1.7);
+      carthorse.legs[0].rotation.x = Math.max(0, Math.sin(t * 2.1)) * -0.4;
+      carter.right.rotation.x = -2.6 * smooth(4.2, 4.6, t) * (1 - smooth(6.0, 6.4, t)) + 0.25 * Math.sin(t * 9) * smooth(4.2, 4.6, t);
+      hound.tail.rotation.z = Math.sin(t * 12) * 0.6;
+      hound.head.rotation.y = 0.3 * Math.sin(t * 0.8);
+      hens.forEach((h, k) => (h.rotation.x = Math.max(0, Math.sin(t * 3 + k * 2)) * 0.9));
       puffs.update(dt, 2.5);
       soot.update(dt, 5);
       gush.update(dt, 0.55);
@@ -673,6 +856,68 @@ function bastille(aspect: number): EventScene {
   victory.position.set(0, 7.0, -10.2);
   scene.add(victory);
   const victoryFlag = victory.children[2] as Group;
+
+  // More Parisians pressing in from the side streets.
+  const sideCrowd: { f: Fig; x: number; z: number; k: number }[] = [];
+  for (let k = 0; k < 16; k++) {
+    const side = k < 8 ? -1 : 1;
+    const x = side * (9.9 + (k % 2) * 1.7 + Math.sin(k * 2.3) * 0.3);
+    const z = -4.0 + Math.floor((k % 8) / 2) * 1.8 + Math.cos(k) * 0.3;
+    const hat = hats[(k + 2) % 5];
+    const f = person(scene, torsos[(k + 3) % 7], hat, k % 2 ? '#3a3530' : '#AA7D55', x, 0, z, Math.PI - side * 0.5);
+    if (k % 4 === 3) {
+      const pike = new Group();
+      pike.add(round(0.035, 2.4, '#8a5a32', 0, 0, 0, 6), mesh(new ConeGeometry(0.07, 0.3, 8), plastic('#A0A5A9'), 0, 2.5));
+      pike.position.set(0.07, -0.4, 0.05);
+      pike.rotation.x = 0.5;
+      f.right.add(pike);
+    }
+    sideCrowd.push({ f, x, z, k });
+  }
+  // The cannon the crowd brought from the Invalides, with their gunners; a drummer beating the advance.
+  const gunners: Fig[] = [];
+  const crowdGuns = [[5.5, 4.5], [-4.5, 5.0]].map(([x, z]) => {
+    const g = fieldGun('#AA7D55', '#6C6E68');
+    g.group.position.set(x, 0, z);
+    g.group.rotation.y = Math.PI / 2;
+    scene.add(g.group);
+    const a = person(scene, '#8c2f2f', '#FF698F', '#3a3530', x + 0.9, 0, z + 0.7, Math.PI);
+    a.right.add(round(0.03, 1.8, '#8a5a32', 0.07, -1.2, 0.05, 6));
+    const b = person(scene, '#3d5a80', '#2b2620', '#FFFFFF', x - 0.9, 0, z + 0.5, Math.PI + 0.4);
+    gunners.push(a, b);
+    return g;
+  });
+  const drummer = person(scene, '#3d5a80', '#2b2620', '#FFFFFF', 3.0, 0, 4.9, Math.PI + 0.2);
+  drummer.group.add(round(0.28, 0.34, '#FFFFFF', 0, 0.62, 0.32, 16), round(0.29, 0.06, '#e23d3d', 0, 0.6, 0.32, 16), round(0.29, 0.06, '#e23d3d', 0, 0.92, 0.32, 16));
+  for (const arm of [drummer.left, drummer.right]) arm.add(round(0.025, 0.5, '#AA7D55', 0, -0.62, 0.15, 6).rotateX(0.9));
+  // A cart of powder barrels, its horse stamping.
+  const powderCart = cart('#8a5a32');
+  powderCart.group.position.set(-7.5, 0, 4.2);
+  powderCart.group.rotation.y = -Math.PI / 2;
+  scene.add(powderCart.group);
+  for (const z of [-0.6, 0.3]) barrel(powderCart.group, -0.35, powderCart.bed, z, 0.32, 0.76);
+  barrel(powderCart.group, 0.38, powderCart.bed, -0.15, 0.32, 0.76);
+  const cartHorse = horse('#FFFFFF', '#A0A5A9', '#e23d3d');
+  cartHorse.group.position.z = 2.9;
+  powderCart.group.add(cartHorse.group);
+  // Paris lanterns, plane trees, and tricolours hung from the windows.
+  for (const x of [-9, 9]) scene.add(lampPost(3.4, plastic('#ADC3C0'), '#3a3a3c').translateX(x).translateZ(5.6));
+  for (const x of [-14, 14]) scene.add(tree(1.2, ['#4f8a3c', '#A0BCAC', '#DFEEA5']).translateX(x).translateZ(-4.4));
+  const windowFlags: Group[] = [];
+  for (const k of [0, 2, 4, 5, 7, 9]) {
+    const side = k < 5 ? -1 : 1;
+    const fp = flagPole(tricolour(['#24305e', '#ffffff', '#e23d3d'], 0.9, 0.6), 1.3, '#8a5a32');
+    fp.position.set(side * (16 + (k % 5) * 3.3) - side * 0.6, 2.9, -10 - (k % 2) * 1.5 + 2.02);
+    fp.rotation.x = 0.9;
+    scene.add(fp);
+    windowFlags.push(fp.children[2] as Group);
+  }
+  // The garrison's Invalides on the battlements: at the end, a white cloth and hands up.
+  const defenders = [-10.0, -8.4, 7.6, 9.2].map((x) => person(fort, '#3d5a80', '#2b2620', '#FFFFFF', x, 7, 0.9, 0));
+  const truce = box(0.5, 0.36, 0.03, '#FFFFFF', 0.07, -0.85, 0.3);
+  truce.visible = false;
+  defenders[2].right.add(truce, round(0.025, 0.7, '#8a5a32', 0.07, -1.0, 0.05, 6));
+
   const hatsUp = spray(150, '#FF698F', 0.3);
   const powder = smoke(300, '#f2f2f2', 2.0);
   scene.add(hatsUp.points, powder.points);
@@ -715,6 +960,38 @@ function bastille(aspect: number): EventScene {
       victory.scale.y = Math.max(0.001, smooth(4.6, 5.6, t));
       victoryFlag.rotation.y = Math.sin(t * 2.4) * 0.2;
       if (t < 2.6 && Math.random() < 0.12) powder.emit(new Vector3(Math.random() < 0.5 ? -4.4 : 4.4, 9.3, -8.4), 6, new Vector3(0.3, 0.7, 1.0), 0.5);
+      for (const { f, x, z, k } of sideCrowd) {
+        f.group.position.set(x * (1 - 0.12 * surge), Math.abs(Math.sin(t * 6 + k)) * 0.08, z - surge * 1.2);
+        const up = smooth(3.0, 3.6, t) * (0.6 + 0.4 * Math.sin(t * 4 + k));
+        f.left.rotation.x = -2.6 * up - 0.2;
+        if (k % 4 !== 3) f.right.rotation.x = -2.4 * up - 0.2;
+        else f.right.rotation.x = -0.5 - 0.15 * Math.sin(t * 3 + k);
+      }
+      // The guns' crews: one rams, one stands by; each gun fires a blank puff at the gate early on.
+      gunners.forEach((g, k) => {
+        if (k % 2 === 0) g.right.rotation.x = -1.2 - 0.5 * Math.sin(t * 3 + k);
+        else g.right.rotation.x = -2.7 * smooth(4.8, 5.2, t) - 0.4 * (1 - smooth(4.8, 5.2, t));
+      });
+      crowdGuns.forEach((g, k) => {
+        const at = 1.0 + k * 0.9;
+        if (t > at && t - dt <= at) powder.emit(g.muzzle.getWorldPosition(new Vector3()), 14, new Vector3(0, 0.6, -1.4), 0.5);
+      });
+      drummer.left.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 14));
+      drummer.right.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 14 + Math.PI));
+      cartHorse.head.rotation.x = 0.1 + 0.15 * Math.sin(t * 2.2);
+      cartHorse.legs[1].rotation.x = -0.5 * Math.max(0, Math.sin(t * 3));
+      windowFlags.forEach((f, k) => (f.rotation.y = Math.sin(t * 2.6 + k * 1.7) * 0.25));
+      const giveUp = smooth(4.3, 4.8, t);
+      defenders.forEach((d, k) => {
+        if (k === 2) {
+          truce.visible = t > 4.3;
+          d.right.rotation.x = -2.9 * giveUp;
+          d.right.rotation.z = giveUp * 0.4 * Math.sin(t * 7);
+        } else {
+          d.left.rotation.x = d.right.rotation.x = -2.9 * giveUp;
+          d.group.rotation.y = (1 - giveUp) * 0.3 * Math.sin(t * 1.5 + k);
+        }
+      });
       hatsUp.update(dt, 0);
       powder.update(dt, 4);
       const c = smooth(0, 7.5, t);
@@ -770,6 +1047,7 @@ function waterloo(aspect: number): EventScene {
     g.add(box(0.06, 1.3, 0.08, '#8a5a32', 0, -0.95, 0), box(0.04, 0.5, 0.05, '#A0A5A9', 0, -1.7, 0));
     return g;
   };
+  const unionFlags: Group[] = [];
   const sqCentres = [new Vector3(-9.5, RIDGE, -5), new Vector3(-10.5, RIDGE, 2)];
   for (const c of sqCentres) {
     const half = 1.6;
@@ -797,6 +1075,7 @@ function waterloo(aspect: number): EventScene {
     union.add(box(1.4, 0.13, 0.09, '#c8102e', 0.7, -0.515, 0), box(0.13, 0.9, 0.09, '#c8102e', 0.7, -0.9, 0));
     for (const r of [0.57, -0.57]) union.add(box(1.6, 0.1, 0.06, '#ffffff', 0.7, -0.5, 0).rotateZ(r));
     const colours = flagPole(union, 3.0, '#8a5a32');
+    unionFlags.push(union);
     colours.position.copy(c);
     scene.add(colours);
     person(scene, '#c8102e', '#2b2620', '#ffffff', c.x + 0.3, c.y, c.z + 0.3, Math.PI / 2);
@@ -860,6 +1139,75 @@ function waterloo(aspect: number): EventScene {
   standard.rotation.x = Math.PI;
   cav[4].m.rider.right.add(standard);
 
+  // A French infantry column coming on behind the horsemen, drummer and officer in front.
+  const column: { f: Fig; file: number; rank: number }[] = [];
+  for (let k = 0; k < 16; k++) {
+    const file = k % 4;
+    const rank = Math.floor(k / 4);
+    const f = person(scene, '#24305e', '#2b2620', '#ffffff', 25, 0, 3.0 + file * 0.8, -Math.PI / 2);
+    f.group.add(box(0.06, 0.16, 0.06, '#e23d3d', 0, 1.69, 0.12), box(0.42, 0.12, 0.25, '#FFFFFF', 0, 0.62, 0.01));
+    if (k === 6) {
+      const fl = flagPole(tricolour(['#24305e', '#ffffff', '#e23d3d'], 1.0, 0.7), 2.2, '#8a5a32');
+      fl.position.set(0.07, -0.4, 0.05);
+      fl.rotation.x = 0.4;
+      f.right.add(fl);
+    } else {
+      const m = musket();
+      m.rotation.x = Math.PI;
+      m.position.y = -0.45;
+      f.right.add(m);
+    }
+    column.push({ f, file, rank });
+  }
+  const colFlag = (column[6].f.right.children[column[6].f.right.children.length - 1] as Group).children[2] as Group;
+  const drummerBoy = person(scene, '#24305e', '#2b2620', '#ffffff', 25, 0, 4.2, -Math.PI / 2);
+  drummerBoy.group.add(round(0.26, 0.32, '#FFFFFF', 0, 0.62, 0.3, 16), round(0.27, 0.06, '#24305e', 0, 0.6, 0.3, 16), round(0.27, 0.06, '#24305e', 0, 0.9, 0.3, 16));
+  const officer = person(scene, '#24305e', '#2b2620', '#ffffff', 25, 0, 2.3, -Math.PI / 2);
+  officer.right.add(box(0.05, 0.9, 0.04, '#E4E4E4', 0.07, -0.8, 0.05));
+  // Gun crews at the guns on both sides: a rammer and a man with the linstock.
+  const crews: Fig[] = [];
+  for (const g of guns) {
+    for (const s of [-1, 1]) {
+      const f = person(scene, '#c8102e', '#2b2620', '#ffffff', g.position.x - 0.8, RIDGE, g.position.z + s * 0.85, Math.PI / 2);
+      if (s < 0) f.right.add(round(0.03, 1.8, '#8a5a32', 0.07, -1.2, 0.05, 6));
+      crews.push(f);
+    }
+  }
+  for (const [x, z] of [[12.9, -11.0], [12.9, -13.1]]) {
+    const f = person(scene, '#24305e', '#2b2620', '#ffffff', x, 0, z, -Math.PI / 2);
+    if (z < -12) f.right.add(round(0.03, 1.8, '#8a5a32', 0.07, -1.2, 0.05, 6));
+    crews.push(f);
+  }
+  // An ammunition wagon behind the ridge; haystacks in the wheat; a windmill turning far off.
+  const ammo = cart('#4f6b3a');
+  ammo.group.position.set(-19.5, 1.44, -7);
+  ammo.group.rotation.y = Math.PI / 2;
+  scene.add(ammo.group);
+  ammo.group.add(box(1.4, 0.6, 2.2, '#4f6b3a', 0, ammo.bed, 0), box(1.5, 0.12, 2.3, '#AA7D55', 0, ammo.bed + 0.6, 0));
+  const ammoHorse = horse('#8a5a32', '#3a3530', '#4f6b3a');
+  ammoHorse.group.position.z = 2.9;
+  ammo.group.add(ammoHorse.group);
+  person(scene, '#c8102e', '#2b2620', '#ffffff', -17.8, 1.44, -5.9, 0.4).right.rotation.x = -0.6;
+  for (const [x, z] of [[4, -13], [7.5, -15.2], [9, -12.6], [25, -4], [27.5, 0.5]]) {
+    scene.add(round(0.7, 0.5, '#F8BB3D', x, 0.32, z, 12), mesh(new ConeGeometry(0.7, 0.9, 12), plastic('#F2CD37'), x, 1.27, z));
+  }
+  const mill = new Group();
+  mill.add(round(1.3, 2.2, '#FFFFFF', 0, 0, 0, 16), round(1.12, 2.0, '#FFFFFF', 0, 2.2, 0, 16), round(0.95, 1.6, '#E4CD9E', 0, 4.2, 0, 16));
+  mill.add(mesh(new ConeGeometry(1.15, 1.4, 16), plastic('#FF698F'), 0, 6.5), box(0.6, 1.0, 0.1, '#AA7D55', 0, 0, 1.3));
+  const sails = new Group();
+  sails.position.set(0, 5.6, 1.15);
+  for (let k = 0; k < 4; k++) {
+    const blade = new Group();
+    blade.rotation.z = (k * Math.PI) / 2;
+    blade.add(box(0.12, 3.4, 0.08, '#8a5a32', 0, 0, 0), box(0.6, 2.6, 0.04, '#E4CD9E', 0.36, 0.7, 0.03));
+    sails.add(blade);
+  }
+  sails.add(round(0.2, 0.3, '#3a3530', 0, -0.15, 0, 10).rotateX(Math.PI / 2));
+  mill.add(sails);
+  mill.position.set(29, 0, -21);
+  mill.rotation.y = -0.4;
+  scene.add(mill);
+
   const powder = smoke(700, '#ffffff', 2.4);
   scene.add(powder.points);
   const camera = new PerspectiveCamera(40, aspect, 0.1, 500);
@@ -901,6 +1249,30 @@ function waterloo(aspect: number): EventScene {
       }
       for (const [k, h] of [wellington, aide, napoleon, marshal].entries()) h.head.rotation.x = Math.sin(t * 1.5 + k) * 0.1;
       wellington.rider.right.rotation.x = -1.6 + 0.1 * Math.sin(t * 2);
+      // The column marches on to the drum.
+      const front = 10.2 - 0.7 * t;
+      const hill = (x: number) => (x > 14 ? 0.96 : x > 12 ? 0.48 : 0);
+      for (const { f, file, rank } of column) {
+        const x = front + rank * 1.0;
+        f.group.position.set(x, hill(x) + Math.abs(Math.sin(t * 6 + rank)) * 0.06, -8.6 + file * 0.8);
+        f.left.rotation.x = Math.sin(t * 6 + rank) * 0.4;
+        f.right.rotation.x = -0.25;
+      }
+      colFlag.rotation.y = Math.sin(t * 2.5) * 0.25;
+      drummerBoy.group.position.set(front - 1.4, Math.abs(Math.sin(t * 6)) * 0.06, -7.4);
+      drummerBoy.left.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 12));
+      drummerBoy.right.rotation.x = -0.9 - 0.35 * Math.max(0, Math.sin(t * 12 + Math.PI));
+      officer.group.position.set(front - 1.5, Math.abs(Math.sin(t * 6 + 1)) * 0.06, -5.6);
+      officer.right.rotation.x = -2.5 + 0.25 * Math.sin(t * 3);
+      crews.forEach((f, k) => {
+        f.right.rotation.x = k % 2 === 0 ? -1.1 - 0.5 * Math.sin(t * 2.6 + k) : -0.6 - 0.2 * Math.sin(t * 1.7 + k);
+        f.left.rotation.x = -0.5 - 0.2 * Math.sin(t * 2.6 + k);
+      });
+      unionFlags.forEach((f, k) => (f.rotation.y = Math.sin(t * 2.2 + k * 2) * 0.22));
+      (eagle.children[2] as Group).rotation.y = Math.sin(t * 2.0 + 1) * 0.2;
+      (standard.children[2] as Group).rotation.y = Math.sin(t * 3.0) * 0.3;
+      sails.rotation.z = -t * 0.9;
+      ammoHorse.head.rotation.x = 0.1 + 0.12 * Math.sin(t * 1.9);
       powder.update(dt, 5);
       const c = smooth(0, 8, t);
       // Ride along with the charge, then settle on the squares and Wellington.
@@ -977,6 +1349,7 @@ function hallOfMirrors(aspect: number): EventScene {
   // Chandeliers: gold rings of candles with crystal drops.
   const flames = new Panes();
   const crystals = new Panes();
+  const candleLights: PointLight[] = [];
   for (let k = 0; k < 5; k++) {
     const z = Z0 - 3 - k * 5;
     const ch = new Group();
@@ -997,9 +1370,11 @@ function hallOfMirrors(aspect: number): EventScene {
       const l = new PointLight('#ffd9a0', 6, 12, 1.5);
       l.position.set(0, 5.3, z);
       scene.add(l);
+      candleLights.push(l);
     }
   }
-  scene.add(flames.build(glow('#ffe7a8')), crystals.build(new MeshStandardMaterial({ color: '#E1D5ED', roughness: 0.05, emissive: '#bfb0d8', emissiveIntensity: 0.4 })));
+  const flameM = glow('#ffe7a8');
+  scene.add(flames.build(flameM), crystals.build(new MeshStandardMaterial({ color: '#E1D5ED', roughness: 0.05, emissive: '#bfb0d8', emissiveIntensity: 0.4 })));
 
   // The dais: steps, the Kaiser, the Crown Prince, the Grand Duke; standards behind.
   const DZ = Z1 + 3;
@@ -1044,6 +1419,67 @@ function hallOfMirrors(aspect: number): EventScene {
     f.right.rotation.x = -0.5;
     officers.push({ f, k });
   }
+  // More officers along the walls, spiked helmets in hand, to raise at the cheer.
+  const wallOfficers: { f: Fig; k: number }[] = [];
+  for (let k = 0; k < 10; k++) {
+    const side = k % 2 ? 1 : -1;
+    const z = -12.5 + Math.floor(k / 2) * 1.5;
+    const f = person(scene, uniforms[(k + 2) % 7], null, k % 3 ? '#2b2620' : '#ffffff', side * 4.35, 0.16, z, Math.PI + side * 0.8);
+    const helmet = new Group();
+    helmet.add(mesh(new SphereGeometry(0.17, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), plastic('#3a3530')), mesh(new ConeGeometry(0.04, 0.18, 8), plastic('#f2cd37'), 0, 0.24));
+    helmet.position.set(0.07, -0.5, 0.05);
+    f.right.add(helmet);
+    wallOfficers.push({ f, k });
+  }
+  // Anton von Werner at his easel, sketching the scene for the painting.
+  const werner = person(scene, '#6C6E68', '#3a3530', '#3a3530', 4.3, 0.16, -4.9, Math.PI + 0.5);
+  werner.right.add(box(0.03, 0.3, 0.03, '#AA7D55', 0.07, -0.55, 0.05));
+  werner.left.add(box(0.36, 0.03, 0.26, '#FFFFFF', -0.07, -0.42, 0.12));
+  werner.left.rotation.x = -0.9;
+  const easel = new Group();
+  for (const x of [-0.35, 0.35]) easel.add(box(0.06, 1.7, 0.06, '#AA7D55', x, 0, 0).rotateZ(x * -0.15));
+  easel.add(box(0.06, 1.6, 0.06, '#AA7D55', 0, 0, 0.35).rotateX(-0.3));
+  easel.add(box(0.95, 0.72, 0.04, '#FFFFFF', 0, 0.85, -0.02), box(1.0, 0.06, 0.12, '#AA7D55', 0, 0.82, -0.02));
+  for (const [x, y, w, h, c] of [[0, 1.08, 0.8, 0.25, '#E1D5ED'], [0, 0.93, 0.8, 0.08, '#FF698F'], [-0.2, 1.0, 0.06, 0.14, '#24305e'], [0.05, 1.0, 0.06, 0.16, '#24305e'], [0.25, 1.02, 0.06, 0.14, '#24305e'], [0.3, 1.18, 0.1, 0.06, '#F2CD37']] as [number, number, number, number, string][]) {
+    easel.add(box(w, h, 0.01, c, x, y - h / 2, -0.045));
+  }
+  easel.position.set(3.92, 0.16, -5.6);
+  easel.rotation.y = Math.PI + 0.5;
+  scene.add(easel);
+  // Trumpeters and a drummer for the fanfare.
+  const band: Fig[] = [];
+  for (const [x, z] of [[-3.7, -1.0], [-3.7, -2.0], [-2.8, -0.4]]) {
+    const f = person(scene, '#FFFFFF', '#3a3530', '#24305e', x, 0.16, z, Math.PI + 0.2);
+    spike(f);
+    f.right.add(mesh(new ConeGeometry(0.11, 0.55, 12, 1, true), goldM, 0.07, -0.66, 0.04), round(0.025, 0.3, goldM, 0.07, -0.5, 0.04, 6));
+    band.push(f);
+  }
+  const kettle = person(scene, '#FFFFFF', '#3a3530', '#24305e', -2.8, 0.16, -1.5, Math.PI + 0.2);
+  spike(kettle);
+  kettle.group.add(mesh(new SphereGeometry(0.3, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), goldM, 0, 0.95, 0.32), round(0.3, 0.04, '#FFFFFF', 0, 0.93, 0.32, 16));
+  // Orange trees in white tubs from the Orangerie, and gilded torchères.
+  for (const side of [-1, 1]) {
+    for (const z of side < 0 ? [3.6, -3.0] : [3.6]) {
+      const tub = new Group();
+      tub.add(box(0.8, 0.7, 0.8, '#FFFFFF', 0, 0, 0), box(0.86, 0.08, 0.86, goldM, 0, 0.62, 0), round(0.07, 0.6, '#5c3a21', 0, 0.7, 0, 8));
+      tub.add(brick(3, 3, 3, '#4b8a3c').translateY(1.2), brick(2, 2, 3, '#5a9a44').translateY(1.68));
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + z;
+        tub.add(mesh(new SphereGeometry(0.09, 8, 6), plastic('#F8BB3D'), Math.cos(a) * 0.62, 1.42 + (i % 2) * 0.25, Math.sin(a) * 0.62));
+      }
+      tub.position.set(side * 4.3, 0.16, z);
+      scene.add(tub);
+    }
+    const torch = new Group();
+    torch.add(box(0.5, 0.3, 0.5, goldM, 0, 0, 0), round(0.08, 2.6, goldM, 0, 0.3, 0, 10), round(0.3, 0.06, goldM, 0, 2.9, 0, 14));
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      torch.add(round(0.03, 0.2, '#FFFFFF', Math.cos(a) * 0.2, 2.96, Math.sin(a) * 0.2, 6), box(0.06, 0.12, 0.06, flameM, Math.cos(a) * 0.2, 3.16, Math.sin(a) * 0.2));
+    }
+    torch.position.set(side * 4.3, 0.16, 0.4);
+    scene.add(torch);
+  }
+
   const camera = new PerspectiveCamera(42, aspect, 0.1, 200);
   return {
     scene,
@@ -1061,6 +1497,24 @@ function hallOfMirrors(aspect: number): EventScene {
         f.left.rotation.x = -2.7 * up * (k % 3 === 0 ? 1 : 0);
       }
       flags.forEach((f, k) => (f.rotation.y = Math.sin(t * 1.2 + k) * 0.15));
+      for (const { f, k } of wallOfficers) {
+        const up = smooth(3.3 + (k % 4) * 0.1, 3.8 + (k % 4) * 0.1, t);
+        f.right.rotation.x = -0.4 - 2.5 * up - 0.15 * up * Math.sin(t * 6 + k);
+      }
+      werner.right.rotation.x = -1.2 + 0.15 * Math.sin(t * 5);
+      werner.right.rotation.z = 0.12 * Math.sin(t * 3.1);
+      werner.group.rotation.y = Math.PI + 0.5 + 0.25 * smooth(2.8, 3.2, t) * (1 - smooth(5.0, 5.6, t));
+      const fanfare = smooth(2.6, 3.0, t) * (1 - smooth(5.6, 6.0, t));
+      band.forEach((f, k) => {
+        f.right.rotation.x = -0.3 - 1.25 * fanfare + 0.05 * Math.sin(t * 9 + k) * fanfare;
+        f.left.rotation.x = -0.3 - 1.0 * fanfare;
+      });
+      kettle.left.rotation.x = -0.8 - 0.3 * Math.max(0, Math.sin(t * 13)) * smooth(2.4, 2.6, t);
+      kettle.right.rotation.x = -0.8 - 0.3 * Math.max(0, Math.sin(t * 13 + Math.PI)) * smooth(2.4, 2.6, t);
+      // The candles flicker.
+      const flick = 0.85 + 0.15 * Math.sin(t * 13) * Math.sin(t * 5.7);
+      flameM.color.setRGB(1, 0.86 + 0.08 * flick, 0.55 + 0.1 * flick);
+      candleLights.forEach((l, k) => (l.intensity = 5.4 + 1.2 * Math.sin(t * 9 + k * 2) * Math.sin(t * 3.3 + k)));
       const c = smooth(0, 7.5, t);
       camera.position.set(3.6 - 1.4 * c, 3.5 - 0.3 * c, 7 - 7.5 * c);
       camera.lookAt(-0.6 + 0.6 * c, 2.0, DZ - 1);
@@ -1183,6 +1637,51 @@ function wallStreet(aspect: number): EventScene {
   // A policeman keeping order.
   const cop = person(scene, '#24305e', '#24305e', '#24305e', 5.6, 0.16, -5.6, -0.4);
   cop.group.add(box(0.36, 0.04, 0.2, '#24305e', 0, 1.6, 0.15));
+  // More of the crowd on the far pavement, either side of the steps.
+  const pavement: { f: Fig; k: number }[] = [];
+  for (let k = 0; k < 10; k++) {
+    const side = k % 2 ? 1 : -1;
+    const x = side * (9.0 + Math.floor(k / 2) * 1.1 + Math.sin(k * 1.9) * 0.3);
+    const f = person(scene, coats[(k + 3) % 8], hats[(k + 1) % 4], k % 3 ? '#3a3530' : '#6C6E68', x, 0.16, -5.2 + Math.cos(k * 2.2) * 0.5, Math.PI + side * 0.5 + Math.sin(k) * 0.3);
+    if (k % 3 === 0) f.right.add(box(0.4, 0.5, 0.03, '#FFFFFF', 0.06, -0.62, 0.2));
+    pavement.push({ f, k });
+  }
+  // A newsboy crying the extra, a bundle of papers at his feet.
+  const newsboy = person(scene, '#AA7D55', '#6C6E68', '#3a3530', 7.6, 0, -1.6, -0.5);
+  newsboy.group.add(box(0.5, 0.05, 0.24, '#6C6E68', 0, 1.55, 0.12));
+  newsboy.right.add(box(0.5, 0.36, 0.03, '#FFFFFF', 0.06, -0.6, 0.22), box(0.42, 0.06, 0.035, '#3a3530', 0.06, -0.5, 0.235));
+  newsboy.left.add(box(0.36, 0.2, 0.46, '#FFFFFF', -0.06, -0.48, 0.05));
+  newsboy.left.rotation.x = -0.25;
+  for (let k = 0; k < 4; k++) scene.add(box(0.6, 0.12, 0.42, k % 2 ? '#FFFFFF' : '#E4CD9E', 8.2, k * 0.12, -1.9).rotateY(k * 0.25));
+  // A newsstand, a hydrant, street lamps.
+  const stand = new Group();
+  stand.add(box(1.8, 1.2, 1.0, '#A0BCAC', 0, 0, 0), box(2.0, 0.12, 1.4, '#FF698F', 0, 2.2, 0.15), box(0.08, 1.0, 0.08, '#6C6E68', -0.9, 1.2, 0.75), box(0.08, 1.0, 0.08, '#6C6E68', 0.9, 1.2, 0.75));
+  for (let k = 0; k < 5; k++) stand.add(box(0.28, 0.36, 0.04, k % 2 ? '#FFFFFF' : '#E4CD9E', -0.64 + k * 0.32, 1.25, 0.52).rotateX(-0.3));
+  stand.position.set(10.8, 0.16, -6.3);
+  scene.add(stand);
+  person(scene, '#6074A1', '#2b2620', '#3a3530', 10.8, 0.16, -7.2, 0);
+  scene.add(round(0.16, 0.5, '#FF698F', 7.6, 0.16, -4.7, 12), round(0.2, 0.1, '#FF698F', 7.6, 0.66, -4.7, 12), round(0.07, 0.3, '#FF698F', 7.6, 0.4, -4.7, 8).rotateX(Math.PI / 2));
+  for (const x of [-12, 8.5]) scene.add(lampPost(4.2, plastic('#FFFFFF'), '#3a3a3c').translateX(x).translateY(0.16).translateZ(-4.8));
+  // Model Ts: parked at the kerb, and two more coming down the street.
+  const carColors = ['#3a3530', '#24305e', '#4f6b3a', '#6C6E68', '#5c3a21'];
+  for (const [k, [x, ry]] of ([[-15.9, 0], [13.2, Math.PI], [16.4, Math.PI]] as [number, number][]).entries()) {
+    const c = car(carColors[k % 5], { len: 2.4, tall: 0.5 });
+    c.position.set(x, 0, x < 0 ? -2.0 : -2.6);
+    c.rotation.y = ry;
+    scene.add(c);
+  }
+  const movers = [
+    { g: car('#24305e', { len: 2.4, tall: 0.5 }), x0: -32, x1: -12.6, z: -2.0, dir: 1 },
+    { g: car('#AA7D55', { len: 2.4, tall: 0.5 }), x0: 32, x1: 10.0, z: -2.6, dir: -1 },
+  ];
+  for (const m of movers) {
+    m.g.rotation.y = m.dir > 0 ? 0 : Math.PI;
+    const driver = figure('#3a3a3c', '#2b2620', '#3a3530');
+    driver.group.position.set(-0.4, -0.25, 0);
+    m.g.add(driver.group);
+    scene.add(m.g);
+  }
+
   const ticker = tape(500, ['#FFFFFF', '#E4CD9E', '#FFFFFF', '#E1D5ED']);
   scene.add(ticker.mesh);
   const camera = new PerspectiveCamera(40, aspect, 0.1, 500);
@@ -1211,6 +1710,20 @@ function wallStreet(aspect: number): EventScene {
         f.right.rotation.z = -0.25 * worry;
       }
       cop.right.rotation.x = -1.4 * crash;
+      for (const { f, k } of pavement) {
+        const worry = crash * (0.85 + 0.15 * Math.sin(t * 5 + k));
+        f.left.rotation.x = -2.9 * worry;
+        f.right.rotation.x = k % 3 === 0 ? -1.2 - 0.5 * Math.sin(t * 6 + k) * crash : -2.6 * worry;
+        f.group.position.y = 0.16 + Math.max(0, Math.sin(t * 4 + k)) * 0.05 * (1 - crash);
+      }
+      newsboy.right.rotation.x = -2.7 + 0.35 * Math.sin(t * 7);
+      newsboy.group.position.y = Math.max(0, Math.sin(t * 7)) * 0.08;
+      newsboy.group.rotation.y = -0.5 + 0.3 * Math.sin(t * 1.3);
+      // The cars come down the street and pull up at the crowd.
+      for (const m of movers) {
+        const u = smooth(0, 5.5, t);
+        m.g.position.set(m.x0 + (m.x1 - m.x0) * u, Math.abs(Math.sin(t * 13)) * 0.02 * (1 - u), m.z);
+      }
       // Ticker tape spilling from the windows.
       if (Math.random() < 0.8) {
         const x = [-12.5, 12.5, -19, 19][Math.floor(Math.random() * 4)];
@@ -1367,6 +1880,79 @@ function berlinWall(aspect: number): EventScene {
     const f = person(scene, jackets[(k + 5) % 9], k % 3 ? null : '#6C6E68', '#3a3530', -0.1 + (k % 4) * 0.5, 0, -6.4 - Math.floor(k / 4) * 1.0, 0);
     easterners.push({ f, k });
   }
+  // More Berliners up on the Wall, and one climbing a ladder to join them.
+  for (const [k, x] of [-9.8, -7.3, -4.9, -2.4, 2.6, 4.7, 7.1, 9.4].entries()) onTop.push(person(scene, jackets[(k + 4) % 9], k % 4 === 1 ? '#F2CD37' : null, k % 2 ? '#3a3530' : '#3d5a80', x, WH + 0.3, -4.62, -0.2 * Math.sin(k)));
+  const ladder = new Group();
+  for (const x of [-0.3, 0.3]) ladder.add(box(0.08, 3.6, 0.08, '#AA7D55', x, 0, 0));
+  for (let k = 0; k < 8; k++) ladder.add(box(0.6, 0.06, 0.06, '#AA7D55', 0, 0.3 + k * 0.44, 0));
+  ladder.position.set(-1.6, 0, -3.5);
+  ladder.rotation.x = -0.28;
+  scene.add(ladder);
+  const climber = person(scene, '#F8BB3D', null, '#3d5a80', -1.6, 0, -3.2, Math.PI);
+  // A border guard's watchtower beyond the Wall, its searchlight sweeping; guards standing by.
+  const tower = new Group();
+  tower.add(box(1.0, 6, 1.0, '#E4E4E4', 0, 0, 0), round(1.0, 1.3, '#E4E4E4', 0, 6, 0, 8), round(1.1, 0.16, '#6C6E68', 0, 7.3, 0, 8));
+  const towerWin = new Panes();
+  for (let k = 0; k < 8; k++) towerWin.add(Math.sin((k / 8) * Math.PI * 2) * 0.97, 6.75, Math.cos((k / 8) * Math.PI * 2) * 0.97, 0.5, 0.5, (k / 8) * Math.PI * 2);
+  tower.add(towerWin.build(glow('#ffe7a8')));
+  const lamp = new Group();
+  lamp.position.set(0, 7.75, 0);
+  lamp.rotation.order = 'YXZ';
+  lamp.rotation.x = 0.42;
+  lamp.add(round(0.25, 0.4, '#6C6E68', 0, -0.2, 0, 12).rotateX(Math.PI / 2));
+  const beamGeo = new CylinderGeometry(0.2, 1.1, 11, 16, 1, true).translate(0, -5.5, 0).rotateX(-Math.PI / 2);
+  lamp.add(new Mesh(beamGeo, new MeshBasicMaterial({ color: '#fff4c8', transparent: true, opacity: 0.09, depthWrite: false, blending: AdditiveBlending, side: DoubleSide })));
+  tower.add(lamp);
+  tower.position.set(-12, 0.16, -8.4);
+  scene.add(tower);
+  const guards = [[-3.2, -7.4, 0.3], [3.4, -7.2, -0.3], [4.4, -7.8, -0.5]].map(([x, z, r]) => {
+    const f = person(scene, '#A0BCAC', '#6C6E68', '#6C6E68', x, 0.16, z, r);
+    f.group.add(box(0.5, 0.05, 0.5, '#6C6E68', 0, 1.62, 0));
+    return f;
+  });
+  // A Trabant chugging through the gate behind the walkers, headlamps on.
+  const trabi = car('#ADC3C0', { len: 2.2, tall: 0.48, lamps: glow('#fff2c0'), tail: glow('#FF698F') });
+  trabi.rotation.y = -Math.PI / 2;
+  scene.add(trabi);
+  const trabiDriver = figure('#6C6E68', null, '#3a3530');
+  trabiDriver.group.position.set(-0.4, -0.25, 0);
+  trabi.add(trabiDriver.group);
+  const exhaust = smoke(120, '#A0A5A9', 0.8);
+  scene.add(exhaust.points);
+  // A TV crew filming it all: a camera on a tripod, a light, a reporter with a microphone.
+  const crew = new Group();
+  for (const a of [0, 2.1, 4.2]) crew.add(box(0.06, 1.3, 0.06, '#3a3a3c', Math.sin(a) * 0.25, 0, Math.cos(a) * 0.25).rotateX(Math.cos(a) * 0.2).rotateZ(-Math.sin(a) * 0.2));
+  crew.add(box(0.4, 0.4, 0.8, '#3a3a3c', 0, 1.3, 0), round(0.12, 0.3, '#6C6E68', 0, 1.42, -0.5, 10).rotateX(Math.PI / 2), box(0.5, 0.36, 0.06, glow('#fffbe6'), 0.5, 2.1, 0.1));
+  crew.add(round(0.03, 2.1, '#3a3a3c', 0.5, 0, 0.1, 6));
+  crew.position.set(5.6, 0, 5.0);
+  crew.rotation.y = -0.2;
+  scene.add(crew);
+  const cameraman = person(scene, '#6C6E68', null, '#3a3530', 5.7, 0, 5.75, Math.PI - 0.2);
+  cameraman.left.rotation.x = cameraman.right.rotation.x = -1.3;
+  const reporter = person(scene, '#E4ADC8', null, '#3a3530', 4.6, 0, 3.9, 0.5);
+  reporter.right.add(round(0.03, 0.28, '#3a3a3c', 0.07, -0.55, 0.05, 6), mesh(new SphereGeometry(0.07, 8, 6), plastic('#3a3a3c'), 0.07, -0.72, 0.05));
+  // Two holding up the black-red-gold, and three spraying sparkling wine.
+  const bannerA = person(scene, '#36AEBF', null, '#3d5a80', -3.6, 0, 4.4, 0);
+  const bannerB = person(scene, '#FF698F', '#3a3a3c', '#3a3530', -1.4, 0, 4.4, 0);
+  const banner = bands(['#3a3530', '#c8102e', '#F2CD37'], 2.2, 0.9);
+  banner.position.set(-3.6, 2.25, 4.62);
+  scene.add(banner);
+  const bottles: { f: Fig; tip: Object3D; k: number }[] = [];
+  for (const [k, [x, z]] of [[-6.2, 3.9], [2.2, 4.4], [7.6, 2.8]].entries()) {
+    const f = person(scene, jackets[(k + 2) % 9], null, '#3d5a80', x, 0, z, Math.PI + 0.3 * (k - 1));
+    const b = new Group();
+    b.add(round(0.08, 0.3, '#4f8a3c', 0, -0.62, 0.05, 10), round(0.035, 0.14, '#4f8a3c', 0, -0.76, 0.05, 8));
+    const tip = new Object3D();
+    tip.position.set(0, -0.82, 0.05);
+    b.add(tip);
+    b.rotation.x = Math.PI;
+    b.position.set(0.07, -0.72, 0);
+    f.right.add(b);
+    bottles.push({ f, tip, k });
+  }
+  const fizz = spray(300, '#fffbe6', 0.1);
+  scene.add(fizz.points);
+
   const sparkles = spray(1200, '#ffe27a', 0.12, true);
   const fw = fireworks(2600, 0.5);
   scene.add(sparkles.points, fw.points);
@@ -1424,6 +2010,38 @@ function berlinWall(aspect: number): EventScene {
         const [, x, y, z, c] = shows[shown++];
         fw.burst(new Vector3(x, y, z), 240, c, 6.5);
       }
+      // The climber goes up the ladder and onto the Wall.
+      const climb = smooth(0.4, 4.0, t);
+      climber.group.position.set(-1.6, climb * (WH + 0.3), -3.2 - climb * 1.35);
+      climber.left.rotation.x = -2.6 + 0.4 * Math.sin(t * 8) * (climb < 1 ? 1 : 0);
+      climber.right.rotation.x = -2.6 - 0.4 * Math.sin(t * 8) * (climb < 1 ? 1 : 0);
+      if (climb >= 1) climber.left.rotation.x = -2.8 - 0.3 * Math.sin(t * 5);
+      lamp.rotation.y = 0.5 + 0.9 * Math.sin(t * 0.6);
+      guards.forEach((g, k) => {
+        g.group.rotation.y = [0.3, -0.3, -0.5][k] + 0.2 * Math.sin(t * 0.7 + k);
+        if (k === 1) g.right.rotation.x = -2.6 * smooth(5.2, 5.6, t) + 0.3 * Math.sin(t * 6) * smooth(5.2, 5.6, t);
+      });
+      const drive = smooth(4.8, 8, t);
+      trabi.position.set(0, 0.16 + Math.abs(Math.sin(t * 15)) * 0.02, -15 + 5.6 * drive);
+      if (Math.random() < 0.4) exhaust.emit(new Vector3(-0.3, 0.45, trabi.position.z - 1.2), 1, new Vector3(0, 0.5, -0.4), 0.15);
+      exhaust.update(dt, 2);
+      reporter.right.rotation.x = -1.2 + 0.1 * Math.sin(t * 4);
+      reporter.left.rotation.x = -0.4 - 0.5 * Math.max(0, Math.sin(t * 2.2));
+      cameraman.group.rotation.y = Math.PI - 0.2 + 0.1 * Math.sin(t * 0.5);
+      const lift = 0.06 * Math.max(0, Math.sin(t * 6));
+      for (const f of [bannerA, bannerB]) {
+        f.left.rotation.x = f.right.rotation.x = -2.9;
+        f.group.position.y = lift;
+      }
+      banner.position.y = 2.25 + lift;
+      banner.rotation.x = 0.05 * Math.sin(t * 3);
+      for (const { f, tip, k } of bottles) {
+        const pop = smooth(4.2 + k * 0.3, 4.5 + k * 0.3, t);
+        f.right.rotation.x = -1.6 - 1.0 * pop + 0.2 * Math.sin(t * 6 + k) * pop;
+        f.left.rotation.x = -2.6 * pop;
+        if (pop > 0.9) fizz.burst(tip.getWorldPosition(w).clone(), 3, 2.2);
+      }
+      fizz.update(dt, 0);
       chips.update(dt, 0);
       sparkles.update(dt, 0);
       fw.update(dt);
@@ -1667,6 +2285,111 @@ function shanghai(aspect: number): EventScene {
   boats.push({ g: mkBoat(6, '#AA7D55', '#E4CD9E', false), z0: -26, v: 0.9, x: 1.5 });
   boats.push({ g: mkBoat(3.6, '#F8BB3D', '#FFFFFF', true), z0: -6, v: -0.7, x: -0.5 });
 
+  // Container barges working up and down the river, a ferry crossing it.
+  const boxColors = ['#FF698F', '#36AEBF', '#F8BB3D', '#A0BCAC', '#6074A1', '#E4ADC8'];
+  for (const [k, [x, z0, v]] of ([[3.4, -40, 0.8], [-5.6, -10, -0.55]] as [number, number, number][]).entries()) {
+    const g = new Group();
+    g.add(box(2.0, 0.6, 7.6, '#6C6E68', 0, -0.25, 0), box(1.6, 1.0, 1.2, '#FFFFFF', 0, 0.35, v > 0 ? -3.0 : 3.0), box(1.0, 0.3, 0.9, '#A0A5A9', 0, 1.35, v > 0 ? -3.0 : 3.0));
+    for (let i = 0; i < 4; i++) for (const cx of [-0.42, 0.42]) for (let j = 0; j < 1 + ((i + k) % 2); j++) g.add(box(0.8, 0.56, 1.1, boxColors[(i * 3 + j + k + (cx > 0 ? 1 : 0)) % 6], cx, 0.35 + j * 0.58, (v > 0 ? -1.6 : -2.2) + i * 1.2));
+    scene.add(g);
+    boats.push({ g, z0, v, x });
+  }
+  const ferry = mkBoat(3.0, '#36AEBF', '#FFFFFF', true);
+  ferry.rotation.y = Math.PI / 2;
+
+  // A cable-stayed bridge downriver, its traffic streaming across.
+  const BZ = -52;
+  scene.add(box(56, 0.45, 2.6, '#FFFFFF', 0, 3.6, BZ), box(56, 0.3, 0.12, '#FF698F', 0, 4.05, BZ + 1.25), box(56, 0.3, 0.12, '#FF698F', 0, 4.05, BZ - 1.25));
+  const stays: number[] = [];
+  for (const x of [-6, 3]) {
+    for (const s of [-1, 1]) scene.add(box(0.5, 10.5, 0.5, '#E4E4E4', x, 0.2, BZ + s * 1.1));
+    scene.add(box(0.5, 0.5, 2.7, '#E4E4E4', x, 10.3, BZ));
+    for (let k = 1; k <= 5; k++) for (const d of [-1, 1]) for (const s of [-1, 1]) stays.push(x, 10.2, BZ + s * 1.1, x + d * k * 1.7, 4.1, BZ + s * 1.2);
+  }
+  const stayGeo = new BufferGeometry();
+  stayGeo.setAttribute('position', new BufferAttribute(new Float32Array(stays), 3));
+  scene.add(new LineSegments(stayGeo, new LineBasicMaterial({ color: '#E4E4E4', transparent: true, opacity: 0.8 })));
+  const NC = 36;
+  const carBodies = new InstancedMesh(new BoxGeometry(0.9, 0.34, 0.46).translate(0, 0.17, 0), new MeshStandardMaterial({ roughness: 0.35 }), NC);
+  const headM = glow('#4a5578');
+  const tailM = glow('#4a5578');
+  const heads = new InstancedMesh(new BoxGeometry(0.04, 0.1, 0.38), headM, NC);
+  const tails = new InstancedMesh(new BoxGeometry(0.04, 0.1, 0.38), tailM, NC);
+  const cc = new Color();
+  const carCols = ['#FFFFFF', '#A0A5A9', '#FF698F', '#9FC3E9', '#3a3530', '#F2CD37'];
+  for (let i = 0; i < NC; i++) carBodies.setColorAt(i, cc.set(pastel(carCols[i % 6])));
+  for (const m of [carBodies, heads, tails]) m.frustumCulled = false;
+  scene.add(carBodies, heads, tails);
+  const carM = new Matrix4();
+
+  // The Expo 2010 China Pavilion: the red "Crown of the East" on its four piers.
+  const expo = new Group();
+  for (const [x, z] of [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]]) expo.add(box(1.0, 4, 1.0, '#c8102e', x, 0, z));
+  for (let k = 0; k < 5; k++) {
+    const w = 3.6 + k * 0.7;
+    expo.add(box(w, 0.56, w, '#c8102e', 0, 4 + k * 0.6, 0), box(w + 0.06, 0.05, w + 0.06, '#3a3530', 0, 4.56 + k * 0.6, 0));
+  }
+  expo.add(studsOn(16, 16, 7.0, plastic('#c8102e')));
+  expo.position.set(11.2, 0.5, 14.5);
+  expo.scale.setScalar(0.62);
+  scene.add(expo);
+
+  // Tower cranes on the construction tops, their warning lamps blinking.
+  const cranes: { jib: Group; lamp: Mesh; k: number }[] = [];
+  for (const [k, [x, y, z, h]] of ([[24, 18.5, -14, 4], [10, 20.5, -36, 4.5], [26, 13.5, -26, 3.5]] as [number, number, number, number][]).entries()) {
+    const g = new Group();
+    g.position.set(x, y, z);
+    g.add(box(0.4, h, 0.4, '#F2CD37', 0, 0, 0));
+    const jibG = new Group();
+    jibG.position.y = h;
+    jibG.add(box(7, 0.3, 0.3, '#F2CD37', 2.0, 0, 0), box(0.8, 0.7, 0.7, '#6C6E68', -1.7, -0.35, 0), box(0.5, 0.5, 0.5, '#FFFFFF', 0.1, -0.55, 0.42), box(0.14, 1.2, 0.14, '#F2CD37', 0, 0.3, 0));
+    jibG.add(box(0.03, 2.4, 0.03, '#3a3a3c', 4.2, -2.4, 0), box(0.3, 0.3, 0.3, '#3a3a3c', 4.2, -2.7, 0));
+    const lampM = mesh(new SphereGeometry(0.13, 8, 6), glow('#FF698F'), 5.5, 0.3, 0);
+    jibG.add(lampM);
+    jibG.rotation.y = k * 2.1;
+    g.add(jibG);
+    scene.add(g);
+    cranes.push({ jib: jibG, lamp: lampM, k });
+  }
+
+  // Rooftop screens by the river, cycling colours after dark.
+  const signs: MeshBasicMaterial[] = [];
+  for (const [x, z, , d, h] of blocks.slice(0, 3)) {
+    const m = glow('#4a5578');
+    signs.push(m);
+    const s = new Group();
+    s.add(box(0.12, 0.6, 0.12, '#6C6E68', -1, 0, 0), box(0.12, 0.6, 0.12, '#6C6E68', 1, 0, 0), box(2.6, 1.4, 0.1, m, 0, 0.6, 0));
+    s.position.set(x, h + 0.5, z + d / 2 - 0.3);
+    s.rotation.y = -0.3;
+    scene.add(s);
+  }
+  const neon = ['#FF698F', '#36AEBF', '#F2CD37', '#AC78BA', '#DFEEA5'].map((c) => new Color(c));
+
+  // The national flag over the Bund.
+  const cnFlag = bands(['#c8102e'], 1.4, 0.92);
+  cnFlag.add(box(0.22, 0.22, 0.08, '#F2CD37', 0.3, -0.3, 0), box(0.08, 0.08, 0.08, '#F2CD37', 0.6, -0.16, 0), box(0.08, 0.08, 0.08, '#F2CD37', 0.62, -0.42, 0));
+  const cnPole = flagPole(cnFlag, 2.6);
+  cnPole.position.set(-13, 6.8, 8);
+  scene.add(cnPole);
+
+  // More strollers on the promenade, and tourists photographing Pudong.
+  const strollers: { f: Fig; z0: number; k: number }[] = [];
+  for (let k = 0; k < 10; k++) {
+    const z0 = 13 - k * 3.4 - 1.3;
+    const f = person(scene, jackets[(k + 3) % 8], k % 5 === 2 ? '#FFFFFF' : null, k % 2 ? '#3a3530' : '#6074A1', k % 2 ? -9.3 : -8.8, 0.66, z0, k % 2 ? Math.PI : 0);
+    strollers.push({ f, z0, k });
+  }
+  const tourists: { f: Fig; flash: Mesh; k: number }[] = [];
+  for (const [k, z] of [7.4, 1.6, -4.2, -10.0].entries()) {
+    const f = person(scene, jackets[(k + 5) % 8], k % 2 ? '#F2CD37' : null, '#3d5a80', -8.55, 0.66, z, Math.PI / 2);
+    f.right.add(box(0.2, 0.14, 0.12, '#3a3530', 0.07, -0.45, 0.1));
+    f.right.rotation.x = f.left.rotation.x = -1.5;
+    const flash = mesh(new SphereGeometry(0.14, 8, 6), glow('#FFFFFF'), 0.07, -0.47, 0.2);
+    flash.visible = false;
+    f.right.add(flash);
+    tourists.push({ f, flash, k });
+  }
+
   lit.forEach((p, k) => scene.add(p.build(litMats[k])));
   const camera = new PerspectiveCamera(42, aspect, 0.1, 600);
   const pinkC = new Color('#ff7fb8');
@@ -1700,6 +2423,30 @@ function shanghai(aspect: number): EventScene {
         f.right.rotation.x = -Math.sin(t * 7 + k) * 0.4;
       }
       jib.rotation.y = 0.4 * Math.sin(t * 0.4);
+      // The bridge traffic: two streams, headlamps and tail lights after dusk.
+      for (let i = 0; i < NC; i++) {
+        const dir = i % 2 ? 1 : -1;
+        const x = ((((i * 3.1 + t * (3.2 + (i % 3) * 0.4)) % 56) + 56) % 56) * dir - dir * 28;
+        const z = BZ + (dir > 0 ? 0.55 : -0.55);
+        carBodies.setMatrixAt(i, carM.makeTranslation(x, 3.83, z));
+        heads.setMatrixAt(i, carM.makeTranslation(x + dir * 0.46, 4.05, z));
+        tails.setMatrixAt(i, carM.makeTranslation(x - dir * 0.46, 4.05, z));
+      }
+      carBodies.instanceMatrix.needsUpdate = heads.instanceMatrix.needsUpdate = tails.instanceMatrix.needsUpdate = true;
+      headM.color.copy(off).lerp(on, smooth(1.8, 2.6, t));
+      tailM.color.copy(off).lerp(pinkC, smooth(1.8, 2.6, t));
+      for (const { jib: j, lamp: l, k } of cranes) {
+        j.rotation.y = k * 2.1 + 0.5 * Math.sin(t * 0.35 + k);
+        l.visible = Math.sin(t * 4 + k * 2) > 0;
+      }
+      ferry.position.set(-6 + 1.2 * t, river.height(-6 + 1.2 * t, 12, t) * 0.5 + 0.1, 12);
+      signs.forEach((m, k) => m.color.copy(off).lerp(neon[(Math.floor(t * 1.4) + k * 2) % neon.length], smooth(2.4, 3.0, t)));
+      cnPole.children[2].rotation.y = Math.sin(t * 2.6) * 0.25;
+      for (const { f, z0, k } of strollers) {
+        f.group.position.z = z0 + (k % 2 ? -1 : 1) * 0.45 * t;
+        f.group.position.y = 0.66 + stride(f, t, k, 6.5, 0.4);
+      }
+      for (const { flash, k } of tourists) flash.visible = Math.sin(t * 2.3 + k * 1.9) > 0.97;
       const c = smooth(0, 8, t);
       camera.position.set(-4 + 3 * c, 8 + 1.5 * c, 46 - 6 * c);
       camera.lookAt(8 + 1 * c, 13 + 0.5 * c, -14);
