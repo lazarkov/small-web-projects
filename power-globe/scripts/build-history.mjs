@@ -23,7 +23,9 @@ const CACHE = join(ROOT, 'data', 'raw', 'history-images.json');
 
 async function main() {
   const cache = (await exists(CACHE)) ? JSON.parse(await readFile(CACHE, 'utf8')) : {};
-  await resolveImages(HISTORIES.flatMap((h) => h.events.map((e) => e.article)), cache, CACHE);
+  // --no-fetch: only what is already cached and downloaded (quick, and safe to run alongside others).
+  const offline = process.argv.includes('--no-fetch');
+  if (!offline) await resolveImages(HISTORIES.flatMap((h) => h.events.map((e) => e.article)), cache, CACHE);
 
   const index = [];
   for (const h of HISTORIES) {
@@ -44,6 +46,11 @@ async function main() {
         const optimised = name.replace(/\.\w+$/, '.jpg');
         if (await exists(join(dir, optimised))) name = optimised;
         const dest = join(dir, name);
+        if (offline && !(await exists(dest))) {
+          missing.push(`${e.title} (not fetched yet)`);
+          events.push({ ...e, image: null, credit: null });
+          continue;
+        }
         if (!(await exists(dest))) {
           process.stdout.write(`  fetching ${h.id}/${name}\n`);
           await sleep(4000);

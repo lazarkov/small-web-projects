@@ -1,4 +1,4 @@
-import { TEX_H, TEX_W } from '../texture';
+import { frontLine, lineAt, recolour, shapeAt, type Pt, type YMD } from './war';
 
 /**
  * Where the fronts actually ran: a country is coloured whole by its side,
@@ -10,32 +10,6 @@ import { TEX_H, TEX_W } from '../texture';
  * Positions are approximate, from the campaigns' maps (to the nearest few
  * tens of kilometres): good for the picture, not for a battle's detail.
  */
-
-type YMD = [number, number, number];
-type Pt = [number, number]; // lon, lat
-const at = (d: YMD) => d[0] + ((d[1] - 1) * 30.44 + d[2] - 1) / 365.25;
-
-/** A line through its dates (every key the same number of points, north to south or west to east). */
-function lineAt(keys: [YMD, Pt[]][], m: number): Pt[] | null {
-  if (m < at(keys[0][0]) || m > at(keys[keys.length - 1][0])) return null;
-  for (let i = 1; i < keys.length; i++) {
-    const a = at(keys[i - 1][0]);
-    const b = at(keys[i][0]);
-    if (m <= b) {
-      const u = (m - a) / (b - a || 1);
-      return keys[i - 1][1].map((p, k) => [p[0] + (keys[i][1][k][0] - p[0]) * u, p[1] + (keys[i][1][k][1] - p[1]) * u]);
-    }
-  }
-  return null;
-}
-
-/** The latest shape on or before a moment, until `until`. */
-function shapeAt(keys: [YMD, Pt[][]][], until: YMD, m: number): Pt[][] | null {
-  if (m < at(keys[0][0]) || m >= at(until)) return null;
-  let s = keys[0][1];
-  for (const [d, shapes] of keys) if (m >= at(d)) s = shapes;
-  return s;
-}
 
 // ------------------------------------------------------------ the Eastern Front
 // Fifteen points, north to south: the Arctic, Karelia, the Svir, Leningrad,
@@ -128,44 +102,8 @@ const CHINA: [YMD, Pt[][]][] = [
 
 // ------------------------------------------------------------ drawing
 
-const xy = ([lon, lat]: Pt): [number, number] => [((lon + 180) / 360) * TEX_W, ((90 - lat) / 180) * TEX_H];
-function trace(ctx: CanvasRenderingContext2D, pts: Pt[], close = true): void {
-  ctx.beginPath();
-  pts.forEach((p, i) => (i ? ctx.lineTo(...xy(p)) : ctx.moveTo(...xy(p))));
-  if (close) ctx.closePath();
-}
-/** Recolour what is already painted inside a shape (the sea stays clear), keeping its transparency. */
-function recolour(ctx: CanvasRenderingContext2D, shape: Pt[], color: string, clip?: Pt[]): void {
-  ctx.save();
-  if (clip) {
-    trace(ctx, clip);
-    ctx.clip();
-  }
-  ctx.globalCompositeOperation = 'source-atop';
-  ctx.fillStyle = color;
-  trace(ctx, shape);
-  ctx.fill();
-  ctx.restore();
-}
-/** The front itself: a thin bright line over the land. */
-function frontLine(ctx: CanvasRenderingContext2D, line: Pt[]): void {
-  ctx.save();
-  ctx.globalCompositeOperation = 'source-atop';
-  ctx.strokeStyle = '#fff2c4';
-  ctx.lineWidth = 2;
-  ctx.lineJoin = 'round';
-  trace(ctx, line, false);
-  ctx.stroke();
-  ctx.restore();
-}
-
-/** Is any front line in play at a moment (so the map must repaint as it moves)? */
-export function linesActive(m: number): boolean {
-  return !!(lineAt(EAST, m) || lineAt(ITALY, m) || lineAt(WEST, m) || shapeAt(NORMANDY, [1944, 8, 25], m) || shapeAt(CHINA, [1945, 8, 15], m));
-}
-
 /** Paint the ground each side truly held over the country colours. */
-export function drawLines(canvas: HTMLCanvasElement, m: number, color: { allied: string; axis: string }): void {
+export function drawLines(canvas: HTMLCanvasElement, m: number, color: { allied: string; axis: string }, _painter?: unknown): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const east = lineAt(EAST, m);

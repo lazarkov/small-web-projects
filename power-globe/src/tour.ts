@@ -499,6 +499,18 @@ export class Tour {
     clock.sunOverride = null;
   }
 
+  /**
+   * Keep the open card at least `ms` more (a scene playing on it): the
+   * tour waits for the scene to finish before moving on.
+   */
+  holdAtLeast(ms: number): void {
+    if (!this.touring || !this.releaseStop || this.held) return;
+    const left = this.msLeft - (performance.now() - this.armedAt);
+    if (ms <= left) return;
+    this.armTimer(ms);
+    this.startCountdown(ms);
+  }
+
   /** The card's timer: it moves the tour on after `ms`. */
   private armTimer(ms: number): void {
     window.clearTimeout(this.stopTimer);

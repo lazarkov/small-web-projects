@@ -4,7 +4,14 @@ import { Lifelines } from '../lifelines';
 import { sequential } from '../palette';
 import { formatYear, momentIn, piecewiseScale } from '../timescale';
 import INDEX from './history-index.json';
-import { FrontLayer, POWER_SIDE, SIDE_COLOR, WarMap } from './ww2-sides';
+import { FrontLayer, SIDE_COLOR, WarMap, type WarDef } from './war';
+import { WW1 } from './ww1';
+import { WW2 } from './ww2-sides';
+import { COLD_WAR } from './coldwar';
+
+/** Timelines that are a world war: their two sides on the map, their fronts and armies. */
+const WARS: Record<string, WarDef> = { ww1: WW1, ww2: WW2, 'cold-war': COLD_WAR };
+import { TerritorySpread } from './spread';
 import {
   $, bindStateTooltip, paintBorders, placeTooltip, renderKey, renderLegend, renderSources, SHARED_SOURCES,
 } from './common';
@@ -37,14 +44,34 @@ interface HistoryMeta {
     unit: string;
     note: string;
     years: number[];
-    /** One value per year (around mid-year); `surrendered` [y, m, d]: nothing from that date on. */
-    powers: { name: string; values: number[]; surrendered?: [number, number, number] }[];
+    /**
+     * One value per year (around mid-year); `surrendered` [y, m, d]: nothing from that date on (shown as
+     * `endLabel`, 'surrendered' by default); `joined`: not listed before it entered the war.
+     */
+    powers: { name: string; values: number[]; surrendered?: [number, number, number]; joined?: [number, number, number]; endLabel?: string }[];
   };
   /**
    * The panel's other view (World War II): deaths so far, each value the
    * running total at the end of that year.
    */
   casualties?: {
+    unit: string;
+    note: string;
+    years: number[];
+    powers: { name: string; values: number[]; joined?: [number, number, number] }[];
+  };
+  /**
+   * A country history's panel: beside who held power, its population and
+   * its rivals', at any years (read in between), `powers[0]` the country.
+   */
+  population?: {
+    unit: string;
+    note: string;
+    years: number[];
+    powers: { name: string; values: number[] }[];
+  };
+  /** Beside population: the economy, in dollars (the Cold War's panel). */
+  gdp?: {
     unit: string;
     note: string;
     years: number[];
@@ -55,7 +82,7 @@ interface HistoryMeta {
     unit: string;
     note: string;
     years: number[];
-    powers: { name: string; values: number[]; surrendered?: [number, number, number] }[];
+    powers: { name: string; values: number[]; surrendered?: [number, number, number]; joined?: [number, number, number]; endLabel?: string }[];
   };
 }
 
@@ -92,9 +119,20 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
     summary: meta.summary,
     keywords: `history ${meta.keywords}`,
 
+    // The Cold War's last year on the 1994 borders: the Soviet republics there to break away
+    // (the snapshots hold the USSR whole from 1960 until 1994).
+    ...(meta.id === 'cold-war' ? { bordersAt: (y: number) => (y >= 1991 ? 1994 : null) } : {}),
+
     async mount(ctx) {
       const words = meta.people ?? RULERS;
+      // A war's panel ranks the powers (and its strip holds the war's states); a country's
+      // keeps who held power, with its territory and population beside it.
+      const isWar = !!meta.casualties;
+      const country = !isWar && !!(meta.territory || meta.population || meta.gdp);
+      // World War II's strip holds the war's states, not its leaders.
+      const statesStrip = meta.people?.heading === 'States in';
       const { globe, painter, labels, tour } = ctx;
+      if (import.meta.env.DEV) Object.assign(window, { __painter: painter, __setYear: ctx.setYear });
       ctx.progress(`Loading ${meta.title.replace('History of ', '')}`, 0.35);
       let cached = false;
       const data = await cachedJson<{ leaders: Leader[]; events: HistoryEvent[] }>(
@@ -117,8 +155,9 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       const home = { polities: meta.polities, iso: meta.iso, tint: HOME_TINT };
       // World War II colours the two sides instead: the Allies blue, the Axis
       // and what it held red, by the date - and shows the armies on the fronts.
-      const sides = meta.id === 'ww2';
-            const fronts = sides ? new FrontLayer(globe, ((): HTMLElement => {
+      const warDef = WARS[meta.id];
+      const sides = !!warDef;
+            const fronts = warDef ? new FrontLayer(warDef, globe, ((): HTMLElement => {
         const host = document.createElement('div');
         host.className = 'army-labels';
         host.setAttribute('aria-hidden', 'true');
@@ -142,7 +181,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         }
         return mapMoment;
       };
-      const war = sides ? new WarMap(painter, globe, (m) => fronts?.set(m)) : null;
+      const war = warDef ? new WarMap(warDef, painter, globe, (m) => fronts?.set(m)) : null;
       const paintWar = (force = false) => {
         const m = warMoment(ctx.year());
         if (import.meta.env.DEV) Object.assign(window, { __warMoment: m, __painter: painter });
@@ -154,7 +193,9 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         ctx.onBorders(() => paintWar(true));
       } else {
         paintBorders(painter, globe, home);
-        ctx.onBorders(() => paintBorders(painter, globe, home));
+        // The country's ground grows and shrinks from its heart as the borders change.
+        const spread = new TerritorySpread(painter, globe, home, meta.view);
+        ctx.onBorders(() => spread.repaint());
       }
       bindStateTooltip(globe, painter, $('tooltip'));
 
@@ -175,7 +216,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           tooltip: $('tooltip'),
           placeTooltip,
           onSelect: (id) => select(leaders[Number(id)] ?? null, 'lifelines'),
-          label: meta.territory
+          label: statesStrip
             ? 'States of the war: each state as a bar over the years it existed, with a dot for each event'
             : 'Who held power: each ruler or leader as a bar over their years in power',
         }
@@ -194,15 +235,23 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
        * yearly mid-year figures, and nothing from its surrender on - so the
        * "Japan surrenders" card shows Japan surrendered.
        */
-      const held = (p: NonNullable<HistoryMeta['territory']>['powers'][number], at: number): number => {
-        const T = meta.territory!;
+      const held = (
+        p: { values: number[]; surrendered?: [number, number, number] },
+        at: number,
+        T: { years: number[] } = meta.territory!
+      ): number => {
         // A day's grace: a card's moment is in UTC, and Tokyo's morning of 2 September is still the 1st there.
         if (p.surrendered && at >= fracYear(...p.surrendered) - 1.5 / 365.25) return 0;
         const x = at - 0.5; // the figures are for mid-year
-        const k = Math.max(0, Math.min(T.years.length - 1, Math.floor(x - T.years[0])));
-        const k2 = Math.min(T.years.length - 1, k + 1);
-        const u = Math.max(0, Math.min(1, x - T.years[k]));
-        return Math.round(p.values[k] + (p.values[k2] - p.values[k]) * u);
+        const ys = T.years;
+        if (x <= ys[0]) return p.values[0];
+        if (x >= ys[ys.length - 1]) return p.values[ys.length - 1];
+        let k = 0;
+        while (k < ys.length - 2 && x > ys[k + 1]) k++;
+        const u = (x - ys[k]) / (ys[k + 1] - ys[k] || 1);
+        // A power that did not exist yet (or any more) appears or ends at the figure's year, not by fading in.
+        if (p.values[k] === 0 || p.values[k + 1] === 0) return u < 1 ? p.values[k] : p.values[k + 1];
+        return Math.round(p.values[k] + (p.values[k + 1] - p.values[k]) * u);
       };
 
       /**
@@ -222,14 +271,24 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         return pts[pts.length - 1][1];
       };
 
-      /** Which series the panel shows: land held, or deaths so far. */
-      let view: 'territory' | 'casualties' | 'soldiers' = 'territory';
-      if (meta.territory && meta.casualties) {
+      /** Which series the panel shows: a war's land held, deaths or men; a country's rulers, land or people. */
+      type View = 'rulers' | 'territory' | 'casualties' | 'soldiers' | 'population' | 'gdp';
+      let view: View = country ? 'rulers' : 'territory';
+      const views: [View, string][] = isWar
+        ? [['territory', 'Territory'], ['casualties', 'Casualties'], ...(meta.soldiers ? [['soldiers', 'Soldiers'] as [View, string]] : [])]
+        : country
+          ? ([
+              ['rulers', WARS[meta.id] ? 'Leaders' : 'Rulers'],
+              ...(meta.territory ? [['territory', 'Territory']] : []),
+              ...(meta.population ? [['population', 'Population']] : []),
+              ...(meta.gdp ? [['gdp', 'GDP']] : []),
+            ] as [View, string][])
+          : [];
+      if (views.length > 1) {
         const sw = document.createElement('div');
         sw.className = 'panel-switch';
         sw.setAttribute('role', 'group');
         sw.setAttribute('aria-label', 'Show');
-        const views = [['territory', 'Territory'], ['casualties', 'Casualties'], ...(meta.soldiers ? [['soldiers', 'Soldiers']] : [])] as ['territory' | 'casualties' | 'soldiers', string][];
         for (const [v, label] of views) {
           const b = document.createElement('button');
           b.type = 'button';
@@ -239,7 +298,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           b.addEventListener('click', () => {
             if (view === v) return;
             view = v;
-            track('panel_view', { view: v });
+            track('panel_view', { view: v, timeline: meta.id });
             for (const x of sw.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x.dataset.view === v));
             renderList(ctx.year());
           });
@@ -250,19 +309,35 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       /** Territory held, or deaths so far, at the open card's date (mid-year when browsing), largest first. */
       function renderTerritory(year: number): void {
-        const T = view === 'casualties' && meta.casualties ? meta.casualties : view === 'soldiers' && meta.soldiers ? meta.soldiers : meta.territory!;
+        const T =
+          view === 'casualties' && meta.casualties ? meta.casualties
+          : view === 'soldiers' && meta.soldiers ? meta.soldiers
+          : view === 'population' && meta.population ? meta.population
+          : view === 'gdp' && meta.gdp ? meta.gdp
+          : (meta.territory ?? meta.population ?? meta.gdp)!;
         const deaths = T === meta.casualties;
         const troops = T === meta.soldiers;
+        const people = T === meta.population;
+        const money = T === meta.gdp;
         const card = tour.openStop;
         const onCard = card && card.year === Math.floor(year) ? card : null;
         const at = onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
         const y = Math.floor(at);
-        const label = deaths ? 'Deaths so far' : troops ? 'Men under arms' : 'Territory held';
-        $('ranking-title').textContent = onCard ? `${label}, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `${label}, mid-${y}`;
+        const label = deaths ? 'Deaths so far' : troops ? 'Men under arms' : people ? 'Population' : money ? 'GDP' : 'Territory held';
+        $('ranking-title').textContent = country
+          ? `${label}, ${formatYear(y)}`
+          : onCard ? `${label}, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `${label}, mid-${y}`;
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
         const rows = T.powers
-          .map((p) => ({ name: p.name, v: deaths ? dead(p, at) : held(p as NonNullable<HistoryMeta['territory']>['powers'][number], at) }))
+          // A power is listed from the day it entered the war.
+          .filter((p) => {
+            const joined = (p as { joined?: [number, number, number] }).joined;
+            return !joined || at >= fracYear(...joined);
+          })
+          .map((p, i) => ({ name: p.name, home: country && !warDef && i === 0, end: (p as { endLabel?: string }).endLabel, v: deaths ? dead(p, at) : held(p, at, T) }))
+          // A country's rivals that did not exist yet (or any more) are left out.
+          .filter((r) => !country || r.v > 0)
           .sort((a, b) => b.v - a.v);
         const max = Math.max(...rows.map((r) => r.v)) || 1;
         rows.forEach((r, k) => {
@@ -281,14 +356,21 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           bar.className = 'rank-bar';
           bar.style.width = `${Math.max(r.v ? 2 : 0, (r.v / max) * 100)}%`;
           // The two sides in their colours (World War II): blue the Allies, red the Axis.
-          const side = sides ? POWER_SIDE[r.name] : undefined;
+          const side = warDef ? warDef.powerSide[r.name] : undefined;
           bar.style.background = side ? SIDE_COLOR[side] : sequential(0.25 + 0.75 * (r.v / max));
           if (side) bar.style.opacity = String(0.55 + 0.45 * (r.v / max));
           if (side) name.style.color = side === 'allied' ? '#8fb8ff' : '#ff9a9e';
+          // A country's own row in its tint, its rivals in grey-blue.
+          if (country && !side) {
+            bar.style.background = r.home ? HOME_TINT : 'rgba(170, 186, 214, 0.55)';
+            if (r.home) name.style.fontWeight = '700';
+          }
           main.append(name, bar);
           const value = document.createElement('span');
           value.className = 'rank-value';
-          value.textContent = r.v ? `${bigNumber(r.v)}${deaths || troops ? '' : ` ${T.unit}`}` : deaths ? '-' : 'surrendered';
+          value.textContent = r.v
+            ? money ? (r.v >= 1e12 ? `$${(r.v / 1e12).toFixed(1)}T` : `$${Math.round(r.v / 1e9)}B`)
+            : `${bigNumber(r.v)}${deaths || troops || people ? '' : ` ${T.unit}`}` : deaths ? '-' : r.end ?? 'surrendered';
           row.append(ord, document.createElement('span'), main, value);
           li.append(row);
           host.append(li);
@@ -300,7 +382,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       }
 
       function renderList(year: number): void {
-        if (meta.territory) return renderTerritory(year);
+        if (isWar || (country && view !== 'rulers')) return renderTerritory(year);
         const now = inPower(year);
         $('ranking-title').textContent = `${words.heading} ${formatYear(year)}`;
         const host = $<HTMLOListElement>('ranking');
@@ -431,24 +513,18 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       renderKey([
         ...(sides
           ? ([
-              ['key-swatch key-allied', 'the Allies, and lands they held'],
-              ['key-swatch key-axis', 'the Axis, and lands it occupied'],
+              ['key-swatch key-allied', warDef!.key.allied],
+              ['key-swatch key-axis', warDef!.key.axis],
               ['key-army', 'an army on a main front, with its strength (approximate)'],
             ] as [string, string][])
           : []),
-        ['key-life', sides ? 'a state of the war, over the years it existed' : 'a reign or term in office'],
+        ['key-life', statesStrip ? 'a state of the war, over the years it existed' : 'a reign or term in office'],
         ['key-dot key-work', 'an event in that time'],
         ['key-dot', 'event mark - click, or press Play'],
       ]);
       renderSources([
         { label: 'Events and leaders', cite: 'Written for this timeline; early dates are the conventional estimates' },
-        ...(sides
-          ? [
-              { label: 'Sides and occupations', cite: 'Dates of entry, occupation, liberation and surrender from the campaigns’ standard histories; each country is coloured whole' },
-              { label: 'Armies on the fronts', cite: 'Commonly cited strengths of the forces engaged (Wikipedia campaign articles, after Glantz and others); approximate' },
-              { label: 'Men under arms', cite: 'Mark Harrison (ed.), The Economics of World War II (1998); China and pre-war years estimated' },
-            ]
-          : []),
+        ...(warDef ? warDef.sources : []),
         { label: 'Event images', cite: 'The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons' },
         ...SHARED_SOURCES,
       ]);
@@ -463,7 +539,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       ctx.onEscape(() => select(null, 'escape'));
       tour.onPerson = (id) => select(leaders[Number(id)] ?? null, 'story_card');
       // The territory panel follows the open card's date.
-      if (meta.territory) {
+      if (meta.territory || country) {
         tour.onCard = () => {
           renderList(ctx.year());
           if (sides) paintWar();
@@ -472,7 +548,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       ctx.onYear(update);
       ctx.setScale(scale, meta.start);
-      const country = meta.title.replace('History of ', '').replace(/^the /i, '');
+      const countryName = meta.title.replace('History of ', '').replace(/^the /i, '');
       tour.setStops(
         events.map((e) => {
           const [m, day, h] = e.when ?? [6, 21, (((12 - e.lon / 15) % 24) + 24) % 24];
@@ -482,11 +558,11 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             credit: e.credit ?? { artist: '', license: '', url: '' },
             // Events fought or signed abroad (Vimy Ridge, Juno Beach) keep
             // their true place; the card says why the tour has left home.
-            kind: e.abroad ? `${country} abroad` : country,
+            kind: e.abroad ? `${countryName} abroad` : countryName,
             moment: momentIn(e.year, m, day, h),
             dateLabel: e.when ? undefined : e.year < 1500 ? `c. ${formatYear(e.year)}` : formatYear(e.year),
             // With a territory panel, the strip holds states, not people: no list on the card.
-            people: meta.territory ? undefined : inPower(e.year).map((l) => ({
+            people: statesStrip ? undefined : inPower(e.year).map((l) => ({
               id: l.id, name: l.name, life: `${l.role}, ${term(l)}`, from: l.from, to: l.to ?? NOW,
             })),
             peoplePrefix: words.prefix,

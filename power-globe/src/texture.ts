@@ -73,6 +73,8 @@ export interface PaintInput {
   highlight?: string | null;
   /** Wash over unattributed land; 0 leaves it untouched. Default: a faint dark wash. */
   noDataAlpha?: number;
+  /** False to fill only, without the border and coast lines (for effects that draw them themselves). */
+  lines?: boolean;
 }
 
 /** Properties of a historical border polygon - see scripts/build-borders.mjs. */
@@ -326,6 +328,7 @@ export class SurfacePainter {
     // side only). They keep adjacent regions on similar ramp steps legible -
     // the 2px-surface-gap rule, adapted to a map where fills must touch.
     // Pale lines read on satellite imagery, where dark ones vanish into forest.
+    if (input.lines === false) return;
     ctx.lineWidth = 1.2;
     ctx.strokeStyle = 'rgba(255,240,230,0.42)';
     ctx.beginPath();

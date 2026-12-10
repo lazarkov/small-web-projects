@@ -123,6 +123,8 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     // The card steps aside: no picture, a narrow panel on the right.
     document.body.classList.add('scene-playing');
 
+    // On a tour, the card waits for its scene to finish (and a beat after).
+    tour.holdAtLeast(event.duration * 1000 + 1500);
     const p = { stop, renderer, event, baseFov, env, frame: 0, ending: false };
     playing = p;
     let t = 0;

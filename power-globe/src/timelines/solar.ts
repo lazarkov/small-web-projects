@@ -118,18 +118,16 @@ export const SOLAR: TimelineDef = {
     // ------------------------------------------------------------ panel
     const fmtAU = (au: number) => `${au < 10 ? au.toFixed(2) : au.toFixed(1)} AU`;
 
-    function renderList(year: number): void {
-      $('ranking-title').textContent = `The planets, ${formatYear(year)}`;
+    /** The list's rows, built once and updated in place as the years go by (bars slide, numbers count). */
+    const rows = new Map<PlanetId, { btn: HTMLButtonElement; meta: HTMLElement; bar: HTMLElement; value: HTMLElement }>();
+    function buildList(): void {
       const host = $<HTMLOListElement>('ranking');
       host.replaceChildren();
       for (const p of PLANETS) {
-        const f = formation(p.id, year);
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'rank-row';
-        if (p.id === selected) btn.setAttribute('aria-current', 'true');
-        if (f <= 0) btn.classList.add('is-unformed');
         const main = document.createElement('span');
         main.className = 'rank-main';
         const name = document.createElement('span');
@@ -137,19 +135,16 @@ export const SOLAR: TimelineDef = {
         name.textContent = p.dwarf ? `${p.name} (dwarf)` : p.name;
         const meta = document.createElement('span');
         meta.className = 'rank-meta';
-        meta.textContent = status(p.id, year);
         const bar = document.createElement('span');
         bar.className = 'rank-bar';
-        bar.style.width = `${Math.max(f > 0 ? 3 : 0, f * 100)}%`;
-        bar.style.background = sequential(0.25 + 0.75 * f);
         main.append(name, meta, bar);
         const value = document.createElement('span');
         value.className = 'rank-value';
-        value.textContent = f > 0 ? fmtAU(orbitAU(p.id, year)) : '-';
         btn.append(document.createElement('span'), document.createElement('span'), main, value);
         btn.addEventListener('click', () => select(p.id, 'list'));
         li.append(btn);
         host.append(li);
+        rows.set(p.id, { btn, meta, bar, value });
       }
       const note = document.createElement('li');
       note.className = 'rank-empire territory-note';
@@ -157,12 +152,41 @@ export const SOLAR: TimelineDef = {
       host.append(note);
     }
 
+    function renderList(year: number): void {
+      if (!rows.size) buildList();
+      $('ranking-title').textContent = `The planets, ${formatYear(year)}`;
+      for (const p of PLANETS) {
+        const r = rows.get(p.id)!;
+        const f = formation(p.id, year);
+        if (p.id === selected) r.btn.setAttribute('aria-current', 'true');
+        else r.btn.removeAttribute('aria-current');
+        r.btn.classList.toggle('is-unformed', f <= 0);
+        const meta = status(p.id, year);
+        if (r.meta.textContent !== meta) r.meta.textContent = meta;
+        r.bar.style.width = `${Math.max(f > 0 ? 3 : 0, f * 100)}%`;
+        r.bar.style.background = sequential(0.25 + 0.75 * f);
+        const value = f > 0 ? fmtAU(orbitAU(p.id, year)) : '-';
+        if (r.value.textContent !== value) r.value.textContent = value;
+      }
+    }
+
+    /** What the detail card was last built for, and its line for the year on show. */
+    let detailFor = '';
+    let detailNow: HTMLElement | null = null;
     function renderDetail(year: number): void {
       if (!selected) {
         $('detail').hidden = true;
+        detailFor = '';
         return;
       }
       const p = planet(selected);
+      // Mid-journey only the year line moves; the card is rebuilt when the planet or its state changes.
+      const key = `${p.id}|${status(p.id, year)}`;
+      if (key === detailFor && detailNow) {
+        detailNow.textContent = `${formatYear(year)}: ${status(p.id, year)}`;
+        return;
+      }
+      detailFor = key;
       $('detail').hidden = false;
       $('detail-title').textContent = p.facts.kind;
       const body = $('detail-body');
@@ -173,6 +197,7 @@ export const SOLAR: TimelineDef = {
       const now = document.createElement('p');
       now.className = 'detail-sub';
       now.textContent = `${formatYear(year)}: ${status(p.id, year)}`;
+      detailNow = now;
       const h = document.createElement('p');
       h.className = 'detail-section';
       h.textContent = 'Today';
@@ -225,8 +250,9 @@ export const SOLAR: TimelineDef = {
       else if (selected) track('detail_close', { planet: selected, from });
       selected = id;
       stage.highlight(id);
-      renderList(ctx.year());
-      renderDetail(ctx.year());
+      detailFor = '';
+      renderList(stage.shownYear);
+      renderDetail(stage.shownYear);
       if (id) {
         tour.stop();
         void stage.fly(id, 1600);
@@ -297,6 +323,16 @@ export const SOLAR: TimelineDef = {
       placeTooltip(tip, { clientX: x, clientY: y } as PointerEvent);
     };
 
+    // The panel follows the year the stage is showing, through its journeys - a few times a second.
+    let panelAt = 0;
+    stage.onShownYear = (shown) => {
+      const now = performance.now();
+      if (now - panelAt < 90 && shown !== ctx.year()) return;
+      panelAt = now;
+      renderList(shown);
+      renderDetail(shown);
+    };
+
     function update(year: number): void {
       stage.setYear(year);
       if (!tour.playing && !tour.openStop) {
@@ -307,8 +343,6 @@ export const SOLAR: TimelineDef = {
       const formed = PLANETS.filter((p) => !p.dwarf && formation(p.id, year) >= 1).length;
       const made = events.filter((e) => e.year <= year).length;
       $('year-note').textContent = `${formed} of 8 planets formed · ${made} of ${events.length} events`;
-      renderList(year);
-      renderDetail(year);
       strip.draw();
     }
 

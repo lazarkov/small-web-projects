@@ -87,7 +87,8 @@ const normName = (s: string | undefined) => (s ?? '').toLowerCase().trim();
 export function paintBorders(
   painter: SurfacePainter,
   globe: Globe,
-  home?: { polities: string[]; iso: string; tint: string }
+  home?: { polities: string[]; iso: string; tint: string },
+  only?: 'fill' | 'lines'
 ): void {
   const names = new Set((home?.polities ?? []).map(normName));
   const isHome = (id: string): boolean => {
@@ -97,11 +98,13 @@ export function paintBorders(
     return names.has(normName(info.n)) || names.has(normName(info.p));
   };
   painter.paint({
-    ownerOf: (id) => (isHome(id) ? 'home' : null),
+    // 'lines': every state outlined on its own, no tint.
+    ownerOf: (id) => (only !== 'lines' && isHome(id) ? 'home' : null),
     colorFor: () => home?.tint ?? null,
     alphaFor: () => 0.34,
     hatchFor: () => false,
     noDataAlpha: 0,
+    lines: only !== 'fill',
   });
   globe.refreshSurface();
 }

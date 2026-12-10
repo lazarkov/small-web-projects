@@ -112,7 +112,7 @@ async function main(): Promise<void> {
     return s;
   };
   async function syncBorders(y: number): Promise<void> {
-    const snap = snapshotFor(y);
+    const snap = def?.bordersAt?.(y) ?? snapshotFor(y);
     if (snap == null || snap === wantedSnapshot) return;
     wantedSnapshot = snap;
     const topo = await cachedJson<Topology>(`borders-${snap}`, `data/borders/${snap}.json`);

@@ -92,7 +92,21 @@ interface Planet {
   phase: number;
   radius: number;
   label: HTMLElement;
+  /** How much of its mass it should have gathered by the year on show, 0..1. */
+  want: number;
+  /** How much it has been drawn gathering, easing toward `want`. */
+  grown: number;
+  /** The dust falling onto it while it grows (made when first needed). */
+  dust: Points | null;
+  /** Its old surface map, fading out over the new one. */
+  fade: { mesh: Mesh<SphereGeometry, MeshStandardMaterial>; t0: number } | null;
 }
+
+/** The journey from one year to another, and a changed surface's cross-fade (ms). */
+const TRAVEL_MS = 2200;
+const FADE_MS = 1400;
+/** Grains in a forming planet's swirl of dust. */
+const DUST_N = 600;
 
 export class SolarStage {
   readonly renderer: WebGLRenderer;
@@ -266,6 +280,7 @@ export class SolarStage {
       this.planets.set(def.id, {
         id: def.id, group, tilt, air, mesh, dot, orbit, radius,
         phase: def.phase, label: this.makeLabel(def.id, def.name),
+        want: 0, grown: 0, dust: null, fade: null,
       });
     }
     // Saturn's rings, and Uranus's faint ones round its tipped-over equator.
@@ -371,7 +386,7 @@ export class SolarStage {
     this.resize();
     window.addEventListener('resize', () => this.resize());
     matchMedia(MOBILE_QUERY).addEventListener('change', () => this.resize());
-    this.setYear(this.year);
+    this.apply(this.year);
     const loop = () => {
       this.frame();
       requestAnimationFrame(loop);
@@ -402,7 +417,7 @@ export class SolarStage {
 
   /** Redraw everything for the current year (after an effect has borrowed something). */
   refresh(): void {
-    this.setYear(this.year);
+    this.apply(this.year);
   }
 
   private lookOverride: ReturnType<typeof earthLook> | null = null;
@@ -411,19 +426,19 @@ export class SolarStage {
   /** How molten Earth looks, 0..1, while an effect plays (null: by the year). */
   setEarthMolten(v: number | null): void {
     this.moltenOverride = v;
-    this.setYear(this.year);
+    this.apply(this.year);
   }
 
   /** Show Earth with another face for a while (Snowball Earth freezing over); null: the year's. */
   setEarthLook(look: ReturnType<typeof earthLook> | null): void {
     this.lookOverride = look;
-    this.setYear(this.year);
+    this.apply(this.year);
   }
 
   /** Hold Uranus at a tilt (radians) while an effect tips it over; null lets the year decide. */
   setUranusTilt(rad: number | null): void {
     this.tiltOverride = rad;
-    this.setYear(this.year);
+    this.apply(this.year);
   }
 
   /** A temporary label that follows a point (Eris, a passing comet); returns its remover. */
@@ -467,7 +482,7 @@ export class SolarStage {
    */
   setSatellite(id: 'moon' | 'charon', scale: number | null): void {
     this.satScale[id] = scale;
-    this.setYear(this.year);
+    this.apply(this.year);
   }
 
   hideMoon(hidden: boolean): void {
@@ -673,7 +688,53 @@ export class SolarStage {
     if (want !== this.region || (this.following && this.following !== want)) void this.fly(want, 1400);
   }
 
+  /** The year the timeline is at; the stage travels to it rather than jumping (see `frame`). */
+  private target = Number.NaN;
+  private travel: { from: number; to: number; t0: number } | null = null;
+  private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** Called as the year the stage shows moves (each frame of a journey). */
+  onShownYear: ((year: number) => void) | null = null;
+
+  /**
+   * Go to a year: through the years in between, over a couple of seconds -
+   * the planets growing, migrating, the gas clearing - not in one frame.
+   */
   setYear(year: number): void {
+    if (year === this.target) return;
+    const first = Number.isNaN(this.target);
+    this.target = year;
+    if (first || this.still) {
+      this.travel = null;
+      this.apply(year);
+      // Arriving (or without motion): the planets as they are, not growing in.
+      for (const p of this.planets.values()) p.grown = p.want;
+      this.onShownYear?.(year);
+      return;
+    }
+    const now = performance.now();
+    // Years arriving frame after frame (a tour's flight, a dragged slider): follow them closely.
+    // A single jump: travel there, eased.
+    const streaming = now - this.lastSet < 250;
+    this.lastSet = now;
+    if (streaming) {
+      this.travel = null;
+      this.following_ = true;
+    } else {
+      this.following_ = false;
+      this.travel = { from: this.year, to: year, t0: now };
+    }
+  }
+
+  private lastSet = 0;
+  /** Following a stream of years (each frame closes most of the gap). */
+  private following_ = false;
+
+  /** The year on show, mid-journey or not. */
+  get shownYear(): number {
+    return this.year;
+  }
+
+  private apply(year: number): void {
     this.year = year;
     const y = year;
     // The cloud falls in, flattens and spins up; its gas is then blown away.
@@ -698,10 +759,10 @@ export class SolarStage {
     this.light.intensity = 0.4 + 2.8 * born * (0.75 + 0.25 * ignite);
 
     for (const p of this.planets.values()) {
+      // How much it should have gathered; `frame` grows it there, gathering dust (no popping in).
       const f = formation(p.id, y);
-      p.group.visible = f > 0;
+      p.want = f;
       p.orbit.visible = f > 0;
-      p.mesh.scale.setScalar(Math.max(0.3, Math.cbrt(f)));
       const a = drawDistance(orbitAU(p.id, y));
       p.orbit.scale.setScalar(a);
       p.group.userData.a = a;
@@ -709,7 +770,7 @@ export class SolarStage {
     // Earth's face through time; Mars's wet youth.
     const earth = this.planets.get('earth')!;
     const look = this.lookOverride ?? earthLook(y);
-    earth.mesh.material.map = this.earthTextures[look];
+    this.swapMap(earth, this.earthTextures[look]);
     earth.mesh.material.emissive.set(look === 'magma' ? 0xff4a10 : 0x000000);
     earth.mesh.material.emissiveIntensity = look === 'magma' ? 0.55 : 0;
     // The molten glow over it: by the year, or as an effect sets it (the Moon-forming impact).
@@ -718,7 +779,7 @@ export class SolarStage {
     this.magmaLayer.material.opacity = molten;
     earth.mesh.material.needsUpdate = true;
     const mars = this.planets.get('mars')!;
-    mars.mesh.material.map = marsWet(y) ? this.marsTextures.wet : this.marsTextures.dry;
+    this.swapMap(mars, marsWet(y) ? this.marsTextures.wet : this.marsTextures.dry);
     mars.mesh.material.needsUpdate = true;
     // The Moon, from the giant impact on; very close at first.
     this.moonByYear = y >= -4_510_000_000;
@@ -794,10 +855,104 @@ export class SolarStage {
     pos.needsUpdate = true;
   }
 
+  /** Give a planet a new surface map, the old one fading out over it. */
+  private swapMap(p: Planet, map: Texture | CanvasTexture): void {
+    const mat = p.mesh.material;
+    if (mat.map === map) return;
+    if (mat.map && p.grown > 0.05 && !this.still) {
+      p.fade?.mesh.removeFromParent();
+      const over = new Mesh(
+        new SphereGeometry(p.radius * 1.003, 64, 40),
+        new MeshStandardMaterial({ map: mat.map, roughness: 1, metalness: 0, transparent: true, depthWrite: false })
+      );
+      p.mesh.add(over);
+      p.fade = { mesh: over, t0: performance.now() };
+    }
+    mat.map = map;
+  }
+
+  /** The dust a growing planet gathers: a flattened swirl spiralling in onto it, thinning as it fills out. */
+  private accrete(p: Planet, g: number, dt: number): void {
+    const forming = p.want > 0 && g < 0.995;
+    if (!forming) {
+      if (p.dust) p.dust.visible = false;
+      return;
+    }
+    if (!p.dust) {
+      const pos = new Float32Array(DUST_N * 3);
+      const data = { r: new Float32Array(DUST_N), a: new Float32Array(DUST_N), h: new Float32Array(DUST_N) };
+      for (let i = 0; i < DUST_N; i++) {
+        data.r[i] = 1.2 + Math.random() * 4.8;
+        data.a[i] = Math.random() * Math.PI * 2;
+        data.h[i] = (Math.random() - 0.5) * 2;
+      }
+      const dust = new Points(
+        new BufferGeometry().setAttribute('position', new BufferAttribute(pos, 3)),
+        new PointsMaterial({ color: planet(p.id).color, size: p.radius * 0.075, map: DOT, transparent: true, depthWrite: false, blending: AdditiveBlending })
+      );
+      dust.frustumCulled = false;
+      dust.userData.data = data;
+      p.group.add(dust);
+      p.dust = dust;
+    }
+    const dust = p.dust;
+    dust.visible = true;
+    (dust.material as PointsMaterial).opacity = 0.9 * Math.sqrt(1 - g);
+    const { r, a, h } = dust.userData.data as { r: Float32Array; a: Float32Array; h: Float32Array };
+    const pos = dust.geometry.getAttribute('position') as BufferAttribute;
+    const surface = Math.max(0.15, Math.cbrt(g) * 1.05);
+    for (let i = 0; i < DUST_N; i++) {
+      // Faster close in; each grain falls inward and, reaching the surface, is reborn far out.
+      a[i] += dt * 1.6 / Math.pow(r[i], 1.2);
+      r[i] -= dt * 0.9 * (0.3 + 0.7 / r[i]);
+      if (r[i] < surface) {
+        r[i] = 3 + Math.random() * 3;
+        a[i] = Math.random() * Math.PI * 2;
+      }
+      const R = r[i] * p.radius;
+      pos.setXYZ(i, Math.cos(a[i]) * R, h[i] * R * 0.14, Math.sin(a[i]) * R);
+    }
+    pos.needsUpdate = true;
+  }
+
   private frame(): void {
     const now = performance.now();
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
+    // On the way to a new year: through the years in between, eased.
+    if (this.travel) {
+      const u = Math.min(1, (now - this.travel.t0) / TRAVEL_MS);
+      const e = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+      this.apply(this.travel.from + (this.travel.to - this.travel.from) * e);
+      this.onShownYear?.(this.year);
+      if (u >= 1) this.travel = null;
+    } else if (this.following_ && this.year !== this.target) {
+      const k = 1 - Math.exp(-dt / 0.22);
+      const next = Math.abs(this.target - this.year) < 1 ? this.target : this.year + (this.target - this.year) * k;
+      this.apply(next);
+      this.onShownYear?.(this.year);
+      if (next === this.target) this.following_ = false;
+    }
+    // Each planet grows toward what it has gathered, never faster than a couple of seconds from
+    // nothing - wrapped, while it grows, in a swirl of dust falling onto it.
+    for (const p of this.planets.values()) {
+      const step = dt * (this.still ? 99 : 0.55);
+      p.grown += Math.max(-step, Math.min(step, p.want - p.grown));
+      const g = p.grown;
+      p.group.visible = g > 0.002;
+      p.mesh.scale.setScalar(Math.max(0.02, Math.cbrt(g)));
+      this.accrete(p, g, dt);
+    }
+    // A changed face fades in over the old one.
+    for (const p of this.planets.values()) {
+      if (!p.fade) continue;
+      const k = 1 - (now - p.fade.t0) / FADE_MS;
+      if (k <= 0) {
+        p.fade.mesh.removeFromParent();
+        p.fade.mesh.material.dispose();
+        p.fade = null;
+      } else p.fade.mesh.material.opacity = k;
+    }
     // Orbits turn at Kepler's pace, scaled: inner planets faster.
     // The Moon's view rides with Earth, not round the Moon's own quick orbit.
     const anchor: BodyId | null = this.following === 'moon' ? 'earth' : this.following;

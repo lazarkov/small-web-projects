@@ -32,7 +32,9 @@ async function slugs() {
   for (const h of index) if (h.seo) VIEW_LON[h.seo.slug] = h.view[0];
   const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname.split('/').filter(Boolean)[0])
-    .filter(Boolean);
+    .filter(Boolean)
+    // Event pages sit under their timeline's: one image per timeline.
+    .filter((s, i, all) => all.indexOf(s) === i);
   return [['home', 'power-of-nations/', -70], ...pages.map((s) => [s, `${s}/`, VIEW_LON[s] ?? 0])];
 }
 const BG = '#0d0d0d';
@@ -75,8 +77,9 @@ async function previews(browser) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     const noon = new Date(Date.UTC(2025, 5, 21, 12) - (lon / 15) * 3600e3);
     await page.clock.install({ time: noon });
-    await page.goto(`http://localhost:${PORT}/${path}`, { waitUntil: 'networkidle' });
     try {
+      // Not 'networkidle': a page whose tour starts on arrival keeps fetching.
+      await page.goto(`http://localhost:${PORT}/${path}`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForFunction(() => !document.getElementById('loading'), { timeout: 60000 });
     } catch {
       // A page that will not load is reported, not fatal: the rest still render.

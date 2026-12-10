@@ -3485,3 +3485,8 @@ body.quiz-mode .army-labels,
 body.scene-playing .army-labels {
   display: none;
 }
+
+/* Bars slide between their updates (the Solar System's panel follows the stage's journeys). */
+.rank-bar {
+  transition: width 0.15s linear;
+}

@@ -1,7 +1,4 @@
-import type { Globe } from '../globe';
-import { geoBounds } from 'd3-geo';
-
-import { TEX_H, TEX_W, type SurfacePainter } from '../texture';
+import { A, spellSide, type Front, type Pt, type Side, type Spell, type WarDef, type YMD } from './war';
 import { drawLines } from './ww2-lines';
 
 /**
@@ -16,15 +13,6 @@ import { drawLines } from './ww2-lines';
  * are approximate, from the campaigns' commonly cited strengths.
  */
 
-export type Side = 'allied' | 'axis';
-export const SIDE_COLOR: Record<Side, string> = { allied: '#4f9bff', axis: '#d8444a' };
-
-type YMD = [number, number, number];
-const at = (y: number, m: number, d: number) => y + ((m - 1) * 30.44 + d - 1) / 365.25;
-const t = (d: YMD) => at(d[0], d[1], d[2]);
-
-/** [from, to, side]: the stretches of a country's war. */
-type Spell = [YMD, YMD, Side];
 const END: YMD = [1946, 1, 1];
 
 const ALLY_FROM_39: Spell[] = [[[1939, 9, 3], END, 'allied']];
@@ -128,52 +116,19 @@ const SPELLS: Record<string, Spell[]> = {
   bangladesh: BRITISH,
 };
 
-/** Which side a state was on at a moment (fractional year), if either. */
-export function sideOf(name: string, moment: number): Side | null {
-  const key = name.trim().toLowerCase();
-  // "Germany (Soviet)", "Korea (USA)": the 1945 snapshot's occupation zones, read as the country.
-  const spells = SPELLS[key] ?? SPELLS[key.replace(/\s*\(.*\)$/, '')];
-  if (!spells) return null;
-  for (const [from, to, side] of spells) if (moment >= t(from) && moment < t(to)) return side;
-  return null;
-}
-
 /** Each power in the side panel's lists, by side (the Soviet Union counted with the Allies throughout). */
-export const POWER_SIDE: Record<string, Side> = {
+const POWER_SIDE: Record<string, Side> = {
   'British Empire': 'allied', 'United Kingdom': 'allied', 'Soviet Union': 'allied', 'United States': 'allied',
   'Free China': 'allied', China: 'allied', Poland: 'allied', France: 'allied',
   'Empire of Japan': 'axis', Japan: 'axis', 'Nazi Germany': 'axis', Germany: 'axis', 'Fascist Italy': 'axis', Italy: 'axis',
 };
-
-const ALPHA = 0.7;
-
-/** Paint the globe by side at a moment. */
-export function paintSides(painter: SurfacePainter, globe: Globe, moment: number): void {
-  painter.paint({
-    ownerOf: (id) => stateSide(painter, id, moment),
-    colorFor: (owner) => SIDE_COLOR[owner as Side] ?? null,
-    alphaFor: () => ALPHA,
-    hatchFor: () => false,
-    noDataAlpha: 0,
-  });
-  drawLines(painter.canvas, moment, SIDE_COLOR);
-  // The fronts recolour across borders: draw them, and the coasts that tell land from sea, again on top.
-  painter.restrokeBorders(1.4, 0.55);
-  globe.refreshSurface();
-}
-
-function stateSide(painter: SurfacePainter, id: string, moment: number): Side | null {
-  const info = painter.stateInfo(id);
-  if (!info) return null;
-  return sideOf(info.n, moment) ?? (info.p ? sideOf(info.p, moment) : null);
-}
 
 /**
  * Where a country's change of side spread from - the invasion's first
  * ground, or the liberators' - by "name|new side". Without one, the change
  * grows out from the country's middle.
  */
-const ORIGIN: Record<string, [number, number]> = {
+const ORIGIN: Record<string, Pt> = {
   'poland|axis': [16.5, 52.5], 'france|axis': [5.5, 49.8], 'france|allied': [-0.6, 49.3],
   'belgium|axis': [6.1, 50.4], 'belgium|allied': [3, 50.7], 'netherlands|axis': [6.6, 52], 'netherlands|allied': [5.5, 51.4],
   'luxembourg|axis': [6.4, 49.8], 'denmark|axis': [9.4, 54.8], 'norway|axis': [10.7, 59.9], 'norway|allied': [10.7, 59.9],
@@ -188,177 +143,7 @@ const ORIGIN: Record<string, [number, number]> = {
   'ethiopia (italy)|allied': [36, 3.5], 'british somaliland|axis': [43.5, 10], 'syria (france)|allied': [35.5, 33],
 };
 
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const TWEEN = 1800; // ms for the map to travel from one moment to the next
-const SPREAD = 1700; // ms for a country's new colour to spread across it
-
-interface Spread {
-  ids: string[];
-  /** The colour it had: kept outside the growing circle. */
-  old: Side | null;
-  cx: number;
-  cy: number;
-  r: number;
-  t0: number;
-}
-
-/**
- * The war map, animated: moving from one moment to another it travels
- * through the days in between, so the fronts sweep across the land; a
- * country that changes side is taken over from where the change came - the
- * new colour spreading, the old one shrinking away - rather than at once.
- */
-export class WarMap {
-  private shown = Number.NaN;
-  private from = Number.NaN;
-  private target = Number.NaN;
-  private t0 = 0;
-  private raf = 0;
-  /** Each state's side as last drawn, by name; and its polygons. */
-  private sides = new Map<string, Side | null>();
-  private ids = new Map<string, string[]>();
-  private spreads = new Map<string, Spread>();
-  private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  constructor(
-    private readonly painter: SurfacePainter,
-    private readonly globe: Globe,
-    private readonly onMoment: (m: number) => void
-  ) {}
-
-  /** New border polygons: start over, drawn at once. */
-  bordersChanged(): void {
-    this.ids.clear();
-    for (const id of this.painter.regionIds()) {
-      const n = this.painter.stateInfo(id)?.n;
-      if (!n) continue;
-      const list = this.ids.get(n);
-      if (list) list.push(id);
-      else this.ids.set(n, [id]);
-    }
-    this.sides.clear();
-    this.spreads.clear();
-    if (!Number.isNaN(this.target)) this.go(this.target, true);
-  }
-
-  /** Show a moment: travelling to it, unless it is the first or motion is reduced. */
-  go(m: number, instant = false): void {
-    if (m === this.target && !instant) return;
-    this.target = m;
-    if (instant || this.still || Number.isNaN(this.shown)) {
-      this.from = this.shown = m;
-      this.t0 = 0;
-      this.draw(m, false);
-      return;
-    }
-    this.from = this.shown;
-    this.t0 = performance.now();
-    if (!this.raf) this.raf = requestAnimationFrame(this.tick);
-  }
-
-  private tick = (): void => {
-    this.raf = 0;
-    const now = performance.now();
-    const u = this.t0 ? Math.min(1, (now - this.t0) / TWEEN) : 1;
-    this.shown = this.from + (this.target - this.from) * ease(u);
-    this.draw(this.shown, true);
-    if (u < 1 || this.spreads.size) this.raf = requestAnimationFrame(this.tick);
-  };
-
-  private draw(m: number, animate: boolean): void {
-    if (!this.ids.size) this.bordersChangedQuiet();
-    paintSides(this.painter, this.globe, m);
-    const now = performance.now();
-    // Countries that changed side since the last frame start spreading.
-    for (const [name, ids] of this.ids) {
-      const side = stateSide(this.painter, ids[0], m);
-      const had = this.sides.get(name);
-      this.sides.set(name, side);
-      if (!animate || had === undefined || had === side) continue;
-      const shape = this.painter.shapeOf(ids);
-      const [[w, sLat], [e, nLat]] = geoBounds(shape);
-      const wraps = w > e;
-      const o = (side && ORIGIN[`${name.toLowerCase()}|${side}`]) ?? [wraps ? (w + e + 360) / 2 : (w + e) / 2, (sLat + nLat) / 2];
-      const [cx, cy] = px(o);
-      const corners = [px([w, nLat]), px([wraps ? e + 360 : e, nLat]), px([w, sLat]), px([wraps ? e + 360 : e, sLat])];
-      const r = Math.max(...corners.map(([x, y]) => Math.hypot(x - cx, y - cy))) + 4;
-      // A change while one is still spreading: the oldest colour stays the one shrinking.
-      const prev = this.spreads.get(name);
-      this.spreads.set(name, { ids, old: prev ? prev.old : had, cx, cy, r, t0: now });
-    }
-    // Over the new colours, the old ones still outside each growing circle.
-    const ctx = this.painter.canvas.getContext('2d');
-    if (ctx) {
-      for (const [name, s] of this.spreads) {
-        const t = (now - s.t0) / SPREAD;
-        if (t >= 1 || s.old === this.sides.get(name)) {
-          this.spreads.delete(name);
-          continue;
-        }
-        const rad = s.r * ease(Math.max(0, t));
-        ctx.save();
-        this.painter.trace(this.painter.shapeOf(s.ids));
-        ctx.clip();
-        ctx.beginPath();
-        ctx.rect(0, 0, TEX_W, TEX_H);
-        ctx.arc(s.cx, s.cy, Math.max(0.1, rad), 0, Math.PI * 2);
-        ctx.clip('evenodd');
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillRect(0, 0, TEX_W, TEX_H);
-        if (s.old) {
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.globalAlpha = ALPHA;
-          ctx.fillStyle = SIDE_COLOR[s.old];
-          ctx.fillRect(0, 0, TEX_W, TEX_H);
-        }
-        ctx.restore();
-        // The advancing edge: a soft bright rim on the circle, inside the country.
-        ctx.save();
-        this.painter.trace(this.painter.shapeOf(s.ids));
-        ctx.clip();
-        ctx.globalAlpha = 0.5 * (1 - t);
-        ctx.strokeStyle = '#fff2c4';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(s.cx, s.cy, Math.max(0.1, rad), 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-    this.globe.refreshSurface();
-    this.onMoment(m);
-  }
-
-  private bordersChangedQuiet(): void {
-    for (const id of this.painter.regionIds()) {
-      const n = this.painter.stateInfo(id)?.n;
-      if (!n) continue;
-      const list = this.ids.get(n);
-      if (list) list.push(id);
-      else this.ids.set(n, [id]);
-    }
-  }
-}
-
-const px = ([lon, lat]: [number, number]): [number, number] => [((lon + 180) / 360) * TEX_W, ((90 - lat) / 180) * TEX_H];
-
 // ------------------------------------------------------------ the fronts
-
-interface Army {
-  lon: number;
-  lat: number;
-  /** Men in the field on this front. */
-  n: number;
-}
-interface Front {
-  name: string;
-  allied: string;
-  axis: string;
-  /** Keyframes: the date, then each side's position and strength; read in between. */
-  keys: [YMD, Army, Army][];
-}
-
-const A = (lon: number, lat: number, n: number): Army => ({ lon, lat, n });
 
 /**
  * The main fronts, each followed through its key moments. Strengths are the
@@ -367,7 +152,7 @@ const A = (lon: number, lat: number, n: number): Army => ({ lon, lat, n });
  * in the western districts; Kursk 780,000 German against 1.9 million Soviet;
  * Berlin 2.5 million Soviet against about 770,000 German.
  */
-export const FRONTS: Front[] = [
+const FRONTS: Front[] = [
   {
     name: 'China', allied: 'Chinese', axis: 'Japanese',
     keys: [
@@ -490,76 +275,17 @@ export const FRONTS: Front[] = [
   },
 ];
 
-/** A front's two armies at a moment, read between its keyframes; null outside its span. */
-export function frontAt(f: Front, moment: number): { allied: Army; axis: Army } | null {
-  const k = f.keys;
-  if (moment < t(k[0][0]) || moment > t(k[k.length - 1][0])) return null;
-  for (let i = 1; i < k.length; i++) {
-    const a = t(k[i - 1][0]);
-    const b = t(k[i][0]);
-    if (moment <= b) {
-      const u = (moment - a) / (b - a || 1);
-      const mix = (p: Army, q: Army): Army => ({ lon: p.lon + (q.lon - p.lon) * u, lat: p.lat + (q.lat - p.lat) * u, n: p.n + (q.n - p.n) * u });
-      return { allied: mix(k[i - 1][1], k[i][1]), axis: mix(k[i - 1][2], k[i][2]) };
-    }
-  }
-  return null;
-}
 
-/** "1.9M", "780k", "21,000". */
-export const men = (n: number): string =>
-  n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e5 ? `${Math.round(n / 1e3)}k` : (Math.round(n / 1e3) * 1e3).toLocaleString('en-US');
-
-/**
- * The armies on the globe: for each front in action, a blue marker on the
- * Allied line and a red one on the Axis line, each with its strength.
- */
-export class FrontLayer {
-  private readonly pool: { el: HTMLElement; who: HTMLElement; n: HTMLElement }[] = [];
-  private shown: { lon: number; lat: number; side: Side; who: string; n: number; front: string }[] = [];
-
-  constructor(private readonly globe: Globe, host: HTMLElement) {
-    for (let i = 0; i < 20; i++) {
-      const el = document.createElement('div');
-      el.className = 'army';
-      const who = document.createElement('span');
-      who.className = 'army-who';
-      const n = document.createElement('strong');
-      n.className = 'army-n';
-      el.append(document.createElement('i'), who, n);
-      el.hidden = true;
-      host.append(el);
-      this.pool.push({ el, who, n });
-    }
-    globe.onFrame(() => this.place());
-  }
-
-  set(moment: number): void {
-    this.shown = [];
-    for (const f of FRONTS) {
-      const a = frontAt(f, moment);
-      if (!a) continue;
-      this.shown.push({ ...a.allied, side: 'allied', who: f.allied, front: f.name });
-      this.shown.push({ ...a.axis, side: 'axis', who: f.axis, front: f.name });
-    }
-  }
-
-  private place(): void {
-    let k = 0;
-    for (const s of this.shown) {
-      if (k >= this.pool.length) break;
-      const p = this.globe.project(s.lon, s.lat);
-      if (p.facing < 0.25) continue;
-      const m = this.pool[k++];
-      m.el.hidden = false;
-      m.el.className = `army is-${s.side}`;
-      m.el.title = `${s.front}: ${s.who} forces, about ${Math.round(s.n).toLocaleString('en-US')} men`;
-      // The two sides' markers lean apart, so a front's pair never sits on top of each other.
-      const dx = s.side === 'allied' ? 8 : -8;
-      m.el.style.transform = `translate(${p.x + dx}px, ${p.y}px) translate(${s.side === 'allied' ? '0' : '-100%'}, -50%)`;
-      m.who.textContent = s.who;
-      m.n.textContent = men(s.n);
-    }
-    for (; k < this.pool.length; k++) this.pool[k].el.hidden = true;
-  }
-}
+export const WW2: WarDef = {
+  sideOf: (name, moment) => spellSide(SPELLS, name, moment),
+  origin: ORIGIN,
+  fronts: FRONTS,
+  drawLines,
+  powerSide: POWER_SIDE,
+  key: { allied: 'the Allies, and lands they held', axis: 'the Axis, and lands it occupied' },
+  sources: [
+    { label: 'Sides and occupations', cite: 'Dates of entry, occupation, liberation and surrender from the campaigns’ standard histories; front lines approximate, from the campaign maps' },
+    { label: 'Armies on the fronts', cite: 'Commonly cited strengths of the forces engaged (Wikipedia campaign articles, after Glantz and others); approximate' },
+    { label: 'Men under arms', cite: 'Mark Harrison (ed.), The Economics of World War II (1998); China and pre-war years estimated' },
+  ],
+};

@@ -2665,6 +2665,6 @@ export const SCENES: SceneDef[] = [
   { test: /^waterloo$/i, build: waterloo, caption: 'Waterloo · 18 June 1815' },
   { test: /^german unification$/i, build: hallOfMirrors, caption: 'The Hall of Mirrors, Versailles · 18 January 1871' },
   { test: /^wall street crash$/i, build: wallStreet, caption: 'The New York Stock Exchange · October 1929' },
-  { test: /^fall of the berlin wall$/i, build: berlinWall, caption: 'The Brandenburg Gate, Berlin · 9 November 1989' },
+  { test: /^(the )?fall of the berlin wall$/i, build: berlinWall, caption: 'The Brandenburg Gate, Berlin · 9 November 1989' },
   { test: /^china becomes the second-largest economy$/i, build: shanghai, caption: 'Pudong, Shanghai · 2010' },
 ];
