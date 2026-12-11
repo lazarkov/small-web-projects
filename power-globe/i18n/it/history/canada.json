@@ -1,0 +1,257 @@
+{
+ "leaders": [
+  [
+   "John A. Macdonald",
+   "Primo ministro"
+  ],
+  [
+   "Alexander Mackenzie",
+   "Primo ministro"
+  ],
+  [
+   "John A. Macdonald",
+   "Primo ministro"
+  ],
+  [
+   "John Abbott",
+   "Primo ministro"
+  ],
+  [
+   "John Thompson",
+   "Primo ministro"
+  ],
+  [
+   "Mackenzie Bowell",
+   "Primo ministro"
+  ],
+  [
+   "Charles Tupper",
+   "Primo ministro"
+  ],
+  [
+   "Wilfrid Laurier",
+   "Primo ministro"
+  ],
+  [
+   "Robert Borden",
+   "Primo ministro"
+  ],
+  [
+   "Arthur Meighen",
+   "Primo ministro"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Primo ministro"
+  ],
+  [
+   "Arthur Meighen",
+   "Primo ministro"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Primo ministro"
+  ],
+  [
+   "R. B. Bennett",
+   "Primo ministro"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Primo ministro"
+  ],
+  [
+   "Louis St. Laurent",
+   "Primo ministro"
+  ],
+  [
+   "John Diefenbaker",
+   "Primo ministro"
+  ],
+  [
+   "Lester B. Pearson",
+   "Primo ministro"
+  ],
+  [
+   "Pierre Trudeau",
+   "Primo ministro"
+  ],
+  [
+   "Joe Clark",
+   "Primo ministro"
+  ],
+  [
+   "Pierre Trudeau",
+   "Primo ministro"
+  ],
+  [
+   "John Turner",
+   "Primo ministro"
+  ],
+  [
+   "Brian Mulroney",
+   "Primo ministro"
+  ],
+  [
+   "Kim Campbell",
+   "Primo ministro"
+  ],
+  [
+   "Jean Chrétien",
+   "Primo ministro"
+  ],
+  [
+   "Paul Martin",
+   "Primo ministro"
+  ],
+  [
+   "Stephen Harper",
+   "Primo ministro"
+  ],
+  [
+   "Justin Trudeau",
+   "Primo ministro"
+  ],
+  [
+   "Mark Carney",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "I norreni nel Vinland",
+   "place": "L'Anse aux Meadows",
+   "story": "Navigatori norreni venuti dalla Groenlandia costruirono un accampamento sulla punta settentrionale di Terranova - l'unico sito vichingo accertato nelle Americhe."
+  },
+  {
+   "title": "Il popolo Thule",
+   "place": "Artico canadese",
+   "story": "Gli antenati degli odierni Inuit si diffusero verso est attraverso l'Artico a partire dall'Alaska, con slitte trainate da cani, kayak e barche di pelle per la caccia alle balene."
+  },
+  {
+   "title": "Giovanni Caboto",
+   "place": "Terranova",
+   "story": "Il navigatore veneziano, al servizio dell'Inghilterra, raggiunse Terranova e riferì di mari così pieni di merluzzi che si potevano raccogliere con i cesti."
+  },
+  {
+   "title": "Jacques Cartier",
+   "place": "Gaspé",
+   "story": "Cartier rivendicò la Gaspésie per la Francia. In un viaggio successivo adottò la parola irochese kanata, «villaggio», come nome della terra."
+  },
+  {
+   "title": "La fondazione di Québec",
+   "place": "Québec",
+   "story": "Samuel de Champlain fondò Québec sul San Lorenzo, il cuore della Nuova Francia per i 150 anni seguenti."
+  },
+  {
+   "title": "La Compagnia della Baia di Hudson",
+   "place": "York Factory",
+   "story": "L'Inghilterra concesse lo statuto alla Compagnia della Baia di Hudson, assegnandole il monopolio del commercio delle pellicce su un terzo dell'attuale Canada."
+  },
+  {
+   "title": "Le piane di Abraham",
+   "place": "Québec",
+   "story": "Le truppe britanniche guidate da Wolfe sconfissero i francesi di Montcalm in una battaglia durata meno di un'ora; morirono entrambi i generali, e la Nuova Francia cadde."
+  },
+  {
+   "title": "Il Proclama reale",
+   "place": "Québec",
+   "story": "Dopo la guerra, la Gran Bretagna riconobbe il titolo indigeno sulle terre non cedute per trattato - un documento citato ancora oggi nelle rivendicazioni territoriali."
+  },
+  {
+   "title": "La guerra del 1812",
+   "place": "Queenston Heights",
+   "story": "Le invasioni americane dell'Alto Canada furono respinte da truppe britanniche, milizie canadesi e alleati delle Prime Nazioni guidati da Tecumseh."
+  },
+  {
+   "title": "Le ribellioni",
+   "place": "Montréal",
+   "story": "Ribelli del Basso e dell'Alto Canada insorsero contro le oligarchie coloniali. Furono schiacciati, ma le riforme che seguirono portarono verso il governo responsabile."
+  },
+  {
+   "title": "La Confederazione",
+   "place": "Ottawa",
+   "story": "Ontario, Québec, Nuova Scozia e Nuovo Brunswick si unirono nel Dominion del Canada il 1º luglio, oggi festa del Canada."
+  },
+  {
+   "title": "Il Manitoba e Louis Riel",
+   "place": "Red River",
+   "story": "Louis Riel guidò i Métis in una resistenza che portò il Manitoba nella Confederazione come provincia. Fu impiccato dopo una seconda insurrezione nel 1885."
+  },
+  {
+   "title": "L'ultimo chiodo",
+   "place": "Craigellachie",
+   "story": "Fu completata la Canadian Pacific Railway, che legava la Columbia Britannica all'est - la promessa che l'aveva portata nella Confederazione."
+  },
+  {
+   "title": "La corsa all'oro del Klondike",
+   "place": "Dawson City",
+   "story": "L'oro di Bonanza Creek attirò verso lo Yukon circa 100.000 cercatori; forse un terzo arrivò a destinazione."
+  },
+  {
+   "title": "Il crinale di Vimy",
+   "place": "Vimy, Francia",
+   "story": "Tutte e quattro le divisioni canadesi attaccarono insieme per la prima volta e presero il crinale - una vittoria che molti considerano la nascita di un'identità nazionale."
+  },
+  {
+   "title": "L'esplosione di Halifax",
+   "place": "Halifax",
+   "story": "Una nave carica di munizioni esplose nel porto, uccidendo circa 2000 persone nella più grande esplosione provocata dall'uomo prima della bomba atomica."
+  },
+  {
+   "title": "Lo Statuto di Westminster",
+   "place": "Ottawa",
+   "story": "La Gran Bretagna rinunciò a legiferare per il Canada, rendendolo un paese pienamente autonomo all'interno del Commonwealth."
+  },
+  {
+   "title": "Juno Beach",
+   "place": "Normandia",
+   "story": "Nel D-Day 14.000 canadesi sbarcarono a Juno Beach e avanzarono nell'entroterra più di qualsiasi altra forza alleata quel giorno."
+  },
+  {
+   "title": "L'adesione di Terranova",
+   "place": "St. John's",
+   "story": "Dopo due referendum, Terranova e Labrador divenne la decima provincia del Canada."
+  },
+  {
+   "title": "La Rivoluzione tranquilla",
+   "place": "Québec",
+   "story": "Il Québec sottrasse scuole, ospedali ed energia idroelettrica alla Chiesa e ai privati, e nacque un moderno nazionalismo québécois."
+  },
+  {
+   "title": "La foglia d'acero",
+   "place": "Ottawa",
+   "story": "La bandiera bianca e rossa con la foglia d'acero fu issata sulla Collina del Parlamento, sostituendo la Red Ensign dopo un acceso dibattito nazionale."
+  },
+  {
+   "title": "Expo 67",
+   "place": "Montréal",
+   "story": "Per il centenario del Canada, Montréal ospitò un'esposizione universale che registrò più di 50 milioni di visite."
+  },
+  {
+   "title": "La crisi d'ottobre",
+   "place": "Montréal",
+   "story": "Dopo che il FLQ aveva rapito un diplomatico britannico e ucciso un ministro del Québec, Ottawa applicò il War Measures Act in tempo di pace, unica volta nella storia."
+  },
+  {
+   "title": "La Carta dei diritti",
+   "place": "Ottawa",
+   "story": "Il Canada riportò in patria la propria costituzione dalla Gran Bretagna, con una Carta dei diritti e delle libertà - anche se il Québec non la firmò mai."
+  },
+  {
+   "title": "Il referendum del Québec",
+   "place": "Québec",
+   "story": "Gli abitanti del Québec votarono sulla sovranità e rimasero nel Canada con il 50,6 contro il 49,4 per cento."
+  },
+  {
+   "title": "Il Nunavut",
+   "place": "Iqaluit",
+   "story": "Il Nunavut fu separato dai Territori del Nord-Ovest - un territorio di circa due milioni di km² a maggioranza inuit, con l'inuktitut tra le lingue ufficiali."
+  },
+  {
+   "title": "Le scuse per i collegi residenziali",
+   "place": "Ottawa",
+   "story": "Il primo ministro chiese scusa per i collegi residenziali, che avevano tolto alle famiglie circa 150.000 bambini indigeni."
+  }
+ ]
+}

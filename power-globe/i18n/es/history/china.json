@@ -1,0 +1,475 @@
+{
+ "leaders": [
+  [
+   "Dinastía Shang",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Zhou",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Qin",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Han",
+   "Dinastía"
+  ],
+  [
+   "Tres Reinos",
+   "Época"
+  ],
+  [
+   "Dinastía Jin",
+   "Dinastía"
+  ],
+  [
+   "Dinastías Meridionales y Septentrionales",
+   "Época"
+  ],
+  [
+   "Dinastía Sui",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Tang",
+   "Dinastía"
+  ],
+  [
+   "Cinco Dinastías y Diez Reinos",
+   "Época"
+  ],
+  [
+   "Dinastía Song",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Yuan",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Ming",
+   "Dinastía"
+  ],
+  [
+   "Dinastía Qing",
+   "Dinastía"
+  ],
+  [
+   "República de China",
+   "Estado"
+  ],
+  [
+   "República Popular China",
+   "Estado"
+  ],
+  [
+   "Qin Shi Huang",
+   "Emperador"
+  ],
+  [
+   "Emperador Gaozu de Han",
+   "Emperador"
+  ],
+  [
+   "Emperador Wu de Han",
+   "Emperador"
+  ],
+  [
+   "Emperador Guangwu de Han",
+   "Emperador"
+  ],
+  [
+   "Emperador Wen de Sui",
+   "Emperador"
+  ],
+  [
+   "Emperador Yang de Sui",
+   "Emperador"
+  ],
+  [
+   "Emperador Gaozu de Tang",
+   "Emperador"
+  ],
+  [
+   "Emperador Taizong de Tang",
+   "Emperador"
+  ],
+  [
+   "Wu Zetian",
+   "Emperatriz"
+  ],
+  [
+   "Emperador Xuanzong de Tang",
+   "Emperador"
+  ],
+  [
+   "Emperador Taizu de Song",
+   "Emperador"
+  ],
+  [
+   "Emperador Huizong de Song",
+   "Emperador"
+  ],
+  [
+   "Gengis Kan",
+   "Gran kan de los mongoles"
+  ],
+  [
+   "Kublai Kan",
+   "Gran kan; emperador Yuan desde 1271"
+  ],
+  [
+   "Emperador Hongwu",
+   "Emperador"
+  ],
+  [
+   "Emperador Yongle",
+   "Emperador"
+  ],
+  [
+   "Emperador Wanli",
+   "Emperador"
+  ],
+  [
+   "Emperador Chongzhen",
+   "Emperador"
+  ],
+  [
+   "Emperador Shunzhi",
+   "Emperador"
+  ],
+  [
+   "Emperador Kangxi",
+   "Emperador"
+  ],
+  [
+   "Emperador Yongzheng",
+   "Emperador"
+  ],
+  [
+   "Emperador Qianlong",
+   "Emperador"
+  ],
+  [
+   "Emperador Jiaqing",
+   "Emperador"
+  ],
+  [
+   "Emperador Daoguang",
+   "Emperador"
+  ],
+  [
+   "Emperador Xianfeng",
+   "Emperador"
+  ],
+  [
+   "Emperatriz viuda Cixí",
+   "Regente"
+  ],
+  [
+   "Emperador Guangxu",
+   "Emperador"
+  ],
+  [
+   "Puyi",
+   "Emperador"
+  ],
+  [
+   "Sun Yat-sen",
+   "Presidente provisional"
+  ],
+  [
+   "Yuan Shikai",
+   "Presidente"
+  ],
+  [
+   "Li Yuanhong",
+   "Presidente"
+  ],
+  [
+   "Xu Shichang",
+   "Presidente"
+  ],
+  [
+   "Chiang Kai-shek",
+   "Presidente del Gobierno Nacional"
+  ],
+  [
+   "Lin Sen",
+   "Presidente del Gobierno Nacional"
+  ],
+  [
+   "Chiang Kai-shek",
+   "Presidente del Gobierno, después presidente"
+  ],
+  [
+   "Mao Zedong",
+   "Presidente del Partido Comunista"
+  ],
+  [
+   "Zhou Enlai",
+   "Primer ministro"
+  ],
+  [
+   "Liu Shaoqi",
+   "Presidente del Estado"
+  ],
+  [
+   "Hua Guofeng",
+   "Presidente del Partido Comunista"
+  ],
+  [
+   "Deng Xiaoping",
+   "Líder supremo"
+  ],
+  [
+   "Zhao Ziyang",
+   "Primer ministro"
+  ],
+  [
+   "Zhao Ziyang",
+   "Secretario general"
+  ],
+  [
+   "Li Peng",
+   "Primer ministro"
+  ],
+  [
+   "Jiang Zemin",
+   "Secretario general; presidente desde 1993"
+  ],
+  [
+   "Zhu Rongji",
+   "Primer ministro"
+  ],
+  [
+   "Hu Jintao",
+   "Secretario general y presidente"
+  ],
+  [
+   "Wen Jiabao",
+   "Primer ministro"
+  ],
+  [
+   "Xi Jinping",
+   "Secretario general y presidente"
+  ],
+  [
+   "Li Keqiang",
+   "Primer ministro"
+  ],
+  [
+   "Li Qiang",
+   "Primer ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Los huesos oraculares",
+   "place": "Anyang",
+   "story": "Los reyes Shang consultaban a sus antepasados calentando huesos y caparazones de tortuga y leyendo las grietas, y después grababan en ellos las respuestas: la escritura china más antigua que se conoce."
+  },
+  {
+   "title": "El Mandato del Cielo",
+   "place": "Muye",
+   "story": "Los Zhou derrocaron a los Shang y lo justificaron con el Mandato del Cielo, la idea de que el cielo retira su favor a los gobernantes injustos, invocada por todas las dinastías posteriores."
+  },
+  {
+   "title": "Confucio",
+   "place": "Qufu",
+   "story": "Confucio (551–479 a. C.) enseñó que el buen gobierno se basa en la virtud, el ritual y el respeto dentro de la familia: ideas que dieron forma al Estado y la sociedad chinos durante dos mil años."
+  },
+  {
+   "title": "El primer emperador",
+   "place": "Xianyang",
+   "story": "Ying Zheng de Qin conquistó el último de los Reinos Combatientes y adoptó el título de Qin Shi Huang, \"primer emperador\"; unificó la escritura, la moneda, los pesos y el ancho de los ejes."
+  },
+  {
+   "title": "Los guerreros de terracota",
+   "place": "Xi’an",
+   "story": "El primer emperador fue enterrado con unos 8000 soldados, caballos y carros de arcilla a tamaño natural, cada rostro distinto. Unos campesinos que cavaban un pozo los encontraron en 1974."
+  },
+  {
+   "title": "La dinastía Han",
+   "place": "Chang’an",
+   "story": "Liu Bang, un rebelde de origen campesino, fundó la dinastía Han, que gobernó cuatro siglos e hizo del confucianismo la doctrina del Estado; la mayoría de los chinos aún se llaman a sí mismos han."
+  },
+  {
+   "title": "La Ruta de la Seda",
+   "place": "Dunhuang",
+   "story": "El enviado Zhang Qian viajó al oeste, a Asia Central, por encargo del emperador Wu y abrió las rutas de caravanas que llevaron la seda china a Roma y trajeron el budismo a China."
+  },
+  {
+   "title": "El papel",
+   "place": "Luoyang",
+   "story": "El funcionario de la corte Cai Lun presentó al emperador un método para hacer papel con corteza, cáñamo, trapos y viejas redes de pesca: más barato que la seda y más ligero que el bambú."
+  },
+  {
+   "title": "Los Acantilados Rojos",
+   "place": "Chibi",
+   "story": "Los caudillos del sur Sun Quan y Liu Bei incendiaron la flota de Cao Cao en el Yangtsé, y el fin de los Han dividió China en los Tres Reinos."
+  },
+  {
+   "title": "El Gran Canal",
+   "place": "Yangzhou",
+   "story": "Los Sui unieron antiguas vías de agua en un canal que enlazaba el río Amarillo y el Yangtsé para abastecer al norte con arroz del sur. Reconstruido bajo los Yuan, sigue siendo el canal más largo del mundo."
+  },
+  {
+   "title": "La dinastía Tang",
+   "place": "Chang’an",
+   "story": "Con los Tang, Chang’an llegó quizá al millón de habitantes, la mayor ciudad del mundo, abierta a mercaderes, monjes y enviados de toda Asia; fue la edad de oro de la poesía china."
+  },
+  {
+   "title": "Wu Zetian",
+   "place": "Luoyang",
+   "story": "Wu Zetian, viuda de un emperador y madre de dos, ocupó ella misma el trono: la única mujer que ha gobernado China como emperador por derecho propio."
+  },
+  {
+   "title": "El libro impreso más antiguo",
+   "place": "Dunhuang",
+   "story": "Un ejemplar del Sutra del Diamante impreso con planchas de madera, sellado en una cueva de Dunhuang y hallado en 1900, es el libro impreso fechado más antiguo que se conserva."
+  },
+  {
+   "title": "La dinastía Song",
+   "place": "Kaifeng",
+   "story": "El general Zhao Kuangyin fundó la dinastía Song, que emitió el primer papel moneda del mundo y elegía a sus funcionarios por examen: quizá la economía más avanzada de su tiempo."
+  },
+  {
+   "title": "La pólvora",
+   "place": "Kaifeng",
+   "story": "Un manual militar Song imprimió las primeras fórmulas conocidas de la pólvora. Los eruditos Song de ese mismo siglo describieron también la brújula magnética y la imprenta de tipos móviles."
+  },
+  {
+   "title": "Kublai Kan",
+   "place": "Pekín",
+   "story": "El nieto de Gengis Kan proclamó la dinastía Yuan, construyó su capital en Dadu (la actual Pekín) y completó la conquista de los Song en 1279. Marco Polo describió su corte."
+  },
+  {
+   "title": "La dinastía Ming",
+   "place": "Nankín",
+   "story": "Zhu Yuanzhang, un huérfano que había mendigado como monje, dirigió a los rebeldes de los Turbantes Rojos que expulsaron a los mongoles, y se convirtió en el emperador Hongwu."
+  },
+  {
+   "title": "Los viajes de Zheng He",
+   "place": "Nankín",
+   "story": "El almirante Zheng He dirigió siete flotas del tesoro, la mayor de más de 250 barcos, a través del océano Índico hasta África oriental entre 1405 y 1433. Después los viajes cesaron."
+  },
+  {
+   "title": "La Ciudad Prohibida",
+   "place": "Pekín",
+   "story": "El emperador Yongle trasladó la capital a Pekín y terminó la Ciudad Prohibida, cuyos 980 edificios albergaron a 24 emperadores durante cinco siglos."
+  },
+  {
+   "title": "La Gran Muralla",
+   "place": "Badaling",
+   "story": "Frente a las incursiones mongolas, los Ming reconstruyeron las murallas del norte en ladrillo y piedra, con torres de vigilancia en las crestas: la mayor parte de la Gran Muralla que se ve hoy data de esta época."
+  },
+  {
+   "title": "La conquista Qing",
+   "place": "Paso de Shanhai",
+   "story": "Los rebeldes tomaron Pekín y el último emperador Ming se ahorcó; el general Ming Wu Sangui dejó pasar a los manchúes por la Gran Muralla, y estos fundaron la dinastía Qing."
+  },
+  {
+   "title": "La embajada Macartney",
+   "place": "Chengde",
+   "story": "El emperador Qianlong recibió al enviado británico y escribió a Jorge III que China no necesitaba las manufacturas de su país."
+  },
+  {
+   "title": "La guerra del Opio",
+   "place": "Humen",
+   "story": "El comisionado Lin Zexu destruyó el opio británico, y Gran Bretaña entró en guerra. El Tratado de Nankín cedió Hong Kong: el comienzo de lo que China llama el \"siglo de la humillación\"."
+  },
+  {
+   "title": "La rebelión Taiping",
+   "place": "Jintian (Guangxi)",
+   "story": "Hong Xiuquan, que se creía hermano menor de Jesús, encabezó una rebelión que dominó Nankín durante once años. La guerra civil costó quizá entre 20 y 30 millones de vidas."
+  },
+  {
+   "title": "La primera guerra sino-japonesa",
+   "place": "Río Yalu",
+   "story": "La armada y el ejército modernizados de Japón derrotaron a los Qing en meses; China renunció a Taiwán y a su influencia sobre Corea, un golpe que desacreditó a la dinastía."
+  },
+  {
+   "title": "La rebelión de los bóxers",
+   "place": "Pekín",
+   "story": "Los \"bóxers\" antiextranjeros, apoyados por la corte, sitiaron las legaciones extranjeras de Pekín durante 55 días, hasta que un ejército de ocho naciones tomó la ciudad."
+  },
+  {
+   "title": "El fin del imperio",
+   "place": "Wuchang",
+   "story": "Un levantamiento militar en Wuchang se extendió por China; Sun Yat-sen proclamó la república, y el último emperador, Puyi, abdicó en 1912, poniendo fin a dos mil años de gobierno imperial."
+  },
+  {
+   "title": "El Movimiento del Cuatro de Mayo",
+   "place": "Pekín",
+   "story": "Los estudiantes protestaron contra la entrega a Japón, en Versalles, de las concesiones alemanas en China, e iniciaron un movimiento por la ciencia, la democracia y una nueva cultura."
+  },
+  {
+   "title": "La Larga Marcha",
+   "place": "Ruijin",
+   "story": "Cercados por los nacionalistas, los comunistas rompieron el cerco y marcharon unos 10 000 km hacia el noroeste; llegó menos de uno de cada diez, y Mao Zedong surgió como su líder."
+  },
+  {
+   "title": "La guerra con Japón",
+   "place": "Puente de Marco Polo",
+   "story": "Un choque cerca de Pekín se convirtió en una guerra abierta. La invasión japonesa, incluida la masacre de Nankín de diciembre de ese año, costó a China quizá entre 15 y 20 millones de vidas hasta 1945."
+  },
+  {
+   "title": "La República Popular",
+   "place": "Tiananmén (Pekín)",
+   "story": "Tras ganar la guerra civil, Mao proclamó la República Popular desde la Puerta de la Paz Celestial; los nacionalistas de Chiang Kai-shek se retiraron a Taiwán."
+  },
+  {
+   "title": "El Tíbet",
+   "place": "Lhasa",
+   "story": "El Ejército Popular de Liberación entró en el Tíbet, que se gobernaba por su cuenta desde 1912; tras un levantamiento fallido en 1959, el dalái lama huyó a la India, donde aún vive."
+  },
+  {
+   "title": "El Gran Salto Adelante",
+   "place": "Henan",
+   "story": "El impulso de Mao para superar a Gran Bretaña en acero y cereales agrupó a los campesinos en comunas y hornos de patio; la hambruna que siguió mató a entre 15 y 45 millones de personas, según las estimaciones."
+  },
+  {
+   "title": "La Revolución Cultural",
+   "place": "Pekín",
+   "story": "Mao lanzó a estudiantes organizados como Guardias Rojos contra funcionarios, maestros y tradiciones \"burgueses\"; siguió una década de persecución y convulsión que solo terminó con su muerte en 1976."
+  },
+  {
+   "title": "Reforma y apertura",
+   "place": "Shenzhen",
+   "story": "Con Deng Xiaoping, China permitió a los campesinos vender sus cosechas y abrió zonas económicas especiales a la inversión extranjera; unos 800 millones de personas salieron de la pobreza extrema en las cuatro décadas siguientes."
+  },
+  {
+   "title": "La plaza de Tiananmén",
+   "place": "Pekín",
+   "story": "Semanas de protestas reformistas encabezadas por estudiantes terminaron cuando el ejército despejó las calles de Pekín en la noche del 3 al 4 de junio y mató a cientos, quizá miles, de personas."
+  },
+  {
+   "title": "La devolución de Hong Kong",
+   "place": "Hong Kong",
+   "story": "A medianoche, Gran Bretaña devolvió Hong Kong a China tras 156 años, con la promesa de \"un país, dos sistemas\" durante cincuenta años."
+  },
+  {
+   "title": "La presa de las Tres Gargantas",
+   "place": "Yichang",
+   "story": "Se terminó el muro de la presa sobre el Yangtsé; su central eléctrica, la mayor del mundo, se completó en 2012. Unos 1,3 millones de personas fueron trasladadas del valle que inundó."
+  },
+  {
+   "title": "Los Juegos Olímpicos de Pekín",
+   "place": "Pekín",
+   "story": "Los Juegos, inaugurados a las 8 de la tarde del 8/8/08 en el estadio Nido de Pájaro, se vieron como señal del regreso de China como gran potencia; China ganó más medallas de oro que nadie."
+  },
+  {
+   "title": "China se convierte en la segunda economía",
+   "place": "Shanghái",
+   "story": "China superó a Japón y se convirtió en la segunda economía del mundo, después de Estados Unidos; también se había convertido en el mayor exportador del mundo."
+  },
+  {
+   "title": "La Chang’e 4 en la cara oculta",
+   "place": "Xichang",
+   "story": "La Chang’e 4 realizó el primer aterrizaje suave en la cara oculta de la Luna, en el cráter Von Kármán; en 2024, la Chang’e 6 trajo de allí las primeras muestras."
+  }
+ ]
+}

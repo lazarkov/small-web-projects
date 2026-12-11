@@ -5,6 +5,7 @@ import { cachedJson } from '../cache';
 import { flagEl, QUALITY_LABEL, renderDetail, renderRanking } from '../charts';
 import { Cities, fmtPop, type CityFile } from '../cities';
 import { Dataset } from '../dataset';
+import { t } from '../i18n';
 import { IndexModel } from '../index-model';
 import { sequential } from '../palette';
 import { linearScale } from '../timescale';
@@ -29,16 +30,16 @@ export const POWER: TimelineDef = {
     let cached = 0;
     const note = (hit: boolean) => (cached += hit ? 1 : 0);
 
-    ctx.progress('Loading power, trade and military data', 0.15);
+    ctx.progress(t('Loading power, trade and military data'), 0.15);
     const metrics = await cachedJson<MetricsFile>('power-metrics', 'data/metrics.json', note);
-    ctx.progress('Loading cities and the tour', 0.55);
+    ctx.progress(t('Loading cities and the tour'), 0.55);
     const [events, cityFile] = await Promise.all([
       cachedJson<TourEvent[]>('power-events', 'data/events.json', note).catch((): TourEvent[] => []),
       cachedJson<CityFile>('power-cities', 'data/cities.json', note).catch(
         (): CityFile => ({ yearMin: 1700, step: 5, cities: [] })
       ),
     ]);
-    ctx.progress(cached === 3 ? 'Restored from this browser' : 'Scoring every country, every year', 0.75);
+    ctx.progress(cached === 3 ? t('Restored from this browser') : t('Scoring every country, every year'), 0.75);
     // Let the step text paint before the scoring blocks the thread.
     await new Promise((r) => setTimeout(r, 30));
 
@@ -47,14 +48,14 @@ export const POWER: TimelineDef = {
     // inventions, computing...) and enters the power index as one component.
     const ds = new Dataset(metrics);
     const tech = new IndexModel(ds, {
-      label: 'technology',
+      label: t('technology'),
       scale: 'total',
       components: metrics.tech,
       qualityKey: 'techQuality',
       seriesLabels: metrics.techSeries,
     });
     const model = new IndexModel(ds, {
-      label: 'power',
+      label: t('power'),
       scale: 'total',
       components: metrics.power,
       // A missing nuclear entry means a true zero, not an unknown.
@@ -66,7 +67,7 @@ export const POWER: TimelineDef = {
       Object.fromEntries(comps.map((c) => [c.key, c.defaultWeight]));
     tech.recompute(weightsOf(metrics.tech));
     model.recompute(weightsOf(metrics.power));
-    ctx.progress('Placing the map', 0.92);
+    ctx.progress(t('Placing the map'), 0.92);
 
     // Where to fly to for each country: the centroid of its largest landmass,
     // not of the whole feature, so the United States centres on Kansas rather
@@ -149,9 +150,9 @@ export const POWER: TimelineDef = {
       const yi = model.yearIndex(year);
       const active = model.activeByYear[yi];
       const names = model.components.filter((c) => active.includes(c.key)).map((c) => c.label.toLowerCase());
-      let text = `${active.length} of ${model.components.length} components measured: ${names.join(', ') || 'none'}.`;
-      if (year < 1816) text += ' Pre-1816 figures are sparse benchmarks, interpolated between.';
-      else if (year > 2022) text += ' Latest years carry forward the most recent observation.';
+      let text = t('{n} of {total} components measured: {names}.', { n: active.length, total: model.components.length, names: names.join(', ') || t('none') });
+      if (year < 1816) text += ` ${t('Pre-1816 figures are sparse benchmarks, interpolated between.')}`;
+      else if (year > 2022) text += ` ${t('Latest years carry forward the most recent observation.')}`;
       $('year-note').textContent = text;
       syncWeights();
 
@@ -200,11 +201,7 @@ export const POWER: TimelineDef = {
     const weightRows = new Map<string, HTMLElement>();
     {
       const how = $('how');
-      how.innerHTML = `
-        <h3>How the score is built</h3>
-        <p class="hint">Each component is a country’s share of that year’s world total; the score is
-        their weighted average, so it reads as a share of world power. Weights follow the realist
-        view: wealth and military force first, trade last.</p>`;
+      how.innerHTML = ['', t('<h3>How the score is built</h3>'), t(`<p class="hint">Each component is a country’s share of that year’s world total; the score is their weighted average, so it reads as a share of world power. Weights follow the realist view: wealth and military force first, trade last.</p>`)].join('\n        ');
       const host = document.createElement('ul');
       host.className = 'weights';
       how.append(host);
@@ -237,8 +234,8 @@ export const POWER: TimelineDef = {
         if (comp.key === 'tech') {
           const sub = document.createElement('ul');
           sub.className = 'weights weights-nested';
-          sub.setAttribute('aria-label', 'Inside technology');
-          for (const t of metrics.tech) sub.append(row(t, true));
+          sub.setAttribute('aria-label', t('Inside technology'));
+          for (const m of metrics.tech) sub.append(row(m, true));
           li.append(sub);
         }
       }
@@ -251,30 +248,27 @@ export const POWER: TimelineDef = {
       }
     }
 
-    renderLegend('weaker', 'strongest in year');
+    renderLegend(t('weaker'), t('strongest in year'));
     renderKey([
-      ['key-swatch key-land', 'untinted land: weakest powers'],
-      ['key-swatch key-nodata', 'no attributable data'],
-      ['key-swatch key-hatch', 'interpolated or carried forward'],
-      ['key-dot', 'tour stop'],
-      ['key-dot key-crash', 'market crash'],
+      ['key-swatch key-land', t('untinted land: weakest powers')],
+      ['key-swatch key-nodata', t('no attributable data')],
+      ['key-swatch key-hatch', t('interpolated or carried forward')],
+      ['key-dot', t('tour stop')],
+      ['key-dot key-crash', t('market crash')],
     ]);
     renderSources([
       ...metrics.sources,
-      { label: 'Flags', cite: 'flag-icons (MIT) and Wikimedia Commons' },
-      { label: 'Historical cities', cite: 'Chandler (1987) via Reba, Reitsma & Seto, Scientific Data (2016), CC BY 4.0' },
-      { label: 'Modern cities', cite: 'Natural Earth populated places (public domain)' },
+      { label: t('Flags'), cite: t('flag-icons (MIT) and Wikimedia Commons') },
+      { label: t('Historical cities'), cite: t('Chandler (1987) via Reba, Reitsma & Seto, Scientific Data (2016), CC BY 4.0') },
+      { label: t('Modern cities'), cite: t('Natural Earth populated places (public domain)') },
       ...SHARED_SOURCES,
     ]);
-    $('caveats').textContent =
-      'Borders are the historical-basemaps snapshot at or before the year, so they jump at each ' +
-      'snapshot. Who ruled each piece of ground - and so its colour - comes from the curated empire ' +
-      'table, which also corrects some snapshot errors; colonies count toward their ruler. Names and flags follow the state ' +
-      'of the time. Countries are only ever compared within a single year. City sizes come from ' +
-      'Chandler’s historical estimates, and modern night lights fade in from 1950.';
+    $('caveats').textContent = t(
+      'Borders are the historical-basemaps snapshot at or before the year, so they jump at each snapshot. Who ruled each piece of ground - and so its colour - comes from the curated empire table, which also corrects some snapshot errors; colonies count toward their ruler. Names and flags follow the state of the time. Countries are only ever compared within a single year. City sizes come from Chandler’s historical estimates, and modern night lights fade in from 1950.'
+    );
 
     // --------------------------------------------------------- ranking UI
-    $('ranking-title').textContent = 'Top powers';
+    $('ranking-title').textContent = t('Top powers');
     $('detail-close').addEventListener('click', () => select(null, null, 'close_button'));
     ctx.onEscape(() => select(null, null, 'escape'));
 
@@ -316,12 +310,12 @@ export const POWER: TimelineDef = {
       if (here && foreign && here !== model.name(ruler, yi)) {
         const sub = document.createElement('span');
         sub.className = 'tooltip-sub';
-        sub.textContent = `ruling ${here}`;
+        sub.textContent = t('ruling {name}', { name: here });
         tooltip.append(sub, document.createElement('br'));
       }
       const val = document.createElement('span');
       val.className = 'tooltip-value';
-      val.textContent = `${model.format(score)} ${model.scoreNoun} · ${year}`;
+      val.textContent = t('{score} {noun} · {year}', { score: model.format(score), noun: model.scoreNoun, year });
       tooltip.append(val);
       if (quality > 1) {
         const q = document.createElement('span');
@@ -357,7 +351,7 @@ export const POWER: TimelineDef = {
     tour.setStops(
       events.map((ev) => ({
         ...ev,
-        kind: ev.kind === 'crash' ? 'Market crash' : 'Turning point',
+        kind: ev.kind === 'crash' ? t('Market crash') : t('Turning point'),
         alt: ev.kind === 'crash',
         moment: new Date(ev.date),
       }))

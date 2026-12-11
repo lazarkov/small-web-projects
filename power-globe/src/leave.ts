@@ -5,6 +5,8 @@
  * screen (index.html styles that screen inline for the first paint).
  */
 
+import { t } from './i18n';
+
 const FADE_MS = 240;
 
 export function leaveTo(url: string, title: string): void {
@@ -15,7 +17,7 @@ export function leaveTo(url: string, title: string): void {
   card.className = 'loading-card';
   const kicker = document.createElement('p');
   kicker.className = 'loading-kicker';
-  kicker.textContent = 'Preparing timeline';
+  kicker.textContent = t('Preparing timeline');
   const h2 = document.createElement('h2');
   h2.textContent = title;
   const track = document.createElement('div');
@@ -25,7 +27,7 @@ export function leaveTo(url: string, title: string): void {
   track.append(bar);
   const step = document.createElement('p');
   step.className = 'loading-step';
-  step.textContent = 'Starting…';
+  step.textContent = t('Starting…');
   card.append(kicker, h2, track, step);
   screen.append(card);
   screen.style.opacity = '0';

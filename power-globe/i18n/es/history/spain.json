@@ -1,0 +1,454 @@
+{
+ "leaders": [
+  [
+   "Leovigildo",
+   "Rey de los visigodos"
+  ],
+  [
+   "Recaredo I",
+   "Rey de los visigodos"
+  ],
+  [
+   "Rodrigo",
+   "Rey de los visigodos"
+  ],
+  [
+   "Pelayo",
+   "Rey de Asturias"
+  ],
+  [
+   "Abderramán I",
+   "Emir de Córdoba"
+  ],
+  [
+   "Abderramán III",
+   "Emir, después califa de Córdoba"
+  ],
+  [
+   "Alhakén II",
+   "Califa de Córdoba"
+  ],
+  [
+   "Almanzor",
+   "Primer ministro (hayib) de Córdoba"
+  ],
+  [
+   "Sancho III",
+   "Rey de Pamplona (Navarra)"
+  ],
+  [
+   "Alfonso VI",
+   "Rey de León y Castilla"
+  ],
+  [
+   "Alfonso VIII",
+   "Rey de Castilla"
+  ],
+  [
+   "Jaime I",
+   "Rey de Aragón"
+  ],
+  [
+   "Fernando III",
+   "Rey de Castilla y León"
+  ],
+  [
+   "Alfonso X",
+   "Rey de Castilla y León"
+  ],
+  [
+   "Muhammad V",
+   "Sultán de Granada"
+  ],
+  [
+   "Isabel I",
+   "Reina de Castilla"
+  ],
+  [
+   "Fernando II",
+   "Rey de Aragón"
+  ],
+  [
+   "Muhammad XII (Boabdil)",
+   "Sultán de Granada"
+  ],
+  [
+   "Carlos I (el emperador Carlos V)",
+   "Rey"
+  ],
+  [
+   "Felipe II",
+   "Rey"
+  ],
+  [
+   "Felipe III",
+   "Rey"
+  ],
+  [
+   "Felipe IV",
+   "Rey"
+  ],
+  [
+   "Carlos II",
+   "Rey"
+  ],
+  [
+   "Felipe V",
+   "Rey"
+  ],
+  [
+   "Luis I",
+   "Rey"
+  ],
+  [
+   "Felipe V",
+   "Rey"
+  ],
+  [
+   "Fernando VI",
+   "Rey"
+  ],
+  [
+   "Carlos III",
+   "Rey"
+  ],
+  [
+   "Carlos IV",
+   "Rey"
+  ],
+  [
+   "Fernando VII",
+   "Rey"
+  ],
+  [
+   "José Bonaparte",
+   "Rey (impuesto por Napoleón)"
+  ],
+  [
+   "Fernando VII",
+   "Rey"
+  ],
+  [
+   "Isabel II",
+   "Reina"
+  ],
+  [
+   "Amadeo I",
+   "Rey"
+  ],
+  [
+   "Emilio Castelar",
+   "Presidente de la Primera República"
+  ],
+  [
+   "Alfonso XII",
+   "Rey"
+  ],
+  [
+   "María Cristina de Austria",
+   "Regente"
+  ],
+  [
+   "Alfonso XIII",
+   "Rey"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Miguel Primo de Rivera",
+   "Dictador (presidente del Gobierno)"
+  ],
+  [
+   "Niceto Alcalá-Zamora",
+   "Presidente de la República"
+  ],
+  [
+   "Manuel Azaña",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Manuel Azaña",
+   "Presidente de la República"
+  ],
+  [
+   "Francisco Largo Caballero",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Juan Negrín",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Francisco Franco",
+   "Jefe del Estado (dictador)"
+  ],
+  [
+   "Luis Carrero Blanco",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Carlos Arias Navarro",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Juan Carlos I",
+   "Rey"
+  ],
+  [
+   "Felipe VI",
+   "Rey"
+  ],
+  [
+   "Adolfo Suárez",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Leopoldo Calvo-Sotelo",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Felipe González",
+   "Presidente del Gobierno"
+  ],
+  [
+   "José María Aznar",
+   "Presidente del Gobierno"
+  ],
+  [
+   "José Luis Rodríguez Zapatero",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Mariano Rajoy",
+   "Presidente del Gobierno"
+  ],
+  [
+   "Pedro Sánchez",
+   "Presidente del Gobierno"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La Hispania romana",
+   "place": "Ampurias",
+   "story": "Un ejército romano desembarcó en el puerto griego de Emporion para combatir a Cartago. La conquista romana de la península duró dos siglos y terminó con Augusto en el 19 a. C."
+  },
+  {
+   "title": "El acueducto de Segovia",
+   "place": "Segovia",
+   "story": "Hacia el año 100 d. C., los romanos construyeron un acueducto de sillares de granito colocados sin argamasa; sus 167 arcos siguen en pie en pleno centro de Segovia."
+  },
+  {
+   "title": "Los visigodos se hacen católicos",
+   "place": "Toledo",
+   "story": "En el III Concilio de Toledo, el rey Recaredo llevó a los visigodos del arrianismo al cristianismo católico, uniendo a gobernantes y súbditos hispanorromanos en una sola Iglesia."
+  },
+  {
+   "title": "La conquista musulmana",
+   "place": "Guadalete",
+   "story": "Tariq ibn Ziyad cruzó el estrecho (Gibraltar debe su nombre a él, Yabal Tariq) y derrotó al rey Rodrigo. En una década, la mayor parte de la península era al-Ándalus."
+  },
+  {
+   "title": "Covadonga",
+   "place": "Covadonga (Asturias)",
+   "story": "En las montañas asturianas, el noble Pelayo venció a una fuerza musulmana: tradicionalmente, el comienzo de la Reconquista y del reino de Asturias."
+  },
+  {
+   "title": "La Mezquita de Córdoba",
+   "place": "Córdoba",
+   "story": "Abderramán I, un príncipe omeya que había huido a Hispania, inició la mezquita de arcos con franjas rojas y blancas; creció durante dos siglos y se convirtió en catedral en 1236."
+  },
+  {
+   "title": "El Califato de Córdoba",
+   "place": "Córdoba",
+   "story": "Abderramán III se proclamó califa. Córdoba, con sus bibliotecas y sus calles pavimentadas e iluminadas, se convirtió en la mayor ciudad de Europa occidental."
+  },
+  {
+   "title": "Alfonso VI toma Toledo",
+   "place": "Toledo",
+   "story": "Castilla tomó Toledo, la antigua capital visigoda, después de que el califato se fragmentara en reinos de taifas rivales. Sus traductores llevaron después el saber árabe a Europa."
+  },
+  {
+   "title": "El Cid",
+   "place": "Valencia",
+   "story": "Rodrigo Díaz de Vivar, un guerrero castellano que combatió tanto para gobernantes cristianos como musulmanes, tomó Valencia y la gobernó hasta su muerte en 1099."
+  },
+  {
+   "title": "Las Navas de Tolosa",
+   "place": "Santa Elena (Jaén)",
+   "story": "Castilla, Aragón y Navarra aplastaron juntas al califato almohade; en cuarenta años Córdoba y Sevilla eran cristianas y solo Granada seguía siendo musulmana."
+  },
+  {
+   "title": "La Alhambra",
+   "place": "Granada",
+   "story": "Los sultanes nazaríes de Granada construyeron palacios de yesería tallada, azulejos y agua en la colina que domina la ciudad; Muhammad V añadió el Patio de los Leones."
+  },
+  {
+   "title": "Fernando e Isabel",
+   "place": "Valladolid",
+   "story": "Isabel de Castilla se casó en secreto con Fernando de Aragón. Sus dos coronas, unidas en 1479, formaron el núcleo del Estado español."
+  },
+  {
+   "title": "La Inquisición española",
+   "place": "Sevilla",
+   "story": "Bajo el control de la Corona, la Inquisición persiguió a los conversos del judaísmo y del islam sospechosos de practicar en secreto; no se abolió hasta 1834."
+  },
+  {
+   "title": "La caída de Granada",
+   "place": "Granada",
+   "story": "Tras una guerra de diez años, el sultán Muhammad XII entregó las llaves de la Alhambra a Fernando e Isabel, y terminaron casi ocho siglos de dominio musulmán en la península ibérica."
+  },
+  {
+   "title": "La expulsión de los judíos",
+   "place": "Granada",
+   "story": "Los Reyes Católicos ordenaron a los judíos de España convertirse o marcharse antes de finales de julio; decenas de miles partieron al exilio por el Mediterráneo: los sefardíes."
+  },
+  {
+   "title": "Colón zarpa",
+   "place": "Palos de la Frontera",
+   "story": "Con el respaldo de Isabel, Cristóbal Colón partió de Palos con la Santa María, la Pinta y la Niña rumbo a Asia por el oeste. Diez semanas después llegó a las Bahamas."
+  },
+  {
+   "title": "Carlos V",
+   "place": "Fráncfort",
+   "story": "Carlos I de España fue elegido emperador del Sacro Imperio y gobernó España, los Países Bajos, gran parte de Italia, Austria y América: un imperio donde nunca se ponía el sol."
+  },
+  {
+   "title": "La caída de Tenochtitlan",
+   "place": "Ciudad de México",
+   "story": "Hernán Cortés y decenas de miles de aliados indígenas tomaron la capital mexica tras un asedio, mientras la viruela asolaba a su población. Perú cayó ante Pizarro una década después."
+  },
+  {
+   "title": "El Escorial",
+   "place": "San Lorenzo de El Escorial",
+   "story": "Felipe II, que había hecho de Madrid su capital, inició un palacio, monasterio y panteón real de granito en la sierra al noroeste de la ciudad."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golfo de Patras",
+   "story": "La flota de la Liga Santa, dirigida por don Juan de Austria, medio hermano de Felipe II, derrotó a la armada otomana en la última gran batalla de galeras de remo. Cervantes fue herido a bordo."
+  },
+  {
+   "title": "La Armada Invencible",
+   "place": "Canal de la Mancha",
+   "story": "Felipe II envió unos 130 barcos por el canal de la Mancha para escoltar a un ejército de invasión desde Flandes. Los brulotes ingleses, el combate de Gravelinas y las tormentas del Atlántico destrozaron la flota."
+  },
+  {
+   "title": "Don Quijote",
+   "place": "La Mancha",
+   "story": "Miguel de Cervantes publicó la primera parte de su novela sobre un viejo hidalgo de La Mancha que sale a correr aventuras como caballero y arremete contra molinos de viento."
+  },
+  {
+   "title": "La expulsión de los moriscos",
+   "place": "Valencia",
+   "story": "Felipe III expulsó a los moriscos, descendientes de los musulmanes conversos de España (unas 300 000 personas hasta 1614), y vació pueblos en todo Valencia y Aragón."
+  },
+  {
+   "title": "Las meninas",
+   "place": "Real Alcázar de Madrid",
+   "story": "Diego Velázquez pintó a la infanta Margarita, a sus damas y a sí mismo ante su caballete: la cumbre de un Siglo de Oro de la pintura y las letras españolas."
+  },
+  {
+   "title": "La guerra de Sucesión española",
+   "place": "Madrid",
+   "story": "El último rey Habsburgo legó España a un Borbón francés, Felipe V. Europa entró en guerra por ello; en Utrecht, en 1713, España conservó su trono pero cedió Gibraltar y sus territorios en Europa."
+  },
+  {
+   "title": "El Dos de Mayo",
+   "place": "Madrid",
+   "story": "Madrid se alzó contra el ejército de ocupación de Napoleón y comenzó la guerra de la Independencia, la guerra de guerrillas que Goya retrató en Los desastres de la guerra."
+  },
+  {
+   "title": "La Constitución de Cádiz",
+   "place": "Cádiz",
+   "story": "En un Cádiz sitiado, las Cortes proclamaron una de las constituciones más liberales de su época, con la soberanía en la nación y no en el rey."
+  },
+  {
+   "title": "Ayacucho",
+   "place": "Ayacucho (Perú)",
+   "story": "La derrota del último ejército realista en Perú puso fin al dominio español en el continente americano, tras quince años de guerras de independencia."
+  },
+  {
+   "title": "El Desastre del 98",
+   "place": "Santiago de Cuba",
+   "story": "Una breve guerra con Estados Unidos costó a España Cuba, Puerto Rico, Guam y Filipinas: lo último de su imperio en América y Asia."
+  },
+  {
+   "title": "La Segunda República",
+   "place": "Madrid",
+   "story": "Después de que los republicanos arrasaran en las ciudades en las elecciones municipales, Alfonso XIII abandonó el país y la multitud proclamó la república en la Puerta del Sol."
+  },
+  {
+   "title": "La Guerra Civil",
+   "place": "Madrid",
+   "story": "Un levantamiento militar encabezado por Franco y otros generales fracasó en la mitad del país y dio inicio a tres años de guerra en los que murieron unas 500 000 personas."
+  },
+  {
+   "title": "Guernica",
+   "place": "Guernica",
+   "story": "Aviones alemanes e italianos que combatían a favor de Franco bombardearon la villa vasca en día de mercado; el cuadro de Picasso se convirtió en una imagen del sufrimiento de la guerra."
+  },
+  {
+   "title": "La dictadura de Franco",
+   "place": "Madrid",
+   "story": "Franco dio la guerra por terminada el 1 de abril y gobernó como dictador durante 36 años; cientos de miles de personas fueron encarceladas o marcharon al exilio."
+  },
+  {
+   "title": "El milagro español",
+   "place": "Benidorm",
+   "story": "Un plan de estabilización abrió la economía; el turismo y la industria se dispararon, y en los años sesenta España creció más rápido que ningún otro país del mundo salvo Japón."
+  },
+  {
+   "title": "La Transición a la democracia",
+   "place": "Madrid",
+   "story": "Franco murió el 20 de noviembre y Juan Carlos se convirtió en rey. Apoyó a los reformistas; en 1977 se celebraron elecciones libres y en 1978 se aprobó una constitución democrática."
+  },
+  {
+   "title": "El intento de golpe del 23-F",
+   "place": "Congreso de los Diputados (Madrid)",
+   "story": "Guardias civiles asaltaron el parlamento y retuvieron a los diputados durante la noche; el golpe fracasó después de que el rey Juan Carlos apareciera en televisión en defensa de la constitución."
+  },
+  {
+   "title": "La entrada en Europa",
+   "place": "Madrid",
+   "story": "España y Portugal ingresaron juntos en la Comunidad Europea; los fondos europeos pagaron nuevas autovías, trenes de alta velocidad y aeropuertos."
+  },
+  {
+   "title": "Los Juegos Olímpicos de Barcelona",
+   "place": "Montjuïc (Barcelona)",
+   "story": "Barcelona transformó su frente marítimo para los Juegos, inaugurados cuando un arquero paralímpico encendió el pebetero con una flecha en llamas; Sevilla acogió una Exposición Universal ese mismo año."
+  },
+  {
+   "title": "Los atentados del 11-M",
+   "place": "Atocha (Madrid)",
+   "story": "Bombas yihadistas en cuatro trenes de cercanías mataron a 193 personas, el atentado terrorista más mortífero de la historia de España, tres días antes de unas elecciones generales."
+  },
+  {
+   "title": "El referéndum catalán",
+   "place": "Barcelona",
+   "story": "El gobierno de Cataluña celebró una votación de independencia que los tribunales habían prohibido; su declaración de independencia, semanas después, llevó a la intervención de la autonomía desde Madrid."
+  }
+ ]
+}

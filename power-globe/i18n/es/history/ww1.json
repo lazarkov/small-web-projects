@@ -1,0 +1,265 @@
+{
+ "leaders": [
+  [
+   "Woodrow Wilson",
+   "Presidente de EE. UU."
+  ],
+  [
+   "H. H. Asquith",
+   "Primer ministro del Reino Unido"
+  ],
+  [
+   "David Lloyd George",
+   "Primer ministro del Reino Unido"
+  ],
+  [
+   "Jorge V",
+   "Rey del Reino Unido"
+  ],
+  [
+   "Raymond Poincaré",
+   "Presidente de Francia"
+  ],
+  [
+   "Georges Clemenceau",
+   "Primer ministro de Francia"
+  ],
+  [
+   "Nicolás II",
+   "Emperador de Rusia"
+  ],
+  [
+   "Vladímir Lenin",
+   "Líder de la Rusia soviética"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Presidente del Consejo de Italia"
+  ],
+  [
+   "Guillermo II",
+   "Emperador alemán"
+  ],
+  [
+   "Francisco José I",
+   "Emperador de Austria-Hungría"
+  ],
+  [
+   "Carlos I",
+   "Emperador de Austria-Hungría"
+  ],
+  [
+   "Mehmed V",
+   "Sultán otomano"
+  ],
+  [
+   "Paul von Hindenburg",
+   "Jefe del Estado Mayor alemán"
+  ],
+  [
+   "Ferdinand Foch",
+   "Comandante supremo aliado"
+  ],
+  [
+   "John J. Pershing",
+   "Comandante de la Fuerza Expedicionaria Estadounidense"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Sarajevo",
+   "place": "Sarajevo",
+   "story": "El estudiante serbobosnio Gavrilo Princip mató de un disparo al heredero del trono de Austria-Hungría, el archiduque Francisco Fernando, y a su esposa Sofía: la chispa de la crisis de julio."
+  },
+  {
+   "title": "Guerra a Serbia",
+   "place": "Belgrado",
+   "story": "Austria-Hungría declaró la guerra a Serbia. En una semana, las alianzas arrastraron a Rusia, Alemania, Francia y Gran Bretaña."
+  },
+  {
+   "title": "Alemania invade Bélgica",
+   "place": "Lieja",
+   "story": "Para rodear a Francia, los ejércitos alemanes marcharon a través de la Bélgica neutral. Gran Bretaña, garante de la neutralidad belga, declaró la guerra esa misma noche."
+  },
+  {
+   "title": "Tannenberg",
+   "place": "Prusia Oriental",
+   "story": "Alemania cercó y destruyó al Segundo Ejército ruso en Prusia Oriental, hizo unos 90 000 prisioneros y convirtió a Hindenburg en héroe nacional."
+  },
+  {
+   "title": "La primera batalla del Marne",
+   "place": "Valle del Marne",
+   "story": "Las tropas francesas y británicas detuvieron el avance alemán al este de París. Ambos bandos se atrincheraron, y pronto las trincheras iban del mar del Norte a Suiza."
+  },
+  {
+   "title": "La tregua de Navidad",
+   "place": "Ploegsteert (Bélgica)",
+   "story": "En algunos tramos del frente occidental, soldados británicos y alemanes dejaron de combatir, se encontraron en tierra de nadie, intercambiaron regalos y enterraron a sus muertos."
+  },
+  {
+   "title": "Gas venenoso en Ypres",
+   "place": "Ypres",
+   "story": "Alemania lanzó gas cloro contra tropas francesas y argelinas: el primer uso a gran escala de gas venenoso en el frente occidental."
+  },
+  {
+   "title": "El genocidio armenio",
+   "place": "Constantinopla",
+   "story": "Las autoridades otomanas detuvieron a líderes armenios en Constantinopla y después deportaron a los armenios al desierto sirio. Alrededor de un millón murieron en masacres y marchas de la muerte."
+  },
+  {
+   "title": "Galípoli",
+   "place": "Ensenada de Anzac",
+   "story": "Tropas británicas, francesas, australianas y neozelandesas desembarcaron en la península de Galípoli para sacar a los otomanos de la guerra. Ocho meses después se retiraron."
+  },
+  {
+   "title": "El Lusitania",
+   "place": "Frente a Kinsale (Irlanda)",
+   "story": "Un submarino alemán torpedeó el transatlántico británico Lusitania; murieron 1198 personas, 128 de ellas estadounidenses, y la opinión pública de EE. UU. se volvió contra Alemania."
+  },
+  {
+   "title": "Italia entra en la guerra",
+   "place": "Río Isonzo",
+   "story": "Italia se unió a los Aliados y atacó a Austria-Hungría a lo largo del Isonzo y los Alpes, comenzando años de costosa guerra de montaña."
+  },
+  {
+   "title": "La retirada serbia",
+   "place": "Montañas de Albania",
+   "story": "Invadido por Alemania, Austria-Hungría y Bulgaria, el ejército serbio, el rey y miles de civiles se retiraron por las montañas nevadas de Albania hasta el Adriático, para ser embarcados hacia Corfú."
+  },
+  {
+   "title": "Verdún",
+   "place": "Verdún",
+   "story": "Alemania atacó la ciudad fortificada francesa para desangrar a Francia. La batalla duró diez meses y causó unas 700 000 bajas en ambos bandos."
+  },
+  {
+   "title": "La caída de Kut",
+   "place": "Kut (Mesopotamia)",
+   "story": "Tras un asedio de cinco meses, unos 13 000 soldados británicos e indios se rindieron a los otomanos en Kut al-Amara, junto al Tigris: una de las peores derrotas británicas de la guerra."
+  },
+  {
+   "title": "Jutlandia",
+   "place": "Mar del Norte",
+   "story": "La Gran Flota británica y la Flota de Alta Mar alemana se enfrentaron en el único gran choque de acorazados de la guerra. Gran Bretaña perdió más buques, pero conservó el control del mar."
+  },
+  {
+   "title": "La ofensiva Brusílov",
+   "place": "Lutsk",
+   "story": "El ataque sorpresa del general Alekséi Brusílov destrozó las líneas austrohúngaras en Galitzia: el mayor éxito de Rusia en la guerra."
+  },
+  {
+   "title": "La revuelta árabe",
+   "place": "La Meca",
+   "story": "El jerife Husein de La Meca se alzó contra el dominio otomano con apoyo británico; T. E. Lawrence combatió junto a su hijo Faisal."
+  },
+  {
+   "title": "El Somme",
+   "place": "Somme (Francia)",
+   "story": "En el primer día, el Ejército británico sufrió más de 57 000 bajas, el peor día de su historia. En noviembre, más de un millón de hombres habían muerto o resultado heridos."
+  },
+  {
+   "title": "Rumania entra en la guerra",
+   "place": "Bucarest",
+   "story": "Rumania se unió a los Aliados e invadió Transilvania. Los ejércitos alemán, austrohúngaro y búlgaro contraatacaron y tomaron Bucarest en diciembre."
+  },
+  {
+   "title": "El telegrama Zimmermann",
+   "place": "Washington D. C.",
+   "story": "Los periódicos de EE. UU. publicaron una oferta alemana, descifrada por la inteligencia británica, de alianza con México contra Estados Unidos, semanas después de que Alemania reanudara la guerra submarina sin restricciones."
+  },
+  {
+   "title": "La Revolución de Febrero",
+   "place": "Petrogrado",
+   "story": "Los motines del pan y las sublevaciones militares en Petrogrado derribaron a los Románov. El zar Nicolás II abdicó una semana después, poniendo fin a tres siglos de la dinastía."
+  },
+  {
+   "title": "Estados Unidos entra en la guerra",
+   "place": "Washington D. C.",
+   "story": "El Congreso declaró la guerra a Alemania a petición del presidente Wilson, para que el mundo fuera \"seguro para la democracia\". Unos dos millones de estadounidenses servirían en Francia."
+  },
+  {
+   "title": "La cresta de Vimy",
+   "place": "Vimy (Francia)",
+   "story": "Las cuatro divisiones del Cuerpo canadiense atacaron juntas por primera vez y tomaron en cuatro días la cresta fuertemente fortificada."
+  },
+  {
+   "title": "Passchendaele",
+   "place": "Passchendaele (Bélgica)",
+   "story": "Tropas británicas y de los dominios atacaron en el barro de Flandes durante más de tres meses para ganar unos ocho kilómetros de terreno."
+  },
+  {
+   "title": "Caporetto",
+   "place": "Kobarid",
+   "story": "Una ruptura germano-austrohúngara con gas y tácticas de infiltración hizo retroceder al ejército italiano casi hasta Venecia."
+  },
+  {
+   "title": "La Revolución de Octubre",
+   "place": "Petrogrado",
+   "story": "Los bolcheviques de Lenin tomaron el Palacio de Invierno y el poder en Rusia, prometiendo \"paz, tierra y pan\". Pronto siguió la guerra civil."
+  },
+  {
+   "title": "Jerusalén",
+   "place": "Jerusalén",
+   "story": "Las fuerzas británicas del general Allenby tomaron Jerusalén a los otomanos; Allenby entró a pie en la Ciudad Vieja dos días después."
+  },
+  {
+   "title": "Los Catorce Puntos",
+   "place": "Washington D. C.",
+   "story": "El presidente Wilson expuso ante el Congreso los objetivos de guerra estadounidenses: diplomacia abierta, libre comercio, autodeterminación de las naciones y una sociedad de naciones para mantener la paz."
+  },
+  {
+   "title": "Brest-Litovsk",
+   "place": "Brest-Litovsk",
+   "story": "La Rusia bolchevique firmó la paz con las Potencias Centrales y renunció a Polonia, los territorios bálticos, Finlandia y Ucrania."
+  },
+  {
+   "title": "La pandemia de gripe",
+   "place": "Camp Funston (Kansas)",
+   "story": "Uno de los primeros brotes registrados de una gripe mortal afectó a un campamento del Ejército en Kansas. Propagada por los buques de tropas y las trincheras, la pandemia mató a decenas de millones de personas en todo el mundo."
+  },
+  {
+   "title": "La ofensiva de primavera",
+   "place": "San Quintín",
+   "story": "Con las tropas liberadas del este, Alemania lanzó una serie de ataques masivos para ganar antes de que llegaran los estadounidenses en número, y ganó terreno, pero agotó a su ejército."
+  },
+  {
+   "title": "El bosque de Belleau",
+   "place": "Bosque de Belleau (Francia)",
+   "story": "Los marines estadounidenses lucharon tres semanas para expulsar a las tropas alemanas de un bosque cerca del Marne, frenando el avance alemán sobre París."
+  },
+  {
+   "title": "Amiens",
+   "place": "Amiens",
+   "story": "Los tanques, la infantería y la aviación aliados rompieron la línea alemana. Ludendorff lo llamó \"el día negro del ejército alemán\"; empezó la ofensiva de los Cien Días."
+  },
+  {
+   "title": "Megido",
+   "place": "Llanura de Sarón (Palestina)",
+   "story": "El general Allenby rompió la línea otomana al norte de Jaffa; la caballería avanzó por detrás, y en pocas semanas fuerzas británicas, australianas y árabes entraron en Damasco."
+  },
+  {
+   "title": "La ofensiva Mosa-Argonne",
+   "place": "Bosque de Argonne",
+   "story": "Más de un millón de soldados estadounidenses atacaron a través del Argonne. Con más de 26 000 estadounidenses muertos, sigue siendo la batalla más mortífera de la historia de EE. UU."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "Tropas italianas, británicas y francesas cruzaron el Piave y dividieron a los ejércitos austrohúngaros. Austria-Hungría firmó un armisticio en Villa Giusti el 3 de noviembre."
+  },
+  {
+   "title": "El armisticio otomano",
+   "place": "Mudros (Lemnos)",
+   "story": "A bordo del HMS Agamemnon, en el puerto de Mudros, el Imperio otomano firmó un armisticio con los Aliados, abrió los Dardanelos y puso fin a su guerra."
+  },
+  {
+   "title": "El Armisticio",
+   "place": "Compiègne",
+   "story": "Alemania firmó el armisticio en un vagón de tren en el bosque de Compiègne. Los cañones callaron a la hora undécima del día undécimo del undécimo mes."
+  },
+  {
+   "title": "El Tratado de Versalles",
+   "place": "Versalles",
+   "story": "Firmado en la Galería de los Espejos cinco años exactos después de Sarajevo, el tratado quitó territorio a Alemania, le impuso reparaciones y la culpó de la guerra."
+  }
+ ]
+}

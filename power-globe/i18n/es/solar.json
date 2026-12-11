@@ -1,0 +1,304 @@
+{
+ "events": [
+  {
+   "title": "Una nube de gas y polvo",
+   "place": "Una guardería estelar en la Vía Láctea",
+   "story": "El sistema solar nació dentro de una nube fría de hidrógeno, helio y polvo, enriquecida por generaciones anteriores de estrellas: una guardería estelar donde nacieron muchas estrellas juntas. Las hermanas del Sol se dispersaron hace mucho por la galaxia."
+  },
+  {
+   "title": "La nube colapsa",
+   "place": "La nebulosa solar",
+   "story": "Un núcleo denso de la nube colapsó por su propia gravedad, quizá empujado por la onda de choque de una supernova cercana, como sugieren elementos radiactivos de vida corta del tipo del aluminio 26 hallados en meteoritos. Al contraerse giró más rápido y se aplanó en un disco alrededor de un centro caliente y creciente."
+  },
+  {
+   "title": "Los primeros sólidos",
+   "place": "Cerca del joven Sol",
+   "story": "Los sólidos más antiguos del sistema solar, las inclusiones ricas en calcio y aluminio, se condensaron a partir del gas caliente cerca del joven Sol hace 4567,3 millones de años. Conservados en meteoritos como Allende, que cayó en México en 1969, son el reloj con el que se mide la edad del sistema solar."
+  },
+  {
+   "title": "Una protoestrella en el centro",
+   "place": "El centro del disco",
+   "story": "La mayor parte de la nube cayó hacia el centro: el 99,8 % de toda la masa del sistema solar actual. El joven Sol brillaba por el calor de su propia contracción, aún no por fusión, y lanzaba violentas erupciones, como las estrellas T Tauri que se ven hoy en las guarderías estelares."
+  },
+  {
+   "title": "La línea de nieve",
+   "place": "A unas tres veces la distancia de la Tierra al Sol",
+   "story": "Cerca del Sol solo la roca y el metal podían mantenerse sólidos; más allá de unas tres veces la distancia de la Tierra, también el agua se congelaba en hielo. Esa línea dividió el sistema solar en dos: pequeños mundos rocosos por dentro y, por fuera, núcleos helados que crecieron lo bastante para capturar gas y convertirse en gigantes."
+  },
+  {
+   "title": "Se forma el núcleo de Júpiter",
+   "place": "Júpiter",
+   "story": "Júpiter fue probablemente el primer planeta. Según los isótopos de molibdeno y wolframio de los meteoritos, su núcleo alcanzó unas 20 masas terrestres en aproximadamente un millón de años, y su gravedad dividió el disco en una zona interior y otra exterior cuyos materiales nunca llegaron a mezclarse del todo."
+  },
+  {
+   "title": "Júpiter captura su gas",
+   "place": "Júpiter",
+   "story": "Cuando su núcleo tuvo masa suficiente, Júpiter atrajo de forma desbocada hidrógeno y helio del disco hasta alcanzar 318 masas terrestres, más del doble que todos los demás planetas juntos. Abrió un hueco en el disco y agitó la región que se convertiría en el cinturón de asteroides."
+  },
+  {
+   "title": "Se forma Saturno",
+   "place": "Saturno",
+   "story": "Saturno creció del mismo modo, algo más tarde y más lejos, hasta alcanzar 95 masas terrestres antes de que se agotara el gas. Tirando uno del otro, los dos gigantes pudieron migrar: según la hipótesis del Grand Tack, Júpiter se acercó hasta donde hoy orbita Marte y después Saturno ayudó a alejarlo de nuevo."
+  },
+  {
+   "title": "Se forma Marte",
+   "place": "Marte",
+   "story": "Marte creció deprisa, en unos 2 a 4 millones de años según el reloj de hafnio-wolframio de los meteoritos marcianos, y se detuvo en una décima parte de la masa de la Tierra. Puede ser un embrión planetario que nunca se fusionó con nada mayor, quizá porque la migración de Júpiter dejó su zona sin material."
+  },
+  {
+   "title": "El gas desaparece",
+   "place": "El disco protoplanetario",
+   "story": "En unos 5 a 10 millones de años el gas del disco había desaparecido, barrido por la luz ultravioleta y el viento del joven Sol. Los planetas gigantes dejaron de crecer. Quedaron roca, hielo e innumerables planetesimales, que seguían chocando y fusionándose en el sistema solar interior."
+  },
+  {
+   "title": "El cinturón de asteroides",
+   "place": "Entre Marte y Júpiter",
+   "story": "Entre Marte y Júpiter, la gravedad de Júpiter impidió que se formara un planeta y dispersó la mayor parte del material. Lo que queda (más de un millón de asteroides que juntos suman solo el 3 % de la masa de la Luna) incluye el planeta enano Ceres y Vesta, un protoplaneta con un núcleo de hierro fundido."
+  },
+  {
+   "title": "Los gigantes de hielo",
+   "place": "Urano y Neptuno",
+   "story": "Urano y Neptuno, formados sobre todo por hielos de agua, amoníaco y metano alrededor de núcleos rocosos, se formaron en el frío disco exterior, probablemente más cerca del Sol que ahora. Reunieron poco gas antes de que el disco se despejara; por eso son gigantes de hielo y no gigantes gaseosos."
+  },
+  {
+   "title": "Mercurio, un planeta de hierro",
+   "place": "Mercurio",
+   "story": "Mercurio es metal en un 70 % aproximadamente, con un núcleo de hierro que ocupa la mayor parte de su interior. Una colisión gigante temprana pudo arrancarle gran parte de su manto rocoso, o el calor cerca del joven Sol pudo separar la roca del metal. Es el segundo planeta más denso, después de la Tierra."
+  },
+  {
+   "title": "Se forma Venus",
+   "place": "Venus",
+   "story": "Venus, casi gemela de la Tierra en tamaño y masa, se formó a partir del mismo disco interior a lo largo de decenas de millones de años. Aún se debate si alguna vez tuvo océanos. Hoy yace bajo una aplastante atmósfera de dióxido de carbono 90 veces más densa que la terrestre, a unos 465 °C."
+  },
+  {
+   "title": "Se forma la Tierra",
+   "place": "La Tierra",
+   "story": "La Tierra creció a partir de embriones planetarios que chocaron durante unas decenas de millones de años. El calor de los impactos y la radiactividad la fundieron por completo: el hierro se hundió para formar el núcleo y un océano de magma incandescente cubrió la superficie. Su edad, 4540 millones de años, se conoce por los meteoritos y las rocas terrestres más antiguas."
+  },
+  {
+   "title": "El Sol se enciende",
+   "place": "El Sol",
+   "story": "Tras decenas de millones de años de contracción, el núcleo del Sol se volvió lo bastante caliente y denso (unos 15 millones de °C) para fusionar hidrógeno en helio. Se estabilizó como una estrella, alrededor de un 30 % menos brillante que hoy, y desde entonces no ha dejado de aumentar lentamente su brillo."
+  },
+  {
+   "title": "Nace la Luna",
+   "place": "La Tierra y la Luna",
+   "story": "Un cuerpo del tamaño de Marte, llamado Tea, golpeó de refilón a la joven Tierra. Los restos lanzados a la órbita se reunieron en la Luna; por eso las rocas lunares del Apolo se parecen tanto al manto terrestre. La nueva Luna orbitaba muchas veces más cerca que hoy, y aún se aleja 3,8 cm al año."
+  },
+  {
+   "title": "Urano se tumba",
+   "place": "Urano",
+   "story": "Urano gira de lado, con su eje inclinado 98 grados, de modo que cada polo tiene 42 años de luz y después 42 de oscuridad. La causa más probable es uno o varios impactos gigantes durante su formación. Sus anillos y lunas orbitan alrededor de su ecuador inclinado."
+  },
+  {
+   "title": "Plutón y Caronte",
+   "place": "El cinturón de Kuiper",
+   "story": "Más allá de los planetas gigantes, una colisión dio a Plutón su luna Caronte, de la mitad del diámetro de Plutón y tan grande que ambos giran en torno a un punto del espacio entre ellos. El cinturón de Kuiper al que pertenecen, un anillo de cuerpos helados, es una muestra congelada del borde exterior del disco."
+  },
+  {
+   "title": "La nube de Oort",
+   "place": "El borde del sistema solar",
+   "story": "Los planetas gigantes lanzaron hacia fuera innumerables planetesimales helados. Muchos escaparon; otros, empujados por estrellas que pasaban y por la atracción de la galaxia, se asentaron en una enorme capa miles de veces más lejana que Neptuno: la nube de Oort, hogar de los cometas de período largo. Nadie la ha visto todavía directamente."
+  },
+  {
+   "title": "Los cristales más antiguos",
+   "place": "Jack Hills (Australia Occidental)",
+   "story": "Diminutos cristales de circón de las Jack Hills, en Australia Occidental, de 4404 millones de años, son los fragmentos de la Tierra más antiguos que se conocen. Su química sugiere que, unos 150 millones de años después de su nacimiento, la Tierra ya se había enfriado lo bastante para tener corteza y, probablemente, agua líquida."
+  },
+  {
+   "title": "Marte pierde su escudo",
+   "place": "Marte",
+   "story": "El campo magnético de Marte se apagó hace unos 4000 millones de años al enfriarse su pequeño núcleo. Sin él, el viento solar fue arrancando gran parte de su atmósfera (una pérdida que el orbitador MAVEN de la NASA aún mide) y el planeta se volvió más frío y seco."
+  },
+  {
+   "title": "Los planetas gigantes se reordenan",
+   "place": "El sistema solar exterior",
+   "story": "Según el modelo de Niza, un lento tira y afloja con los planetesimales sobrantes sumió en el caos las órbitas de los planetas gigantes. Urano y Neptuno fueron lanzados hacia fuera, Neptuno se adentró en el disco helado que había más allá, y cometas y asteroides se dispersaron por todas partes. Se debate si ocurrió pronto o tarde."
+  },
+  {
+   "title": "El bombardeo intenso tardío",
+   "place": "El sistema solar interior",
+   "story": "Las rocas lunares del Apolo datan muchas de las grandes cuencas de impacto de la Luna hacia hace 3900 millones de años: prueba, según muchos, de una tormenta de impactos en todo el sistema solar interior. Inundadas de lava, esas cuencas aún forman la cara oscura de la Luna. Se debate si fue un pico o un largo declive."
+  },
+  {
+   "title": "Ríos en Marte",
+   "place": "Marte",
+   "story": "Marte tuvo agua. Deltas fluviales, lechos de lagos y arcillas muestran que el agua corrió por su superficie durante largos períodos hace entre 3500 y 4000 millones de años. El róver Perseverance de la NASA aterrizó en 2021 en uno de esos deltas, en el cráter Jezero, para buscar indicios de vida antigua."
+  },
+  {
+   "title": "La vida en la Tierra",
+   "place": "Pilbara (Australia Occidental)",
+   "story": "Hace unos 3500 millones de años, los microbios ya construían tapetes en capas (estromatolitos) en mares poco profundos; sus fósiles se conservan en Pilbara, en Australia Occidental. La vida puede ser aún más antigua, pero esta es la prueba más temprana ampliamente aceptada. La Tierra sigue siendo el único mundo donde se conoce vida."
+  },
+  {
+   "title": "La Gran Oxidación",
+   "place": "La Tierra",
+   "story": "Las cianobacterias, que usan la luz solar para romper el agua, llevaban mucho tiempo liberando oxígeno; hace unos 2400 millones de años empezó por fin a acumularse en el aire. Oxidó los mares, formando las rocas de hierro bandeado, y cambió para siempre la química de la Tierra: el aire que respiramos y la capa de ozono son su legado."
+  },
+  {
+   "title": "La Tierra bola de nieve",
+   "place": "La Tierra",
+   "story": "Entre hace unos 717 y 635 millones de años, el hielo pudo cubrir la Tierra casi de polo a polo, dos veces. Desde el espacio habría parecido una bola blanca. Los volcanes, que seguían expulsando dióxido de carbono, la calentaron de nuevo; poco después apareció la vida animal compleja."
+  },
+  {
+   "title": "Venus se renueva",
+   "place": "Venus",
+   "story": "Venus tiene sorprendentemente pocos cráteres, así que su superficie es joven: quizá de solo 300 a 700 millones de años. Inundaciones de lava, o un vulcanismo más lento, renovaron casi todo el planeta. Bajo su efecto invernadero desbocado, el agua que pudo tener se perdió hace mucho en el espacio."
+  },
+  {
+   "title": "Los anillos de Saturno",
+   "place": "Saturno",
+   "story": "Los brillantes anillos de Saturno son hielo de agua casi puro: en la mayoría de los puntos tienen solo metros de grosor, pero unos 280 000 km de diámetro. Las mediciones de la sonda Cassini sugirieron que podrían ser jóvenes, de quizá unos cientos de millones de años; otros sostienen que son tan antiguos como Saturno. Poco a poco van cayendo sobre el planeta."
+  },
+  {
+   "title": "El impacto de Chicxulub",
+   "place": "Península de Yucatán (México)",
+   "story": "Un asteroide de unos 10 km de ancho chocó contra lo que hoy es la península de Yucatán, en México, y dejó un cráter de 180 km de diámetro. El invierno global que siguió acabó con la era de los dinosaurios y con tres cuartas partes de todas las especies, y abrió el camino a los mamíferos."
+  },
+  {
+   "title": "El Shoemaker-Levy 9 choca con Júpiter",
+   "place": "Júpiter",
+   "story": "Desintegrado en unos 21 fragmentos por la gravedad de Júpiter, el cometa Shoemaker-Levy 9 se estrelló contra el planeta durante seis días en julio de 1994: la primera colisión entre dos cuerpos del sistema solar jamás observada. Sus cicatrices oscuras, algunas mayores que la Tierra, mostraron que Júpiter sigue barriendo escombros."
+  },
+  {
+   "title": "Plutón pasa a ser planeta enano",
+   "place": "Praga",
+   "story": "Tras el descubrimiento de Eris, un mundo del cinturón de Kuiper del tamaño de Plutón, la Unión Astronómica Internacional definió en 2006 qué es un planeta. Plutón, que no ha despejado su órbita de otros cuerpos, pasó a ser planeta enano, junto con Eris, Ceres, Haumea y Makemake, y quedaron ocho planetas."
+  },
+  {
+   "title": "El sistema solar hoy",
+   "place": "El sistema solar",
+   "story": "El Sol concentra el 99,86 % de la masa del sistema solar. A su alrededor orbitan ocho planetas, al menos cinco planetas enanos, más de 400 lunas conocidas, más de un millón de asteroides conocidos e innumerables cometas, hasta la nube de Oort. Dentro de unos 5000 millones de años el Sol se hinchará hasta convertirse en una gigante roja."
+  }
+ ],
+ "facts": {
+  "mercury": {
+   "name": "Mercurio",
+   "diameter": "4879 km",
+   "mass": "0,055 Tierras",
+   "moons": "ninguna",
+   "day": "176 días terrestres, de un amanecer a otro",
+   "year": "88 días",
+   "distance": "0,39 AU",
+   "kind": "Planeta rocoso"
+  },
+  "venus": {
+   "name": "Venus",
+   "diameter": "12 104 km",
+   "mass": "0,815 Tierras",
+   "moons": "ninguna",
+   "day": "117 días terrestres, de un amanecer a otro (gira al revés)",
+   "year": "225 días",
+   "distance": "0,72 AU",
+   "kind": "Planeta rocoso"
+  },
+  "earth": {
+   "name": "La Tierra",
+   "diameter": "12 742 km",
+   "mass": "5,97 × 10²⁴ kg",
+   "moons": "1: la Luna",
+   "day": "24 horas",
+   "year": "365,25 días",
+   "distance": "1 AU (150 millones de km)",
+   "kind": "Planeta rocoso"
+  },
+  "mars": {
+   "name": "Marte",
+   "diameter": "6779 km",
+   "mass": "0,107 Tierras",
+   "moons": "2: Fobos y Deimos",
+   "day": "24 h 40 min",
+   "year": "687 días",
+   "distance": "1,52 AU",
+   "kind": "Planeta rocoso"
+  },
+  "jupiter": {
+   "name": "Júpiter",
+   "diameter": "139 820 km",
+   "mass": "318 Tierras",
+   "moons": "97 conocidas",
+   "day": "9 h 56 min",
+   "year": "11,9 años",
+   "distance": "5,2 AU",
+   "kind": "Gigante gaseoso"
+  },
+  "saturn": {
+   "name": "Saturno",
+   "diameter": "116 460 km",
+   "mass": "95 Tierras",
+   "moons": "274 conocidas",
+   "day": "10 h 34 min",
+   "year": "29,4 años",
+   "distance": "9,6 AU",
+   "kind": "Gigante gaseoso"
+  },
+  "uranus": {
+   "name": "Urano",
+   "diameter": "50 724 km",
+   "mass": "14,5 Tierras",
+   "moons": "29 conocidas",
+   "day": "17 h 14 min (de lado)",
+   "year": "84 años",
+   "distance": "19,2 AU",
+   "kind": "Gigante de hielo"
+  },
+  "neptune": {
+   "name": "Neptuno",
+   "diameter": "49 244 km",
+   "mass": "17,1 Tierras",
+   "moons": "16 conocidas",
+   "day": "16 h 6 min",
+   "year": "165 años",
+   "distance": "30,1 AU",
+   "kind": "Gigante de hielo"
+  },
+  "pluto": {
+   "name": "Plutón",
+   "diameter": "2377 km",
+   "mass": "0,002 Tierras",
+   "moons": "5: Caronte, la mayor",
+   "day": "6,4 días terrestres",
+   "year": "248 años",
+   "distance": "39,5 AU de media",
+   "kind": "Planeta enano"
+  }
+ },
+ "faq": [
+  {
+   "q": "¿Qué edad tiene el sistema solar?",
+   "a": "Unos 4570 millones de años. Sus sólidos más antiguos, las inclusiones ricas en calcio y aluminio halladas en meteoritos, tienen 4567,3 millones de años, y esa fecha se toma como el nacimiento del sistema solar."
+  },
+  {
+   "q": "¿Cómo se formó el sistema solar?",
+   "a": "Un núcleo denso de una nube fría de gas y polvo colapsó por su propia gravedad, quizá empujado por una supernova cercana. Se aplanó en un disco giratorio; la mayor parte de la masa cayó al centro y se convirtió en el Sol, y el resto se reunió en planetas, lunas, asteroides y cometas."
+  },
+  {
+   "q": "¿Qué planeta se formó primero?",
+   "a": "Probablemente Júpiter. Los isótopos de los meteoritos sugieren que su núcleo alcanzó unas 20 masas terrestres en aproximadamente un millón de años desde los primeros sólidos, antes de atraer su enorme envoltura de gas."
+  },
+  {
+   "q": "¿Qué edad tiene la Tierra?",
+   "a": "Unos 4540 millones de años. Creció a partir de embriones planetarios que chocaron durante unas decenas de millones de años; sus fragmentos más antiguos conocidos, cristales de circón de las Jack Hills de Australia Occidental, tienen 4404 millones de años."
+  },
+  {
+   "q": "¿Cómo se formó la Luna?",
+   "a": "Lo más probable es que en un impacto gigante hace unos 4500 millones de años, cuando un cuerpo del tamaño de Marte llamado Tea chocó con la joven Tierra. Los restos lanzados a la órbita se reunieron en la Luna; por eso las rocas lunares se parecen tanto al manto terrestre."
+  },
+  {
+   "q": "¿Por qué Urano está inclinado de lado?",
+   "a": "Su eje está inclinado 98 grados, muy probablemente por uno o varios impactos gigantes durante su formación. Cada uno de sus polos tiene unos 42 años de luz y después 42 años de oscuridad."
+  },
+  {
+   "q": "¿Qué edad tienen los anillos de Saturno?",
+   "a": "Se debate. Las mediciones de la sonda Cassini sugirieron que los anillos podrían tener solo unos cientos de millones de años; otros científicos sostienen que son tan antiguos como el propio Saturno, unos 4500 millones de años."
+  },
+  {
+   "q": "¿Por qué Plutón no es un planeta?",
+   "a": "En 2006 la Unión Astronómica Internacional definió un planeta como un cuerpo que, entre otras cosas, ha despejado su órbita de otros objetos. Plutón comparte su órbita con muchos cuerpos del cinturón de Kuiper, así que pasó a ser planeta enano, junto con Eris, Ceres, Haumea y Makemake."
+  },
+  {
+   "q": "¿Cuántos planetas hay en el sistema solar?",
+   "a": "Ocho: Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno, además de al menos cinco planetas enanos, más de 400 lunas conocidas, más de un millón de asteroides conocidos e innumerables cometas."
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "President"
+  ],
+  [
+   "John Adams",
+   "President"
+  ],
+  [
+   "Thomas Jefferson",
+   "President"
+  ],
+  [
+   "James Madison",
+   "President"
+  ],
+  [
+   "James Monroe",
+   "President"
+  ],
+  [
+   "John Quincy Adams",
+   "President"
+  ],
+  [
+   "Andrew Jackson",
+   "President"
+  ],
+  [
+   "Martin Van Buren",
+   "President"
+  ],
+  [
+   "William Henry Harrison",
+   "President"
+  ],
+  [
+   "John Tyler",
+   "President"
+  ],
+  [
+   "James K. Polk",
+   "President"
+  ],
+  [
+   "Zachary Taylor",
+   "President"
+  ],
+  [
+   "Millard Fillmore",
+   "President"
+  ],
+  [
+   "Franklin Pierce",
+   "President"
+  ],
+  [
+   "James Buchanan",
+   "President"
+  ],
+  [
+   "Abraham Lincoln",
+   "President"
+  ],
+  [
+   "Andrew Johnson",
+   "President"
+  ],
+  [
+   "Ulysses S. Grant",
+   "President"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "President"
+  ],
+  [
+   "James A. Garfield",
+   "President"
+  ],
+  [
+   "Chester A. Arthur",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "Benjamin Harrison",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "William McKinley",
+   "President"
+  ],
+  [
+   "Theodore Roosevelt",
+   "President"
+  ],
+  [
+   "William Howard Taft",
+   "President"
+  ],
+  [
+   "Woodrow Wilson",
+   "President"
+  ],
+  [
+   "Warren G. Harding",
+   "President"
+  ],
+  [
+   "Calvin Coolidge",
+   "President"
+  ],
+  [
+   "Herbert Hoover",
+   "President"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "President"
+  ],
+  [
+   "Harry S. Truman",
+   "President"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "President"
+  ],
+  [
+   "John F. Kennedy",
+   "President"
+  ],
+  [
+   "Lyndon B. Johnson",
+   "President"
+  ],
+  [
+   "Richard Nixon",
+   "President"
+  ],
+  [
+   "Gerald Ford",
+   "President"
+  ],
+  [
+   "Jimmy Carter",
+   "President"
+  ],
+  [
+   "Ronald Reagan",
+   "President"
+  ],
+  [
+   "George H. W. Bush",
+   "President"
+  ],
+  [
+   "Bill Clinton",
+   "President"
+  ],
+  [
+   "George W. Bush",
+   "President"
+  ],
+  [
+   "Barack Obama",
+   "President"
+  ],
+  [
+   "Donald Trump",
+   "President"
+  ],
+  [
+   "Joe Biden",
+   "President"
+  ],
+  [
+   "Donald Trump",
+   "President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Washington takes the oath",
+   "place": "Federal Hall, New York",
+   "story": "George Washington was sworn in as the first president on the balcony of Federal Hall. Stepping down after two terms, he set a precedent that held until 1940."
+  },
+  {
+   "title": "The Alien and Sedition Acts",
+   "place": "Philadelphia",
+   "story": "During an undeclared naval war with France, John Adams signed laws against \"seditious\" criticism of the government. The backlash helped Jefferson win the election of 1800."
+  },
+  {
+   "title": "The Louisiana Purchase",
+   "place": "New Orleans",
+   "story": "Thomas Jefferson bought France’s claim to some 828,000 square miles west of the Mississippi for $15 million, roughly doubling the size of the country."
+  },
+  {
+   "title": "The War of 1812",
+   "place": "Washington, D.C.",
+   "story": "At James Madison’s request, Congress declared war on Britain over trade restrictions and the impressment of sailors. British troops burned Washington in 1814 before peace restored the old borders."
+  },
+  {
+   "title": "The Monroe Doctrine",
+   "place": "Washington, D.C.",
+   "story": "In his annual message James Monroe warned Europe against new colonization in the Americas - a principle that guided U.S. foreign policy for a century."
+  },
+  {
+   "title": "The Tariff of Abominations",
+   "place": "Washington, D.C.",
+   "story": "John Quincy Adams signed a steep protective tariff that Southern states bitterly opposed, setting up the Nullification Crisis a few years later."
+  },
+  {
+   "title": "The Indian Removal Act",
+   "place": "Washington, D.C.",
+   "story": "Andrew Jackson signed a law to move Native nations west of the Mississippi. Tens of thousands were forced from their homelands, and thousands died on the way."
+  },
+  {
+   "title": "The Panic of 1837",
+   "place": "New York",
+   "story": "Weeks after Martin Van Buren took office, New York banks stopped paying in gold and silver, starting a depression that lasted most of his term."
+  },
+  {
+   "title": "Thirty-one days",
+   "place": "Washington, D.C.",
+   "story": "William Henry Harrison gave the longest inaugural address on record and died a month later - the first president to die in office and the shortest presidency."
+  },
+  {
+   "title": "Texas annexed",
+   "place": "Washington, D.C.",
+   "story": "In his last days in office John Tyler signed a joint resolution of Congress offering to annex the Republic of Texas, which joined the Union that December."
+  },
+  {
+   "title": "War with Mexico",
+   "place": "Washington, D.C.",
+   "story": "James K. Polk led the country into war with Mexico. The 1848 peace treaty added California and most of the Southwest to the United States."
+  },
+  {
+   "title": "Taylor dies in office",
+   "place": "Washington, D.C.",
+   "story": "Zachary Taylor, a war hero who opposed spreading slavery to new territories, died after 16 months in office as Congress debated the future of the West."
+  },
+  {
+   "title": "The Compromise of 1850",
+   "place": "Washington, D.C.",
+   "story": "Millard Fillmore signed a package of laws that admitted California as a free state and enacted a harsh Fugitive Slave Act, delaying the sectional crisis by a decade."
+  },
+  {
+   "title": "The Kansas–Nebraska Act",
+   "place": "Kansas Territory",
+   "story": "Franklin Pierce signed a law letting settlers decide on slavery in Kansas and Nebraska, overturning the Missouri Compromise and leading to violence in \"Bleeding Kansas\"."
+  },
+  {
+   "title": "The Dred Scott decision",
+   "place": "Washington, D.C.",
+   "story": "Two days after James Buchanan took office, the Supreme Court ruled that Black Americans could not be citizens. By the end of his term seven states had seceded."
+  },
+  {
+   "title": "The Emancipation Proclamation",
+   "place": "Washington, D.C.",
+   "story": "Abraham Lincoln declared enslaved people in the rebelling states free and opened the Union army to Black soldiers. He was assassinated in April 1865, days after Lee’s surrender."
+  },
+  {
+   "title": "The first presidential impeachment",
+   "place": "U.S. Capitol",
+   "story": "Clashing with Congress over Reconstruction, Andrew Johnson became the first president impeached by the House. The Senate acquitted him by a single vote."
+  },
+  {
+   "title": "The Fifteenth Amendment",
+   "place": "Washington, D.C.",
+   "story": "Under Ulysses S. Grant the Constitution barred denying the vote on account of race, and federal troops and prosecutors moved against the Ku Klux Klan."
+  },
+  {
+   "title": "The end of Reconstruction",
+   "place": "New Orleans",
+   "story": "After a disputed election, Rutherford B. Hayes withdrew the last federal troops from Southern statehouses, ending Reconstruction and leaving Black civil rights unprotected for decades."
+  },
+  {
+   "title": "Garfield is shot",
+   "place": "Washington, D.C.",
+   "story": "Four months into his term James A. Garfield was shot at a Washington railroad station by a disappointed office-seeker. He died eleven weeks later."
+  },
+  {
+   "title": "Civil service reform",
+   "place": "Washington, D.C.",
+   "story": "Chester A. Arthur, once a product of the patronage system, signed the Pendleton Act requiring many federal jobs to be filled on merit by examination."
+  },
+  {
+   "title": "The Statue of Liberty",
+   "place": "New York Harbor",
+   "story": "Grover Cleveland dedicated the Statue of Liberty, a gift from France. He went on to veto more bills than any president before him."
+  },
+  {
+   "title": "The Sherman Antitrust Act",
+   "place": "Washington, D.C.",
+   "story": "Benjamin Harrison signed the first federal law against monopolies. Six states joined the Union during his term, more than under any other president."
+  },
+  {
+   "title": "The Pullman Strike",
+   "place": "Chicago",
+   "story": "In his second, non-consecutive term, during a deep depression, Grover Cleveland sent federal troops to break a nationwide railroad strike that began at the Pullman works."
+  },
+  {
+   "title": "The Spanish–American War",
+   "place": "Havana",
+   "story": "After the USS Maine exploded in Havana harbor, William McKinley went to war with Spain. Victory brought Puerto Rico, Guam and the Philippines under U.S. control."
+  },
+  {
+   "title": "The Panama Canal",
+   "place": "Culebra Cut, Panama",
+   "story": "Theodore Roosevelt backed Panama’s independence and took over the canal project. The canal opened in 1914, linking the Atlantic and Pacific."
+  },
+  {
+   "title": "The income tax",
+   "place": "Washington, D.C.",
+   "story": "The Sixteenth Amendment, which William Howard Taft had backed, was ratified weeks before he left office, allowing a federal income tax."
+  },
+  {
+   "title": "America enters World War I",
+   "place": "Washington, D.C.",
+   "story": "At Woodrow Wilson’s request, Congress declared war on Germany. After the war he championed the League of Nations, which the Senate declined to join."
+  },
+  {
+   "title": "Teapot Dome",
+   "place": "Teapot Dome, Wyoming",
+   "story": "Warren G. Harding’s interior secretary secretly leased federal oil reserves for bribes. Harding died in office in 1923 as the scandal was coming to light."
+  },
+  {
+   "title": "Citizenship for Native Americans",
+   "place": "Washington, D.C.",
+   "story": "Calvin Coolidge signed the Indian Citizenship Act, granting U.S. citizenship to all Native Americans born in the country, during a decade of economic boom."
+  },
+  {
+   "title": "The Wall Street Crash",
+   "place": "New York",
+   "story": "Seven months after Herbert Hoover took office the stock market collapsed, starting the Great Depression. Unemployment reached about a quarter of the workforce by 1933."
+  },
+  {
+   "title": "The New Deal",
+   "place": "Washington, D.C.",
+   "story": "Franklin D. Roosevelt’s programs - Social Security, public works, bank regulation - remade government. Elected four times, he led the country through World War II."
+  },
+  {
+   "title": "The atomic bomb",
+   "place": "Hiroshima",
+   "story": "Months after taking office, Harry S. Truman ordered atomic bombs dropped on Hiroshima and Nagasaki, and Japan surrendered. The Cold War followed."
+  },
+  {
+   "title": "Little Rock",
+   "place": "Little Rock, Arkansas",
+   "story": "Dwight D. Eisenhower sent the 101st Airborne to escort nine Black students into Central High School, enforcing the Supreme Court’s school desegregation ruling."
+  },
+  {
+   "title": "The Cuban Missile Crisis",
+   "place": "Cuba",
+   "story": "John F. Kennedy imposed a naval quarantine after Soviet missiles were found in Cuba, and the Soviets withdrew them. Kennedy was assassinated in Dallas the next year."
+  },
+  {
+   "title": "The Civil Rights Act",
+   "place": "Washington, D.C.",
+   "story": "Lyndon B. Johnson signed a law outlawing segregation and job discrimination. His term also brought the Voting Rights Act, Medicare and an escalating war in Vietnam."
+  },
+  {
+   "title": "Nixon resigns",
+   "place": "Washington, D.C.",
+   "story": "Facing likely impeachment over the Watergate cover-up, Richard Nixon became the only president to resign. His term had also seen the opening to China."
+  },
+  {
+   "title": "The Nixon pardon",
+   "place": "Washington, D.C.",
+   "story": "Gerald Ford, the only president never elected president or vice president, granted Nixon a full pardon a month after taking office."
+  },
+  {
+   "title": "The Camp David Accords",
+   "place": "Camp David, Maryland",
+   "story": "Jimmy Carter brokered thirteen days of talks between Egypt and Israel that led to a peace treaty the next year."
+  },
+  {
+   "title": "\"Tear down this wall!\"",
+   "place": "Brandenburg Gate, Berlin",
+   "story": "Ronald Reagan challenged Mikhail Gorbachev to open the Berlin Wall. Months later the two signed a treaty eliminating intermediate-range nuclear missiles."
+  },
+  {
+   "title": "The Gulf War",
+   "place": "Kuwait",
+   "story": "George H. W. Bush led a 35-nation coalition that drove Iraq’s army out of Kuwait. The Soviet Union dissolved the same year, ending the Cold War."
+  },
+  {
+   "title": "Clinton impeached",
+   "place": "U.S. Capitol",
+   "story": "During a long economic boom and the first federal budget surpluses in decades, the House impeached Bill Clinton. The Senate acquitted him in 1999."
+  },
+  {
+   "title": "September 11",
+   "place": "New York",
+   "story": "Al-Qaeda attacks killed nearly 3,000 people. George W. Bush responded with wars in Afghanistan and, from 2003, Iraq."
+  },
+  {
+   "title": "The Affordable Care Act",
+   "place": "Washington, D.C.",
+   "story": "Barack Obama, the first African American president, signed a health care law that expanded insurance coverage, after taking office during the 2008 financial crisis."
+  },
+  {
+   "title": "The COVID-19 pandemic",
+   "place": "Washington, D.C.",
+   "story": "Donald Trump declared a national emergency as COVID-19 spread. His first term also brought a major tax overhaul and three Supreme Court appointments."
+  },
+  {
+   "title": "Withdrawal from Afghanistan",
+   "place": "Kabul",
+   "story": "Joe Biden ended the 20-year U.S. military presence in Afghanistan; the last flight left Kabul airport as the Taliban took power. He also signed a major infrastructure law."
+  },
+  {
+   "title": "A second, non-consecutive term",
+   "place": "U.S. Capitol",
+   "story": "Donald Trump was sworn in again, the first president since Grover Cleveland to serve non-consecutive terms. Cold weather moved the ceremony indoors to the Capitol Rotunda."
+  }
+ ]
+}

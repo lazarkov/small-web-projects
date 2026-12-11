@@ -1,4 +1,5 @@
 import { ultimateRuler, type Dataset } from './dataset';
+import { isEnglish, LANG, LANGUAGES, t } from './i18n';
 import type { ComponentMeta, Scale, Weights } from './types';
 
 /**
@@ -389,19 +390,26 @@ export class IndexModel {
   /** Phrase completing "<value> ..." for the score. */
   get scoreNoun(): string {
     return this.scale === 'total'
-      ? `of world ${this.label}`
-      : 'the world average per person';
+      ? t('of world {label}', { label: this.label })
+      : t('the world average per person');
   }
 }
 
+/** Other languages write their own decimals (and percent signs): "12,3 %". */
+const LOCALE = isEnglish ? 'en-US' : LANGUAGES.find((l) => l.code === LANG)!.tags[0];
+const fixed1 = (v: number): string =>
+  isEnglish ? v.toFixed(1) : v.toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pct1 = (v: number): string =>
+  isEnglish ? `${(v * 100).toFixed(1)}%` : v.toLocaleString(LOCALE, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 export function fmtShare(v: number): string {
   if (!(v > 0)) return '—';
-  if (v < 0.001) return '<0.1%';
-  return `${(v * 100).toFixed(1)}%`;
+  if (v < 0.001) return `<${pct1(0.001)}`;
+  return pct1(v);
 }
 
 export function fmtRatio(v: number): string {
   if (!(v > 0)) return '—';
-  if (v < 0.1) return '<0.1×';
-  return v < 10 ? `${v.toFixed(1)}×` : `${Math.round(v)}×`;
+  if (v < 0.1) return `<${fixed1(0.1)}×`;
+  return v < 10 ? `${fixed1(v)}×` : `${Math.round(v)}×`;
 }

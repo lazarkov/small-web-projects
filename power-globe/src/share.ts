@@ -1,4 +1,5 @@
 import { track } from './analytics';
+import { LANG_PATH, t } from './i18n';
 import { formatYear } from './timescale';
 import { eventSlugs, SEO } from './timelines/meta';
 import type { Tour } from './tour';
@@ -60,11 +61,11 @@ export async function share(opts: {
   try {
     await navigator.clipboard.writeText(`${text} ${url}`.trim());
     track('share', { method: 'copy', content, link_url: url });
-    toast('Link copied - paste it anywhere');
+    toast(t('Link copied - paste it anywhere'));
     return 'copied';
   } catch {
     // No clipboard (an insecure origin, or permission refused): show the link.
-    window.prompt('Copy this link:', url);
+    window.prompt(t('Copy this link:'), url);
     track('share', { method: 'prompt', content, link_url: url });
     return 'failed';
   }
@@ -74,16 +75,16 @@ export async function share(opts: {
 export function setupShare(timeline: { title: string } | null): void {
   const button = document.getElementById('share');
   if (!button) return;
-  button.setAttribute('aria-label', timeline ? `Share ${timeline.title}` : 'Share Timelines');
+  button.setAttribute('aria-label', timeline ? t('Share {title}', { title: timeline.title }) : t('Share Timelines'));
   button.addEventListener('click', () => {
     const quiz = document.body.classList.contains('quiz-mode');
     void share({
-      title: timeline ? `${timeline.title} · Timelines` : 'Timelines',
+      title: timeline ? t('{title} · Timelines', { title: timeline.title }) : t('Timelines'),
       text: timeline
         ? quiz
-          ? `Try the ${timeline.title} quiz on Timelines.`
-          : `${timeline.title} on an interactive 3D globe.`
-        : 'Travel through history on an interactive 3D globe.',
+          ? t('Try the {title} quiz on Timelines.', { title: timeline.title })
+          : t('{title} on an interactive 3D globe.', { title: timeline.title })
+        : t('Travel through history on an interactive 3D globe.'),
       url: shareUrl(quiz),
       content: quiz ? 'quiz' : timeline ? 'timeline' : 'site',
     });
@@ -102,19 +103,20 @@ export function eventUrl(timelineId: string, slug: string): string {
     url.searchParams.set('event', slug);
     return url.href;
   }
-  return `${new URL(canonical).origin}/${SEO[timelineId]?.slug ?? timelineId}/${slug}/`;
+  return `${new URL(canonical).origin}/${LANG_PATH}${SEO[timelineId]?.slug ?? timelineId}/${slug}/`;
 }
 
 /** Every card's Share button, and opening the card an event page names. */
 export function setupCardShare(tour: Tour, timeline: { id: string; title: string }, openSlug: string | null, play = false): void {
-  const slugs = eventSlugs(tour.allStops);
+  // Event pages are named from the English titles, in every language.
+  const slugs = eventSlugs(tour.allStops.map((s) => ({ ...s, title: s.en ?? s.title })));
   document.getElementById('story-share')?.addEventListener('click', () => {
     const stop = tour.openStop;
     if (!stop) return;
     const slug = slugs[tour.allStops.indexOf(stop)];
     void share({
       title: `${stop.title} · ${timeline.title}`,
-      text: `${stop.title} (${stop.dateLabel ?? formatYear(stop.year)}) - ${timeline.title} on Timelines.`,
+      text: t('{event} ({date}) - {title} on Timelines.', { event: stop.title, date: stop.dateLabel ?? formatYear(stop.year), title: timeline.title }),
       url: eventUrl(timeline.id, slug),
       content: 'event',
     });

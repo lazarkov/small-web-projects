@@ -1,6 +1,7 @@
 import { geoBounds } from 'd3-geo';
 
 import type { Globe } from '../globe';
+import { isEnglish, LANG, LANGUAGES, num, t } from '../i18n';
 import { TEX_H, TEX_W, type SurfacePainter } from '../texture';
 
 /**
@@ -86,9 +87,17 @@ export function frontAt(f: Front, moment: number): { allied: Army; axis: Army } 
   return null;
 }
 
+/** One decimal, kept even when it is 0: "13.0" (English as toFixed writes it). */
+export const oneDecimal = (v: number): string =>
+  isEnglish
+    ? v.toFixed(1)
+    : v.toLocaleString(LANGUAGES.find((l) => l.code === LANG)!.tags[0], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 /** "1.9M", "780k", "21,000". */
 export const men = (n: number): string =>
-  n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e5 ? `${Math.round(n / 1e3)}k` : (Math.round(n / 1e3) * 1e3).toLocaleString('en-US');
+  n >= 1e6
+    ? t('{n}M', { n: oneDecimal(n / 1e6) })
+    : n >= 1e5 ? t('{n}k', { n: Math.round(n / 1e3) }) : num(Math.round(n / 1e3) * 1e3);
 
 /**
  * The armies on the globe: for each front in action, a blue marker on the
@@ -144,11 +153,11 @@ export class FrontLayer {
       const items = pair.map(({ s, p }) => {
         const m = this.pool[k++];
         const label = men(s.n);
-        if (m.who.textContent !== s.who) m.who.textContent = s.who;
+        if (m.who.textContent !== t(s.who)) m.who.textContent = t(s.who);
         if (m.n.textContent !== label) m.n.textContent = label;
         m.el.hidden = false;
         m.el.className = `army is-${s.side}`;
-        m.el.title = `${s.front}: ${s.who} forces, about ${Math.round(s.n).toLocaleString('en-US')} men`;
+        m.el.title = t('{front}: {who} forces, about {n} men', { front: s.front, who: s.who, n: num(Math.round(s.n)) });
         const key = `${s.who}|${label}`;
         let w = this.widths.get(key);
         if (w === undefined) {
@@ -161,7 +170,7 @@ export class FrontLayer {
       });
       const boxes = (dy: number) => items.map((it): [number, number, number, number] => [it.x0 - 2, it.p.y + dy - H / 2 - 2, it.x0 + it.w + 2, it.p.y + dy + H / 2 + 2]);
       let dy = 0;
-      for (let t = 1; t < 9 && boxes(dy).some(hits); t++) dy = (t % 2 ? 1 : -1) * Math.ceil(t / 2) * (H + 4);
+      for (let k = 1; k < 9 && boxes(dy).some(hits); k++) dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (H + 4);
       placed.push(...boxes(dy));
       for (const it of items) {
         it.m.el.style.transform = `translate(${it.p.x + (it.s.side === 'allied' ? 8 : -8)}px, ${it.p.y + dy}px) translate(${it.s.side === 'allied' ? '0' : '-100%'}, -50%)`;
@@ -383,12 +392,12 @@ export class WarMap {
     const ctx = this.painter.canvas.getContext('2d');
     if (ctx) {
       for (const [name, s] of this.spreads) {
-        const t = (now - s.t0) / SPREAD;
-        if (t >= 1 || s.old === this.sides.get(name)) {
+        const u = (now - s.t0) / SPREAD;
+        if (u >= 1 || s.old === this.sides.get(name)) {
           this.spreads.delete(name);
           continue;
         }
-        const rad = s.r * ease(Math.max(0, t));
+        const rad = s.r * ease(Math.max(0, u));
         ctx.save();
         this.painter.trace(this.painter.shapeOf(s.ids));
         ctx.clip();
@@ -409,7 +418,7 @@ export class WarMap {
         ctx.save();
         this.painter.trace(this.painter.shapeOf(s.ids));
         ctx.clip();
-        ctx.globalAlpha = 0.5 * (1 - t);
+        ctx.globalAlpha = 0.5 * (1 - u);
         ctx.strokeStyle = '#fff2c4';
         ctx.lineWidth = 2;
         ctx.beginPath();

@@ -1,0 +1,256 @@
+{
+ "leaders": [
+  [
+   "Dekanawida e Hiawatha",
+   "Fundadores de la Confederación haudenosaunee (fechas tradicionales)"
+  ],
+  [
+   "Massasoit",
+   "Sachem wampanoag"
+  ],
+  [
+   "Metacom (rey Felipe)",
+   "Sachem wampanoag"
+  ],
+  [
+   "Po’pay",
+   "Líder de Ohkay Owingeh de la rebelión de los indios pueblo"
+  ],
+  [
+   "Pontiac",
+   "Jefe guerrero odawa"
+  ],
+  [
+   "Tecumseh",
+   "Líder shawnee"
+  ],
+  [
+   "Sequoyah",
+   "Erudito cheroqui, creador del silabario"
+  ],
+  [
+   "John Ross",
+   "Jefe principal de la Nación cheroqui"
+  ],
+  [
+   "Halcón Negro",
+   "Jefe guerrero sauk"
+  ],
+  [
+   "Osceola",
+   "Jefe guerrero seminola"
+  ],
+  [
+   "Manuelito",
+   "Líder diné (navajo)"
+  ],
+  [
+   "Nube Roja",
+   "Líder lakota oglala"
+  ],
+  [
+   "Caballo Loco",
+   "Jefe guerrero lakota oglala"
+  ],
+  [
+   "Toro Sentado",
+   "Líder lakota hunkpapa"
+  ],
+  [
+   "Jefe Joseph",
+   "Líder nez percé (nimiipuu)"
+  ],
+  [
+   "Gerónimo",
+   "Líder apache bedonkohe"
+  ],
+  [
+   "Quanah Parker",
+   "Líder comanche"
+  ],
+  [
+   "Charles Curtis",
+   "Vicepresidente de EE. UU. (Nación kaw)"
+  ],
+  [
+   "Wilma Mankiller",
+   "Jefe principal de la Nación cheroqui"
+  ],
+  [
+   "Deb Haaland",
+   "Secretaria del Interior de EE. UU. (pueblo de Laguna)"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Los cazadores clovis",
+   "place": "Blackwater Draw (Nuevo México)",
+   "story": "Hace unos 13 000 años, cazadores armados con puntas de piedra finamente acanaladas se extendieron por Norteamérica y cazaron mamuts y bisontes. Yacimientos más antiguos muestran que había llegado gente aún antes."
+  },
+  {
+   "title": "Poverty Point",
+   "place": "Poverty Point (Luisiana)",
+   "story": "Cazadores-recolectores levantaron seis crestas de tierra concéntricas y enormes montículos sobre la llanura aluvial del Misisipi, y comerciaban con cobre y piedra llegados de 1600 km de distancia."
+  },
+  {
+   "title": "El mundo hopewell",
+   "place": "Chillicothe (Ohio)",
+   "story": "Los pueblos de los valles del Ohio y el Illinois construyeron terraplenes geométricos y comerciaban con obsidiana de las Rocosas, cobre del lago Superior y conchas del golfo de México."
+  },
+  {
+   "title": "El cañón del Chaco",
+   "place": "Cañón del Chaco (Nuevo México)",
+   "story": "Los ancestrales indios pueblo construyeron grandes casas de varios pisos como Pueblo Bonito, alineadas con el sol y la luna y unidas por caminos rectos a través del desierto."
+  },
+  {
+   "title": "Cahokia",
+   "place": "Cahokia (Illinois)",
+   "story": "Cahokia se convirtió en la mayor ciudad al norte de México, un centro misisipiano planificado de plazas y montículos de tierra (Monks Mound mide 30 metros de altura) donde vivían quizá 15 000 personas."
+  },
+  {
+   "title": "Mesa Verde",
+   "place": "Mesa Verde (Colorado)",
+   "story": "Los ancestrales indios pueblo construyeron Cliff Palace y cientos de viviendas más en las paredes de los cañones. Hacia 1300 se habían trasladado al sur, al río Grande y las mesetas hopi."
+  },
+  {
+   "title": "La Confederación haudenosaunee",
+   "place": "Onondaga",
+   "story": "Los mohawk, oneida, onondaga, cayuga y seneca se unieron bajo la Gran Ley de la Paz. Las fechas tradicionales van de 1142 a hacia 1450; los tuscarora se unieron en 1722."
+  },
+  {
+   "title": "De Soto y las epidemias",
+   "place": "Bahía de Tampa (Florida)",
+   "story": "El ejército de Hernando de Soto recorrió el Sureste durante cuatro años, apoderándose de alimentos y cautivos. En el siglo siguiente, la viruela y otras enfermedades del Viejo Mundo mataron a una enorme proporción de los pueblos nativos."
+  },
+  {
+   "title": "La guerra del rey Felipe",
+   "place": "Swansea (Massachusetts)",
+   "story": "El sachem wampanoag Metacom encabezó una coalición de naciones de Nueva Inglaterra contra la expansión colonial. Murieron miles; tras su muerte, muchos cautivos fueron vendidos como esclavos en el Caribe."
+  },
+  {
+   "title": "La rebelión de los indios pueblo",
+   "place": "Santa Fe",
+   "story": "Dirigidos por Po’pay, los pueblos se alzaron a la vez en un día fijado mediante cuerdas con nudos enviadas de pueblo en pueblo, y expulsaron a los españoles de Nuevo México durante doce años."
+  },
+  {
+   "title": "La guerra de Pontiac",
+   "place": "Fuerte Detroit",
+   "story": "El líder odawa Pontiac sitió Detroit mientras una coalición de los Grandes Lagos tomaba ocho fuertes británicos. Gran Bretaña respondió con la Línea de Proclamación, que prohibía los asentamientos al oeste de los Apalaches."
+  },
+  {
+   "title": "La confederación de Tecumseh",
+   "place": "Prophetstown (Indiana)",
+   "story": "Los hermanos shawnee Tecumseh y Tenskwatawa unieron a muchas naciones contra la expansión estadounidense. El ejército de Harrison atacó Prophetstown en Tippecanoe; Tecumseh murió combatiendo junto a los británicos en 1813."
+  },
+  {
+   "title": "El silabario de Sequoyah",
+   "place": "New Echota (Nación cheroqui)",
+   "story": "Sequoyah creó un sistema de escritura para la lengua cheroqui, y en pocos años la mayoría de los cheroquis sabían leerlo. El periódico Cherokee Phoenix empezó a imprimirse en 1828."
+  },
+  {
+   "title": "La Ley de Traslado Forzoso de los Indios",
+   "place": "Washington D. C.",
+   "story": "Andrew Jackson firmó la ley que expulsó a los cheroquis, muscogee, choctaw, chickasaw y seminolas de sus tierras al Territorio Indio: unas 60 000 personas hasta 1850."
+  },
+  {
+   "title": "La segunda guerra seminola",
+   "place": "Campo de batalla de Dade (Florida)",
+   "story": "Los combatientes seminolas destruyeron la columna del mayor Dade y abrieron una guerra de siete años, la más costosa de las guerras indias de EE. UU. Cientos de seminolas resistieron en los Everglades y nunca fueron trasladados."
+  },
+  {
+   "title": "El Sendero de Lágrimas",
+   "place": "Red Clay (Tennessee)",
+   "story": "Pese a una sentencia del Tribunal Supremo a favor de la soberanía cheroqui en 1832, las tropas obligaron a unos 16 000 cheroquis a entrar en campamentos y después a marchar al oeste. Unos 4000 murieron en el camino."
+  },
+  {
+   "title": "La Larga Marcha",
+   "place": "Bosque Redondo (Nuevo México)",
+   "story": "Tras una campaña de tierra quemada, el Ejército de EE. UU. obligó a unos 8000 diné a marchar unos 480 km hasta Bosque Redondo; murieron cientos. El tratado de 1868 les permitió volver a casa."
+  },
+  {
+   "title": "Sand Creek",
+   "place": "Sand Creek (Colorado)",
+   "story": "Voluntarios de Colorado atacaron el pacífico campamento cheyene y arapaho de Caldera Negra y mataron a unas 200 personas, en su mayoría mujeres, niños y ancianos."
+  },
+  {
+   "title": "El Tratado de Fort Laramie",
+   "place": "Fort Laramie (Wyoming)",
+   "story": "Después de que la guerra de Nube Roja cerrara la ruta Bozeman, EE. UU. reconoció la Gran Reserva Sioux, incluidas las sagradas Colinas Negras. El descubrimiento de oro allí rompió la promesa en menos de una década."
+  },
+  {
+   "title": "Little Bighorn",
+   "place": "Little Bighorn (Montana)",
+   "story": "Guerreros lakota, cheyenes del norte y arapaho, entre ellos Caballo Loco y Gall, aniquilaron las fuerzas de Custer en el campamento de Toro Sentado: la mayor victoria nativa de las guerras de las Llanuras."
+  },
+  {
+   "title": "Los internados",
+   "place": "Carlisle (Pensilvania)",
+   "story": "Carlisle abrió como modelo de cientos de internados que separaban a los niños nativos de sus familias, les cortaban el pelo y los castigaban por hablar sus lenguas."
+  },
+  {
+   "title": "La Ley Dawes",
+   "place": "Washington D. C.",
+   "story": "La ley dividió las reservas en parcelas privadas y vendió el \"excedente\". Las tierras tribales pasaron de unos 56 millones de hectáreas a 19 millones en 1934."
+  },
+  {
+   "title": "Wounded Knee",
+   "place": "Wounded Knee (Dakota del Sur)",
+   "story": "Dos semanas después de la muerte de Toro Sentado, el 7.º de Caballería abrió fuego mientras desarmaba a la banda lakota de Alce Moteado y mató a entre 250 y 300 personas, muchas de ellas mujeres y niños."
+  },
+  {
+   "title": "Ciudadanía",
+   "place": "Washington D. C.",
+   "story": "El Congreso hizo ciudadanos a todos los nativos nacidos en EE. UU. Algunos estados siguieron impidiéndoles votar: Arizona y Nuevo México hasta 1948."
+  },
+  {
+   "title": "La Ley de Reorganización India",
+   "place": "Washington D. C.",
+   "story": "El \"New Deal indio\" puso fin a las parcelaciones y animó a las tribus a adoptar sus propias constituciones y gobiernos, aunque a menudo según modelos redactados en Washington."
+  },
+  {
+   "title": "Los locutores de códigos navajos",
+   "place": "Window Rock (Nación navajo)",
+   "story": "Marines diné crearon a partir de su lengua un código que los japoneses nunca descifraron, usado de Guadalcanal a Iwo Jima. También sirvieron locutores de códigos choctaw, comanches y de otras naciones."
+  },
+  {
+   "title": "Terminación y reubicación",
+   "place": "Washington D. C.",
+   "story": "El Congreso se propuso poner fin al reconocimiento federal de las tribus; más de 100, entre ellas los menominee y los klamath, perdieron ese reconocimiento, mientras los programas de reubicación trasladaban a familias a las ciudades."
+  },
+  {
+   "title": "La ocupación de Alcatraz",
+   "place": "Isla de Alcatraz",
+   "story": "Indios de Todas las Tribus ocupó la isla durante 19 meses, reclamándola como tierra nativa. La protesta ayudó a acabar con la política de terminación y lanzó el movimiento Red Power."
+  },
+  {
+   "title": "La ocupación de Wounded Knee",
+   "place": "Wounded Knee (Dakota del Sur)",
+   "story": "Activistas lakota oglala y el Movimiento Indio Americano ocuparon Wounded Knee durante 71 días en protesta contra la corrupción tribal y los tratados incumplidos."
+  },
+  {
+   "title": "Autodeterminación",
+   "place": "Washington D. C.",
+   "story": "Una nueva ley permitió a las tribus gestionar sus propias escuelas, sanidad y servicios con fondos federales: la base del autogobierno tribal moderno."
+  },
+  {
+   "title": "NAGPRA",
+   "place": "Washington D. C.",
+   "story": "Se obligó a los museos y organismos federales a devolver restos ancestrales, objetos funerarios y objetos sagrados a las naciones a las que se les habían arrebatado."
+  },
+  {
+   "title": "Standing Rock",
+   "place": "Cannon Ball (Dakota del Norte)",
+   "story": "La Tribu Sioux de Standing Rock se opuso a un oleoducto bajo el río Misuri, aguas arriba de su suministro de agua. Miles de personas de cientos de naciones acamparon en apoyo: \"Mni Wiconi\", el agua es vida."
+  },
+  {
+   "title": "McGirt contra Oklahoma",
+   "place": "Okmulgee (Nación muscogee)",
+   "story": "El Tribunal Supremo dictaminó que la reserva muscogee (creek), prometida en la década de 1830, nunca había sido abolida por el Congreso y seguía siendo territorio indio según la ley federal."
+  },
+  {
+   "title": "Deb Haaland",
+   "place": "Washington D. C.",
+   "story": "Deb Haaland, del pueblo de Laguna, se convirtió en la primera nativa americana en dirigir un departamento del gobierno: el del Interior, del que depende la Oficina de Asuntos Indígenas."
+  }
+ ]
+}

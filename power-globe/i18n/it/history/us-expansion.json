@@ -1,0 +1,312 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "Presidente"
+  ],
+  [
+   "John Adams",
+   "Presidente"
+  ],
+  [
+   "Thomas Jefferson",
+   "Presidente"
+  ],
+  [
+   "James Madison",
+   "Presidente"
+  ],
+  [
+   "James Monroe",
+   "Presidente"
+  ],
+  [
+   "John Quincy Adams",
+   "Presidente"
+  ],
+  [
+   "Andrew Jackson",
+   "Presidente"
+  ],
+  [
+   "Martin Van Buren",
+   "Presidente"
+  ],
+  [
+   "William Henry Harrison",
+   "Presidente"
+  ],
+  [
+   "John Tyler",
+   "Presidente"
+  ],
+  [
+   "James K. Polk",
+   "Presidente"
+  ],
+  [
+   "Zachary Taylor",
+   "Presidente"
+  ],
+  [
+   "Millard Fillmore",
+   "Presidente"
+  ],
+  [
+   "Franklin Pierce",
+   "Presidente"
+  ],
+  [
+   "James Buchanan",
+   "Presidente"
+  ],
+  [
+   "Abraham Lincoln",
+   "Presidente"
+  ],
+  [
+   "Andrew Johnson",
+   "Presidente"
+  ],
+  [
+   "Ulysses S. Grant",
+   "Presidente"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "Presidente"
+  ],
+  [
+   "James A. Garfield",
+   "Presidente"
+  ],
+  [
+   "Chester A. Arthur",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "Benjamin Harrison",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "William McKinley",
+   "Presidente"
+  ],
+  [
+   "Theodore Roosevelt",
+   "Presidente"
+  ],
+  [
+   "William Howard Taft",
+   "Presidente"
+  ],
+  [
+   "Woodrow Wilson",
+   "Presidente"
+  ],
+  [
+   "Warren G. Harding",
+   "Presidente"
+  ],
+  [
+   "Calvin Coolidge",
+   "Presidente"
+  ],
+  [
+   "Herbert Hoover",
+   "Presidente"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "Presidente"
+  ],
+  [
+   "Harry S. Truman",
+   "Presidente"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "Presidente"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "La Virginia Company fondò il primo insediamento inglese permanente in Nord America, su terre della Confederazione Powhatan - il germe della prima delle tredici colonie."
+  },
+  {
+   "title": "La colonia di Plymouth",
+   "place": "Plymouth, Massachusetts",
+   "story": "I Padri pellegrini del Mayflower si stabilirono a Plymouth. In vent'anni le colonie puritane si diffusero in tutto il New England."
+  },
+  {
+   "title": "Nuova Amsterdam diventa New York",
+   "place": "Manhattan",
+   "story": "Navi da guerra inglesi presero senza combattere la colonia olandese dei Nuovi Paesi Bassi, unendo in un'unica costa le colonie inglesi del New England e della Chesapeake."
+  },
+  {
+   "title": "La Georgia, la tredicesima colonia",
+   "place": "Savannah, Georgia",
+   "story": "James Oglethorpe fondò Savannah come cuscinetto tra la Carolina del Sud e la Florida spagnola, completando le Tredici colonie."
+  },
+  {
+   "title": "La linea del Proclama",
+   "place": "Monti Appalachi",
+   "story": "Dopo aver vinto la guerra franco-indiana, la Gran Bretagna vietò gli insediamenti coloniali a ovest degli Appalachi per mantenere la pace con le nazioni native - un limite mal sopportato dai coloni."
+  },
+  {
+   "title": "Tredici colonie dichiarano l'indipendenza",
+   "place": "Filadelfia",
+   "story": "Il Congresso continentale dichiarò le tredici colonie, dal New Hampshire alla Georgia, stati liberi e indipendenti."
+  },
+  {
+   "title": "Il trattato di Parigi",
+   "place": "Parigi",
+   "story": "La Gran Bretagna riconobbe l'indipendenza americana, con confini che si estendevano a ovest fino al Mississippi, a nord fino ai Grandi Laghi e a sud fino alla Florida spagnola."
+  },
+  {
+   "title": "L'ordinanza del Nordovest",
+   "place": "Territorio del Nordovest",
+   "story": "Il Congresso organizzò le terre a nord del fiume Ohio, vi vietò la schiavitù e fissò le regole con cui i territori sarebbero diventati stati con pari diritti."
+  },
+  {
+   "title": "Il Delaware, il primo stato",
+   "place": "Dover, Delaware",
+   "story": "Il Delaware fu il primo stato a ratificare la Costituzione. Il Rhode Island, l'ultimo dei tredici, seguì nel 1790."
+  },
+  {
+   "title": "L'acquisto della Louisiana",
+   "place": "New Orleans",
+   "story": "Gli Stati Uniti acquistarono per 15 milioni di dollari le rivendicazioni francesi su circa 2,1 milioni di km² tra il Mississippi e le Montagne Rocciose, raddoppiando all'incirca la propria superficie. La terra in sé rimase in gran parte in mano ai nativi."
+  },
+  {
+   "title": "Lewis e Clark",
+   "place": "St. Louis",
+   "story": "Meriwether Lewis e William Clark partirono per mappare il nuovo territorio, raggiungendo il Pacifico nel 1805 con l'aiuto della guida shoshone Sacagawea."
+  },
+  {
+   "title": "Il 49º parallelo",
+   "place": "Grandi Pianure settentrionali",
+   "story": "Stati Uniti e Gran Bretagna fissarono il confine lungo il 49º parallelo dal Lago dei Boschi alle Montagne Rocciose e concordarono di condividere il Paese dell'Oregon."
+  },
+  {
+   "title": "La Florida",
+   "place": "Florida",
+   "story": "La Spagna cedette la Florida e concordò un confine con la Nuova Spagna che andava dal Golfo del Messico al Pacifico."
+  },
+  {
+   "title": "Il compromesso del Missouri",
+   "place": "Missouri",
+   "story": "Il Missouri entrò come stato schiavista e il Maine come stato libero, e la schiavitù fu vietata nel resto dell'acquisto della Louisiana a nord del parallelo 36°30′ - una linea che resse fino al 1854."
+  },
+  {
+   "title": "Il Sentiero delle lacrime",
+   "place": "New Echota, Georgia",
+   "story": "In base all'Indian Removal Act, Cherokee, Muscogee, Seminole, Chickasaw e Choctaw furono costretti a lasciare il Sud-est per il Territorio indiano. Migliaia morirono; la sola deportazione dei Cherokee costò circa 4000 vite."
+  },
+  {
+   "title": "L'annessione del Texas",
+   "place": "Austin, Texas",
+   "story": "La Repubblica del Texas, indipendente dal Messico dal 1836, entrò nell'Unione come 28º stato. Il Messico non ne aveva mai riconosciuto l'indipendenza, e seguì la guerra."
+  },
+  {
+   "title": "Il trattato dell'Oregon",
+   "place": "Fort Vancouver",
+   "story": "Gran Bretagna e Stati Uniti divisero il Paese dell'Oregon lungo il 49º parallelo, dando agli Stati Uniti i futuri stati di Oregon, Washington e Idaho."
+  },
+  {
+   "title": "La cessione messicana",
+   "place": "Guadalupe Hidalgo, Messico",
+   "story": "Ponendo fine alla guerra messicano-statunitense, il Messico cedette California, Nevada, Utah e gran parte di Arizona e Nuovo Messico - circa metà del suo territorio - per 15 milioni di dollari."
+  },
+  {
+   "title": "La corsa all'oro in California",
+   "place": "Coloma, California",
+   "story": "L'oro del mulino di Sutter attirò a ovest circa 300.000 persone. La California divenne uno stato nel 1850, e la sua popolazione nativa crollò tra malattie e violenze."
+  },
+  {
+   "title": "L'acquisto Gadsden",
+   "place": "Tucson, Arizona",
+   "story": "Gli Stati Uniti pagarono al Messico 10 milioni di dollari per una striscia dell'Arizona e del Nuovo Messico meridionali, voluta per una linea ferroviaria del sud. Completò il confine continentale."
+  },
+  {
+   "title": "L'Homestead Act",
+   "place": "Beatrice, Nebraska",
+   "story": "I coloni potevano rivendicare 160 acri (65 ettari) di terra pubblica coltivandola per cinque anni. Furono concessi circa 1,6 milioni di lotti, in gran parte su terre tolte alle nazioni native."
+  },
+  {
+   "title": "L'acquisto dell'Alaska",
+   "place": "Sitka, Alaska",
+   "story": "La Russia vendette l'Alaska per 7,2 milioni di dollari, circa due centesimi per acro. Derisa all'epoca come «la follia di Seward», in seguito diede oro e petrolio."
+  },
+  {
+   "title": "La grande guerra sioux",
+   "place": "Little Bighorn, Montana",
+   "story": "Dopo la scoperta dell'oro nelle Black Hills, l'esercito mosse contro Lakota e Cheyenne. Nonostante la loro vittoria a Little Bighorn, gli Stati Uniti si impadronirono delle Black Hills nel 1877."
+  },
+  {
+   "title": "La corsa alla terra dell'Oklahoma",
+   "place": "Guthrie, Oklahoma",
+   "story": "A mezzogiorno circa 50.000 coloni si lanciarono a rivendicare terre del Territorio indiano aperte alla colonizzazione, fondando Guthrie e Oklahoma City in un giorno."
+  },
+  {
+   "title": "Wounded Knee",
+   "place": "Wounded Knee, Dakota del Sud",
+   "story": "Soldati statunitensi uccisero circa 250 Lakota, uomini, donne e bambini. Nello stesso anno l'Ufficio del censimento dichiarò chiusa la frontiera."
+  },
+  {
+   "title": "L'annessione delle Hawaii",
+   "place": "Honolulu",
+   "story": "Cinque anni dopo che un gruppo di uomini d'affari per lo più americani, sostenuto dai marines statunitensi, aveva rovesciato la regina Liliʻuokalani, il Congresso annesse le Hawaii con una risoluzione congiunta, e la bandiera hawaiana fu ammainata al palazzo ʻIolani."
+  },
+  {
+   "title": "Un impero d'oltremare",
+   "place": "San Juan, Porto Rico",
+   "story": "Dopo la guerra ispano-americana, la Spagna cedette agli Stati Uniti Porto Rico, Guam e le Filippine. I portoricani divennero cittadini statunitensi nel 1917."
+  },
+  {
+   "title": "Le Samoa Americane",
+   "place": "Pago Pago",
+   "story": "I capi samoani di Tutuila cedettero l'isola agli Stati Uniti dopo che un trattato aveva diviso le isole Samoa tra Germania e Stati Uniti."
+  },
+  {
+   "title": "La Zona del Canale di Panama",
+   "place": "Zona del Canale di Panama",
+   "story": "Gli Stati Uniti presero il controllo di una striscia larga 16 km attraverso Panama per costruire il canale. Fu restituita a Panama per gradi, fino al 1999."
+  },
+  {
+   "title": "I 48 stati",
+   "place": "Phoenix, Arizona",
+   "story": "L'Arizona divenne il 48º stato, poche settimane dopo il Nuovo Messico, completando gli Stati Uniti continentali."
+  },
+  {
+   "title": "Le Isole Vergini americane",
+   "place": "Charlotte Amalie",
+   "story": "La Danimarca vendette agli Stati Uniti le sue isole caraibiche di St. Thomas, St. John e St. Croix per 25 milioni di dollari in oro."
+  },
+  {
+   "title": "L'indipendenza delle Filippine",
+   "place": "Manila",
+   "story": "Dopo quasi mezzo secolo di dominio statunitense e l'occupazione giapponese nella Seconda guerra mondiale, le Filippine divennero una repubblica indipendente."
+  },
+  {
+   "title": "L'Alaska, il 49º stato",
+   "place": "Juneau, Alaska",
+   "story": "L'Alaska divenne il 49º stato e di gran lunga il più grande, più del doppio del Texas."
+  },
+  {
+   "title": "Le Hawaii, il 50º stato",
+   "place": "Honolulu",
+   "story": "Le Hawaii divennero il 50º e più recente stato dopo che gli isolani votarono a stragrande maggioranza per l'ingresso nell'Unione, dando agli Stati Uniti la loro forma attuale."
+  }
+ ]
+}

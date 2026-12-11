@@ -20,7 +20,8 @@ import {
 } from 'three';
 
 import { lonLatToVec3 } from './globe';
-import type { TourStop } from './tour';
+import { craftName } from './orbits';
+import { englishText, type TourStop } from './tour';
 
 /**
  * Journeys to the Moon. Open a card about an Apollo mission (or Artemis,
@@ -190,7 +191,7 @@ const MOON_WORDS = /\b(moon|lunar|artemis|chang[’']?e|chandrayaan)\b/i;
 
 /** The Moon journey a card describes, if any. */
 export function lunarMission(stop: TourStop): MissionSpec | null {
-  const text = `${stop.title} ${stop.story}`;
+  const text = englishText(stop);
   if (!MOON_WORDS.test(text)) return null;
   const landed = /\b(lands?|landed|landing|touched down|set down|surface|walked|Eagle)\b/i.test(text);
   const failed = /\b(abort|explosion|exploded|abandon)/i.test(text);
@@ -279,7 +280,7 @@ export class LunarFlight {
     this.t = 0;
     this.inOrbit = 0;
     this.landT = 0;
-    this.label.textContent = spec.label;
+    this.label.textContent = craftName(spec.label);
     this.label.hidden = false;
     this.trail.visible = true;
   }

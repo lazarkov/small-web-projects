@@ -1,0 +1,602 @@
+{
+ "leaders": [
+  [
+   "Odoacre",
+   "Re d'Italia"
+  ],
+  [
+   "Teodorico il Grande",
+   "Re degli Ostrogoti"
+  ],
+  [
+   "Giustiniano I",
+   "Imperatore bizantino"
+  ],
+  [
+   "Alboino",
+   "Re dei Longobardi"
+  ],
+  [
+   "Liutprando",
+   "Re dei Longobardi"
+  ],
+  [
+   "Desiderio",
+   "Re dei Longobardi"
+  ],
+  [
+   "Carlo Magno",
+   "Re dei Longobardi, poi imperatore"
+  ],
+  [
+   "Ruggero II",
+   "Re di Sicilia"
+  ],
+  [
+   "Federico II",
+   "Re di Sicilia, imperatore"
+  ],
+  [
+   "Enrico Dandolo",
+   "Doge di Venezia"
+  ],
+  [
+   "Cosimo de' Medici",
+   "Signore di Firenze"
+  ],
+  [
+   "Lorenzo de' Medici",
+   "Signore di Firenze"
+  ],
+  [
+   "Papa Giulio II",
+   "Papa"
+  ],
+  [
+   "Papa Leone X",
+   "Papa"
+  ],
+  [
+   "Papa Clemente VII",
+   "Papa"
+  ],
+  [
+   "Cosimo I de' Medici",
+   "Duca, poi granduca di Toscana"
+  ],
+  [
+   "Napoleone",
+   "Re d'Italia"
+  ],
+  [
+   "Carlo Alberto",
+   "Re di Sardegna"
+  ],
+  [
+   "Vittorio Emanuele II",
+   "Re di Sardegna, poi d'Italia"
+  ],
+  [
+   "Umberto I",
+   "Re"
+  ],
+  [
+   "Vittorio Emanuele III",
+   "Re"
+  ],
+  [
+   "Umberto II",
+   "Re"
+  ],
+  [
+   "Camillo Benso di Cavour",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Bettino Ricasoli",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Agostino Depretis",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Francesco Crispi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Francesco Crispi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Antonio Salandra",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Paolo Boselli",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Francesco Saverio Nitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Luigi Facta",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Benito Mussolini",
+   "Presidente del Consiglio, poi dittatore"
+  ],
+  [
+   "Pietro Badoglio",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Ferruccio Parri",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Alcide De Gasperi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giuseppe Pella",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Mario Scelba",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Adone Zoli",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Fernando Tambroni",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Aldo Moro",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Mariano Rumor",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Emilio Colombo",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Mariano Rumor",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Aldo Moro",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Francesco Cossiga",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Arnaldo Forlani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Spadolini",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Bettino Craxi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giovanni Goria",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Ciriaco De Mita",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giuliano Amato",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Lamberto Dini",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Romano Prodi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Massimo D'Alema",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giuliano Amato",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Romano Prodi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Mario Monti",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Enrico Letta",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Matteo Renzi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Paolo Gentiloni",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giuseppe Conte",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Mario Draghi",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Giorgia Meloni",
+   "Presidente del Consiglio"
+  ],
+  [
+   "Enrico De Nicola",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Luigi Einaudi",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Giovanni Gronchi",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Giuseppe Saragat",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Sandro Pertini",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Francesco Cossiga",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Oscar Luigi Scalfaro",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Giorgio Napolitano",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Sergio Mattarella",
+   "Presidente della Repubblica"
+  ]
+ ],
+ "events": [
+  {
+   "title": "L'ultimo imperatore d'Occidente",
+   "place": "Ravenna",
+   "story": "Il generale germanico Odoacre depose il giovane imperatore Romolo Augustolo e mandò le insegne imperiali a Costantinopoli, governando l'Italia come re - la fine tradizionale dell'Impero romano d'Occidente."
+  },
+  {
+   "title": "La Ravenna di Teodorico",
+   "place": "Ravenna",
+   "story": "Il re ostrogoto Teodorico prese Ravenna e governò l'Italia per 33 anni, conservando il diritto romano e il Senato e costruendo le chiese i cui mosaici vi risplendono ancora."
+  },
+  {
+   "title": "Arrivano i Longobardi",
+   "place": "Cividale del Friuli",
+   "story": "Guidati dal re Alboino, i Longobardi valicarono le Alpi Giulie e strapparono gran parte dell'Italia ai Bizantini, dividendo la penisola per i dodici secoli successivi."
+  },
+  {
+   "title": "Carlo Magno incoronato a Roma",
+   "place": "San Pietro, Roma",
+   "story": "Dopo aver conquistato il regno longobardo nel 774, il re franco Carlo Magno fu incoronato imperatore da papa Leone III in San Pietro il giorno di Natale."
+  },
+  {
+   "title": "Il Regno di Sicilia",
+   "place": "Palermo",
+   "story": "Il normanno Ruggero II fu incoronato re a Palermo, unendo la Sicilia e il Mezzogiorno in un ricco regno di cultura latina, greca e araba."
+  },
+  {
+   "title": "Venezia e la quarta crociata",
+   "place": "Costantinopoli",
+   "story": "Guidata dal doge cieco Enrico Dandolo, la crociata trasportata da Venezia verso oriente saccheggiò Costantinopoli; Venezia ottenne tre ottavi dell'impero e divenne la grande potenza marittima del Mediterraneo."
+  },
+  {
+   "title": "La partenza di Marco Polo",
+   "place": "Venezia",
+   "story": "Il diciassettenne Marco Polo lasciò Venezia con il padre e lo zio per la corte di Kublai Khan; il racconto dei suoi 24 anni in Asia divenne un successo medievale."
+  },
+  {
+   "title": "La Divina Commedia di Dante",
+   "place": "Ravenna",
+   "story": "Esule da Firenze, Dante Alighieri completò la sua Commedia poco prima di morire a Ravenna; scritta in volgare toscano e non in latino, plasmò la lingua italiana."
+  },
+  {
+   "title": "La peste nera",
+   "place": "Firenze",
+   "story": "La peste arrivò sulle galee genovesi e uccise forse metà degli abitanti di Firenze, Siena e Venezia; Boccaccio ambientò il suo Decameron tra fiorentini in fuga dal contagio."
+  },
+  {
+   "title": "La cupola del Brunelleschi",
+   "place": "Firenze",
+   "story": "La cupola di Filippo Brunelleschi sul Duomo di Firenze - la più grande costruita dall'antichità, innalzata senza centina di legno - fu completata e la cattedrale consacrata dal papa."
+  },
+  {
+   "title": "Lorenzo il Magnifico",
+   "place": "Firenze",
+   "story": "Lorenzo de' Medici prese la guida della famiglia di banchieri che governava Firenze, e ne spese il denaro per Botticelli, il giovane Michelangelo e l'Accademia platonica."
+  },
+  {
+   "title": "Il Cenacolo",
+   "place": "Milano",
+   "story": "Leonardo da Vinci completò l'Ultima cena sulla parete del refettorio di Santa Maria delle Grazie per Ludovico Sforza, duca di Milano."
+  },
+  {
+   "title": "Il David di Michelangelo",
+   "place": "Piazza della Signoria, Firenze",
+   "story": "Il David di marmo di Michelangelo, alto 5,2 metri e scolpito da un blocco che altri avevano abbandonato, fu collocato davanti a Palazzo Vecchio come simbolo della repubblica fiorentina."
+  },
+  {
+   "title": "La volta della Cappella Sistina",
+   "place": "Città del Vaticano",
+   "story": "Dopo quattro anni su un'impalcatura, Michelangelo svelò la volta dipinta per papa Giulio II: più di 300 figure, dalla Creazione di Adamo al Diluvio."
+  },
+  {
+   "title": "Il sacco di Roma",
+   "place": "Roma",
+   "story": "Truppe non pagate dell'imperatore Carlo V presero d'assalto Roma e la saccheggiarono per mesi mentre papa Clemente VII resisteva in Castel Sant'Angelo - la Spagna avrebbe poi dominato l'Italia per 150 anni."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golfo di Patrasso, Grecia",
+   "story": "Le galee di Venezia, Spagna, Genova e del papa distrussero la flotta ottomana nell'ultima grande battaglia tra navi a remi."
+  },
+  {
+   "title": "Il telescopio di Galileo",
+   "place": "Padova",
+   "story": "Puntando il telescopio su Giove, Galileo scoprì quattro lune che gli orbitavano attorno - una prova contro l'universo geocentrico. Nel 1633 l'Inquisizione lo costrinse all'abiura."
+  },
+  {
+   "title": "La fine della Repubblica di Venezia",
+   "place": "Venezia",
+   "story": "Di fronte all'esercito di Napoleone, il Maggior Consiglio votò la fine della Repubblica di Venezia, vecchia di 1100 anni; pochi mesi dopo Napoleone cedette la città all'Austria."
+  },
+  {
+   "title": "Il Regno d'Italia napoleonico",
+   "place": "Duomo di Milano",
+   "story": "Napoleone si incoronò re d'Italia a Milano con la Corona ferrea dei Longobardi - il primo stato chiamato Italia dal Medioevo."
+  },
+  {
+   "title": "Garibaldi e i Mille",
+   "place": "Marsala, Sicilia",
+   "story": "Giuseppe Garibaldi sbarcò a Marsala con circa mille volontari in camicia rossa e in cinque mesi strappò la Sicilia e Napoli al re borbone."
+  },
+  {
+   "title": "Il Regno d'Italia",
+   "place": "Torino",
+   "story": "Il primo parlamento italiano proclamò Vittorio Emanuele II re d'Italia a Torino. «Abbiamo fatto l'Italia», disse Massimo d'Azeglio, «ora dobbiamo fare gli italiani.»"
+  },
+  {
+   "title": "Roma capitale d'Italia",
+   "place": "Porta Pia, Roma",
+   "story": "Le truppe italiane aprirono una breccia nelle mura a Porta Pia dopo la partenza delle truppe francesi; lo Stato pontificio finì e Roma divenne la capitale."
+  },
+  {
+   "title": "Adua",
+   "place": "Adua, Etiopia",
+   "story": "L'esercito dell'imperatore Menelik II sbaragliò un corpo di spedizione italiano, assicurando l'indipendenza dell'Etiopia; l'Italia mantenne l'Eritrea."
+  },
+  {
+   "title": "Il terremoto di Messina",
+   "place": "Messina",
+   "story": "Un terremoto e uno tsunami distrussero Messina e Reggio Calabria, uccidendo circa 80.000 persone - il terremoto più letale mai registrato in Europa."
+  },
+  {
+   "title": "La guerra di Libia",
+   "place": "Tripoli",
+   "story": "L'Italia strappò la Libia e il Dodecaneso all'Impero ottomano; i suoi piloti compirono sul deserto libico il primo bombardamento aereo della storia."
+  },
+  {
+   "title": "Il fronte italiano",
+   "place": "Fiume Isonzo",
+   "story": "Con la promessa di terre austriache nel patto segreto di Londra, l'Italia entrò in guerra contro l'Austria-Ungheria e combatté undici battaglie lungo l'Isonzo, tra le montagne."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "L'offensiva italiana oltre il Piave, un anno dopo la rotta di Caporetto, spezzò l'esercito austro-ungarico, che firmò l'armistizio di Villa Giusti; nella guerra morirono circa 650.000 soldati italiani."
+  },
+  {
+   "title": "La marcia su Roma",
+   "place": "Roma",
+   "story": "Mentre le squadre fasciste convergevano su Roma, il re Vittorio Emanuele III rifiutò di proclamare lo stato d'assedio e nominò Benito Mussolini presidente del Consiglio; entro il 1925 seguì la dittatura."
+  },
+  {
+   "title": "I Patti lateranensi",
+   "place": "Città del Vaticano",
+   "story": "L'Italia e la Santa Sede risolsero la «questione romana»: il papa riconobbe lo stato italiano, e la Città del Vaticano divenne uno stato indipendente."
+  },
+  {
+   "title": "L'invasione dell'Etiopia",
+   "place": "Etiopia",
+   "story": "L'esercito di Mussolini invase l'Etiopia, usando gas tossici, e prese Addis Abeba nel maggio 1936; le sanzioni della Società delle Nazioni fallirono."
+  },
+  {
+   "title": "L'Italia entra in guerra",
+   "place": "Piazza Venezia, Roma",
+   "story": "Dal suo balcone Mussolini dichiarò guerra a Francia e Gran Bretagna mentre la Francia stava cadendo; le sconfitte che seguirono in Grecia e in Africa resero l'Italia dipendente dalla Germania."
+  },
+  {
+   "title": "La caduta di Mussolini",
+   "place": "Roma",
+   "story": "Dopo lo sbarco alleato in Sicilia, il Gran Consiglio votò contro Mussolini e il re lo fece arrestare. La Germania occupò allora il nord, e gli italiani combatterono su entrambi i fronti."
+  },
+  {
+   "title": "La Liberazione",
+   "place": "Milano",
+   "story": "Il Comitato di liberazione proclamò l'insurrezione generale nel nord mentre gli Alleati avanzavano; Milano e Torino furono liberate e Mussolini fu catturato e fucilato pochi giorni dopo."
+  },
+  {
+   "title": "L'Italia diventa una repubblica",
+   "place": "Roma",
+   "story": "Nel primo voto a suffragio universale in Italia, il 54 per cento scelse la repubblica contro la monarchia; il re Umberto II partì in esilio per il Portogallo."
+  },
+  {
+   "title": "Il miracolo economico",
+   "place": "Torino",
+   "story": "La nuova minuscola Fiat 500 arrivò sul mercato mentre l'Italia viveva il boom - la produzione industriale più che raddoppiò in un decennio, e milioni di persone si trasferirono dal Sud alle fabbriche del Nord."
+  },
+  {
+   "title": "Le Olimpiadi di Roma",
+   "place": "Roma",
+   "story": "Roma ospitò le Olimpiadi; l'etiope Abebe Bikila vinse la maratona a piedi nudi, arrivando alla luce delle fiaccole sulla via Appia, all'Arco di Costantino."
+  },
+  {
+   "title": "L'alluvione di Firenze",
+   "place": "Firenze",
+   "story": "L'Arno ruppe gli argini e allagò Firenze fino a sei metri di profondità, danneggiando milioni di libri e migliaia di opere d'arte; i volontari chiamati «angeli del fango» accorsero a salvarli."
+  },
+  {
+   "title": "Gli anni di piombo",
+   "place": "Roma",
+   "story": "Le Brigate Rosse rapirono l'ex presidente del Consiglio Aldo Moro e lo uccisero dopo 55 giorni - il momento più buio di un decennio di terrorismo di sinistra e di destra."
+  },
+  {
+   "title": "Contro la mafia",
+   "place": "Palermo",
+   "story": "Cosa Nostra uccise i giudici Giovanni Falcone e Paolo Borsellino, che avevano portato a processo centinaia di mafiosi; quell'anno le inchieste di Mani pulite spazzarono via anche i vecchi partiti."
+  },
+  {
+   "title": "L'euro",
+   "place": "Roma",
+   "story": "Banconote e monete in euro sostituirono la lira, dopo 140 anni; l'Italia era stata tra i fondatori dell'euro nel 1999."
+  }
+ ]
+}

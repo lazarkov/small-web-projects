@@ -1,0 +1,312 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "President"
+  ],
+  [
+   "John Adams",
+   "President"
+  ],
+  [
+   "Thomas Jefferson",
+   "President"
+  ],
+  [
+   "James Madison",
+   "President"
+  ],
+  [
+   "James Monroe",
+   "President"
+  ],
+  [
+   "John Quincy Adams",
+   "President"
+  ],
+  [
+   "Andrew Jackson",
+   "President"
+  ],
+  [
+   "Martin Van Buren",
+   "President"
+  ],
+  [
+   "William Henry Harrison",
+   "President"
+  ],
+  [
+   "John Tyler",
+   "President"
+  ],
+  [
+   "James K. Polk",
+   "President"
+  ],
+  [
+   "Zachary Taylor",
+   "President"
+  ],
+  [
+   "Millard Fillmore",
+   "President"
+  ],
+  [
+   "Franklin Pierce",
+   "President"
+  ],
+  [
+   "James Buchanan",
+   "President"
+  ],
+  [
+   "Abraham Lincoln",
+   "President"
+  ],
+  [
+   "Andrew Johnson",
+   "President"
+  ],
+  [
+   "Ulysses S. Grant",
+   "President"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "President"
+  ],
+  [
+   "James A. Garfield",
+   "President"
+  ],
+  [
+   "Chester A. Arthur",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "Benjamin Harrison",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "William McKinley",
+   "President"
+  ],
+  [
+   "Theodore Roosevelt",
+   "President"
+  ],
+  [
+   "William Howard Taft",
+   "President"
+  ],
+  [
+   "Woodrow Wilson",
+   "President"
+  ],
+  [
+   "Warren G. Harding",
+   "President"
+  ],
+  [
+   "Calvin Coolidge",
+   "President"
+  ],
+  [
+   "Herbert Hoover",
+   "President"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "President"
+  ],
+  [
+   "Harry S. Truman",
+   "President"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "The Virginia Company founded the first permanent English settlement in North America, on land of the Powhatan Confederacy - the seed of the first of thirteen colonies."
+  },
+  {
+   "title": "Plymouth Colony",
+   "place": "Plymouth, Massachusetts",
+   "story": "The Mayflower Pilgrims settled at Plymouth. Within two decades Puritan colonies spread across New England."
+  },
+  {
+   "title": "New Amsterdam becomes New York",
+   "place": "Manhattan",
+   "story": "English warships took the Dutch colony of New Netherland without a fight, joining the English colonies of New England and the Chesapeake into one coast."
+  },
+  {
+   "title": "Georgia, the thirteenth colony",
+   "place": "Savannah, Georgia",
+   "story": "James Oglethorpe founded Savannah as a buffer between South Carolina and Spanish Florida, completing the Thirteen Colonies."
+  },
+  {
+   "title": "The Proclamation Line",
+   "place": "Appalachian Mountains",
+   "story": "After winning the French and Indian War, Britain barred colonial settlement west of the Appalachians to keep peace with Native nations - a limit colonists resented."
+  },
+  {
+   "title": "Thirteen colonies declare independence",
+   "place": "Philadelphia",
+   "story": "The Continental Congress declared the thirteen colonies, from New Hampshire to Georgia, free and independent states."
+  },
+  {
+   "title": "The Treaty of Paris",
+   "place": "Paris",
+   "story": "Britain recognized American independence, with borders stretching west to the Mississippi, north to the Great Lakes and south to Spanish Florida."
+  },
+  {
+   "title": "The Northwest Ordinance",
+   "place": "Northwest Territory",
+   "story": "Congress organized the lands north of the Ohio River, banned slavery there and set the rules by which territories would become equal states."
+  },
+  {
+   "title": "Delaware, the first state",
+   "place": "Dover, Delaware",
+   "story": "Delaware became the first state to ratify the Constitution. Rhode Island, the last of the thirteen, followed in 1790."
+  },
+  {
+   "title": "The Louisiana Purchase",
+   "place": "New Orleans",
+   "story": "The United States bought France’s claim to some 828,000 square miles between the Mississippi and the Rockies for $15 million, roughly doubling its size. The land itself remained largely in Native hands."
+  },
+  {
+   "title": "Lewis and Clark",
+   "place": "St. Louis",
+   "story": "Meriwether Lewis and William Clark set out to map the new territory, reaching the Pacific in 1805 with help from the Shoshone guide Sacagawea."
+  },
+  {
+   "title": "The 49th parallel",
+   "place": "Northern Great Plains",
+   "story": "The United States and Britain fixed the border along the 49th parallel from Lake of the Woods to the Rockies and agreed to share the Oregon Country."
+  },
+  {
+   "title": "Florida",
+   "place": "Florida",
+   "story": "Spain ceded Florida and agreed on a border with New Spain that ran from the Gulf of Mexico to the Pacific."
+  },
+  {
+   "title": "The Missouri Compromise",
+   "place": "Missouri",
+   "story": "Missouri entered as a slave state and Maine as a free one, and slavery was barred in the rest of the Louisiana Purchase north of 36°30′ - a line that held until 1854."
+  },
+  {
+   "title": "The Trail of Tears",
+   "place": "New Echota, Georgia",
+   "story": "Under the Indian Removal Act, the Cherokee, Muscogee, Seminole, Chickasaw and Choctaw were forced from the Southeast to Indian Territory. Thousands died; the Cherokee removal alone cost about 4,000 lives."
+  },
+  {
+   "title": "Texas annexed",
+   "place": "Austin, Texas",
+   "story": "The Republic of Texas, independent from Mexico since 1836, joined the Union as the 28th state. Mexico had never recognized its independence, and war followed."
+  },
+  {
+   "title": "The Oregon Treaty",
+   "place": "Fort Vancouver",
+   "story": "Britain and the United States split the Oregon Country along the 49th parallel, giving the U.S. the future states of Oregon, Washington and Idaho."
+  },
+  {
+   "title": "The Mexican Cession",
+   "place": "Guadalupe Hidalgo, Mexico",
+   "story": "Ending the Mexican–American War, Mexico ceded California, Nevada, Utah and most of Arizona and New Mexico - about half its territory - for $15 million."
+  },
+  {
+   "title": "The California Gold Rush",
+   "place": "Coloma, California",
+   "story": "Gold at Sutter’s Mill drew some 300,000 people west. California became a state in 1850, and its Native population collapsed amid disease and violence."
+  },
+  {
+   "title": "The Gadsden Purchase",
+   "place": "Tucson, Arizona",
+   "story": "The United States paid Mexico $10 million for a strip of southern Arizona and New Mexico, wanted for a southern railroad route. It completed the contiguous border."
+  },
+  {
+   "title": "The Homestead Act",
+   "place": "Beatrice, Nebraska",
+   "story": "Settlers could claim 160 acres of public land by farming it for five years. Some 1.6 million homesteads were granted, much of it on land taken from Native nations."
+  },
+  {
+   "title": "The Alaska Purchase",
+   "place": "Sitka, Alaska",
+   "story": "Russia sold Alaska for $7.2 million, about two cents an acre. Mocked at the time as \"Seward’s Folly\", it later yielded gold and oil."
+  },
+  {
+   "title": "The Great Sioux War",
+   "place": "Little Bighorn, Montana",
+   "story": "After gold was found in the Black Hills, the army moved against the Lakota and Cheyenne. Despite their victory at the Little Bighorn, the U.S. seized the Black Hills in 1877."
+  },
+  {
+   "title": "The Oklahoma Land Rush",
+   "place": "Guthrie, Oklahoma",
+   "story": "At noon some 50,000 settlers raced to claim land in Indian Territory that had been opened to homesteading, founding Guthrie and Oklahoma City in a day."
+  },
+  {
+   "title": "Wounded Knee",
+   "place": "Wounded Knee, South Dakota",
+   "story": "U.S. soldiers killed some 250 Lakota men, women and children. The same year the Census Bureau declared the frontier closed."
+  },
+  {
+   "title": "Hawaii annexed",
+   "place": "Honolulu",
+   "story": "Five years after a group of mostly American businessmen, backed by U.S. Marines, overthrew Queen Liliʻuokalani, Congress annexed Hawaii by joint resolution, and the Hawaiian flag was lowered at ʻIolani Palace."
+  },
+  {
+   "title": "An overseas empire",
+   "place": "San Juan, Puerto Rico",
+   "story": "After the Spanish–American War, Spain ceded Puerto Rico, Guam and the Philippines to the United States. Puerto Ricans became U.S. citizens in 1917."
+  },
+  {
+   "title": "American Samoa",
+   "place": "Pago Pago",
+   "story": "Samoan chiefs of Tutuila ceded the island to the United States after a treaty divided the Samoan Islands between Germany and the U.S."
+  },
+  {
+   "title": "The Panama Canal Zone",
+   "place": "Panama Canal Zone",
+   "story": "The United States took control of a ten-mile-wide strip across Panama to build the canal. It was returned to Panama in stages, completed in 1999."
+  },
+  {
+   "title": "The 48 states",
+   "place": "Phoenix, Arizona",
+   "story": "Arizona became the 48th state, weeks after New Mexico, filling in the last of the contiguous United States."
+  },
+  {
+   "title": "The U.S. Virgin Islands",
+   "place": "Charlotte Amalie",
+   "story": "Denmark sold its Caribbean islands of St. Thomas, St. John and St. Croix to the United States for $25 million in gold."
+  },
+  {
+   "title": "Philippine independence",
+   "place": "Manila",
+   "story": "After nearly half a century of U.S. rule and Japanese occupation in World War II, the Philippines became an independent republic."
+  },
+  {
+   "title": "Alaska, the 49th state",
+   "place": "Juneau, Alaska",
+   "story": "Alaska became the 49th state and by far the largest, more than twice the size of Texas."
+  },
+  {
+   "title": "Hawaii, the 50th state",
+   "place": "Honolulu",
+   "story": "Hawaii became the 50th and most recent state after islanders voted overwhelmingly for statehood, giving the United States its present shape."
+  }
+ ]
+}

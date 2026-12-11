@@ -1,0 +1,518 @@
+{
+ "leaders": [
+  [
+   "Chandragupta Maurya",
+   "Emperador maurya"
+  ],
+  [
+   "Bindusara",
+   "Emperador maurya"
+  ],
+  [
+   "Ashoka",
+   "Emperador maurya"
+  ],
+  [
+   "Kanishka",
+   "Emperador kushán"
+  ],
+  [
+   "Chandragupta I",
+   "Emperador gupta"
+  ],
+  [
+   "Samudragupta",
+   "Emperador gupta"
+  ],
+  [
+   "Chandragupta II",
+   "Emperador gupta"
+  ],
+  [
+   "Kumaragupta I",
+   "Emperador gupta"
+  ],
+  [
+   "Skandagupta",
+   "Emperador gupta"
+  ],
+  [
+   "Harsha",
+   "Emperador del norte de la India"
+  ],
+  [
+   "Rajaraja I",
+   "Emperador chola"
+  ],
+  [
+   "Rajendra I",
+   "Emperador chola"
+  ],
+  [
+   "Qutb ud-Din Aibak",
+   "Sultán de Delhi"
+  ],
+  [
+   "Iltutmish",
+   "Sultán de Delhi"
+  ],
+  [
+   "Razia Sultana",
+   "Sultana de Delhi"
+  ],
+  [
+   "Alauddin Khalji",
+   "Sultán de Delhi"
+  ],
+  [
+   "Muhammad bin Tughluq",
+   "Sultán de Delhi"
+  ],
+  [
+   "Firuz Shah Tughlaq",
+   "Sultán de Delhi"
+  ],
+  [
+   "Krishnadevaraya",
+   "Emperador de Vijayanagara"
+  ],
+  [
+   "Babur",
+   "Emperador mogol"
+  ],
+  [
+   "Humayun",
+   "Emperador mogol"
+  ],
+  [
+   "Sher Shah Suri",
+   "Sultán del Indostán"
+  ],
+  [
+   "Humayun",
+   "Emperador mogol"
+  ],
+  [
+   "Akbar",
+   "Emperador mogol"
+  ],
+  [
+   "Jahangir",
+   "Emperador mogol"
+  ],
+  [
+   "Shah Jahan",
+   "Emperador mogol"
+  ],
+  [
+   "Aurangzeb",
+   "Emperador mogol"
+  ],
+  [
+   "Shivaji",
+   "Chhatrapati de los marathas"
+  ],
+  [
+   "Bahadur Shah I",
+   "Emperador mogol"
+  ],
+  [
+   "Muhammad Shah",
+   "Emperador mogol"
+  ],
+  [
+   "Bahadur Shah II",
+   "Último emperador mogol"
+  ],
+  [
+   "Warren Hastings",
+   "Gobernador general de Bengala"
+  ],
+  [
+   "Lord Cornwallis",
+   "Gobernador general"
+  ],
+  [
+   "Lord Wellesley",
+   "Gobernador general"
+  ],
+  [
+   "Lord Dalhousie",
+   "Gobernador general"
+  ],
+  [
+   "Lord Canning",
+   "Gobernador general y virrey"
+  ],
+  [
+   "Victoria",
+   "Emperatriz de la India"
+  ],
+  [
+   "Eduardo VII",
+   "Emperador de la India"
+  ],
+  [
+   "Jorge V",
+   "Emperador de la India"
+  ],
+  [
+   "Eduardo VIII",
+   "Emperador de la India"
+  ],
+  [
+   "Jorge VI",
+   "Emperador de la India"
+  ],
+  [
+   "Lord Curzon",
+   "Virrey"
+  ],
+  [
+   "Lord Irwin",
+   "Virrey"
+  ],
+  [
+   "Lord Linlithgow",
+   "Virrey"
+  ],
+  [
+   "Lord Wavell",
+   "Virrey"
+  ],
+  [
+   "Lord Mountbatten",
+   "Virrey, después gobernador general"
+  ],
+  [
+   "C. Rajagopalachari",
+   "Gobernador general"
+  ],
+  [
+   "Rajendra Prasad",
+   "Presidente"
+  ],
+  [
+   "Sarvepalli Radhakrishnan",
+   "Presidente"
+  ],
+  [
+   "Zakir Husain",
+   "Presidente"
+  ],
+  [
+   "V. V. Giri",
+   "Presidente"
+  ],
+  [
+   "Fakhruddin Ali Ahmed",
+   "Presidente"
+  ],
+  [
+   "Neelam Sanjiva Reddy",
+   "Presidente"
+  ],
+  [
+   "Zail Singh",
+   "Presidente"
+  ],
+  [
+   "R. Venkataraman",
+   "Presidente"
+  ],
+  [
+   "Shankar Dayal Sharma",
+   "Presidente"
+  ],
+  [
+   "K. R. Narayanan",
+   "Presidente"
+  ],
+  [
+   "A. P. J. Abdul Kalam",
+   "Presidente"
+  ],
+  [
+   "Pratibha Patil",
+   "Presidente"
+  ],
+  [
+   "Pranab Mukherjee",
+   "Presidente"
+  ],
+  [
+   "Ram Nath Kovind",
+   "Presidente"
+  ],
+  [
+   "Droupadi Murmu",
+   "Presidente"
+  ],
+  [
+   "Jawaharlal Nehru",
+   "Primer ministro"
+  ],
+  [
+   "Lal Bahadur Shastri",
+   "Primer ministro"
+  ],
+  [
+   "Indira Gandhi",
+   "Primer ministro"
+  ],
+  [
+   "Morarji Desai",
+   "Primer ministro"
+  ],
+  [
+   "Charan Singh",
+   "Primer ministro"
+  ],
+  [
+   "Indira Gandhi",
+   "Primer ministro"
+  ],
+  [
+   "Rajiv Gandhi",
+   "Primer ministro"
+  ],
+  [
+   "V. P. Singh",
+   "Primer ministro"
+  ],
+  [
+   "Chandra Shekhar",
+   "Primer ministro"
+  ],
+  [
+   "P. V. Narasimha Rao",
+   "Primer ministro"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Primer ministro"
+  ],
+  [
+   "H. D. Deve Gowda",
+   "Primer ministro"
+  ],
+  [
+   "I. K. Gujral",
+   "Primer ministro"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Primer ministro"
+  ],
+  [
+   "Manmohan Singh",
+   "Primer ministro"
+  ],
+  [
+   "Narendra Modi",
+   "Primer ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Mohenjo-Daro",
+   "place": "Sind (hoy en Pakistán)",
+   "story": "La civilización del Indo construyó ciudades planificadas de ladrillo cocido, con calles en cuadrícula, desagües cubiertos y el Gran Baño. Su escritura aún no ha sido descifrada."
+  },
+  {
+   "title": "La época védica",
+   "place": "Kurukshetra",
+   "story": "Los himnos del Rigveda, la escritura sagrada más antigua del hinduismo, se compusieron en el Punyab hacia 1500–1200 a. C. y se transmitieron de memoria durante siglos antes de ponerse por escrito."
+  },
+  {
+   "title": "Buda",
+   "place": "Bodh Gaya",
+   "story": "Se dice que Siddhartha Gautama, un príncipe del clan Shakya, alcanzó la iluminación bajo una higuera en Bodh Gaya en el siglo V a. C., y dedicó su vida a enseñar por la llanura del Ganges."
+  },
+  {
+   "title": "Alejandro en el Hidaspes",
+   "place": "Río Jhelum (hoy en Pakistán)",
+   "story": "Alejandro Magno derrotó al rey Poro y a sus elefantes de guerra junto al Jhelum, pero su agotado ejército se negó a avanzar más hacia el este, y se dio la vuelta."
+  },
+  {
+   "title": "El Imperio maurya",
+   "place": "Pataliputra",
+   "story": "Chandragupta Maurya derrocó a los reyes Nanda de Magadha y construyó el primer imperio que gobernó la mayor parte del subcontinente, desde su capital Pataliputra, la actual Patna."
+  },
+  {
+   "title": "Los pilares de Ashoka",
+   "place": "Sarnath",
+   "story": "Horrorizado por la sangre derramada en su conquista de Kalinga, el emperador Ashoka se volvió hacia el budismo y grabó edictos de tolerancia en rocas y pilares. Su capitel de los leones es hoy el emblema de la India."
+  },
+  {
+   "title": "El Imperio gupta",
+   "place": "Pataliputra",
+   "story": "Con los Gupta, el norte de la India vivió una época clásica de poesía sánscrita, construcción de templos y saber, recordada como una edad de oro; el dramaturgo Kalidasa escribió en esta época."
+  },
+  {
+   "title": "Aryabhata",
+   "place": "Kusumapura (Patna)",
+   "story": "A los 23 años, Aryabhata escribió el Aryabhatiya, en el que usaba un sistema de numeración posicional, daba pi como aproximadamente 3,1416 y explicaba que la Tierra gira sobre su eje."
+  },
+  {
+   "title": "El cero",
+   "place": "Bhinmal",
+   "story": "El astrónomo Brahmagupta expuso las reglas del cero como número por derecho propio: cómo sumar, restar y multiplicar con él. Los numerales indios viajaron al oeste a través del mundo árabe."
+  },
+  {
+   "title": "El gran templo de Thanjavur",
+   "place": "Thanjavur",
+   "story": "El rey chola Rajaraja I terminó el templo de Brihadisvara, con su torre de granito de unos 66 m de altura: uno de los mayores templos de su época, todavía en uso."
+  },
+  {
+   "title": "La armada chola",
+   "place": "Nagapattinam",
+   "story": "Rajendra I envió una flota a través del golfo de Bengala para atacar los puertos de Srivijaya en Sumatra y Malasia: una rara expedición de ultramar de un Estado indio."
+  },
+  {
+   "title": "El sultanato de Delhi",
+   "place": "Delhi",
+   "story": "Tras las conquistas de Muhammad de Ghor, su general Qutb ud-Din Aibak se convirtió en el primer sultán de Delhi e inició el Qutb Minar. Cinco dinastías de sultanes gobernaron desde Delhi durante 320 años."
+  },
+  {
+   "title": "Vijayanagara",
+   "place": "Hampi",
+   "story": "Los hermanos Harihara y Bukka fundaron Vijayanagara, un imperio hindú cuya capital, Hampi, fue una de las mayores ciudades del mundo hasta su saqueo en 1565."
+  },
+  {
+   "title": "Vasco da Gama llega a la India",
+   "place": "Calicut",
+   "story": "El capitán portugués llegó a Calicut rodeando África y abrió una ruta marítima de Europa a la India; Portugal tomó Goa en 1510 y la conservó hasta 1961."
+  },
+  {
+   "title": "Babur y los mogoles",
+   "place": "Panipat",
+   "story": "Babur, descendiente de Tamerlán y de Gengis Kan, usó cañones de campaña y arcabuces para derrotar al último sultán de Delhi, Ibrahim Lodi, y fundó el Imperio mogol."
+  },
+  {
+   "title": "Akbar el Grande",
+   "place": "Fatehpur Sikri",
+   "story": "Coronado a los 13 años, Akbar extendió el Imperio mogol por el norte, abolió el impuesto a los no musulmanes y organizó debates entre religiones en su nueva ciudad de Fatehpur Sikri."
+  },
+  {
+   "title": "La Compañía de las Indias Orientales",
+   "place": "Londres",
+   "story": "Isabel I otorgó una carta a una compañía de mercaderes londinenses para comerciar en Oriente. En dos siglos se convirtió en una potencia con ejército propio que gobernaba gran parte de la India."
+  },
+  {
+   "title": "El Taj Mahal",
+   "place": "Agra",
+   "story": "El emperador Shah Jahan inició junto al Yamuna una tumba de mármol blanco para su esposa Mumtaz Mahal, muerta al dar a luz. Unos 20 000 trabajadores la terminaron hacia 1653."
+  },
+  {
+   "title": "Shivaji y los marathas",
+   "place": "Raigad",
+   "story": "Shivaji, que se había forjado un reino en las colinas del Decán frente a los mogoles, fue coronado chhatrapati en Raigad. El poder maratha que fundó dominaba la India hacia 1750."
+  },
+  {
+   "title": "La muerte de Aurangzeb",
+   "place": "Ahmednagar",
+   "story": "Aurangzeb llevó el Imperio mogol a su mayor extensión, pero pasó sus últimos 26 años en guerra en el Decán. Tras su muerte, el imperio se fragmentó en provincias gobernadas por nababs."
+  },
+  {
+   "title": "Plassey",
+   "place": "Palashi (Bengala)",
+   "story": "El pequeño ejército de la Compañía de Robert Clive derrotó al nabab de Bengala, cuyo comandante Mir Jafar había sido sobornado para no intervenir: el comienzo del dominio británico en la India."
+  },
+  {
+   "title": "El primer ferrocarril",
+   "place": "Bombay",
+   "story": "Un tren de catorce vagones recorrió 34 km de Bori Bunder, en Bombay, a Thane. En 1900, la India tenía una de las mayores redes ferroviarias del mundo."
+  },
+  {
+   "title": "La rebelión de 1857",
+   "place": "Meerut",
+   "story": "Soldados indios del ejército de la Compañía se amotinaron en Meerut y marcharon sobre Delhi; la revuelta se extendió por el norte durante más de un año antes de ser sofocada."
+  },
+  {
+   "title": "El Raj británico",
+   "place": "Allahabad",
+   "story": "La Corona británica sustituyó a la Compañía de las Indias Orientales; el último emperador mogol fue desterrado a Rangún. En 1877, la reina Victoria fue proclamada emperatriz de la India."
+  },
+  {
+   "title": "El Congreso Nacional Indio",
+   "place": "Bombay",
+   "story": "Setenta y dos delegados se reunieron en Bombay para fundar el Congreso Nacional Indio. Se convirtió en la principal voz del movimiento independentista y en el partido gobernante de la India durante décadas."
+  },
+  {
+   "title": "Amritsar",
+   "place": "Jallianwala Bagh (Amritsar)",
+   "story": "Tropas británicas dispararon contra una multitud desarmada en un jardín amurallado y mataron al menos a 379 personas según el recuento oficial, y a muchas más según las estimaciones indias. Volvió a muchos moderados contra el dominio británico."
+  },
+  {
+   "title": "La Marcha de la Sal",
+   "place": "Dandi",
+   "story": "Gandhi caminó 385 km desde su ashram hasta el mar en Dandi y recogió un trozo de sal natural, desafiando el impuesto británico sobre la sal; unas 60 000 personas fueron encarceladas en las protestas que siguieron."
+  },
+  {
+   "title": "Quit India",
+   "place": "Bombay",
+   "story": "Gandhi pidió a los británicos que \"abandonaran la India\" y dijo a los indios \"hacer o morir\". Los líderes del Congreso fueron detenidos en pocas horas, y las protestas fueron aplastadas."
+  },
+  {
+   "title": "La independencia de la India",
+   "place": "Delhi",
+   "story": "A medianoche, Nehru, el primer jefe de gobierno, habló de la \"cita con el destino\" de la India cuando el país se independizaba; izó la bandera tricolor sobre la puerta Lahori del Fuerte Rojo."
+  },
+  {
+   "title": "La partición",
+   "place": "Punyab",
+   "story": "La India británica se dividió en la India y Pakistán. Entre 12 y 20 millones de personas huyeron a través de las nuevas fronteras, y entre varios cientos de miles y dos millones murieron en la violencia entre comunidades."
+  },
+  {
+   "title": "El asesinato de Gandhi",
+   "place": "Nueva Delhi",
+   "story": "Gandhi fue asesinado a tiros por un nacionalista hindú cuando se dirigía a la oración de la tarde. \"La luz se ha apagado en nuestras vidas\", dijo Nehru a la nación."
+  },
+  {
+   "title": "La República",
+   "place": "Nueva Delhi",
+   "story": "La constitución de la India, redactada bajo la dirección de B. R. Ambedkar, entró en vigor el 26 de enero: una república con voto para todos los adultos, la constitución escrita más larga del mundo."
+  },
+  {
+   "title": "La guerra con China",
+   "place": "Tawang",
+   "story": "China atacó a través de la disputada frontera del Himalaya en Ladakh y el noreste, derrotó a las fuerzas indias en un mes, declaró después un alto el fuego y se retiró en el este."
+  },
+  {
+   "title": "La Revolución Verde",
+   "place": "Punyab",
+   "story": "El trigo y el arroz de alto rendimiento, los fertilizantes y el regadío transformaron la agricultura del Punyab y otras regiones; en una década, la India, antes dependiente de la ayuda alimentaria, era autosuficiente en cereales."
+  },
+  {
+   "title": "La guerra de 1971",
+   "place": "Daca",
+   "story": "La India intervino en la guerra de independencia de Pakistán Oriental; tras trece días, el ejército paquistaní del este se rindió en Daca, y nació Bangladés."
+  },
+  {
+   "title": "El estado de excepción",
+   "place": "Nueva Delhi",
+   "story": "Indira Gandhi hizo declarar el estado de excepción, suspendió las elecciones y las libertades civiles y encarceló a sus opositores. En 1977, los votantes la apartaron del poder."
+  },
+  {
+   "title": "La liberalización económica",
+   "place": "Nueva Delhi",
+   "story": "Al borde del impago de su deuda, la India devaluó la rupia y empezó a desmantelar el \"Licence Raj\" bajo el ministro de Finanzas Manmohan Singh, abriendo la economía al comercio y la inversión."
+  },
+  {
+   "title": "Mangalyaan",
+   "place": "Bengaluru",
+   "story": "La Misión Orbitadora de Marte de la India entró en órbita alrededor de Marte al primer intento, por unos 74 millones de dólares: menos que muchas películas de Hollywood."
+  },
+  {
+   "title": "Chandrayaan-3",
+   "place": "Bengaluru",
+   "story": "El módulo Vikram se posó cerca del polo sur de la Luna, y la India se convirtió en el cuarto país en aterrizar suavemente en la Luna; su róver Pragyan salió a explorar."
+  },
+  {
+   "title": "El país más poblado",
+   "place": "Nueva Delhi",
+   "story": "Según las estimaciones de las Naciones Unidas, la India superó a China en 2023 como el país más poblado, con más de 1420 millones de habitantes, la mitad de ellos menores de 30 años."
+  }
+ ]
+}

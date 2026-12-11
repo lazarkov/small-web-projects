@@ -1,0 +1,264 @@
+{
+ "leaders": [
+  [
+   "Zheng He",
+   "Admiral of the Ming fleet"
+  ],
+  [
+   "Henry the Navigator",
+   "Patron of Portuguese voyages"
+  ],
+  [
+   "Bartolomeu Dias",
+   "Navigator for Portugal"
+  ],
+  [
+   "Christopher Columbus",
+   "Navigator for Spain"
+  ],
+  [
+   "John Cabot",
+   "Navigator for England"
+  ],
+  [
+   "Vasco da Gama",
+   "Navigator for Portugal"
+  ],
+  [
+   "Vasco Núñez de Balboa",
+   "Conquistador"
+  ],
+  [
+   "Ferdinand Magellan",
+   "Navigator for Spain"
+  ],
+  [
+   "Juan Sebastián Elcano",
+   "Navigator for Spain"
+  ],
+  [
+   "Hernán Cortés",
+   "Conquistador"
+  ],
+  [
+   "Francisco Pizarro",
+   "Conquistador"
+  ],
+  [
+   "Jacques Cartier",
+   "Navigator for France"
+  ],
+  [
+   "Francis Drake",
+   "English privateer"
+  ],
+  [
+   "Henry Hudson",
+   "Navigator for England and the Dutch"
+  ],
+  [
+   "Abel Tasman",
+   "Navigator for the Dutch East India Company"
+  ],
+  [
+   "James Cook",
+   "Royal Navy captain"
+  ],
+  [
+   "Meriwether Lewis",
+   "Leader, Corps of Discovery"
+  ],
+  [
+   "William Clark",
+   "Leader, Corps of Discovery"
+  ],
+  [
+   "Charles Darwin",
+   "Naturalist aboard HMS Beagle"
+  ],
+  [
+   "Robert Peary",
+   "Arctic explorer"
+  ],
+  [
+   "Matthew Henson",
+   "Arctic explorer"
+  ],
+  [
+   "Roald Amundsen",
+   "Polar explorer"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Zheng He’s treasure fleet",
+   "place": "Liujiagang, China",
+   "story": "The Ming admiral Zheng He set out with more than 200 ships and some 27,000 men - the first of seven voyages that reached India, Arabia and East Africa by 1433."
+  },
+  {
+   "title": "Henry the Navigator",
+   "place": "Ceuta",
+   "story": "Prince Henry helped Portugal capture Ceuta in North Africa, then sponsored decades of voyages down the West African coast in search of gold and a sea route east."
+  },
+  {
+   "title": "Beyond Cape Bojador",
+   "place": "Cape Bojador",
+   "story": "Gil Eanes sailed past Cape Bojador, a headland European sailors had feared was the edge of the navigable world, opening the African coast to Portuguese ships."
+  },
+  {
+   "title": "Dias rounds the Cape",
+   "place": "Mossel Bay, South Africa",
+   "story": "Blown south by storms, Bartolomeu Dias rounded the tip of Africa and landed at Mossel Bay, proving that the Atlantic and Indian oceans were joined."
+  },
+  {
+   "title": "Columbus reaches the Americas",
+   "place": "San Salvador, Bahamas",
+   "story": "Sailing west for Spain to reach Asia, Christopher Columbus landed on an island the Lucayan people called Guanahani - the start of lasting contact between Europe and the Americas."
+  },
+  {
+   "title": "The Columbian exchange",
+   "place": "La Isabela, Hispaniola",
+   "story": "Columbus returned with 17 ships, settlers, horses, cattle and sugar cane. Crops, animals and diseases now crossed the Atlantic - and smallpox and measles would kill millions of Native Americans."
+  },
+  {
+   "title": "The Treaty of Tordesillas",
+   "place": "Tordesillas, Spain",
+   "story": "Spain and Portugal divided the newly found lands between them along a line west of the Cape Verde islands - which later gave Portugal its claim to Brazil."
+  },
+  {
+   "title": "John Cabot",
+   "place": "Newfoundland",
+   "story": "The Venetian navigator Giovanni Caboto, sailing for England, reached the coast of North America, most likely Newfoundland, and claimed it for Henry VII."
+  },
+  {
+   "title": "Vasco da Gama reaches India",
+   "place": "Calicut, India",
+   "story": "Vasco da Gama sailed around Africa to Calicut, opening the first sea route from Europe to Asia and the spice trade that made Lisbon rich."
+  },
+  {
+   "title": "Cabral lands in Brazil",
+   "place": "Porto Seguro, Brazil",
+   "story": "Swinging wide into the Atlantic on the way to India, Pedro Álvares Cabral’s fleet sighted the coast of Brazil and claimed it for Portugal."
+  },
+  {
+   "title": "A map names America",
+   "place": "Saint-Dié, France",
+   "story": "Martin Waldseemüller’s world map showed the new lands as a separate continent and named it \"America\" after the navigator Amerigo Vespucci."
+  },
+  {
+   "title": "Balboa sees the Pacific",
+   "place": "Darién, Panama",
+   "story": "Crossing the Isthmus of Panama with Indigenous guides, Vasco Núñez de Balboa became the first European to see the Pacific from the Americas, and claimed the whole ocean for Spain."
+  },
+  {
+   "title": "Magellan sets sail",
+   "place": "Sanlúcar de Barrameda, Spain",
+   "story": "Ferdinand Magellan, a Portuguese captain in Spanish service, left Spain with five ships and about 270 men to reach the Spice Islands by sailing west."
+  },
+  {
+   "title": "Cortés enters Tenochtitlan",
+   "place": "Tenochtitlan",
+   "story": "Hernán Cortés and his Tlaxcalan allies were received by the Aztec ruler Moctezuma II in Tenochtitlan, an island city of perhaps 200,000 people."
+  },
+  {
+   "title": "The Strait of Magellan",
+   "place": "Strait of Magellan, Chile",
+   "story": "After five weeks threading the channels at the tip of South America, Magellan’s three remaining ships entered the ocean he named the Pacific."
+  },
+  {
+   "title": "Magellan dies at Mactan",
+   "place": "Mactan, Philippines",
+   "story": "Magellan was killed fighting the warriors of the chief Lapulapu on Mactan, in the Philippines; the survivors sailed on for the Moluccas."
+  },
+  {
+   "title": "The fall of Tenochtitlan",
+   "place": "Tenochtitlan",
+   "story": "After a siege of nearly three months, weakened by a smallpox epidemic, the Aztec capital fell to the Spanish and their Indigenous allies; Mexico City was built on its ruins."
+  },
+  {
+   "title": "The first circumnavigation",
+   "place": "Sanlúcar de Barrameda, Spain",
+   "story": "Juan Sebastián Elcano brought the Victoria home with 18 survivors, completing the first voyage around the world three years after the fleet set out."
+  },
+  {
+   "title": "Pizarro and the Inca",
+   "place": "Cajamarca, Peru",
+   "story": "Francisco Pizarro’s 168 men ambushed the Inca emperor Atahualpa at Cajamarca. He paid a room full of gold as ransom and was executed anyway, and the Inca Empire fell."
+  },
+  {
+   "title": "Jacques Cartier",
+   "place": "Gaspé, Quebec",
+   "story": "Jacques Cartier claimed the Gaspé for France and, on later voyages, sailed up the St. Lawrence River as far as present-day Montreal."
+  },
+  {
+   "title": "Down the Amazon",
+   "place": "Mouth of the Amazon",
+   "story": "Francisco de Orellana and his men floated the length of the Amazon from the Andes to the Atlantic - the first Europeans to travel the river."
+  },
+  {
+   "title": "Drake sails around the world",
+   "place": "Plymouth, England",
+   "story": "Francis Drake returned to Plymouth in the Golden Hind, laden with Spanish treasure, after the second circumnavigation and the first led by its own captain."
+  },
+  {
+   "title": "Europeans reach Australia",
+   "place": "Cape York Peninsula",
+   "story": "The Dutch navigator Willem Janszoon charted part of Cape York aboard the Duyfken - the first recorded European landing in Australia, home to Aboriginal peoples for over 50,000 years."
+  },
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "The Virginia Company founded the first permanent English settlement in North America, on land of the Powhatan Confederacy. Most of the first colonists died within a year."
+  },
+  {
+   "title": "Henry Hudson",
+   "place": "New York Harbor",
+   "story": "Sailing the Half Moon for the Dutch East India Company, Henry Hudson explored the river now named for him, opening the way for New Amsterdam."
+  },
+  {
+   "title": "The Mayflower",
+   "place": "Plymouth, Massachusetts",
+   "story": "The Pilgrims crossed the Atlantic on the Mayflower and settled at Plymouth after signing the Mayflower Compact, an early agreement to govern themselves."
+  },
+  {
+   "title": "Abel Tasman",
+   "place": "Tasmania",
+   "story": "Abel Tasman sighted the island now called Tasmania and, weeks later, New Zealand - the first known European to reach either."
+  },
+  {
+   "title": "Cook at Botany Bay",
+   "place": "Botany Bay, Australia",
+   "story": "On his first Pacific voyage, James Cook charted New Zealand and landed at Botany Bay, then mapped Australia’s east coast and claimed it for Britain."
+  },
+  {
+   "title": "Across the Antarctic Circle",
+   "place": "Southern Ocean",
+   "story": "Cook’s Resolution and Adventure became the first ships known to cross the Antarctic Circle. Ice turned them back before they could see Antarctica itself."
+  },
+  {
+   "title": "Cook in Hawaii",
+   "place": "Waimea, Kauai",
+   "story": "Searching for a Northwest Passage, Cook became the first European known to reach Hawaii. He was killed at Kealakekua Bay the following year."
+  },
+  {
+   "title": "Lewis and Clark reach the Pacific",
+   "place": "Fort Clatsop, Oregon",
+   "story": "After 18 months crossing the continent with the help of the Shoshone guide Sacagawea, the Corps of Discovery reached the Pacific and wintered at Fort Clatsop."
+  },
+  {
+   "title": "Darwin in the Galápagos",
+   "place": "San Cristóbal, Galápagos",
+   "story": "HMS Beagle reached the Galápagos on its survey around the world. The finches, tortoises and mockingbirds Charles Darwin collected helped lead him to the theory of evolution."
+  },
+  {
+   "title": "The North Pole",
+   "place": "North Pole",
+   "story": "Robert Peary and Matthew Henson, with four Inuit companions, claimed to reach the North Pole. Historians still dispute whether they got all the way."
+  },
+  {
+   "title": "The South Pole",
+   "place": "South Pole",
+   "story": "Roald Amundsen’s Norwegian party reached the South Pole by dog sled, five weeks ahead of Robert Falcon Scott, whose team died on the way back."
+  }
+ ]
+}

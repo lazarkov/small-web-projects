@@ -1,0 +1,1036 @@
+{
+ "site": {
+  "titleTag": "Timelines: Interactive History on a 3D Globe",
+  "description": "Travel through history on a realistic 3D globe: U.S. history, World War II, the Roman Empire, the presidents, space, the Solar System and more.",
+  "intro": "Timelines is a free, interactive time machine. Pick a story, drag the slider through the years and watch borders, empires and cities change on a realistic globe - or press Play for a guided tour that flies to each turning point and tells its story."
+ },
+ "usa": {
+  "title": "U.S. History",
+  "summary": "From Cahokia and the Haudenosaunee to independence, civil war, the American century and 9/11 - with every president in office.",
+  "span": "c. 1050 – today",
+  "seo": {
+   "titleTag": "U.S. History Timeline: Interactive Map from 1050 to Today",
+   "description": "U.S. history on a 3D globe: from Cahokia to independence, the Civil War, the world wars and 9/11, with every president and the borders of each era.",
+   "intro": "An interactive timeline of American history: Native American civilisations, the colonies, the Revolution and the Declaration of Independence, westward expansion, the Civil War and the end of slavery, the world wars, civil rights, the Moon landing and the 21st century. Every US president is shown across their years in office, and the map shows the borders of each era."
+  }
+ },
+ "ww2": {
+  "title": "World War II",
+  "summary": "From the war in China and the invasion of Poland to Pearl Harbor, D-Day, Stalingrad, the atomic bombs and the surrender of Japan.",
+  "span": "1939 – 1945",
+  "people": {
+   "heading": "States in",
+   "prefix": "States:",
+   "active": "in existence"
+  },
+  "territory": {
+   "note": "Approximate area under each power’s control, including colonies and occupied territory, at the date of the card (mid-year when browsing), read between yearly figures. Estimates between sourced figures.",
+   "powers": [
+    {
+     "label": "British Empire"
+    },
+    {
+     "label": "Soviet Union"
+    },
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Free China"
+    },
+    {
+     "label": "Empire of Japan"
+    },
+    {
+     "label": "Nazi Germany"
+    },
+    {
+     "label": "Fascist Italy"
+    }
+   ]
+  },
+  "casualties": {
+   "note": "Approximate military and civilian deaths so far, from all causes of the war, including the Holocaust and war-time famine. Each country's total is a mid-range estimate (Wikipedia, World War II casualties), spread over the years by when the fighting and killing took place - rough, especially between years.",
+   "powers": [
+    {
+     "label": "Soviet Union"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Germany"
+    },
+    {
+     "label": "Poland"
+    },
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "United Kingdom"
+    },
+    {
+     "label": "United States"
+    }
+   ]
+  },
+  "soldiers": {
+   "note": "Men under arms in each power's armed forces, around mid-year, read between yearly figures. Mostly from Mark Harrison, The Economics of World War II (1998); China's and the pre-war years' figures are rougher estimates.",
+   "powers": [
+    {
+     "label": "Soviet Union"
+    },
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Nazi Germany"
+    },
+    {
+     "label": "Empire of Japan"
+    },
+    {
+     "label": "United Kingdom"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Fascist Italy"
+    },
+    {
+     "label": "France"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "WW2 Timeline: Interactive Map of World War II (1939–1945)",
+   "description": "Explore World War II on an interactive 3D globe: Pearl Harbor, D-Day, Midway, Stalingrad, Iwo Jima and Hiroshima, with key dates, leaders and maps, 1937–1945.",
+   "intro": "Follow World War II battle by battle on a 3D globe, from the Japanese invasion of China and Hitler’s invasion of Poland in 1939 to the surrender of Japan in 1945. See the attack on Pearl Harbor, Dunkirk, the Battle of Britain, Operation Barbarossa, Midway, Stalingrad, D-Day, the Battle of the Bulge, Iwo Jima, Okinawa and the atomic bombings of Hiroshima and Nagasaki, alongside the Holocaust and the home front - and the leaders who fought the war, from Roosevelt, Churchill and Stalin to Hitler and Tojo."
+  }
+ },
+ "rome": {
+  "title": "The Roman Empire",
+  "summary": "From a city on seven hills to an empire around the Mediterranean - Caesar, Augustus, Constantine, the fall of the West and of Constantinople.",
+  "span": "753 BC – AD 1453",
+  "seo": {
+   "titleTag": "Roman Empire Timeline: Interactive Map of Rome’s Rise and Fall",
+   "description": "Explore the Roman Empire on an interactive 3D globe: the Republic, Julius Caesar, Augustus and the major emperors, the fall of Rome in 476 and Constantinople.",
+   "intro": "A timeline of ancient Rome on a 3D globe, from the founding of the city in 753 BC through the Roman Republic, the Punic Wars and Hannibal, Julius Caesar and the Ides of March, to Augustus and the emperors who followed - Nero, Trajan, Hadrian, Marcus Aurelius and Constantine. Watch the borders of the Roman Empire grow to their greatest extent, split into East and West, and see why Rome fell in 476 while the Byzantine Empire lasted until 1453."
+  }
+ },
+ "presidents": {
+  "title": "U.S. Presidents",
+  "summary": "All 47 presidencies from George Washington to Donald Trump - the defining moment of each term, from the Louisiana Purchase to the New Deal.",
+  "span": "1789 – today",
+  "seo": {
+   "titleTag": "U.S. Presidents in Order: Interactive Timeline & Map",
+   "description": "Every U.S. president in order, from George Washington to Donald Trump, on an interactive 3D globe - with the defining moment of each of the 47 presidencies.",
+   "intro": "A list of U.S. presidents in order, from George Washington in 1789 to Donald Trump today, set on an interactive globe. Each of the 47 presidencies - Grover Cleveland and Donald Trump each served two non-consecutive terms - is tied to the defining moment of its term: the Louisiana Purchase, the Emancipation Proclamation, the New Deal, the Civil Rights Act, September 11 and more. Slide through the years to see who was president and where history happened."
+  }
+ },
+ "civil-war": {
+  "title": "The American Civil War",
+  "summary": "From the Missouri Compromise and secession to Fort Sumter, Gettysburg, Appomattox and the rise and fall of Reconstruction.",
+  "span": "1820 – 1877",
+  "seo": {
+   "titleTag": "Civil War Timeline: Interactive Map of the American Civil War",
+   "description": "Explore the American Civil War on an interactive globe: secession, Fort Sumter, Antietam, Gettysburg, Vicksburg, Sherman’s March, Appomattox and Reconstruction.",
+   "intro": "A Civil War timeline on an interactive map, from the Missouri Compromise, Dred Scott and John Brown’s raid to Lincoln’s election and secession. Follow the major battles of the Civil War - Fort Sumter, Bull Run, Shiloh, Antietam, Gettysburg, Vicksburg and Sherman’s March to the Sea - and the Emancipation Proclamation, Lee’s surrender at Appomattox and Lincoln’s assassination, through Reconstruction, the 13th, 14th and 15th Amendments and its end in 1877."
+  }
+ },
+ "power": {
+  "title": "Power of Nations",
+  "summary": "Each country’s share of world power - wealth, population, the military, nuclear arms, trade and technology - with empires, flags and borders as they were.",
+  "span": "1700–2025",
+  "seo": {
+   "titleTag": "Power of Nations 1700–2025: Interactive World Power Map",
+   "description": "Which countries ruled the world? Watch world power shift from 1700 to today on a 3D globe: empires, GDP, armies, nuclear arms, trade and technology.",
+   "intro": "An interactive map of the great powers from 1700 to 2025. Each country’s share of world power is scored every year from its economy, population, armed forces, military spending, nuclear arsenal, trade and technology, and empires are drawn with the colonies they ruled. Follow the rise and fall of the British Empire, the United States, Russia and the Soviet Union, Japan and China, with the wars, revolutions and stock market crashes that moved them."
+  }
+ },
+ "us-expansion": {
+  "title": "How the U.S. Got Its Shape",
+  "summary": "From thirteen colonies to fifty states - the treaties, purchases, wars and removals that drew the map, from Jamestown to Hawaii.",
+  "span": "1607 – 1959",
+  "seo": {
+   "titleTag": "How the U.S. Got Its Shape: Territorial Expansion Map Timeline",
+   "description": "How the United States grew from thirteen colonies to fifty states - the Louisiana Purchase, Texas, Oregon, the Mexican Cession, Alaska and Hawaii on a 3D map.",
+   "intro": "How did the United States get its shape? This interactive map timeline traces U.S. territorial expansion from the Thirteen Colonies and the Treaty of Paris to the Louisiana Purchase, Florida, Texas annexation, the Oregon Treaty, the Mexican Cession and the Gadsden Purchase - then Alaska, Hawaii, Puerto Rico, Guam and the other territories. It also marks the cost of Manifest Destiny for Native nations, from the Trail of Tears to Wounded Knee, and when each milestone state joined the Union."
+  }
+ },
+ "egypt": {
+  "title": "Ancient Egypt",
+  "summary": "Three thousand years of pharaohs on the Nile: the pyramids, Hatshepsut, Akhenaten, Tutankhamun, Ramesses II and Cleopatra.",
+  "span": "c. 3100 BC – 30 BC",
+  "seo": {
+   "titleTag": "Ancient Egypt Timeline: Pharaohs, Pyramids and Dynasties Map",
+   "description": "Explore ancient Egypt on an interactive 3D globe: the pyramids of Giza, the Old, Middle and New Kingdoms, Tutankhamun, Ramesses II and Cleopatra, 3100-30 BC.",
+   "intro": "A timeline of ancient Egypt on a 3D globe, from the unification of Upper and Lower Egypt c. 3100 BC to the death of Cleopatra in 30 BC. Follow the Old Kingdom pyramid builders at Giza and Saqqara, the Middle Kingdom, and the New Kingdom pharaohs - Hatshepsut, Thutmose III, Akhenaten and Nefertiti, King Tut and Ramesses II - then the Persian conquest, Alexander the Great and the Ptolemaic dynasty, with a list of the major pharaohs and their dates."
+  }
+ },
+ "ww1": {
+  "title": "World War I",
+  "summary": "From the shots at Sarajevo through the trenches of Verdun and the Somme, America’s entry and the Russian Revolution to the Armistice.",
+  "span": "1914 – 1918",
+  "territory": {
+   "note": "Approximate area under each power’s control, including colonies and occupied territory, around mid-year, read between yearly figures. Estimates from the border changes of each year.",
+   "powers": [
+    {
+     "label": "British Empire"
+    },
+    {
+     "label": "Russian Empire",
+     "endLabel": "out of the war"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "Empire of Japan"
+    },
+    {
+     "label": "Romania",
+     "endLabel": "out of the war"
+    },
+    {
+     "label": "Serbia",
+     "endLabel": "occupied"
+    },
+    {
+     "label": "German Empire",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "Ottoman Empire",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "Austria-Hungary",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "Bulgaria",
+     "endLabel": "armistice"
+    }
+   ]
+  },
+  "casualties": {
+   "note": "Approximate military and civilian deaths so far, from all causes of the war - famine and disease included, and for the Ottoman Empire the Armenian genocide. Each total is a mid-range estimate (Wikipedia, World War I casualties), spread over the years by when the fighting took place - rough between years.",
+   "powers": [
+    {
+     "label": "Russian Empire"
+    },
+    {
+     "label": "Ottoman Empire"
+    },
+    {
+     "label": "German Empire"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Austria-Hungary"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "British Empire"
+    },
+    {
+     "label": "Serbia"
+    },
+    {
+     "label": "Romania"
+    },
+    {
+     "label": "Bulgaria"
+    },
+    {
+     "label": "United States"
+    }
+   ]
+  },
+  "soldiers": {
+   "note": "Men under arms in each power’s forces around mid-year (from its entry), read between yearly figures - approximate, after Wikipedia’s mobilisation figures; the Russian army’s count stops at Brest-Litovsk.",
+   "powers": [
+    {
+     "label": "Russian Empire",
+     "endLabel": "out of the war"
+    },
+    {
+     "label": "German Empire",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "British Empire"
+    },
+    {
+     "label": "Austria-Hungary",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "Ottoman Empire",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "Bulgaria",
+     "endLabel": "armistice"
+    },
+    {
+     "label": "Romania",
+     "endLabel": "out of the war"
+    },
+    {
+     "label": "Serbia"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "WW1 Timeline: Interactive Map of World War I (1914–1918)",
+   "description": "Explore World War I on an interactive 3D globe: Sarajevo, the Marne, Gallipoli, Verdun, the Somme, US entry and the Armistice, with key dates and leaders.",
+   "intro": "Follow World War I, the Great War, on a 3D globe from the assassination of Archduke Franz Ferdinand in 1914 to the Armistice of November 11, 1918 and the Treaty of Versailles. See trench warfare on the Western Front at the Marne, Verdun, the Somme and Passchendaele, Gallipoli and Tannenberg, the sinking of the Lusitania, the Russian Revolution, the US entry into the war and the Meuse-Argonne offensive - with the leaders of the Allies and the Central Powers, from Wilson and Lloyd George to Kaiser Wilhelm II."
+  }
+ },
+ "space": {
+  "title": "Space Exploration",
+  "summary": "From Goddard’s first rocket and Sputnik to Gagarin, the Apollo Moon landings, the Shuttle, the ISS, SpaceX and Artemis.",
+  "span": "1926 – today",
+  "people": {
+   "heading": "Active in",
+   "prefix": "Leading the way:",
+   "active": "active"
+  },
+  "seo": {
+   "titleTag": "Space Race Timeline: From Sputnik to the Moon Landing and Mars",
+   "description": "Interactive space exploration timeline on a 3D globe: Sputnik, Gagarin, the Apollo 11 Moon landing, the Space Shuttle, the ISS, Mars rovers, SpaceX and Artemis.",
+   "intro": "A timeline of space exploration on an interactive globe, from Robert Goddard’s first liquid-fuel rocket in 1926 to the Space Race between the United States and the Soviet Union - Sputnik, Yuri Gagarin, John Glenn and the Apollo 11 Moon landing - and on to the Space Shuttle, the Challenger and Columbia disasters, the Hubble Space Telescope, the International Space Station, Mars rovers, SpaceX’s reusable rockets, the James Webb Space Telescope and NASA’s Artemis missions. Every event is pinned to the launch site or mission control where it happened."
+  }
+ },
+ "solar": {
+  "title": "The Solar System",
+  "summary": "How the Sun and the planets formed from a cloud of gas and dust, and what has happened to them since - every planet, the Moon, the asteroid and Kuiper belts, and the great impacts.",
+  "span": "4.6 billion years ago – today",
+  "seo": {
+   "titleTag": "Solar System Timeline: How the Sun and Planets Formed",
+   "description": "How the Solar System formed and changed over 4.6 billion years: the solar nebula, Jupiter, Earth, the Moon-forming impact, Mars, Saturn’s rings and every planet, in 3D.",
+   "intro": "Watch the Solar System form in 3D, from a collapsing cloud of gas and dust 4.6 billion years ago to the eight planets of today. See the first solids condense, Jupiter grow first and wander, Mars form in a few million years, Earth melt and the Moon form in a giant impact, the giant planets shuffle outward, the Late Heavy Bombardment, rivers on Mars, the first life on Earth, Snowball Earth, the impact that ended the dinosaurs, comet Shoemaker–Levy 9 striking Jupiter and Pluto becoming a dwarf planet."
+  }
+ },
+ "science": {
+  "title": "Science & Discovery",
+  "summary": "The great discoveries of mathematics, science, medicine and engineering, and the people who made them - when they were born, when they lived, and what they found.",
+  "span": "3200 BC – today",
+  "seo": {
+   "titleTag": "History of Science Timeline: Great Discoveries and Scientists",
+   "description": "The history of science on a 3D globe: 81 great discoveries from Sumerian writing to AlphaFold, and the scientists who made them - when and where they lived.",
+   "intro": "A timeline of the history of science, mathematics, medicine and engineering, from the first writing in Sumer and the pyramids of Egypt through Greek geometry, the scientific revolution and the age of electricity to DNA, the transistor and artificial intelligence. Every scientist and mathematician is shown from birth to death, so you can see who was alive at the same time - and each discovery is placed where it was made."
+  }
+ },
+ "exploration": {
+  "title": "The Age of Exploration",
+  "summary": "From Zheng He’s treasure fleets and Columbus to Magellan, Cook, Lewis and Clark and the race to the poles - the voyages that mapped the world.",
+  "span": "1405 – 1911",
+  "people": {
+   "heading": "At sea in",
+   "prefix": "Explorers of the time:",
+   "active": "exploring"
+  },
+  "seo": {
+   "titleTag": "Age of Exploration Timeline: Explorers and Voyages on a Map",
+   "description": "Interactive map timeline of the Age of Exploration: Columbus, Vasco da Gama, Magellan, the conquistadors, Captain Cook, Lewis and Clark and the polar race.",
+   "intro": "Follow the Age of Exploration on a 3D globe, from Zheng He’s treasure fleets in 1405 to Amundsen at the South Pole in 1911. See where Columbus landed in 1492, how Vasco da Gama reached India, the route of Magellan’s circumnavigation, the Spanish conquest of the Aztec and Inca empires, Jamestown and the Mayflower, Captain Cook in the Pacific, and Lewis and Clark’s journey west - a timeline of explorers and voyages for students and history fans."
+  }
+ },
+ "cold-war": {
+  "title": "The Cold War",
+  "summary": "From Yalta and the Iron Curtain to Berlin, Cuba, Vietnam and Afghanistan - and the fall of the Wall and the end of the Soviet Union.",
+  "span": "1945 – 1991",
+  "population": {
+   "note": "People in each country, within its borders of the time (West Germany alone until 1990), read between five-yearly figures. UN and Maddison Project estimates.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Soviet Union"
+    },
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "West Germany"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "United Kingdom"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Poland"
+    }
+   ]
+  },
+  "gdp": {
+   "note": "Gross domestic product in 1990 international (Geary-Khamis) dollars - real output, comparable across countries and years - from the Maddison Project, read between five-yearly figures. Soviet and Eastern Bloc figures are reconstructions and less certain.",
+   "powers": [
+    {
+     "label": "United States"
+    },
+    {
+     "label": "Soviet Union"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "West Germany"
+    },
+    {
+     "label": "United Kingdom"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "Poland"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Cold War Timeline: Interactive Map of the US vs the Soviet Union",
+   "description": "Interactive Cold War timeline on a 3D globe, 1945-1991: the Iron Curtain, the Berlin Wall, the Cuban Missile Crisis, Korea, Vietnam, and the fall of the USSR.",
+   "intro": "A timeline of the Cold War between the United States and the Soviet Union on an interactive map, from the Yalta Conference and the Iron Curtain to the Truman Doctrine, the Marshall Plan, the Berlin Airlift and NATO; the nuclear arms race, the Korean War and the Vietnam War; the Berlin Wall and the Cuban Missile Crisis; détente, the Soviet war in Afghanistan, Reagan and Gorbachev; and the fall of the Berlin Wall in 1989 and the collapse of the Soviet Union in 1991. Every US president and Soviet leader is listed."
+  }
+ },
+ "empires": {
+  "title": "The Greatest Empires",
+  "summary": "From Sargon’s Akkad and Persia to Rome, the Mongols, the Ottomans, Qing China and the British Empire - the largest empires in history, rise and fall.",
+  "span": "2334 BC – 1997",
+  "seo": {
+   "titleTag": "Largest Empires in History: Interactive Map Timeline",
+   "description": "See the largest empires in history on an interactive 3D map: Persia, Rome, the Mongols, the Ottomans, Ming and Qing China, Spain, Russia and the British Empire.",
+   "intro": "Which was the largest empire in history? Watch the greatest empires rise and fall on a 3D globe, from Sargon’s Akkad around 2334 BC to the Hong Kong handover in 1997. Compare the Persian Empire, Alexander the Great, the Roman Empire at its peak, the Islamic caliphates, the Mongol Empire - the largest contiguous empire ever - the Ottoman, Spanish, Mughal, Qing and Russian empires, and the British Empire, the biggest of all at its height around 1920."
+  }
+ },
+ "civil-rights": {
+  "title": "The Civil Rights Movement & Black History",
+  "summary": "From 1619 and slavery through emancipation and Jim Crow to Brown v. Board, Montgomery, Selma, the Voting Rights Act and Obama.",
+  "span": "1619 – today",
+  "people": {
+   "heading": "Active in",
+   "prefix": "Leaders of the time:",
+   "active": "active"
+  },
+  "seo": {
+   "titleTag": "Civil Rights Movement Timeline: Black History Interactive Map",
+   "description": "Black history and the civil rights movement on an interactive 3D globe: slavery, emancipation, Jim Crow, Brown v. Board, Montgomery, Selma, MLK and Obama.",
+   "intro": "A civil rights movement timeline and Black history timeline on an interactive map. Start in 1619 with slavery, then follow the Underground Railroad, emancipation and Juneteenth, Reconstruction, Jim Crow and Plessy v. Ferguson, the Great Migration and the Harlem Renaissance. The modern movement follows: Brown v. Board of Education, Rosa Parks and the Montgomery bus boycott, the Little Rock Nine, sit-ins, Freedom Rides, the March on Washington, the Civil Rights Act, Selma and the Voting Rights Act, Martin Luther King Jr.’s assassination, and Barack Obama’s election."
+  }
+ },
+ "native-nations": {
+  "title": "Native American History",
+  "summary": "From Clovis hunters, Cahokia and the Haudenosaunee to the Trail of Tears, Wounded Knee, Alcatraz and tribal sovereignty today.",
+  "span": "c. 11,000 BC – today",
+  "people": {
+   "heading": "Leaders active in",
+   "prefix": "Leaders of the time:",
+   "active": "active"
+  },
+  "seo": {
+   "titleTag": "Native American History Timeline: Interactive Map of Nations",
+   "description": "Native American history on an interactive 3D globe: Cahokia, the Haudenosaunee, the Trail of Tears, Little Bighorn, Wounded Knee and tribal nations today.",
+   "intro": "A Native American history timeline on an interactive map, from the Clovis hunters and the mound builders of Poverty Point and Cahokia to the tribal nations of today. Follow the Haudenosaunee Confederacy, the Pueblo Revolt, Tecumseh, the Indian Removal Act and the Trail of Tears, the Plains wars from Sand Creek to Little Bighorn and Wounded Knee, boarding schools, the Navajo Code Talkers, Alcatraz, Standing Rock and McGirt v. Oklahoma - with Native leaders from Pontiac and Sitting Bull to Wilma Mankiller."
+  }
+ },
+ "uk": {
+  "title": "History of the United Kingdom",
+  "summary": "From Roman Britain and 1066 through Magna Carta, empire and industry to the NHS and Brexit - with its monarchs and prime ministers.",
+  "span": "AD 43 – today",
+  "territory": {
+   "note": "Approximate land area each power ruled, colonies included: England, then Britain and its empire (the dominions counted until 1947, then only the colonies), France, Spain and Russia with theirs, Germany as the Holy Roman Empire, then the Reich. Rough before 1800; colonial claims vary by source.",
+   "powers": [
+    {
+     "label": "Britain (and empire)"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Russia / USSR"
+    },
+    {
+     "label": "Germany"
+    }
+   ]
+  },
+  "population": {
+   "note": "People living at home, colonies not counted: England (with Wales) to 1602, then the three kingdoms under one crown, the UK from 1801 (without the 26 Irish counties from 1922). Rivals in their borders of the time; Germany as the German lands. Maddison Project and census figures, rounded; rough before 1700.",
+   "powers": [
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Russia / USSR"
+    },
+    {
+     "label": "Germany"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of the UK: Interactive Timeline, Map, Monarchs & PMs",
+   "description": "The history of Britain on a 3D globe: Roman Britain, 1066, Magna Carta, the Tudors, empire, the world wars and Brexit, with its monarchs and prime ministers.",
+   "intro": "An interactive timeline of British history, from the Roman conquest and the Norman invasion of 1066 through Magna Carta, the Tudors, the Civil War, the union of England and Scotland, the Industrial Revolution and the British Empire to the world wars, the NHS and Brexit. The kings and queens of England and Britain and the major prime ministers are shown across their years in power."
+  }
+ },
+ "china": {
+  "title": "History of China",
+  "summary": "Three thousand years: oracle bones, the first emperor, the Silk Road, the great dynasties, the century of humiliation, Mao, and China’s rise.",
+  "span": "c. 1250 BC – today",
+  "territory": {
+   "note": "China: the largest state ruling from China at each date (the Song in 1200, the Yuan from 1279, Free China in 1938); the steppe: Xiongnu, Xianbei, Rouran, Turks, Uyghurs, Khitans, the Mongol Empire, Dzungars, Mongolia. Rough figures from Taagepera and Wikipedia’s list of largest empires; early ones uncertain.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "Steppe empires"
+    },
+    {
+     "label": "Russia"
+    },
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "India"
+    }
+   ]
+  },
+  "population": {
+   "note": "Within each country’s modern borders (Russia: the lands of the former USSR until 1991). Maddison Project and McEvedy–Jones estimates, Chinese census counts for 609, 742 and 1393 (which undercounted), UN figures for 2024; early ones uncertain.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "Russia"
+    },
+    {
+     "label": "United States"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of China: Interactive Timeline, Map & Dynasties",
+   "description": "3,500 years of Chinese history on a 3D globe: the Shang, the first emperor, the Silk Road, the great dynasties, Mao and China’s rise, with historical borders.",
+   "intro": "An interactive timeline of Chinese history and its dynasties: the Shang and Zhou, Qin Shi Huang and the Great Wall, the Han and the Silk Road, the Tang, Song, Yuan, Ming and Qing, the Opium Wars, the Republic, Mao Zedong and the People’s Republic, and China’s reform and rise. The map shows the borders of each dynasty and era."
+  }
+ },
+ "russia": {
+  "title": "History of Russia",
+  "summary": "From Rurik and Kievan Rus’ through the tsars, the revolution and the Soviet Union to today’s Russia - with its rulers from princes to presidents.",
+  "span": "AD 862 – today",
+  "seo": {
+   "titleTag": "History of Russia: Interactive Timeline, Map & Rulers",
+   "description": "The history of Russia on a 3D globe: Kievan Rus’, the tsars, Peter the Great, the revolution and the Soviet Union, with every ruler from princes to presidents.",
+   "intro": "An interactive timeline of Russian history: Rurik and Kievan Rus’, the Mongol invasion, Muscovy and Ivan the Terrible, Peter the Great and Catherine the Great, Napoleon’s invasion, the 1917 revolution, Lenin and Stalin, the Soviet Union and the Cold War, and the Russian Federation. Every tsar, Soviet leader and president is shown across their years in power."
+  }
+ },
+ "canada": {
+  "title": "History of Canada",
+  "summary": "From the Norse at L’Anse aux Meadows and New France to Confederation, Vimy Ridge, the Charter and Nunavut - with every prime minister.",
+  "span": "c. 1000 – today",
+  "seo": {
+   "titleTag": "History of Canada: Interactive Timeline, Map & Prime Ministers",
+   "description": "The history of Canada on a 3D globe: the Norse, New France, Confederation, Vimy Ridge and Nunavut, with every prime minister and the borders of each era.",
+   "intro": "An interactive timeline of Canadian history: Indigenous peoples and the Norse at L’Anse aux Meadows, New France and the fur trade, British rule, Confederation in 1867, the railway to the Pacific, the world wars, the Quiet Revolution and modern Canada. Every prime minister is shown across their years in office, and the map shows the borders of each era."
+  }
+ },
+ "germany": {
+  "title": "History of Germany",
+  "summary": "From the Teutoburg Forest and Charlemagne through the Holy Roman Empire, Luther and Prussia to two world wars, division and reunification.",
+  "span": "AD 9 – today",
+  "territory": {
+   "note": "Approximate land area each power ruled at the time, including colonies and, in wartime, occupied land: Germany as the Frankish and Holy Roman empires, the German Confederation, the Reich and its colonies, then East and West Germany together. Rough before 1800; colonial claims vary by source.",
+   "powers": [
+    {
+     "label": "Germany"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Austria (Habsburgs)"
+    },
+    {
+     "label": "Russia / USSR"
+    }
+   ]
+  },
+  "population": {
+   "note": "People living in each country at home, colonies not counted: Germany in the German lands (the Reich’s borders of the time from 1871), Britain as England, then the British Isles’ crowns, Austria as the Habsburg lands. Maddison Project and census figures, rounded; rough before 1700.",
+   "powers": [
+    {
+     "label": "Germany"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Austria (Habsburgs)"
+    },
+    {
+     "label": "Russia / USSR"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Germany: Interactive Timeline, Map & Leaders",
+   "description": "The history of Germany on a 3D globe: the Teutoburg Forest, Charlemagne, the Holy Roman Empire, Luther, Prussia, two world wars, division and reunification.",
+   "intro": "An interactive timeline of German history: the Germanic tribes and Rome, Charlemagne and the Holy Roman Empire, the Reformation and the Thirty Years’ War, Prussia and Frederick the Great, unification under Bismarck, the First World War, the Weimar Republic, Nazi Germany and the Second World War, the Berlin Wall and reunification. Its emperors, kings and chancellors are shown across their years in power."
+  }
+ },
+ "france": {
+  "title": "History of France",
+  "summary": "From Greek Massalia and Roman Gaul through Charlemagne, Joan of Arc, Versailles, the Revolution and Napoleon to two world wars and the Fifth Republic - with its kings, emperors and presidents.",
+  "span": "c. 600 BC – today",
+  "territory": {
+   "note": "Land each power held or claimed, colonies included (France’s 1700 figure counts the vast, thinly held claims of New France and Louisiana). Rounded estimates from Wikipedia’s empire articles and Taagepera; the edges of empires were vague, so read them as orders of magnitude.",
+   "powers": [
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Germany"
+    }
+   ]
+  },
+  "population": {
+   "note": "People in each home country (not its colonies), within the borders of the time - Germany as the Holy Roman Empire’s German lands before 1871, both German states 1949-1990. From the Maddison Project and national censuses, rounded; figures before 1800 are estimates.",
+   "powers": [
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Germany"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of France Timeline: Interactive Map from Gaul to Today",
+   "description": "Explore the history of France on a 3D globe: Gaul, Charlemagne, Joan of Arc, Versailles, the Revolution, Napoleon, two world wars and the Fifth Republic.",
+   "intro": "Follow the history of France on a 3D globe, its borders and empire changing through the centuries: Greek Massalia and Caesar’s conquest of Gaul at Alesia, Clovis and the Franks, Charlemagne, Hugh Capet and the Capetian kings, the Hundred Years’ War and Joan of Arc at Orléans, the Wars of Religion and the Edict of Nantes, Louis XIV at Versailles, the French Revolution and the storming of the Bastille, Napoleon from Austerlitz to Waterloo, 1848, Haussmann’s Paris and the Eiffel Tower, Verdun, the fall of France and the Liberation, de Gaulle and the Fifth Republic, May 1968 and the euro - with every king, emperor, president and prime minister of the modern era."
+  }
+ },
+ "india": {
+  "title": "History of India",
+  "summary": "Five thousand years: the Indus cities, the Buddha, Ashoka, the Guptas, the Cholas and the Mughals, the Raj, Gandhi, independence and the world’s largest democracy.",
+  "span": "c. 2600 BC – today",
+  "territory": {
+   "note": "India: the largest state on the subcontinent at each date (the Indus civilisation’s extent, Maurya, Kushan, Gupta, Delhi Sultanate, Mughal, Maratha, British India with its princely states, the Republic); China and Persia/Iran likewise their state of the time. Rough figures from Taagepera and Wikipedia’s list of largest empires; early ones uncertain.",
+   "powers": [
+    {
+     "label": "India"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Persia / Iran"
+    },
+    {
+     "label": "Britain / British Empire"
+    },
+    {
+     "label": "Pakistan"
+    }
+   ]
+  },
+  "population": {
+   "note": "India: the whole subcontinent until 1947, the Republic after; China, Iran and the UK within their modern borders (Iran in 500 BC: the Achaemenid Empire). Maddison Project estimates to 2000, UN figures after; ancient ones are educated guesses.",
+   "powers": [
+    {
+     "label": "India"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Persia / Iran"
+    },
+    {
+     "label": "United Kingdom"
+    },
+    {
+     "label": "Pakistan"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of India: Interactive Timeline, Map & Empires",
+   "description": "Indian history on a 3D globe: the Indus cities, the Buddha, Ashoka, the Guptas, Cholas and Mughals, the Raj, Gandhi, independence and modern India.",
+   "intro": "An interactive timeline of Indian history, from the brick cities of the Indus Valley at Mohenjo-daro and Harappa to the world’s most populous country. Follow the Vedic age and the Buddha, the Maurya Empire of Chandragupta and Ashoka, the Gupta golden age of Aryabhata and zero, the Chola navy and the temples of the south, the Delhi Sultanate, Vijayanagara and the Mughal Empire of Babur, Akbar and the Taj Mahal, the Marathas, the East India Company and Plassey, the rebellion of 1857 and the British Raj, Gandhi’s Salt March, independence and Partition in 1947, the Republic, and India’s Moon and Mars missions - with the emperors, viceroys, presidents and prime ministers, and the borders of each era."
+  }
+ },
+ "italy": {
+  "title": "History of Italy",
+  "summary": "From the fall of Rome through the Lombards, Venice and the Renaissance to Garibaldi, unification, fascism, the Republic and the economic miracle.",
+  "span": "AD 476 – today",
+  "territory": {
+   "note": "Area ruled, including colonies (for Italy: Eritrea, Somalia, Libya, the Dodecanese, Ethiopia, Albania). Rounded figures from Wikipedia’s country and empire articles; years between are read across.",
+   "powers": [
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Austria (Austria-Hungary 1867–1918)"
+    },
+    {
+     "label": "Germany (Prussia to 1871)"
+    }
+   ]
+  },
+  "population": {
+   "note": "People living within each country’s present-day borders: Maddison Project estimates before 1950, censuses and UN figures after. Early figures are rough.",
+   "powers": [
+    {
+     "label": "Italy"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Germany"
+    },
+    {
+     "label": "Spain"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Italy Timeline: Interactive Map from the Fall of Rome to Today",
+   "description": "Italy on an interactive 3D globe: the Lombards, Venice, the Renaissance, Garibaldi and unification, Mussolini, the Republic and every prime minister.",
+   "intro": "Follow the history of Italy on a 3D globe, from the fall of the Western Roman Empire in 476 to today: Theodoric’s Ravenna, the Lombards, the Norman Kingdom of Sicily, the maritime republics of Venice and Genoa, Dante, the Medici and the Renaissance in Florence - Brunelleschi’s dome, Leonardo’s Last Supper, Michelangelo’s David and the Sistine Chapel - Galileo, Napoleon’s Kingdom of Italy, the Risorgimento of Cavour and Garibaldi’s Thousand, unification in 1861 and Rome as capital in 1870, the Italian front of World War I, Mussolini and fascism, the 1946 referendum that made Italy a republic, the economic miracle, the Rome Olympics and the euro - with its kings, presidents and prime ministers, its colonies and its population."
+  }
+ },
+ "japan": {
+  "title": "History of Japan",
+  "summary": "From Jōmon pottery and the Yamato kings through the shoguns, Perry’s Black Ships and the Meiji Restoration to empire, defeat, the shinkansen and the Reiwa era.",
+  "span": "c. 14,000 BC – today",
+  "territory": {
+   "note": "Land each state ruled, including colonies and puppet states (Manchukuo from 1932; the wartime peak of 1942 counts occupied lands). Japan before 1869 excludes Ezo (Hokkaido); China is the main state ruling from China; Korea the peninsula’s states (both Koreas after 1945); Russia the USSR until 1991. Rough figures from Wikipedia and Taagepera.",
+   "powers": [
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Korea"
+    },
+    {
+     "label": "Russia"
+    },
+    {
+     "label": "United States"
+    }
+   ]
+  },
+  "population": {
+   "note": "Within each country’s modern borders (Korea: the whole peninsula; Russia: the lands of the former USSR until 1991). Farris and Maddison Project estimates before 1950, UN figures after; early ones uncertain.",
+   "powers": [
+    {
+     "label": "Japan"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Korea"
+    },
+    {
+     "label": "Russia"
+    },
+    {
+     "label": "United States"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Japan Timeline: Interactive Map from Jōmon to Reiwa",
+   "description": "Explore the history of Japan on a 3D globe: Nara and Heian, the shoguns and samurai, Sekigahara, Perry, the Meiji Restoration, WW2 and modern Japan.",
+   "intro": "A timeline of Japanese history on a 3D globe, from Jōmon pottery and Yayoi rice farming to Queen Himiko, the Kofun tombs and Prince Shōtoku; the Great Buddha of Nara and the Heian court of The Tale of Genji; the Kamakura shogunate, the Mongol invasions and the kamikaze; the Ashikaga, the Ōnin War and the warring states; Nobunaga, Hideyoshi and Ieyasu at Sekigahara; Edo and the closed country; Perry’s Black Ships, the Meiji Restoration and the Empire of Japan; the Second World War, the postwar constitution, the shinkansen and the 1964 Tokyo Olympics, the economic miracle, the 2011 earthquake and the Reiwa era - with every emperor of note, every shōgun and every prime minister since 1885."
+  }
+ },
+ "netherlands": {
+  "title": "History of the Netherlands",
+  "summary": "From the Batavian revolt and the floods through the Dutch Revolt, the VOC and the Golden Age to empire, occupation, liberation and the Delta Works.",
+  "span": "AD 69 – today",
+  "territory": {
+   "note": "Land ruled, including colonies. Early colonial areas (trading posts, the expanding control of the Indies) are rough estimates; later ones from Wikipedia. Britain is counted without its dominions after 1945.",
+   "powers": [
+    {
+     "label": "Netherlands"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "England / Britain"
+    },
+    {
+     "label": "France"
+    }
+   ]
+  },
+  "population": {
+   "note": "People living within each country’s present-day borders (the UK for Britain), without colonies: Maddison Project estimates before 1950, censuses and UN figures after. Early figures are rough.",
+   "powers": [
+    {
+     "label": "Netherlands"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "England / Britain"
+    },
+    {
+     "label": "France"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of the Netherlands Timeline: Interactive Map from the Batavians to Today",
+   "description": "The Netherlands on an interactive 3D globe: the Dutch Revolt, the VOC and the Golden Age, the empire, the floods, occupation, liberation and the Delta Works.",
+   "intro": "Follow the history of the Netherlands on a 3D globe: the Batavian revolt against Rome, the Frisians and the Vikings at Dorestad, the great floods, the Burgundian Low Countries, Erasmus, the Dutch Revolt of William the Silent and the Eighty Years’ War, the Dutch East India Company and the Golden Age of Rembrandt and tulip mania, New Amsterdam, Batavia and the Cape, William III and the Glorious Revolution, the Batavian Republic and the Kingdom of 1815, the split with Belgium, the German occupation, Anne Frank, the Hunger Winter and the liberation of 1945, Indonesia’s independence, the 1953 flood and the Delta Works - with its stadtholders, kings, queens and prime ministers, its empire and its population."
+  }
+ },
+ "portugal": {
+  "title": "History of Portugal",
+  "summary": "From Lusitania and Afonso Henriques through Aljubarrota, Henry the Navigator and Vasco da Gama to the Lisbon earthquake, Salazar and the Carnation Revolution - with its kings, presidents and prime ministers.",
+  "span": "139 BC – today",
+  "territory": {
+   "note": "Land each power held or claimed, colonies included - Portugal’s empire peaked around 1800 with Brazil. Rounded estimates from Wikipedia’s empire articles and Taagepera; before 1500 the figures are of the home kingdoms. Read them as orders of magnitude.",
+   "powers": [
+    {
+     "label": "Portugal"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Netherlands"
+    }
+   ]
+  },
+  "population": {
+   "note": "People in each home country (not its colonies), within the borders of the time; Spain before 1479 counts the Christian kingdoms and al-Andalus together. From the Maddison Project and national censuses, rounded; medieval figures are rough estimates.",
+   "powers": [
+    {
+     "label": "Portugal"
+    },
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Netherlands"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Portugal Timeline: Interactive Map from Lusitania to Today",
+   "description": "Explore the history of Portugal on a 3D globe: Afonso Henriques, Aljubarrota, Henry the Navigator, Vasco da Gama, Brazil, 1755, Salazar and the Carnation Revolution.",
+   "intro": "Follow the history of Portugal on a 3D globe, its kingdom and seaborne empire changing through the centuries: Viriathus and Roman Lusitania, Afonso Henriques and the founding of the kingdom, the Siege of Lisbon, Aljubarrota and the English alliance, Ceuta, Henry the Navigator and the voyages down Africa, Bartolomeu Dias, Vasco da Gama’s route to India, Cabral and Brazil, Goa, Macau and Japan, Camões, the Iberian Union and the Restoration of 1640, Brazil’s gold, the 1755 Lisbon earthquake and Pombal’s rebuilt Baixa, the court’s flight to Rio, the Republic of 1910, Salazar’s Estado Novo, the Colonial War, the Carnation Revolution of 25 April 1974, Europe and Expo 98 - with its kings, presidents and prime ministers."
+  }
+ },
+ "samurai": {
+  "title": "History of the Samurai",
+  "summary": "From the Taira and Minamoto through the shoguns, the warring states, Nagashino and Sekigahara to the 47 rōnin, the sword ban and the last stand at Shiroyama.",
+  "span": "939 – 1877",
+  "seo": {
+   "titleTag": "History of the Samurai: Interactive Timeline from the Genpei War to 1877",
+   "description": "Follow the samurai on a 3D globe: Taira and Minamoto, the shoguns, the Mongol invasions, the warring states, Sekigahara, the 47 rōnin and the Satsuma Rebellion.",
+   "intro": "A timeline of the samurai on a 3D globe, from the first provincial warriors of the Heian period and the rivalry of the Taira and Minamoto in the Genpei War, Ichi-no-Tani and Dan-no-ura, to Minamoto no Yoritomo, the first shōgun, and the Kamakura shogunate that faced the Mongol invasions. Follow the Ashikaga, the Ōnin War and the Sengoku daimyō - Takeda Shingen and Uesugi Kenshin at Kawanakajima, Oda Nobunaga’s guns at Nagashino, the Honnō-ji incident, Hideyoshi’s sword hunt and Tokugawa Ieyasu’s victory at Sekigahara - then the long Edo peace of the 47 rōnin, Musashi and Hagakure, until the Boshin War, the sword ban of 1876 and Saigō Takamori’s last stand at Shiroyama in 1877."
+  }
+ },
+ "serbia": {
+  "title": "History of Serbia",
+  "summary": "From the Nemanjić kings and Dušan’s empire through Kosovo 1389, Ottoman rule and the uprisings to independence, two world wars, Yugoslavia, the 1990s and today.",
+  "span": "c. 870 – today",
+  "territory": {
+   "note": "Area of each state at the time. Serbia is counted with Yugoslavia 1918–1992 and, after 2008, without Kosovo (34,100 sq mi with it, as Serbia claims). Medieval figures are rough estimates; modern ones from Wikipedia.",
+   "powers": [
+    {
+     "label": "Serbia / Yugoslavia"
+    },
+    {
+     "label": "Byzantine Empire"
+    },
+    {
+     "label": "Ottoman Empire / Turkey"
+    },
+    {
+     "label": "Hungary / Habsburg Austria"
+    },
+    {
+     "label": "Bulgaria"
+    }
+   ]
+  },
+  "population": {
+   "note": "People in each state at the time, from censuses where there are any (Serbia: 1834–1910; Yugoslavia 1921–1991; Serbia without Kosovo from 2002). Ottoman and early figures are estimates.",
+   "powers": [
+    {
+     "label": "Serbia / Yugoslavia"
+    },
+    {
+     "label": "Ottoman Empire / Turkey"
+    },
+    {
+     "label": "Hungary / Habsburg Austria"
+    },
+    {
+     "label": "Bulgaria"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Serbia Timeline: Interactive Map from the Nemanjić Kings to Today",
+   "description": "Serbia on an interactive 3D globe: the Nemanjić dynasty, Dušan, Kosovo 1389, the uprisings, independence, the world wars, Yugoslavia, the 1990s and today.",
+   "intro": "Follow the history of Serbia on a 3D globe: the Christianisation of the Serbs, Stefan Nemanja and the Nemanjić dynasty, Saint Sava and the monasteries, the empire of Stefan Dušan, the Battle of Kosovo in 1389 and the Despotate, Ottoman rule, the First Serbian Uprising of Karađorđe in 1804 and the Second of Miloš Obrenović in 1815, independence at the Congress of Berlin in 1878, the Kingdom of Serbia, the Balkan Wars, World War I - Cer, the retreat through Albania, Kajmakčalan and the Salonika front - Yugoslavia and Tito, the wars and sanctions of the 1990s, the Bulldozer Revolution of 2000 and Serbia today, with its princes, kings, presidents and prime ministers."
+  }
+ },
+ "spain": {
+  "title": "History of Spain",
+  "summary": "From Roman Hispania and al-Andalus through the Reconquista, 1492 and a world empire to civil war, Franco and democracy - with its kings, caliphs and prime ministers.",
+  "span": "218 BC – today",
+  "territory": {
+   "note": "Land each power held or claimed, colonies included - Spain’s empire at its height around 1800 counted most of the Americas from California to Patagonia. Rounded estimates from Wikipedia’s empire articles and Taagepera; read them as orders of magnitude.",
+   "powers": [
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Portugal"
+    }
+   ]
+  },
+  "population": {
+   "note": "People in each home country (not its colonies), within the borders of the time. From the Maddison Project and national censuses, rounded; figures before 1800 are estimates.",
+   "powers": [
+    {
+     "label": "Spain"
+    },
+    {
+     "label": "France"
+    },
+    {
+     "label": "Britain"
+    },
+    {
+     "label": "Portugal"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "History of Spain Timeline: Interactive Map from Hispania to Today",
+   "description": "Explore the history of Spain on a 3D globe: Roman Hispania, al-Andalus, the Reconquista, 1492, the Armada, the Golden Age, the Civil War, Franco and democracy.",
+   "intro": "Follow the history of Spain on a 3D globe, its kingdoms and empire changing through the centuries: Roman Hispania and the Aqueduct of Segovia, the Visigoths, the Muslim conquest of 711 and the Caliphate of Córdoba, Covadonga and the Reconquista, El Cid, Las Navas de Tolosa and the Alhambra, Ferdinand and Isabella, the fall of Granada and Columbus’s voyage of 1492, Charles V and an empire on which the sun never set, the Spanish Armada, Cervantes, Velázquez and the Golden Age, the Bourbons, Goya and the war against Napoleon, the loss of the Americas, the Second Republic and the Spanish Civil War, Franco’s dictatorship, the transition to democracy and the Barcelona Olympics - with its kings, caliphs, dictators and prime ministers."
+  }
+ }
+}

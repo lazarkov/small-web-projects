@@ -1,0 +1,722 @@
+{
+ "leaders": [
+  [
+   "Alfred der Große",
+   "König von Wessex"
+  ],
+  [
+   "Æthelstan",
+   "König der Engländer"
+  ],
+  [
+   "Cnut",
+   "König von England"
+  ],
+  [
+   "Eduard der Bekenner",
+   "König von England"
+  ],
+  [
+   "Harald II.",
+   "König von England"
+  ],
+  [
+   "Wilhelm I.",
+   "König von England"
+  ],
+  [
+   "Wilhelm II.",
+   "König von England"
+  ],
+  [
+   "Heinrich I.",
+   "König von England"
+  ],
+  [
+   "Stephen",
+   "König von England"
+  ],
+  [
+   "Heinrich II.",
+   "König von England"
+  ],
+  [
+   "Richard I.",
+   "König von England"
+  ],
+  [
+   "Johann Ohneland",
+   "König von England"
+  ],
+  [
+   "Heinrich III.",
+   "König von England"
+  ],
+  [
+   "Eduard I.",
+   "König von England"
+  ],
+  [
+   "Eduard II.",
+   "König von England"
+  ],
+  [
+   "Eduard III.",
+   "König von England"
+  ],
+  [
+   "Richard II.",
+   "König von England"
+  ],
+  [
+   "Heinrich IV.",
+   "König von England"
+  ],
+  [
+   "Heinrich V.",
+   "König von England"
+  ],
+  [
+   "Heinrich VI.",
+   "König von England"
+  ],
+  [
+   "Eduard IV.",
+   "König von England"
+  ],
+  [
+   "Richard III.",
+   "König von England"
+  ],
+  [
+   "Heinrich VII.",
+   "König von England"
+  ],
+  [
+   "Heinrich VIII.",
+   "König von England"
+  ],
+  [
+   "Eduard VI.",
+   "König von England"
+  ],
+  [
+   "Maria I.",
+   "Königin von England"
+  ],
+  [
+   "Elisabeth I.",
+   "Königin von England"
+  ],
+  [
+   "Jakob I.",
+   "König von England und Schottland"
+  ],
+  [
+   "Karl I.",
+   "König"
+  ],
+  [
+   "Oliver Cromwell",
+   "Lordprotektor"
+  ],
+  [
+   "Karl II.",
+   "König"
+  ],
+  [
+   "Jakob II.",
+   "König"
+  ],
+  [
+   "Wilhelm III.",
+   "König"
+  ],
+  [
+   "Maria II.",
+   "Königin"
+  ],
+  [
+   "Anne",
+   "Königin"
+  ],
+  [
+   "Georg I.",
+   "König"
+  ],
+  [
+   "Georg II.",
+   "König"
+  ],
+  [
+   "Georg III.",
+   "König"
+  ],
+  [
+   "Georg IV.",
+   "König"
+  ],
+  [
+   "Wilhelm IV.",
+   "König"
+  ],
+  [
+   "Victoria",
+   "Königin"
+  ],
+  [
+   "Eduard VII.",
+   "König"
+  ],
+  [
+   "Georg V.",
+   "König"
+  ],
+  [
+   "Eduard VIII.",
+   "König"
+  ],
+  [
+   "Georg VI.",
+   "König"
+  ],
+  [
+   "Elisabeth II.",
+   "Königin"
+  ],
+  [
+   "Charles III.",
+   "König"
+  ],
+  [
+   "Robert the Bruce",
+   "König der Schotten"
+  ],
+  [
+   "Eduard V.",
+   "König von England"
+  ],
+  [
+   "Richard Cromwell",
+   "Lordprotektor"
+  ],
+  [
+   "Robert Walpole",
+   "Premierminister"
+  ],
+  [
+   "Earl of Wilmington",
+   "Premierminister"
+  ],
+  [
+   "Henry Pelham",
+   "Premierminister"
+  ],
+  [
+   "Duke of Newcastle",
+   "Premierminister"
+  ],
+  [
+   "Duke of Devonshire",
+   "Premierminister"
+  ],
+  [
+   "Duke of Newcastle",
+   "Premierminister"
+  ],
+  [
+   "Earl of Bute",
+   "Premierminister"
+  ],
+  [
+   "George Grenville",
+   "Premierminister"
+  ],
+  [
+   "Marquess of Rockingham",
+   "Premierminister"
+  ],
+  [
+   "William Pitt der Ältere",
+   "Premierminister"
+  ],
+  [
+   "Duke of Grafton",
+   "Premierminister"
+  ],
+  [
+   "Lord North",
+   "Premierminister"
+  ],
+  [
+   "Marquess of Rockingham",
+   "Premierminister"
+  ],
+  [
+   "Earl of Shelburne",
+   "Premierminister"
+  ],
+  [
+   "Duke of Portland",
+   "Premierminister"
+  ],
+  [
+   "William Pitt der Jüngere",
+   "Premierminister"
+  ],
+  [
+   "Henry Addington",
+   "Premierminister"
+  ],
+  [
+   "William Pitt der Jüngere",
+   "Premierminister"
+  ],
+  [
+   "Lord Grenville",
+   "Premierminister"
+  ],
+  [
+   "Duke of Portland",
+   "Premierminister"
+  ],
+  [
+   "Spencer Perceval",
+   "Premierminister"
+  ],
+  [
+   "Lord Liverpool",
+   "Premierminister"
+  ],
+  [
+   "George Canning",
+   "Premierminister"
+  ],
+  [
+   "Viscount Goderich",
+   "Premierminister"
+  ],
+  [
+   "Duke of Wellington",
+   "Premierminister"
+  ],
+  [
+   "Earl Grey",
+   "Premierminister"
+  ],
+  [
+   "Lord Melbourne",
+   "Premierminister"
+  ],
+  [
+   "Robert Peel",
+   "Premierminister"
+  ],
+  [
+   "Lord Melbourne",
+   "Premierminister"
+  ],
+  [
+   "Robert Peel",
+   "Premierminister"
+  ],
+  [
+   "Lord John Russell",
+   "Premierminister"
+  ],
+  [
+   "Earl of Derby",
+   "Premierminister"
+  ],
+  [
+   "Earl of Aberdeen",
+   "Premierminister"
+  ],
+  [
+   "Lord Palmerston",
+   "Premierminister"
+  ],
+  [
+   "Earl of Derby",
+   "Premierminister"
+  ],
+  [
+   "Lord Palmerston",
+   "Premierminister"
+  ],
+  [
+   "Earl Russell",
+   "Premierminister"
+  ],
+  [
+   "Earl of Derby",
+   "Premierminister"
+  ],
+  [
+   "Benjamin Disraeli",
+   "Premierminister"
+  ],
+  [
+   "William Gladstone",
+   "Premierminister"
+  ],
+  [
+   "Benjamin Disraeli",
+   "Premierminister"
+  ],
+  [
+   "William Gladstone",
+   "Premierminister"
+  ],
+  [
+   "Lord Salisbury",
+   "Premierminister"
+  ],
+  [
+   "William Gladstone",
+   "Premierminister"
+  ],
+  [
+   "Lord Salisbury",
+   "Premierminister"
+  ],
+  [
+   "William Gladstone",
+   "Premierminister"
+  ],
+  [
+   "Earl of Rosebery",
+   "Premierminister"
+  ],
+  [
+   "Lord Salisbury",
+   "Premierminister"
+  ],
+  [
+   "Arthur Balfour",
+   "Premierminister"
+  ],
+  [
+   "Henry Campbell-Bannerman",
+   "Premierminister"
+  ],
+  [
+   "H. H. Asquith",
+   "Premierminister"
+  ],
+  [
+   "David Lloyd George",
+   "Premierminister"
+  ],
+  [
+   "Bonar Law",
+   "Premierminister"
+  ],
+  [
+   "Stanley Baldwin",
+   "Premierminister"
+  ],
+  [
+   "Ramsay MacDonald",
+   "Premierminister"
+  ],
+  [
+   "Stanley Baldwin",
+   "Premierminister"
+  ],
+  [
+   "Ramsay MacDonald",
+   "Premierminister"
+  ],
+  [
+   "Stanley Baldwin",
+   "Premierminister"
+  ],
+  [
+   "Neville Chamberlain",
+   "Premierminister"
+  ],
+  [
+   "Winston Churchill",
+   "Premierminister"
+  ],
+  [
+   "Clement Attlee",
+   "Premierminister"
+  ],
+  [
+   "Winston Churchill",
+   "Premierminister"
+  ],
+  [
+   "Anthony Eden",
+   "Premierminister"
+  ],
+  [
+   "Harold Macmillan",
+   "Premierminister"
+  ],
+  [
+   "Alec Douglas-Home",
+   "Premierminister"
+  ],
+  [
+   "Harold Wilson",
+   "Premierminister"
+  ],
+  [
+   "Edward Heath",
+   "Premierminister"
+  ],
+  [
+   "Harold Wilson",
+   "Premierminister"
+  ],
+  [
+   "James Callaghan",
+   "Premierminister"
+  ],
+  [
+   "Margaret Thatcher",
+   "Premierministerin"
+  ],
+  [
+   "John Major",
+   "Premierminister"
+  ],
+  [
+   "Tony Blair",
+   "Premierminister"
+  ],
+  [
+   "Gordon Brown",
+   "Premierminister"
+  ],
+  [
+   "David Cameron",
+   "Premierminister"
+  ],
+  [
+   "Theresa May",
+   "Premierministerin"
+  ],
+  [
+   "Boris Johnson",
+   "Premierminister"
+  ],
+  [
+   "Liz Truss",
+   "Premierministerin"
+  ],
+  [
+   "Rishi Sunak",
+   "Premierminister"
+  ],
+  [
+   "Keir Starmer",
+   "Premierminister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Die römische Eroberung",
+   "place": "Richborough",
+   "story": "Kaiser Claudius schickte vier Legionen über den Kanal. Britannien blieb fast vier Jahrhunderte lang römische Provinz."
+  },
+  {
+   "title": "Der Hadrianswall",
+   "place": "Northumberland",
+   "story": "Hadrian ließ quer durch Nordbritannien, vom Tyne bis zum Solway, eine 117 km lange Mauer als Grenze des Reiches errichten."
+  },
+  {
+   "title": "Die Wikinger in Lindisfarne",
+   "place": "Lindisfarne",
+   "story": "Nordische Plünderer überfielen das Inselkloster – der Beginn von zwei Jahrhunderten Wikingerüberfällen und -besiedlung."
+  },
+  {
+   "title": "Alfred der Große",
+   "place": "Edington",
+   "story": "Alfred von Wessex besiegte bei Edington das Große Heidnische Heer und rettete das letzte angelsächsische Königreich; sein Enkel Æthelstan einte England."
+  },
+  {
+   "title": "Die normannische Eroberung",
+   "place": "Hastings",
+   "story": "Wilhelm von der Normandie besiegte König Harald bei Hastings. Normannische Herren, französische Wörter und Steinburgen gestalteten England neu."
+  },
+  {
+   "title": "Das Domesday Book",
+   "place": "Winchester",
+   "story": "Wilhelm ließ jeden Gutshof in England erfassen – Land, Pflüge, Mühlen und Vieh – in einem Verzeichnis, das bis heute im Nationalarchiv liegt."
+  },
+  {
+   "title": "Die Magna Carta",
+   "place": "Runnymede",
+   "story": "Auf einer Wiese an der Themse zwangen aufständische Barone König Johann, eine Urkunde zu besiegeln, die den König unter das Gesetz stellte – „niemandem werden wir das Recht verweigern“."
+  },
+  {
+   "title": "Bannockburn",
+   "place": "Stirling",
+   "story": "Robert the Bruce schlug ein weit größeres englisches Heer vernichtend und sicherte Schottlands Unabhängigkeit für drei weitere Jahrhunderte."
+  },
+  {
+   "title": "Der Schwarze Tod",
+   "place": "Melcombe, Dorset",
+   "story": "Die Pest kam in Dorset an Land und tötete vielleicht ein Drittel bis die Hälfte der Bevölkerung Englands; der folgende Arbeitskräftemangel lockerte die Leibeigenschaft."
+  },
+  {
+   "title": "Azincourt",
+   "place": "Azincourt, Frankreich",
+   "story": "Heinrichs V. zahlenmäßig unterlegenes Heer, die Bogenschützen vorn, schlug im Hundertjährigen Krieg die französischen Ritter."
+  },
+  {
+   "title": "Bosworth Field",
+   "place": "Leicestershire",
+   "story": "Richard III. fiel in der Schlacht; Heinrich Tudor nahm die Krone und beendete die Rosenkriege."
+  },
+  {
+   "title": "Der Bruch mit Rom",
+   "place": "London",
+   "story": "Um seine erste Ehe annullieren zu lassen, ließ sich Heinrich VIII. vom Parlament zum Oberhaupt der Kirche von England machen und löste später die Klöster auf."
+  },
+  {
+   "title": "Die Spanische Armada",
+   "place": "Ärmelkanal",
+   "story": "Philipps II. Invasionsflotte wurde von englischen Brandern und Stürmen zerschlagen – ein Sieg, der Elisabeth I. zur Legende machte."
+  },
+  {
+   "title": "Das Globe Theatre",
+   "place": "Bankside, London",
+   "story": "Shakespeares Truppe baute das Globe am Südufer der Themse; ein Schweizer Besucher sah dort im September Julius Caesar, eines der ersten aufgeführten Stücke."
+  },
+  {
+   "title": "Die Personalunion der Kronen",
+   "place": "Edinburgh",
+   "story": "Jakob VI. von Schottland erbte den englischen Thron: ein König, zwei Königreiche."
+  },
+  {
+   "title": "Der Bürgerkrieg",
+   "place": "Edgehill",
+   "story": "König und Parlament zogen gegeneinander in den Krieg. Karl I. wurde 1649 enthauptet, und England wurde unter Oliver Cromwell für kurze Zeit eine Republik."
+  },
+  {
+   "title": "Der Große Brand von London",
+   "place": "London",
+   "story": "Ein Feuer in einer Bäckerei in der Pudding Lane wütete vier Tage und zerstörte 13.000 Häuser und die alte St Paul’s Cathedral; an ihrer Stelle entstand Wrens neue Kathedrale."
+  },
+  {
+   "title": "Die Glorreiche Revolution",
+   "place": "Torbay",
+   "story": "Wilhelm von Oranien landete, und Jakob II. floh. Die folgende Bill of Rights legte die Grenzen der königlichen Macht fest."
+  },
+  {
+   "title": "Großbritannien",
+   "place": "Edinburgh",
+   "story": "Die Parlamente Englands und Schottlands vereinigten sich zu einem einzigen Königreich Großbritannien."
+  },
+  {
+   "title": "Watts Dampfmaschine",
+   "place": "Glasgow",
+   "story": "James Watt patentierte eine Maschine mit getrenntem Kondensator, die nur ein Viertel der Kohle verbrauchte – die Kraft hinter den Spinnereien, Bergwerken und Fabriken der Industriellen Revolution."
+  },
+  {
+   "title": "Trafalgar",
+   "place": "Kap Trafalgar",
+   "story": "Nelson vernichtete die französische und die spanische Flotte und sicherte Großbritannien für ein Jahrhundert die Herrschaft über die Meere; er fiel in der Schlacht."
+  },
+  {
+   "title": "Abschaffung des Sklavenhandels",
+   "place": "London",
+   "story": "Nach einer langen Kampagne der Abolitionisten verbot das Parlament den britischen Sklavenhandel; die Sklaverei selbst wurde 1833 im größten Teil des Weltreichs abgeschafft."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo, Belgien",
+   "story": "Wellingtons britische und verbündete Armee hielt den ganzen Tag ihren Höhenzug, bis Blüchers Preußen eintrafen; Napoleon war endgültig geschlagen."
+  },
+  {
+   "title": "Stephensons Rocket",
+   "place": "Rainhill, Lancashire",
+   "story": "George und Robert Stephensons Rocket gewann das Rennen von Rainhill mit bis zu 48 km/h; im Jahr darauf fuhr sie auf der Strecke Liverpool–Manchester, der ersten Fernbahn zwischen zwei Städten."
+  },
+  {
+   "title": "Die große Wahlrechtsreform",
+   "place": "London",
+   "story": "Das Wahlrecht wurde ausgeweitet und die „verrotteten Wahlbezirke“ abgeschafft – der erste Schritt zur Massendemokratie."
+  },
+  {
+   "title": "Die Weltausstellung",
+   "place": "Hyde Park, London",
+   "story": "Sechs Millionen Besucher kamen in den Kristallpalast, eine Halle aus Eisen und Glas im Hyde Park, um die industriellen Wunder eines Landes auf dem Höhepunkt seiner Macht zu sehen."
+  },
+  {
+   "title": "Der Britische Raj",
+   "place": "Allahabad, Indien",
+   "story": "Nach dem Indischen Aufstand von 1857 übernahm die Krone Indien von der Ostindien-Kompanie; auf seinem Höhepunkt beherrschte das Weltreich ein Viertel der Menschheit."
+  },
+  {
+   "title": "Die Somme",
+   "place": "Somme, Frankreich",
+   "story": "Am ersten Tag erlitt die britische Armee fast 60.000 Verluste – der schlimmste Tag ihrer Geschichte."
+  },
+  {
+   "title": "Frauen erhalten das Wahlrecht",
+   "place": "London",
+   "story": "Nach jahrzehntelangem Kampf der Suffragetten erhielten Frauen über 30 das Wahlrecht; das gleiche Wahlrecht folgte 1928."
+  },
+  {
+   "title": "Der Irische Freistaat",
+   "place": "Dublin",
+   "story": "Nach einem Unabhängigkeitskrieg verließen sechsundzwanzig irische Grafschaften das Vereinigte Königreich; Nordirland blieb."
+  },
+  {
+   "title": "Dünkirchen",
+   "place": "Dünkirchen, Frankreich",
+   "story": "Kriegsschiffe und Hunderte kleine Zivilboote holten in neun Tagen 338.000 britische und französische Soldaten von den Stränden und aus dem Hafen von Dünkirchen."
+  },
+  {
+   "title": "Die Luftschlacht um England",
+   "place": "Kent",
+   "story": "Die RAF wehrte die Luftwaffe den Sommer über ab, und Hitler legte seine Invasion Großbritanniens auf Eis."
+  },
+  {
+   "title": "D-Day",
+   "place": "Normandie",
+   "story": "Britische, amerikanische und kanadische Truppen landeten an fünf Stränden der Normandie – die größte Landungsoperation der Geschichte, gestartet von der Südküste Englands."
+  },
+  {
+   "title": "Die indische Unabhängigkeit",
+   "place": "Neu-Delhi",
+   "story": "Um Mitternacht wurden Indien und Pakistan unabhängig. Die Teilung entwurzelte rund 15 Millionen Menschen, Hunderttausende starben – der Anfang vom Ende des Weltreichs."
+  },
+  {
+   "title": "Der NHS",
+   "place": "Manchester",
+   "story": "Der National Health Service nahm seine Arbeit auf, kostenlos für die Patienten – der erste wurde im Park Hospital bei Manchester behandelt."
+  },
+  {
+   "title": "Die Krönung Elisabeths II.",
+   "place": "Westminster Abbey",
+   "story": "Elisabeth II. wurde in der Westminster Abbey gekrönt und fuhr in der Goldenen Staatskutsche zurück zum Palast; rund 27 Millionen Briten sahen im Fernsehen zu."
+  },
+  {
+   "title": "Der Weg nach Europa",
+   "place": "Brüssel",
+   "story": "Das Vereinigte Königreich trat zusammen mit Irland und Dänemark der Europäischen Wirtschaftsgemeinschaft bei."
+  },
+  {
+   "title": "Die Rückgabe Hongkongs",
+   "place": "Hongkong",
+   "story": "Um Mitternacht gab Großbritannien Hongkong nach 156 Jahren an China zurück – für viele das Ende des Britischen Weltreichs."
+  },
+  {
+   "title": "Das Karfreitagsabkommen",
+   "place": "Belfast",
+   "story": "Ein Abkommen beendete weitgehend die Troubles, drei Jahrzehnte Konflikt in Nordirland, die mehr als 3.500 Menschen das Leben gekostet hatten."
+  },
+  {
+   "title": "Der Brexit",
+   "place": "London",
+   "story": "Die Wähler entschieden sich mit 52 zu 48 Prozent für den Austritt aus der Europäischen Union; im Januar 2020 trat das Vereinigte Königreich aus."
+  }
+ ]
+}

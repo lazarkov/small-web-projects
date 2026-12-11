@@ -1,0 +1,755 @@
+{
+ "leaders": [
+  [
+   "Himiko",
+   "Reina de Wa"
+  ],
+  [
+   "Kinmei",
+   "Emperador"
+  ],
+  [
+   "Suiko",
+   "Emperatriz"
+  ],
+  [
+   "Príncipe Shōtoku",
+   "Regente"
+  ],
+  [
+   "Tenji",
+   "Emperador"
+  ],
+  [
+   "Tenmu",
+   "Emperador"
+  ],
+  [
+   "Jitō",
+   "Emperatriz"
+  ],
+  [
+   "Genmei",
+   "Emperatriz"
+  ],
+  [
+   "Shōmu",
+   "Emperador"
+  ],
+  [
+   "Kanmu",
+   "Emperador"
+  ],
+  [
+   "Saga",
+   "Emperador"
+  ],
+  [
+   "Daigo",
+   "Emperador"
+  ],
+  [
+   "Fujiwara no Michinaga",
+   "Regente y líder de la corte"
+  ],
+  [
+   "Ichijō",
+   "Emperador"
+  ],
+  [
+   "Shirakawa",
+   "Emperador, después emperador enclaustrado"
+  ],
+  [
+   "Taira no Kiyomori",
+   "Gran ministro, jefe de los Taira"
+  ],
+  [
+   "Minamoto no Yoritomo",
+   "Shōgun"
+  ],
+  [
+   "Minamoto no Yoriie",
+   "Shōgun"
+  ],
+  [
+   "Minamoto no Sanetomo",
+   "Shōgun"
+  ],
+  [
+   "Hōjō Yoshitoki",
+   "Shikken (regente del shogunato)"
+  ],
+  [
+   "Hōjō Yasutoki",
+   "Shikken"
+  ],
+  [
+   "Hōjō Tokimune",
+   "Shikken"
+  ],
+  [
+   "Go-Daigo",
+   "Emperador"
+  ],
+  [
+   "Ashikaga Takauji",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshiakira",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimitsu",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimochi",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshinori",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimasa",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshiteru",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshiaki",
+   "Shōgun"
+  ],
+  [
+   "Oda Nobunaga",
+   "Señor de la guerra, dueño del centro de Japón"
+  ],
+  [
+   "Toyotomi Hideyoshi",
+   "Regente imperial, después taikō"
+  ],
+  [
+   "Go-Yōzei",
+   "Emperador"
+  ],
+  [
+   "Tokugawa Ieyasu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Hidetada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemitsu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsuna",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Tsunayoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienobu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsugu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshimune",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieshige",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieharu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienari",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieyoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iesada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemochi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshinobu",
+   "Shōgun"
+  ],
+  [
+   "Kōmei",
+   "Emperador"
+  ],
+  [
+   "Meiji",
+   "Emperador"
+  ],
+  [
+   "Taishō",
+   "Emperador"
+  ],
+  [
+   "Shōwa (Hirohito)",
+   "Emperador"
+  ],
+  [
+   "Akihito",
+   "Emperador"
+  ],
+  [
+   "Naruhito",
+   "Emperador"
+  ],
+  [
+   "Douglas MacArthur",
+   "Comandante supremo de las potencias aliadas"
+  ],
+  [
+   "Itō Hirobumi",
+   "Primer ministro"
+  ],
+  [
+   "Kuroda Kiyotaka",
+   "Primer ministro"
+  ],
+  [
+   "Yamagata Aritomo",
+   "Primer ministro"
+  ],
+  [
+   "Matsukata Masayoshi",
+   "Primer ministro"
+  ],
+  [
+   "Itō Hirobumi",
+   "Primer ministro"
+  ],
+  [
+   "Matsukata Masayoshi",
+   "Primer ministro"
+  ],
+  [
+   "Itō Hirobumi",
+   "Primer ministro"
+  ],
+  [
+   "Ōkuma Shigenobu",
+   "Primer ministro"
+  ],
+  [
+   "Yamagata Aritomo",
+   "Primer ministro"
+  ],
+  [
+   "Itō Hirobumi",
+   "Primer ministro"
+  ],
+  [
+   "Katsura Tarō",
+   "Primer ministro"
+  ],
+  [
+   "Saionji Kinmochi",
+   "Primer ministro"
+  ],
+  [
+   "Katsura Tarō",
+   "Primer ministro"
+  ],
+  [
+   "Saionji Kinmochi",
+   "Primer ministro"
+  ],
+  [
+   "Katsura Tarō",
+   "Primer ministro"
+  ],
+  [
+   "Yamamoto Gonnohyōe",
+   "Primer ministro"
+  ],
+  [
+   "Ōkuma Shigenobu",
+   "Primer ministro"
+  ],
+  [
+   "Terauchi Masatake",
+   "Primer ministro"
+  ],
+  [
+   "Hara Takashi",
+   "Primer ministro"
+  ],
+  [
+   "Takahashi Korekiyo",
+   "Primer ministro"
+  ],
+  [
+   "Katō Tomosaburō",
+   "Primer ministro"
+  ],
+  [
+   "Yamamoto Gonnohyōe",
+   "Primer ministro"
+  ],
+  [
+   "Kiyoura Keigo",
+   "Primer ministro"
+  ],
+  [
+   "Katō Takaaki",
+   "Primer ministro"
+  ],
+  [
+   "Wakatsuki Reijirō",
+   "Primer ministro"
+  ],
+  [
+   "Tanaka Giichi",
+   "Primer ministro"
+  ],
+  [
+   "Hamaguchi Osachi",
+   "Primer ministro"
+  ],
+  [
+   "Wakatsuki Reijirō",
+   "Primer ministro"
+  ],
+  [
+   "Inukai Tsuyoshi",
+   "Primer ministro"
+  ],
+  [
+   "Saitō Makoto",
+   "Primer ministro"
+  ],
+  [
+   "Okada Keisuke",
+   "Primer ministro"
+  ],
+  [
+   "Hirota Kōki",
+   "Primer ministro"
+  ],
+  [
+   "Hayashi Senjūrō",
+   "Primer ministro"
+  ],
+  [
+   "Fumimaro Konoe",
+   "Primer ministro"
+  ],
+  [
+   "Hiranuma Kiichirō",
+   "Primer ministro"
+  ],
+  [
+   "Nobuyuki Abe",
+   "Primer ministro"
+  ],
+  [
+   "Mitsumasa Yonai",
+   "Primer ministro"
+  ],
+  [
+   "Fumimaro Konoe",
+   "Primer ministro"
+  ],
+  [
+   "Hideki Tojo",
+   "Primer ministro"
+  ],
+  [
+   "Kuniaki Koiso",
+   "Primer ministro"
+  ],
+  [
+   "Kantarō Suzuki",
+   "Primer ministro"
+  ],
+  [
+   "Príncipe Naruhiko Higashikuni",
+   "Primer ministro"
+  ],
+  [
+   "Kijūrō Shidehara",
+   "Primer ministro"
+  ],
+  [
+   "Shigeru Yoshida",
+   "Primer ministro"
+  ],
+  [
+   "Tetsu Katayama",
+   "Primer ministro"
+  ],
+  [
+   "Hitoshi Ashida",
+   "Primer ministro"
+  ],
+  [
+   "Shigeru Yoshida",
+   "Primer ministro"
+  ],
+  [
+   "Ichirō Hatoyama",
+   "Primer ministro"
+  ],
+  [
+   "Tanzan Ishibashi",
+   "Primer ministro"
+  ],
+  [
+   "Nobusuke Kishi",
+   "Primer ministro"
+  ],
+  [
+   "Hayato Ikeda",
+   "Primer ministro"
+  ],
+  [
+   "Eisaku Satō",
+   "Primer ministro"
+  ],
+  [
+   "Kakuei Tanaka",
+   "Primer ministro"
+  ],
+  [
+   "Takeo Miki",
+   "Primer ministro"
+  ],
+  [
+   "Takeo Fukuda",
+   "Primer ministro"
+  ],
+  [
+   "Masayoshi Ōhira",
+   "Primer ministro"
+  ],
+  [
+   "Zenkō Suzuki",
+   "Primer ministro"
+  ],
+  [
+   "Yasuhiro Nakasone",
+   "Primer ministro"
+  ],
+  [
+   "Noboru Takeshita",
+   "Primer ministro"
+  ],
+  [
+   "Sōsuke Uno",
+   "Primer ministro"
+  ],
+  [
+   "Toshiki Kaifu",
+   "Primer ministro"
+  ],
+  [
+   "Kiichi Miyazawa",
+   "Primer ministro"
+  ],
+  [
+   "Morihiro Hosokawa",
+   "Primer ministro"
+  ],
+  [
+   "Tsutomu Hata",
+   "Primer ministro"
+  ],
+  [
+   "Tomiichi Murayama",
+   "Primer ministro"
+  ],
+  [
+   "Ryutaro Hashimoto",
+   "Primer ministro"
+  ],
+  [
+   "Keizō Obuchi",
+   "Primer ministro"
+  ],
+  [
+   "Yoshirō Mori",
+   "Primer ministro"
+  ],
+  [
+   "Junichiro Koizumi",
+   "Primer ministro"
+  ],
+  [
+   "Shinzo Abe",
+   "Primer ministro"
+  ],
+  [
+   "Yasuo Fukuda",
+   "Primer ministro"
+  ],
+  [
+   "Tarō Asō",
+   "Primer ministro"
+  ],
+  [
+   "Yukio Hatoyama",
+   "Primer ministro"
+  ],
+  [
+   "Naoto Kan",
+   "Primer ministro"
+  ],
+  [
+   "Yoshihiko Noda",
+   "Primer ministro"
+  ],
+  [
+   "Shinzo Abe",
+   "Primer ministro"
+  ],
+  [
+   "Yoshihide Suga",
+   "Primer ministro"
+  ],
+  [
+   "Fumio Kishida",
+   "Primer ministro"
+  ],
+  [
+   "Shigeru Ishiba",
+   "Primer ministro"
+  ],
+  [
+   "Sanae Takaichi",
+   "Primer ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La cerámica Jōmon",
+   "place": "Ōdai Yamamoto (Aomori)",
+   "story": "Los cazadores-recolectores de Japón hicieron una de las cerámicas más antiguas del mundo, imprimiendo cuerdas en la arcilla. Su cultura Jōmon duró más de diez mil años."
+  },
+  {
+   "title": "El arroz llega a Japón",
+   "place": "Itazuke (Fukuoka)",
+   "story": "Colonos de la península de Corea llevaron el cultivo de arroz inundado, el bronce y el hierro al norte de Kyūshū; la datación por radiocarbono sitúa los primeros arrozales hacia el 900 a. C. La cultura Yayoi se extendió por Honshū."
+  },
+  {
+   "title": "La reina Himiko",
+   "place": "Makimuku (Nara)",
+   "story": "Las crónicas chinas recogen que Himiko, una reina chamán del país de Wa, envió emisarios a la corte de Wei en 239 y recibió el título de “Reina de Wa, amiga de Wei”."
+  },
+  {
+   "title": "Los túmulos Kofun",
+   "place": "Mozu (Sakai)",
+   "story": "Los reyes de Yamato fueron enterrados en enormes túmulos en forma de ojo de cerradura, rodeados de fosos y figuras de arcilla haniwa. El mayor, el Daisen Kofun, mide unos 486 metros de largo."
+  },
+  {
+   "title": "Príncipe Shōtoku",
+   "place": "Ikaruga (Nara)",
+   "story": "Regente de la emperatriz Suiko, el príncipe Shōtoku impulsó el budismo y el gobierno al estilo chino, y se le atribuye la Constitución de diecisiete artículos de 604. Su templo, Hōryū-ji, conserva los edificios de madera más antiguos del mundo."
+  },
+  {
+   "title": "Nara, la primera capital",
+   "place": "Heijō-kyō (Nara)",
+   "story": "La emperatriz Genmei trasladó la corte a Heijō-kyō, una capital trazada en cuadrícula como la Chang’an de la China Tang. Allí se escribieron las primeras historias de Japón, el Kojiki y el Nihon Shoki."
+  },
+  {
+   "title": "El Gran Buda de Tōdai-ji",
+   "place": "Tōdai-ji (Nara)",
+   "story": "El Gran Buda de bronce del emperador Shōmu, de unos 15 metros de altura, fue consagrado con una ceremonia de apertura de los ojos a la que asistieron monjes llegados incluso de la India. Consumió la mayor parte del cobre de Japón."
+  },
+  {
+   "title": "Kioto se convierte en la capital",
+   "place": "Heian-kyō (Kioto)",
+   "story": "El emperador Kanmu trasladó la capital a Heian-kyō, “la capital de la paz y la tranquilidad”. Kioto seguiría siendo la ciudad de los emperadores durante más de mil años."
+  },
+  {
+   "title": "La historia de Genji",
+   "place": "Heian-kyō (Kioto)",
+   "story": "Murasaki Shikibu, dama de compañía de la corte Heian, ya escribía La historia de Genji en 1008: a menudo considerada la primera novela del mundo. Era la época de los regentes Fujiwara."
+  },
+  {
+   "title": "Dan-no-ura",
+   "place": "Estrecho de Shimonoseki",
+   "story": "La flota de los Minamoto destruyó a los Taira en el mar, en el estrecho de Shimonoseki, y puso fin a la guerra Genpei. El niño emperador Antoku desapareció con la corte Taira."
+  },
+  {
+   "title": "El primer shogunato",
+   "place": "Kamakura",
+   "story": "Minamoto no Yoritomo fue nombrado shōgun y gobernó desde Kamakura. Durante casi siete siglos, el poder real estuvo en manos de gobiernos guerreros mientras los emperadores reinaban en Kioto."
+  },
+  {
+   "title": "Las invasiones mongolas",
+   "place": "Bahía de Hakata",
+   "story": "Kublai Kan envió flotas en 1274 y 1281. Los samuráis defendieron un muro de piedra alrededor de la bahía de Hakata, y en 1281 un tifón destrozó la flota invasora: el kamikaze, el “viento divino”."
+  },
+  {
+   "title": "El shogunato Ashikaga",
+   "place": "Muromachi (Kioto)",
+   "story": "Después de que el emperador Go-Daigo derrocara a Kamakura en 1333, su general Ashikaga Takauji se volvió contra él y se convirtió en shōgun, gobernando desde el barrio de Muromachi de Kioto."
+  },
+  {
+   "title": "El Pabellón de Oro",
+   "place": "Kinkaku-ji (Kioto)",
+   "story": "El shōgun Ashikaga Yoshimitsu construyó una villa cubierta de pan de oro junto a un estanque al norte de Kioto. Convertida en templo tras su muerte, ardió en 1950 y fue reconstruida en 1955."
+  },
+  {
+   "title": "La guerra Ōnin",
+   "place": "Kioto",
+   "story": "Una disputa por la sucesión del shōgun enfrentó a los grandes señores en Kioto durante diez años y quemó gran parte de la ciudad. El shogunato nunca se recuperó: comenzó el Sengoku, la era de los estados en guerra."
+  },
+  {
+   "title": "Llegan los portugueses",
+   "place": "Tanegashima",
+   "story": "Comerciantes portugueses arrastrados por una tormenta hasta Tanegashima trajeron las primeras armas de fuego; en pocas décadas los herreros japoneses fabricaban decenas de miles. Francisco Javier llevó el cristianismo en 1549."
+  },
+  {
+   "title": "Nobunaga toma Kioto",
+   "place": "Kioto",
+   "story": "Oda Nobunaga, señor de la guerra de Owari, entró en Kioto e instaló a un shōgun títere. Con el uso masivo de armas de fuego, conquistó el centro de Japón antes de morir en Honnō-ji en 1582."
+  },
+  {
+   "title": "Hideyoshi unifica Japón",
+   "place": "Odawara",
+   "story": "Toyotomi Hideyoshi, hijo de un soldado de a pie que ascendió con Nobunaga, tomó el castillo de los Hōjō en Odawara y sometió a los últimos señores independientes. Japón quedó unido por primera vez en más de un siglo."
+  },
+  {
+   "title": "Las invasiones de Corea",
+   "place": "Busan",
+   "story": "Hideyoshi envió unos 150 000 hombres a Corea, de camino, según decía, a conquistar la China Ming. La flota del almirante coreano Yi Sun-sin y los ejércitos Ming los rechazaron; las tropas se retiraron tras su muerte en 1598."
+  },
+  {
+   "title": "Sekigahara",
+   "place": "Sekigahara (Gifu)",
+   "story": "El ejército del Este de Tokugawa Ieyasu se enfrentó en un paso de montaña envuelto en niebla al ejército del Oeste, leal al heredero de Hideyoshi. Las deserciones en plena batalla dieron a Ieyasu la victoria y Japón."
+  },
+  {
+   "title": "El shogunato Tokugawa",
+   "place": "Edo (Tokio)",
+   "story": "El emperador nombró shōgun a Ieyasu. Gobernando desde Edo, su familia mantuvo la paz durante 265 años, con los daimyō obligados a pasar años alternos en la corte del shōgun."
+  },
+  {
+   "title": "El país cerrado",
+   "place": "Dejima (Nagasaki)",
+   "story": "El shogunato prohibió el cristianismo, expulsó a los portugueses y prohibió a los japoneses viajar al extranjero. Solo los barcos neerlandeses y chinos podían comerciar, y los neerlandeses quedaron confinados en la diminuta isla de Dejima."
+  },
+  {
+   "title": "La gran ola",
+   "place": "Edo (Tokio)",
+   "story": "La xilografía de Hokusai de una ola que se alza sobre unas barcas, con el monte Fuji al fondo, coronó el arte del ukiyo-e, imágenes del “mundo flotante” de los habitantes de Edo."
+  },
+  {
+   "title": "Los Barcos Negros",
+   "place": "Uraga (bahía de Edo)",
+   "story": "El comodoro estadounidense Matthew Perry entró en la bahía de Edo con cuatro buques de guerra y exigió que Japón abriera sus puertos. Al año siguiente, el shogunato firmó el Tratado de Kanagawa."
+  },
+  {
+   "title": "La Restauración Meiji",
+   "place": "Kioto",
+   "story": "Samuráis de Satsuma y Chōshū derrocaron al último shōgun y devolvieron el gobierno al joven emperador Meiji. La capital se trasladó a Edo, rebautizada Tokio, y Japón emprendió su modernización."
+  },
+  {
+   "title": "La Constitución Meiji",
+   "place": "Tokio",
+   "story": "Japón se convirtió en la primera monarquía constitucional de Asia, con una Dieta electa, aunque el emperador conservó el mando supremo del ejército y la armada."
+  },
+  {
+   "title": "La primera guerra sino-japonesa",
+   "place": "Río Yalu",
+   "story": "La armada y el ejército modernizados de Japón derrotaron a la China Qing en meses. China renunció a Taiwán y a su dominio sobre Corea; Japón tuvo su primera colonia."
+  },
+  {
+   "title": "La guerra ruso-japonesa",
+   "place": "Estrecho de Tsushima",
+   "story": "La flota del almirante Tōgō hundió o capturó casi toda la Flota del Báltico rusa en Tsushima: la primera derrota de una gran potencia europea a manos de una asiática en la época moderna."
+  },
+  {
+   "title": "Japón anexiona Corea",
+   "place": "Seúl",
+   "story": "Un tratado impuesto a su gobierno convirtió Corea en colonia japonesa. Durante 35 años, los coreanos vivieron bajo un régimen militar, y más tarde fueron obligados a adoptar nombres japoneses."
+  },
+  {
+   "title": "El gran terremoto de Kantō",
+   "place": "Tokio y Yokohama",
+   "story": "Un terremoto de magnitud 7,9 golpeó a la hora de comer, y los incendios arrasaron Tokio y Yokohama. Murieron más de 100 000 personas, y turbas asesinaron a miles de coreanos acusados falsamente de los incendios."
+  },
+  {
+   "title": "La toma de Manchuria",
+   "place": "Mukden (Shenyang)",
+   "story": "Oficiales japoneses volaron un tramo de su propio ferrocarril cerca de Mukden y culparon a China; después invadieron Manchuria y crearon el Estado títere de Manchukuo."
+  },
+  {
+   "title": "Pearl Harbor",
+   "place": "Pearl Harbor (Hawái)",
+   "story": "Tras cuatro años de guerra en China y un embargo petrolero de EE. UU., los portaaviones japoneses atacaron la Flota del Pacífico de EE. UU., mataron a más de 2400 estadounidenses y lanzaron ataques por todo el Sudeste Asiático."
+  },
+  {
+   "title": "Hiroshima y Nagasaki",
+   "place": "Hiroshima",
+   "story": "Estados Unidos lanzó bombas atómicas sobre Hiroshima el 6 de agosto y sobre Nagasaki el 9 de agosto. Murieron entre 110 000 y 210 000 personas, en su mayoría civiles."
+  },
+  {
+   "title": "Japón se rinde",
+   "place": "Bahía de Tokio",
+   "story": "El emperador Hirohito anunció la rendición por radio el 15 de agosto; el acta se firmó a bordo del USS Missouri el 2 de septiembre. El imperio japonés se disolvió y el país quedó ocupado."
+  },
+  {
+   "title": "La constitución de posguerra",
+   "place": "Tokio",
+   "story": "Redactada durante la ocupación estadounidense, la nueva constitución convirtió al emperador en un símbolo, dio el voto a las mujeres y, en su artículo 9, renunció a la guerra. Nunca ha sido reformada."
+  },
+  {
+   "title": "El shinkansen",
+   "place": "Línea Tōkaidō, cerca del monte Fuji",
+   "story": "El Tōkaidō Shinkansen se inauguró entre Tokio y Osaka, el primer ferrocarril de alta velocidad del mundo, a hasta 210 km/h. En seis décadas ha transportado a miles de millones de personas sin ningún pasajero muerto en un accidente."
+  },
+  {
+   "title": "Los Juegos Olímpicos de Tokio",
+   "place": "Estadio Nacional (Tokio)",
+   "story": "Los primeros Juegos Olímpicos de Asia se inauguraron en Tokio; encendió el pebetero Yoshinori Sakai, un estudiante nacido en Hiroshima el día de la bomba. Anunciaron al mundo la recuperación de Japón."
+  },
+  {
+   "title": "El milagro económico japonés",
+   "place": "Tokio",
+   "story": "Creciendo cerca de un 10 % al año, Japón superó a Alemania Occidental y se convirtió en la segunda economía del mundo. Toyota, Sony y Honda se hicieron nombres familiares en todo el mundo."
+  },
+  {
+   "title": "Estalla la burbuja",
+   "place": "Bolsa de Tokio",
+   "story": "El Nikkei tocó máximos a finales de 1989 y perdió un tercio de su valor en 1990 al estallar la burbuja inmobiliaria y bursátil: el comienzo de las “décadas perdidas” de crecimiento lento de Japón."
+  },
+  {
+   "title": "El terremoto y tsunami de Tōhoku",
+   "place": "Frente a Tōhoku",
+   "story": "Un terremoto de magnitud 9,0 provocó un tsunami que arrasó la costa nororiental, mató a unas 18 500 personas y causó fusiones de núcleo en la central nuclear de Fukushima Daiichi."
+  },
+  {
+   "title": "La era Reiwa",
+   "place": "Palacio Imperial (Tokio)",
+   "story": "El emperador Akihito fue el primero en abdicar en dos siglos, y su hijo Naruhito ocupó el trono e inauguró la era Reiwa, “bella armonía”."
+  }
+ ]
+}

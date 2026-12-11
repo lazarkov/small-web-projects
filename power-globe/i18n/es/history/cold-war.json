@@ -1,0 +1,260 @@
+{
+ "leaders": [
+  [
+   "Harry S. Truman",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Iósif Stalin",
+   "Líder soviético"
+  ],
+  [
+   "Winston Churchill",
+   "Primer ministro del Reino Unido"
+  ],
+  [
+   "Ho Chi Minh",
+   "Líder de Vietnam del Norte"
+  ],
+  [
+   "Mao Zedong",
+   "Presidente del Partido Comunista de China"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Nikita Jrushchov",
+   "Líder soviético"
+  ],
+  [
+   "Fidel Castro",
+   "Líder cubano"
+  ],
+  [
+   "John F. Kennedy",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Lyndon B. Johnson",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Leonid Brézhnev",
+   "Líder soviético"
+  ],
+  [
+   "Richard Nixon",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Gerald Ford",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Jimmy Carter",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Margaret Thatcher",
+   "Primer ministro del Reino Unido"
+  ],
+  [
+   "Lech Wałęsa",
+   "Líder de Solidaridad (Polonia)"
+  ],
+  [
+   "Ronald Reagan",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Yuri Andrópov",
+   "Líder soviético"
+  ],
+  [
+   "Konstantín Chernenko",
+   "Líder soviético"
+  ],
+  [
+   "Mijaíl Gorbachov",
+   "Líder soviético"
+  ],
+  [
+   "George H. W. Bush",
+   "Presidente de EE. UU."
+  ]
+ ],
+ "events": [
+  {
+   "title": "Yalta",
+   "place": "Palacio de Livadia (Crimea)",
+   "story": "Roosevelt, Churchill y Stalin planificaron el mundo de posguerra. Stalin prometió elecciones libres en Polonia, una promesa cuyo incumplimiento contribuyó al inicio de la Guerra Fría."
+  },
+  {
+   "title": "Potsdam",
+   "place": "Potsdam (Alemania)",
+   "story": "Truman, Stalin y Churchill (sustituido a mitad de la conferencia por Attlee) dividieron Alemania en zonas de ocupación. Truman insinuó a Stalin que tenía una nueva arma poderosa; Stalin ya lo sabía por sus espías."
+  },
+  {
+   "title": "El telón de acero",
+   "place": "Fulton (Misuri)",
+   "story": "En el Westminster College, Churchill advirtió que \"un telón de acero ha caído sobre el continente\", del Báltico al Adriático."
+  },
+  {
+   "title": "La Doctrina Truman",
+   "place": "Washington D. C.",
+   "story": "Al pedir al Congreso ayuda para Grecia y Turquía, Truman se comprometió a apoyar a los pueblos libres que resistieran el sometimiento: la política de contención."
+  },
+  {
+   "title": "El Plan Marshall",
+   "place": "Universidad de Harvard, Cambridge",
+   "story": "El secretario de Estado George Marshall propuso reconstruir Europa con ayuda estadounidense. Unos 13 000 millones de dólares llegaron a Europa Occidental; Stalin obligó al bloque del Este a rechazarla."
+  },
+  {
+   "title": "El puente aéreo de Berlín",
+   "place": "Aeropuerto de Tempelhof (Berlín)",
+   "story": "Stalin cortó todas las carreteras y vías férreas hacia Berlín Occidental. Durante once meses, aviones estadounidenses y británicos llevaron alimentos y carbón, hasta que se levantó el bloqueo."
+  },
+  {
+   "title": "La OTAN",
+   "place": "Washington D. C.",
+   "story": "Doce naciones firmaron el Tratado del Atlántico Norte: un ataque contra una sería un ataque contra todas. Fue la primera alianza militar de Estados Unidos en tiempo de paz."
+  },
+  {
+   "title": "La bomba soviética",
+   "place": "Polígono de Semipalátinsk",
+   "story": "La Unión Soviética probó su primera bomba atómica, años antes de lo que esperaba Washington. Había empezado la carrera de armamento nuclear."
+  },
+  {
+   "title": "La China comunista",
+   "place": "Tiananmén (Pekín)",
+   "story": "Mao Zedong proclamó la República Popular China tras la victoria comunista en la guerra civil. En Estados Unidos, la pregunta \"¿quién perdió China?\" alimentó el Temor Rojo."
+  },
+  {
+   "title": "La guerra de Corea",
+   "place": "Paralelo 38 (Corea)",
+   "story": "Corea del Norte invadió el Sur. Intervinieron fuerzas de la ONU dirigidas por EE. UU. y después ejércitos chinos; tres años de guerra terminaron en un armisticio cerca de donde había empezado."
+  },
+  {
+   "title": "La Revolución húngara",
+   "place": "Budapest",
+   "story": "Los húngaros se alzaron contra el dominio soviético y su gobierno anunció que abandonaría el Pacto de Varsovia. Los tanques soviéticos aplastaron el levantamiento; murieron unos 2500 húngaros."
+  },
+  {
+   "title": "El Sputnik",
+   "place": "Cosmódromo de Baikonur",
+   "story": "El primer satélite demostró que los cohetes soviéticos podían alcanzar cualquier punto de la Tierra. Los estadounidenses temieron una \"brecha de misiles\", y Washington invirtió grandes sumas en ciencia y en la NASA."
+  },
+  {
+   "title": "La Revolución cubana",
+   "place": "La Habana",
+   "story": "Las guerrillas de Fidel Castro expulsaron al dictador Fulgencio Batista. En dos años Castro había aliado a Cuba con Moscú, a 145 km de Florida."
+  },
+  {
+   "title": "El incidente del U-2",
+   "place": "Cerca de Sverdlovsk",
+   "story": "Un misil soviético derribó el avión espía de la CIA de Francis Gary Powers. La versión de Washington se vino abajo cuando Jrushchov presentó al piloto vivo, y una cumbre en París fracasó."
+  },
+  {
+   "title": "Bahía de Cochinos",
+   "place": "Bahía de Cochinos (Cuba)",
+   "story": "Unos 1400 exiliados cubanos entrenados por la CIA desembarcaron para derrocar a Castro y fueron derrotados en tres días: una temprana humillación para el presidente Kennedy."
+  },
+  {
+   "title": "El Muro de Berlín",
+   "place": "Berlín",
+   "story": "De la noche a la mañana, Alemania Oriental selló la frontera que atravesaba Berlín con alambre de espino y después con hormigón, para impedir la huida de millones al oeste. Al menos 140 personas murieron intentando cruzar."
+  },
+  {
+   "title": "La crisis de los misiles de Cuba",
+   "place": "San Cristóbal (Cuba)",
+   "story": "Las fotos de los U-2 revelaron misiles nucleares soviéticos en Cuba. Durante trece días el mundo estuvo más cerca que nunca de una guerra nuclear, hasta que Jrushchov aceptó retirarlos."
+  },
+  {
+   "title": "Estados Unidos entra en guerra en Vietnam",
+   "place": "Da Nang (Vietnam)",
+   "story": "Las primeras tropas de combate estadounidenses, 3500 marines, desembarcaron en Da Nang. En 1968, más de medio millón de estadounidenses combatían en Vietnam."
+  },
+  {
+   "title": "La ofensiva del Tet",
+   "place": "Saigón",
+   "story": "Las fuerzas norvietnamitas y del Viet Cong atacaron más de 100 ciudades a la vez, incluida la embajada de EE. UU. en Saigón. Fue un fracaso militar para ellas, pero volvió a la opinión pública estadounidense contra la guerra."
+  },
+  {
+   "title": "Aplastamiento de la Primavera de Praga",
+   "place": "Praga",
+   "story": "Alexander Dubček prometió un \"socialismo con rostro humano\". Unos 250 000 soldados del Pacto de Varsovia invadieron el país en una noche para acabar con las reformas."
+  },
+  {
+   "title": "Nixon viaja a China",
+   "place": "Pekín",
+   "story": "Nixon se reunió con Mao en Pekín, puso fin a más de dos décadas de hostilidad y aprovechó la ruptura entre China y la Unión Soviética."
+  },
+  {
+   "title": "La distensión y SALT I",
+   "place": "Moscú",
+   "story": "Nixon y Brézhnev firmaron los primeros tratados para limitar los arsenales nucleares, el punto culminante de la distensión entre las superpotencias."
+  },
+  {
+   "title": "La caída de Saigón",
+   "place": "Saigón",
+   "story": "Los tanques norvietnamitas entraron en Saigón mientras los últimos estadounidenses huían en helicóptero desde las azoteas de la embajada. Vietnam quedó reunificado bajo un gobierno comunista."
+  },
+  {
+   "title": "Los Acuerdos de Helsinki",
+   "place": "Helsinki",
+   "story": "Treinta y cinco naciones aceptaron las fronteras europeas de posguerra y se comprometieron a respetar los derechos humanos, promesas que los disidentes de todo el bloque del Este exigirían cumplir a sus gobernantes."
+  },
+  {
+   "title": "La invasión soviética de Afganistán",
+   "place": "Kabul",
+   "story": "Las tropas soviéticas invadieron el país para sostener a un gobierno comunista. Siguió una década de guerra contra los muyahidines armados por EE. UU., que mató quizá a un millón de afganos."
+  },
+  {
+   "title": "Solidaridad",
+   "place": "Astillero de Gdańsk",
+   "story": "Los trabajadores en huelga del astillero, encabezados por Lech Wałęsa, lograron el primer sindicato independiente del bloque soviético. Diez millones de polacos se afiliaron en un año."
+  },
+  {
+   "title": "Able Archer",
+   "place": "SHAPE, Mons (Bélgica)",
+   "story": "Un ejercicio de la OTAN que simulaba el uso de armas nucleares alarmó a los dirigentes soviéticos, que ya temían un ataque sorpresa: según muchos historiadores, el momento más peligroso desde Cuba."
+  },
+  {
+   "title": "Chernóbil",
+   "place": "Chernóbil (RSS de Ucrania)",
+   "story": "El reactor n.º 4 explotó y esparció radiación por Europa. El encubrimiento posterior empujó a Gorbachov hacia la glásnost, la transparencia."
+  },
+  {
+   "title": "Reikiavik",
+   "place": "Casa Höfði (Reikiavik)",
+   "story": "Reagan y Gorbachov estuvieron cerca de acordar la abolición de todas las armas nucleares, antes de que las conversaciones fracasaran por el escudo antimisiles de la Guerra de las Galaxias de Reagan."
+  },
+  {
+   "title": "El Tratado INF",
+   "place": "La Casa Blanca (Washington)",
+   "story": "Reagan y Gorbachov acordaron destruir toda una clase de misiles nucleares (casi 2700): el primer tratado que reducía los arsenales en lugar de limitarlos."
+  },
+  {
+   "title": "La caída del Muro de Berlín",
+   "place": "Berlín",
+   "story": "Un anuncio confuso llevó a multitudes a los pasos fronterizos, y los guardias abrieron las puertas. En pocas semanas, los regímenes comunistas se derrumbaron en toda Europa del Este."
+  },
+  {
+   "title": "La reunificación alemana",
+   "place": "Berlín",
+   "story": "Alemania Oriental se integró en la República Federal, y la Alemania unida permaneció en la OTAN con el consentimiento de Moscú."
+  },
+  {
+   "title": "El golpe de agosto",
+   "place": "Moscú",
+   "story": "Los partidarios de la línea dura pusieron a Gorbachov bajo arresto domiciliario. Borís Yeltsin arengó a la multitud desde lo alto de un tanque ante el parlamento ruso, y el golpe fracasó en tres días."
+  },
+  {
+   "title": "El fin de la Unión Soviética",
+   "place": "El Kremlin (Moscú)",
+   "story": "Gorbachov dimitió por televisión y la bandera roja fue arriada en el Kremlin. La Unión Soviética se dividió en quince países, y la Guerra Fría había terminado."
+  }
+ ]
+}

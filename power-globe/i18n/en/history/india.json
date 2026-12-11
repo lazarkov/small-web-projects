@@ -1,0 +1,518 @@
+{
+ "leaders": [
+  [
+   "Chandragupta Maurya",
+   "Maurya emperor"
+  ],
+  [
+   "Bindusara",
+   "Maurya emperor"
+  ],
+  [
+   "Ashoka",
+   "Maurya emperor"
+  ],
+  [
+   "Kanishka",
+   "Kushan emperor"
+  ],
+  [
+   "Chandragupta I",
+   "Gupta emperor"
+  ],
+  [
+   "Samudragupta",
+   "Gupta emperor"
+  ],
+  [
+   "Chandragupta II",
+   "Gupta emperor"
+  ],
+  [
+   "Kumaragupta I",
+   "Gupta emperor"
+  ],
+  [
+   "Skandagupta",
+   "Gupta emperor"
+  ],
+  [
+   "Harsha",
+   "Emperor of northern India"
+  ],
+  [
+   "Rajaraja I",
+   "Chola emperor"
+  ],
+  [
+   "Rajendra I",
+   "Chola emperor"
+  ],
+  [
+   "Qutb ud-Din Aibak",
+   "Sultan of Delhi"
+  ],
+  [
+   "Iltutmish",
+   "Sultan of Delhi"
+  ],
+  [
+   "Razia Sultana",
+   "Sultana of Delhi"
+  ],
+  [
+   "Alauddin Khalji",
+   "Sultan of Delhi"
+  ],
+  [
+   "Muhammad bin Tughluq",
+   "Sultan of Delhi"
+  ],
+  [
+   "Firuz Shah Tughlaq",
+   "Sultan of Delhi"
+  ],
+  [
+   "Krishnadevaraya",
+   "Emperor of Vijayanagara"
+  ],
+  [
+   "Babur",
+   "Mughal emperor"
+  ],
+  [
+   "Humayun",
+   "Mughal emperor"
+  ],
+  [
+   "Sher Shah Suri",
+   "Sultan of Hindustan"
+  ],
+  [
+   "Humayun",
+   "Mughal emperor"
+  ],
+  [
+   "Akbar",
+   "Mughal emperor"
+  ],
+  [
+   "Jahangir",
+   "Mughal emperor"
+  ],
+  [
+   "Shah Jahan",
+   "Mughal emperor"
+  ],
+  [
+   "Aurangzeb",
+   "Mughal emperor"
+  ],
+  [
+   "Shivaji",
+   "Chhatrapati of the Marathas"
+  ],
+  [
+   "Bahadur Shah I",
+   "Mughal emperor"
+  ],
+  [
+   "Muhammad Shah",
+   "Mughal emperor"
+  ],
+  [
+   "Bahadur Shah II",
+   "Last Mughal emperor"
+  ],
+  [
+   "Warren Hastings",
+   "Governor-General of Bengal"
+  ],
+  [
+   "Lord Cornwallis",
+   "Governor-General"
+  ],
+  [
+   "Lord Wellesley",
+   "Governor-General"
+  ],
+  [
+   "Lord Dalhousie",
+   "Governor-General"
+  ],
+  [
+   "Lord Canning",
+   "Governor-General and Viceroy"
+  ],
+  [
+   "Victoria",
+   "Empress of India"
+  ],
+  [
+   "Edward VII",
+   "Emperor of India"
+  ],
+  [
+   "George V",
+   "Emperor of India"
+  ],
+  [
+   "Edward VIII",
+   "Emperor of India"
+  ],
+  [
+   "George VI",
+   "Emperor of India"
+  ],
+  [
+   "Lord Curzon",
+   "Viceroy"
+  ],
+  [
+   "Lord Irwin",
+   "Viceroy"
+  ],
+  [
+   "Lord Linlithgow",
+   "Viceroy"
+  ],
+  [
+   "Lord Wavell",
+   "Viceroy"
+  ],
+  [
+   "Lord Mountbatten",
+   "Viceroy, then Governor-General"
+  ],
+  [
+   "C. Rajagopalachari",
+   "Governor-General"
+  ],
+  [
+   "Rajendra Prasad",
+   "President"
+  ],
+  [
+   "Sarvepalli Radhakrishnan",
+   "President"
+  ],
+  [
+   "Zakir Husain",
+   "President"
+  ],
+  [
+   "V. V. Giri",
+   "President"
+  ],
+  [
+   "Fakhruddin Ali Ahmed",
+   "President"
+  ],
+  [
+   "Neelam Sanjiva Reddy",
+   "President"
+  ],
+  [
+   "Zail Singh",
+   "President"
+  ],
+  [
+   "R. Venkataraman",
+   "President"
+  ],
+  [
+   "Shankar Dayal Sharma",
+   "President"
+  ],
+  [
+   "K. R. Narayanan",
+   "President"
+  ],
+  [
+   "A. P. J. Abdul Kalam",
+   "President"
+  ],
+  [
+   "Pratibha Patil",
+   "President"
+  ],
+  [
+   "Pranab Mukherjee",
+   "President"
+  ],
+  [
+   "Ram Nath Kovind",
+   "President"
+  ],
+  [
+   "Droupadi Murmu",
+   "President"
+  ],
+  [
+   "Jawaharlal Nehru",
+   "Prime Minister"
+  ],
+  [
+   "Lal Bahadur Shastri",
+   "Prime Minister"
+  ],
+  [
+   "Indira Gandhi",
+   "Prime Minister"
+  ],
+  [
+   "Morarji Desai",
+   "Prime Minister"
+  ],
+  [
+   "Charan Singh",
+   "Prime Minister"
+  ],
+  [
+   "Indira Gandhi",
+   "Prime Minister"
+  ],
+  [
+   "Rajiv Gandhi",
+   "Prime Minister"
+  ],
+  [
+   "V. P. Singh",
+   "Prime Minister"
+  ],
+  [
+   "Chandra Shekhar",
+   "Prime Minister"
+  ],
+  [
+   "P. V. Narasimha Rao",
+   "Prime Minister"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Prime Minister"
+  ],
+  [
+   "H. D. Deve Gowda",
+   "Prime Minister"
+  ],
+  [
+   "I. K. Gujral",
+   "Prime Minister"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Prime Minister"
+  ],
+  [
+   "Manmohan Singh",
+   "Prime Minister"
+  ],
+  [
+   "Narendra Modi",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Mohenjo-daro",
+   "place": "Sindh, today in Pakistan",
+   "story": "The Indus civilisation built planned cities of fired brick, with grid streets, covered drains and the Great Bath. Its script has still not been deciphered."
+  },
+  {
+   "title": "The Vedic age",
+   "place": "Kurukshetra",
+   "story": "The hymns of the Rigveda, the oldest scripture of Hinduism, were composed in the Punjab around 1500–1200 BC and passed on by memory for centuries before being written down."
+  },
+  {
+   "title": "The Buddha",
+   "place": "Bodh Gaya",
+   "story": "Siddhartha Gautama, a prince of the Shakya clan, is said to have reached enlightenment under a fig tree at Bodh Gaya in the 5th century BC, and spent his life teaching across the Ganges plain."
+  },
+  {
+   "title": "Alexander at the Hydaspes",
+   "place": "Jhelum River, today in Pakistan",
+   "story": "Alexander the Great defeated King Porus and his war elephants on the Jhelum, but his exhausted army refused to march further east, and he turned back."
+  },
+  {
+   "title": "The Maurya Empire",
+   "place": "Pataliputra",
+   "story": "Chandragupta Maurya overthrew the Nanda kings of Magadha and built the first empire to rule most of the subcontinent, from its capital at Pataliputra, today’s Patna."
+  },
+  {
+   "title": "Ashoka’s pillars",
+   "place": "Sarnath",
+   "story": "Sickened by the bloodshed of his conquest of Kalinga, the emperor Ashoka turned to Buddhism and carved edicts of tolerance on rocks and pillars. His lion capital is now India’s emblem."
+  },
+  {
+   "title": "The Gupta Empire",
+   "place": "Pataliputra",
+   "story": "Under the Guptas northern India had a classical age of Sanskrit poetry, temple building and learning, remembered as a golden age; the playwright Kalidasa wrote in this era."
+  },
+  {
+   "title": "Aryabhata",
+   "place": "Kusumapura (Patna)",
+   "story": "At 23, Aryabhata wrote the Aryabhatiya, using a place-value number system, giving pi as about 3.1416 and explaining that the Earth turns on its axis."
+  },
+  {
+   "title": "Zero",
+   "place": "Bhinmal",
+   "story": "The astronomer Brahmagupta set out rules for zero as a number in its own right - how to add, subtract and multiply with it. The Indian numerals travelled west through the Arab world."
+  },
+  {
+   "title": "The great temple of Thanjavur",
+   "place": "Thanjavur",
+   "story": "The Chola king Rajaraja I completed the Brihadisvara Temple, its granite tower about 66 m high - one of the largest temples of its age, and still in worship."
+  },
+  {
+   "title": "The Chola navy",
+   "place": "Nagapattinam",
+   "story": "Rajendra I sent a fleet across the Bay of Bengal to raid the ports of Srivijaya in Sumatra and Malaya - a rare overseas expedition by an Indian state."
+  },
+  {
+   "title": "The Delhi Sultanate",
+   "place": "Delhi",
+   "story": "After Muhammad of Ghor’s conquests, his general Qutb ud-Din Aibak became the first Sultan of Delhi and began the Qutb Minar. Five dynasties of sultans ruled from Delhi for 320 years."
+  },
+  {
+   "title": "Vijayanagara",
+   "place": "Hampi",
+   "story": "The brothers Harihara and Bukka founded Vijayanagara, a Hindu empire whose capital at Hampi was one of the largest cities in the world before it was sacked in 1565."
+  },
+  {
+   "title": "Vasco da Gama reaches India",
+   "place": "Calicut",
+   "story": "The Portuguese captain reached Calicut by sailing around Africa, opening a sea route from Europe to India; Portugal took Goa in 1510 and held it until 1961."
+  },
+  {
+   "title": "Babur and the Mughals",
+   "place": "Panipat",
+   "story": "Babur, a descendant of Timur and Genghis Khan, used field guns and matchlocks to defeat the last Delhi sultan, Ibrahim Lodi, and founded the Mughal Empire."
+  },
+  {
+   "title": "Akbar the Great",
+   "place": "Fatehpur Sikri",
+   "story": "Crowned at 13, Akbar expanded the Mughal Empire across the north, abolished the tax on non-Muslims and held debates between faiths at his new city of Fatehpur Sikri."
+  },
+  {
+   "title": "The East India Company",
+   "place": "London",
+   "story": "Elizabeth I chartered a company of London merchants to trade in the East. Over two centuries it grew into a power with its own army, ruling much of India."
+  },
+  {
+   "title": "The Taj Mahal",
+   "place": "Agra",
+   "story": "The emperor Shah Jahan began a white marble tomb by the Yamuna for his wife Mumtaz Mahal, who had died in childbirth. Some 20,000 workers finished it around 1653."
+  },
+  {
+   "title": "Shivaji and the Marathas",
+   "place": "Raigad",
+   "story": "Shivaji, who had carved out a kingdom in the hills of the Deccan against the Mughals, was crowned Chhatrapati at Raigad. The Maratha power he founded dominated India by the 1750s."
+  },
+  {
+   "title": "Aurangzeb’s death",
+   "place": "Ahmednagar",
+   "story": "Aurangzeb took the Mughal Empire to its greatest extent but spent his last 26 years at war in the Deccan. After his death the empire broke up into provinces ruled by nawabs."
+  },
+  {
+   "title": "Plassey",
+   "place": "Palashi, Bengal",
+   "story": "Robert Clive’s small Company army defeated the Nawab of Bengal, whose commander Mir Jafar had been bribed to hold back - the start of British rule in India."
+  },
+  {
+   "title": "The first railway",
+   "place": "Bombay",
+   "story": "A train of fourteen carriages ran 34 km from Bori Bunder in Bombay to Thane. By 1900 India had one of the largest railway networks in the world."
+  },
+  {
+   "title": "The Rebellion of 1857",
+   "place": "Meerut",
+   "story": "Indian soldiers of the Company’s army mutinied at Meerut and marched on Delhi; the revolt spread across the north for over a year before it was put down."
+  },
+  {
+   "title": "The British Raj",
+   "place": "Allahabad",
+   "story": "The British Crown took over from the East India Company; the last Mughal emperor was exiled to Rangoon. In 1877 Queen Victoria was proclaimed Empress of India."
+  },
+  {
+   "title": "The Indian National Congress",
+   "place": "Bombay",
+   "story": "Seventy-two delegates met in Bombay to found the Indian National Congress. It became the main voice of the independence movement and India’s ruling party for decades after."
+  },
+  {
+   "title": "Amritsar",
+   "place": "Jallianwala Bagh, Amritsar",
+   "story": "British troops fired on an unarmed crowd in a walled garden, killing at least 379 people by the official count, and many more by Indian estimates. It turned many moderates against British rule."
+  },
+  {
+   "title": "The Salt March",
+   "place": "Dandi",
+   "story": "Gandhi walked 385 km from his ashram to the sea at Dandi and picked up a lump of natural salt, defying the British salt tax; some 60,000 people were jailed in the protests that followed."
+  },
+  {
+   "title": "Quit India",
+   "place": "Bombay",
+   "story": "Gandhi called on the British to \"Quit India\" and told Indians to \"do or die\". The Congress leaders were arrested within hours, and the protests were crushed."
+  },
+  {
+   "title": "Indian independence",
+   "place": "Delhi",
+   "story": "At midnight Nehru, the first prime minister, spoke of India’s \"tryst with destiny\" as the country became independent; he raised the tricolour over the Lahori Gate of the Red Fort."
+  },
+  {
+   "title": "Partition",
+   "place": "Punjab",
+   "story": "British India was divided into India and Pakistan. Some 12 to 20 million people fled across the new borders, and several hundred thousand to two million were killed in communal violence."
+  },
+  {
+   "title": "Gandhi’s assassination",
+   "place": "New Delhi",
+   "story": "Gandhi was shot dead by a Hindu nationalist on his way to evening prayers. \"The light has gone out of our lives,\" Nehru told the nation."
+  },
+  {
+   "title": "The Republic",
+   "place": "New Delhi",
+   "story": "India’s constitution, drafted under B. R. Ambedkar, came into force on 26 January: a republic with votes for every adult, the world’s longest written constitution."
+  },
+  {
+   "title": "The war with China",
+   "place": "Tawang",
+   "story": "China attacked across the disputed Himalayan border in Ladakh and the northeast, defeated India’s forces within a month, then declared a ceasefire and withdrew in the east."
+  },
+  {
+   "title": "The Green Revolution",
+   "place": "Punjab",
+   "story": "High-yielding wheat and rice, fertiliser and irrigation transformed farming in Punjab and beyond; within a decade India, once dependent on food aid, was self-sufficient in grain."
+  },
+  {
+   "title": "The 1971 war",
+   "place": "Dhaka",
+   "story": "India intervened in East Pakistan’s war of independence; after thirteen days Pakistan’s army in the east surrendered at Dhaka, and Bangladesh was born."
+  },
+  {
+   "title": "The Emergency",
+   "place": "New Delhi",
+   "story": "Indira Gandhi had a state of emergency declared, suspending elections and civil liberties and jailing opponents. In 1977 voters turned her out of office."
+  },
+  {
+   "title": "Economic liberalisation",
+   "place": "New Delhi",
+   "story": "Close to defaulting on its debts, India devalued the rupee and began dismantling the \"Licence Raj\" under finance minister Manmohan Singh, opening the economy to trade and investment."
+  },
+  {
+   "title": "Mangalyaan",
+   "place": "Bengaluru",
+   "story": "India’s Mars Orbiter Mission entered orbit around Mars on its first attempt, for about $74 million - less than many Hollywood films."
+  },
+  {
+   "title": "Chandrayaan-3",
+   "place": "Bengaluru",
+   "story": "The Vikram lander touched down near the Moon’s south pole, making India the fourth country to land softly on the Moon; its rover Pragyan rolled out to explore."
+  },
+  {
+   "title": "The most populous country",
+   "place": "New Delhi",
+   "story": "By United Nations estimates India passed China in 2023 to become the most populous country, with over 1.42 billion people, half of them under 30."
+  }
+ ]
+}

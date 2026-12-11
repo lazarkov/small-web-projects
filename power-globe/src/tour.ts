@@ -1,4 +1,5 @@
 import { track } from './analytics';
+import { t } from './i18n';
 import { Quaternion, Vector3 } from 'three';
 
 import type { Clock } from './clock';
@@ -15,6 +16,9 @@ export interface TourStop {
   title: string;
   place: string;
   story: string;
+  /** In another language: the card's English title and story (scenes, space flights and event pages match on them). */
+  en?: string;
+  enStory?: string;
   image: string;
   credit: { artist: string; license: string; url: string };
   /** Shown above the title: "Turning point", "Physics". */
@@ -528,9 +532,9 @@ export class Tour {
 
   private setPlayButton(on: boolean): void {
     for (const id of ['play', 'm-play']) $(id)?.setAttribute('aria-pressed', String(on));
-    $('play-label').textContent = on ? 'Pause' : 'Play';
+    $('play-label').textContent = on ? t('Pause') : t('Play');
     const m = $('m-play-label');
-    if (m) m.textContent = on ? 'Pause' : 'Play';
+    if (m) m.textContent = on ? t('Pause') : t('Play');
   }
 
   /** The open card's dot on the strip glows, so you can see where you are. */
@@ -561,9 +565,9 @@ export class Tour {
     by.replaceChildren();
     by.hidden = !s.people?.length && !s.peopleLabel;
     if (s.people?.length) {
-      by.append(`${s.peoplePrefix ?? 'By'} `);
+      by.append(`${s.peoplePrefix ?? t('By')} `);
       s.people.forEach((p, i) => {
-        if (i) by.append(i === s.people!.length - 1 ? ' and ' : ', ');
+        if (i) by.append(i === s.people!.length - 1 ? ` ${t('and')} ` : ', ');
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'link-btn story-person';
@@ -576,7 +580,7 @@ export class Tour {
         by.append(b);
       });
     } else if (s.peopleLabel) {
-      by.textContent = `By ${s.peopleLabel}`;
+      by.textContent = t('By {names}', { names: s.peopleLabel });
     }
     const credit = $('story-credit');
     credit.replaceChildren();
@@ -620,3 +624,8 @@ export class Tour {
     this.onCard?.(this.shown);
   }
 }
+
+/** A card's English title: what scenes, moments and event pages are keyed by, whatever the page's language. */
+export const englishTitle = (s: Pick<TourStop, 'title' | 'en'>): string => s.en ?? s.title;
+/** A card's English text, title and story, for the matchers that read it (space flights, the Moon). */
+export const englishText = (s: Pick<TourStop, 'title' | 'story' | 'en' | 'enStory'>): string => `${s.en ?? s.title} ${s.enStory ?? s.story}`;

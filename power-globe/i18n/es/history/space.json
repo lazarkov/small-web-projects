@@ -1,0 +1,236 @@
+{
+ "leaders": [
+  [
+   "Robert H. Goddard",
+   "Pionero estadounidense de los cohetes"
+  ],
+  [
+   "Wernher von Braun",
+   "Ingeniero de cohetes alemán, después de la NASA"
+  ],
+  [
+   "Serguéi Koroliov",
+   "Diseñador jefe soviético"
+  ],
+  [
+   "Nikita Jrushchov",
+   "Líder soviético"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "Presidente de EE. UU."
+  ],
+  [
+   "Qian Xuesen",
+   "Padre del programa de cohetes de China"
+  ],
+  [
+   "John F. Kennedy",
+   "Presidente de EE. UU."
+  ],
+  [
+   "James E. Webb",
+   "Administrador de la NASA"
+  ],
+  [
+   "Vasili Mishin",
+   "Diseñador jefe soviético"
+  ],
+  [
+   "Thomas O. Paine",
+   "Administrador de la NASA"
+  ],
+  [
+   "Valentín Glushkó",
+   "Diseñador jefe soviético"
+  ],
+  [
+   "Daniel Goldin",
+   "Administrador de la NASA"
+  ],
+  [
+   "Yuri Kóptev",
+   "Director de la Agencia Espacial Rusa"
+  ],
+  [
+   "Elon Musk",
+   "Fundador de SpaceX"
+  ],
+  [
+   "Bill Nelson",
+   "Administrador de la NASA"
+  ]
+ ],
+ "events": [
+  {
+   "title": "El primer cohete de combustible líquido",
+   "place": "Auburn (Massachusetts)",
+   "story": "Robert Goddard lanzó el primer cohete de combustible líquido desde un campo de coles nevado. Voló 2,5 segundos y se elevó 12,5 metros: el antepasado de todos los lanzadores modernos."
+  },
+  {
+   "title": "El V-2 llega al espacio",
+   "place": "Peenemünde (Alemania)",
+   "story": "Un cohete de prueba V-2 nazi ascendió unos 175 km: el primer objeto fabricado por el ser humano que llegó al espacio. El mismo misil, construido con trabajo esclavo, se lanzó contra Londres y Amberes."
+  },
+  {
+   "title": "El Sputnik",
+   "place": "Cosmódromo de Baikonur",
+   "story": "La Unión Soviética puso en órbita el primer satélite artificial. Su señal de radio, un pitido que se oyó en todo el mundo, conmocionó a Estados Unidos e inició la carrera espacial."
+  },
+  {
+   "title": "Laika",
+   "place": "Cosmódromo de Baikonur",
+   "story": "Una perra callejera de Moscú se convirtió en el primer animal en orbitar la Tierra a bordo del Sputnik 2. Murió por sobrecalentamiento en pocas horas; nunca hubo un plan para traerla de vuelta."
+  },
+  {
+   "title": "Explorer 1",
+   "place": "Cabo Cañaveral",
+   "story": "El primer satélite estadounidense, lanzado por el equipo de von Braun en el Ejército, descubrió los cinturones de radiación de Van Allen que rodean la Tierra."
+  },
+  {
+   "title": "Se funda la NASA",
+   "place": "Washington D. C.",
+   "story": "El presidente Eisenhower creó una agencia espacial civil para responder al Sputnik. La NASA empezó a funcionar con unos 8000 empleados el 1 de octubre."
+  },
+  {
+   "title": "Gagarin, el primer ser humano en el espacio",
+   "place": "Cosmódromo de Baikonur",
+   "story": "Yuri Gagarin dio una vuelta a la Tierra en el Vostok 1, un vuelo de 108 minutos. Se eyectó y aterrizó en paracaídas en un campo cerca de Sarátov, convertido de la noche a la mañana en héroe mundial."
+  },
+  {
+   "title": "Alan Shepard",
+   "place": "Cabo Cañaveral",
+   "story": "Tres semanas después de Gagarin, Shepard realizó en el Freedom 7 un salto suborbital de 15 minutos: el primer estadounidense en el espacio. Semanas después, Kennedy fijó el objetivo de llegar a la Luna."
+  },
+  {
+   "title": "John Glenn orbita la Tierra",
+   "place": "Cabo Cañaveral",
+   "story": "Glenn dio tres vueltas a la Tierra en el Friendship 7, el primer estadounidense en órbita, mientras millones de personas lo seguían por televisión."
+  },
+  {
+   "title": "\"Elegimos ir a la Luna\"",
+   "place": "Universidad Rice (Houston)",
+   "story": "En el estadio Rice, Kennedy explicó ante 40 000 personas por qué Estados Unidos iría a la Luna antes de que acabara la década: \"no porque sea fácil, sino porque es difícil\"."
+  },
+  {
+   "title": "Valentina Tereshkova",
+   "place": "Cosmódromo de Baikonur",
+   "story": "Una antigua obrera textil y paracaidista aficionada se convirtió en la primera mujer en el espacio, con 48 órbitas a la Tierra en el Vostok 6: casi tres días en vuelo."
+  },
+  {
+   "title": "El primer paseo espacial",
+   "place": "Cosmódromo de Baikonur",
+   "story": "Alekséi Leónov flotó fuera del Vosjod 2 durante unos 12 minutos. Su traje se hinchó tanto que tuvo que dejar escapar aire para poder volver a entrar."
+  },
+  {
+   "title": "El incendio del Apolo 1",
+   "place": "Cabo Kennedy, Complejo de Lanzamiento 34",
+   "story": "Un incendio en la cabina de oxígeno puro durante un ensayo de lanzamiento mató a Gus Grissom, Ed White y Roger Chaffee. La NASA rediseñó la nave antes de que nadie volara en un Apolo."
+  },
+  {
+   "title": "El Apolo 8 rodea la Luna",
+   "place": "Centro Espacial Kennedy → la Luna",
+   "story": "Borman, Lovell y Anders fueron los primeros seres humanos en salir de la órbita terrestre y rodear la Luna. En Nochebuena fotografiaron la salida de la Tierra sobre el horizonte lunar."
+  },
+  {
+   "title": "El Apolo 11 aluniza",
+   "place": "Centro Espacial Kennedy → la Luna",
+   "story": "El Eagle se posó en el mar de la Tranquilidad. Horas después, Neil Armstrong pisó la superficie: \"un pequeño paso para el hombre, un gran salto para la humanidad\"."
+  },
+  {
+   "title": "Apolo 13",
+   "place": "Control de Misión, Houston → la Luna",
+   "story": "Un tanque de oxígeno explotó camino de la Luna. Usando el módulo lunar como bote salvavidas, la tripulación y el Control de Misión improvisaron el regreso seguro a casa."
+  },
+  {
+   "title": "Skylab",
+   "place": "Centro Espacial Kennedy",
+   "story": "La primera estación espacial estadounidense, construida a partir de una etapa superior del Saturno V, resultó dañada en el lanzamiento y fue reparada en órbita. Tres tripulaciones vivieron a bordo, la última durante 84 días."
+  },
+  {
+   "title": "Apolo-Soyuz",
+   "place": "Baikonur y Centro Espacial Kennedy → órbita terrestre",
+   "story": "Un Apolo estadounidense y una Soyuz soviética se acoplaron en órbita, y Tom Stafford y Alekséi Leónov se dieron la mano a través de la escotilla: un apretón de manos de la distensión en el espacio."
+  },
+  {
+   "title": "Viking aterriza en Marte",
+   "place": "Cabo Cañaveral → Marte",
+   "story": "El Viking 1 logró el primer aterrizaje duradero con éxito en Marte y envió las primeras fotografías de su superficie rojiza."
+  },
+  {
+   "title": "Voyager",
+   "place": "Cabo Cañaveral → los planetas exteriores",
+   "story": "El Voyager 1 partió de la Tierra hacia Júpiter y Saturno. En 2012 se convirtió en la primera nave en llegar al espacio interestelar, aún con su Disco de Oro a bordo."
+  },
+  {
+   "title": "El primer transbordador espacial",
+   "place": "Centro Espacial Kennedy",
+   "story": "El Columbia despegó con John Young y Robert Crippen, la primera nave espacial reutilizable, y aterrizó planeando en una pista de California dos días después."
+  },
+  {
+   "title": "Challenger",
+   "place": "Centro Espacial Kennedy",
+   "story": "El Challenger se desintegró 73 segundos después del lanzamiento al fallar con el frío una junta tórica, y murieron sus siete tripulantes, entre ellos la maestra Christa McAuliffe."
+  },
+  {
+   "title": "Mir",
+   "place": "Cosmódromo de Baikonur",
+   "story": "La Unión Soviética lanzó el núcleo de la Mir, la primera estación espacial modular. Estuvo tripulada la mayor parte de los 15 años siguientes y sobrevivió a la propia URSS."
+  },
+  {
+   "title": "El telescopio espacial Hubble",
+   "place": "Centro Espacial Kennedy",
+   "story": "El Discovery puso en órbita el Hubble. Un defecto de su espejo empañó su visión hasta que los astronautas instalaron ópticas correctoras en 1993; después ayudó a precisar la edad del universo."
+  },
+  {
+   "title": "La Estación Espacial Internacional",
+   "place": "Cosmódromo de Baikonur",
+   "story": "Un cohete ruso Protón lanzó Zariá, el primer módulo de la EEI. Quince países construyeron la estación, tripulada de forma continua desde noviembre de 2000."
+  },
+  {
+   "title": "Se pierde el Columbia",
+   "place": "Sobre el este de Texas",
+   "story": "Dañado por un trozo de espuma en el lanzamiento, el Columbia se desintegró en la reentrada; murieron los siete astronautas y los restos quedaron esparcidos por Texas y Luisiana."
+  },
+  {
+   "title": "El primer astronauta de China",
+   "place": "Centro de Lanzamiento de Satélites de Jiuquan",
+   "story": "Yang Liwei dio 14 vueltas a la Tierra en la Shenzhou 5, y China se convirtió en el tercer país en enviar por sus propios medios a un ser humano al espacio."
+  },
+  {
+   "title": "Un cohete aterriza solo",
+   "place": "Cabo Cañaveral, Zona de Aterrizaje 1",
+   "story": "Tras lanzar 11 satélites, la primera etapa de un Falcon 9 de SpaceX regresó y aterrizó en vertical: el comienzo de los cohetes reutilizables de forma habitual."
+  },
+  {
+   "title": "Aterrizaje en la cara oculta de la Luna",
+   "place": "Centro de Lanzamiento de Satélites de Xichang → la Luna",
+   "story": "La Chang’e 4 china realizó el primer aterrizaje suave en la cara oculta de la Luna y transmitió sus señales a través de un satélite situado más allá de la Luna."
+  },
+  {
+   "title": "Crew Dragon",
+   "place": "Centro Espacial Kennedy",
+   "story": "Doug Hurley y Bob Behnken volaron a la EEI en la Crew Dragon de SpaceX: la primera tripulación lanzada desde suelo estadounidense desde 2011 y la primera en una nave privada."
+  },
+  {
+   "title": "Perseverance e Ingenuity",
+   "place": "Cabo Cañaveral → Marte",
+   "story": "El róver Perseverance de la NASA aterrizó en el cráter Jezero para buscar indicios de vida antigua. Su helicóptero polizón Ingenuity realizó el primer vuelo propulsado en otro planeta."
+  },
+  {
+   "title": "El telescopio espacial James Webb",
+   "place": "Kourou (Guayana Francesa) → L2",
+   "story": "Un Ariane 5 lanzó el día de Navidad el mayor telescopio jamás enviado al espacio. El Webb desplegó su espejo dorado a 1,5 millones de km de la Tierra para ver las primeras galaxias."
+  },
+  {
+   "title": "Artemis I",
+   "place": "Centro Espacial Kennedy → la Luna",
+   "story": "El gigantesco cohete SLS de la NASA envió una cápsula Orión sin tripulación alrededor de la Luna y de vuelta: el primer paso para devolver astronautas a la superficie lunar."
+  },
+  {
+   "title": "Chandrayaan-3",
+   "place": "Centro Espacial Satish Dhawan, Sriharikota → la Luna",
+   "story": "La India se convirtió en el cuarto país en aterrizar suavemente en la Luna y el primero en posarse cerca de su polo sur, donde puede haber hielo de agua en cráteres en sombra."
+  }
+ ]
+}

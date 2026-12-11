@@ -20,6 +20,7 @@ import {
 } from 'three';
 
 import { bombardment, chicxulub, formSatellite, sl9, theiaImpact } from './effects';
+import { t } from '../i18n';
 import { PLANETS, orbitAU, type PlanetId } from './model';
 import { drawDistance, type SolarStage } from './stage';
 import { dotTexture, glowTexture } from './textures';
@@ -382,7 +383,7 @@ function jupiterPath(stage: SolarStage, alive: Alive): void {
   const g = new BufferGeometry().setAttribute('position', new BufferAttribute(pts, 3));
   const line = new Line(g, new LineBasicMaterial({ color: 0xffc58a, transparent: true, opacity: 0.85 }));
   stage.scene.add(line);
-  const remove = stage.addLabel('Jupiter’s path (Grand Tack)', () => new Vector3(pts[0], 0.4, pts[2]));
+  const remove = stage.addLabel(t('Jupiter’s path (Grand Tack)'), () => new Vector3(pts[0], 0.4, pts[2]));
   run(stage, alive, (sec) => {
     g.setDrawRange(0, Math.min(n, Math.floor((sec / 5) * n)));
   }, () => {
@@ -486,7 +487,7 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
   'The first solids': condense,
   'A protostar at the centre': (s, alive) => sunFlare(s, alive, { jets: true }),
   'The snow line': (s, alive) => {
-    ring(s, alive, drawDistance(2.7), 0xbfe6ff, 'Snow line - ice beyond, only rock inside');
+    ring(s, alive, drawDistance(2.7), 0xbfe6ff, t('Snow line - ice beyond, only rock inside'));
     streams(s, alive, { n: 700, inner: drawDistance(2.8), outer: drawDistance(12), color: 0xd8f1ff, speed: 0.0008, size: 2.4, flat: 0.08, pixels: true });
   },
   'Jupiter’s core forms': (s, alive) => accrete(s, alive, 'jupiter', 0xffd9a8, 500, 7),
@@ -582,7 +583,7 @@ export const CARD_MOMENTS: Record<string, (stage: SolarStage, alive: Alive) => v
     g.scale.setScalar(1.6);
     g.position.copy(eris.position);
     s.scene.add(g);
-    const remove = s.addLabel('Eris - about Pluto’s size', () => eris.position);
+    const remove = s.addLabel(t('Eris - about Pluto’s size'), () => eris.position);
     run(s, alive, (sec) => {
       g.material.opacity = 0.5 + 0.5 * Math.sin(sec * 3);
     }, () => {

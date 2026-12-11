@@ -72,6 +72,11 @@
               <path d="M12 3v12" /><path d="M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
             </svg>
           </button>
+          <!-- The site's languages (src/lang-picker.ts). -->
+          <div class="lang-pick">
+            <button id="lang-btn" class="info-btn lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" title="Language" data-no-i18n>EN</button>
+            <ul id="lang-menu" class="lang-menu" hidden data-no-i18n></ul>
+          </div>
         </div>
         <div class="year-hero">
           <output id="year-readout" class="year-value" aria-live="off"></output>
@@ -247,6 +252,6 @@
       </div>
     </div>
 
-    <script type="module" src="/src/shell.ts"></script>
+    <script type="module" src="/src/boot.ts"></script>
   </body>
 </html>

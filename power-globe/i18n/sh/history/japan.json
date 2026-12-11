@@ -1,0 +1,755 @@
+{
+ "leaders": [
+  [
+   "Himiko",
+   "Kraljica Vae"
+  ],
+  [
+   "Kinmei",
+   "Car"
+  ],
+  [
+   "Suiko",
+   "Carica"
+  ],
+  [
+   "Princ Šotoku",
+   "Regent"
+  ],
+  [
+   "Tendži",
+   "Car"
+  ],
+  [
+   "Tenmu",
+   "Car"
+  ],
+  [
+   "Džito",
+   "Carica"
+  ],
+  [
+   "Genmei",
+   "Carica"
+  ],
+  [
+   "Šomu",
+   "Car"
+  ],
+  [
+   "Kanmu",
+   "Car"
+  ],
+  [
+   "Saga",
+   "Car"
+  ],
+  [
+   "Daigo",
+   "Car"
+  ],
+  [
+   "Fudživara no Mičinaga",
+   "Regent i vođa dvora"
+  ],
+  [
+   "Ičidžo",
+   "Car"
+  ],
+  [
+   "Širakava",
+   "Car, zatim car u manastiru"
+  ],
+  [
+   "Taira no Kijomori",
+   "Veliki ministar, poglavar Taire"
+  ],
+  [
+   "Minamoto no Joritomo",
+   "Šogun"
+  ],
+  [
+   "Minamoto no Joriie",
+   "Šogun"
+  ],
+  [
+   "Minamoto no Sanetomo",
+   "Šogun"
+  ],
+  [
+   "Hodžo Jošitoki",
+   "Šiken (regent šogunata)"
+  ],
+  [
+   "Hodžo Jasutoki",
+   "Šiken"
+  ],
+  [
+   "Hodžo Tokimune",
+   "Šiken"
+  ],
+  [
+   "Go-Daigo",
+   "Car"
+  ],
+  [
+   "Ašikaga Takaudži",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošiakira",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimicu",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimoči",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošinori",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimasa",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošiteru",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošiaki",
+   "Šogun"
+  ],
+  [
+   "Oda Nobunaga",
+   "Vojskovođa, gospodar središnjeg Japana"
+  ],
+  [
+   "Tojotomi Hidejoši",
+   "Carski regent, zatim taiko"
+  ],
+  [
+   "Go-Jozei",
+   "Car"
+  ],
+  [
+   "Tokugava Iejasu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Hidetada",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iemicu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iecuna",
+   "Šogun"
+  ],
+  [
+   "Tokugava Cunajoši",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ienobu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iecugu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Jošimune",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iešige",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ieharu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ienari",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iejoši",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iesada",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iemoči",
+   "Šogun"
+  ],
+  [
+   "Tokugava Jošinobu",
+   "Šogun"
+  ],
+  [
+   "Komei",
+   "Car"
+  ],
+  [
+   "Meidži",
+   "Car"
+  ],
+  [
+   "Taišo",
+   "Car"
+  ],
+  [
+   "Šova (Hirohito)",
+   "Car"
+  ],
+  [
+   "Akihito",
+   "Car"
+  ],
+  [
+   "Naruhito",
+   "Car"
+  ],
+  [
+   "Daglas Makartur",
+   "Vrhovni komandant savezničkih sila"
+  ],
+  [
+   "Ito Hirobumi",
+   "Premijer"
+  ],
+  [
+   "Kuroda Kijotaka",
+   "Premijer"
+  ],
+  [
+   "Jamagata Aritomo",
+   "Premijer"
+  ],
+  [
+   "Macukata Masajoši",
+   "Premijer"
+  ],
+  [
+   "Ito Hirobumi",
+   "Premijer"
+  ],
+  [
+   "Macukata Masajoši",
+   "Premijer"
+  ],
+  [
+   "Ito Hirobumi",
+   "Premijer"
+  ],
+  [
+   "Okuma Šigenobu",
+   "Premijer"
+  ],
+  [
+   "Jamagata Aritomo",
+   "Premijer"
+  ],
+  [
+   "Ito Hirobumi",
+   "Premijer"
+  ],
+  [
+   "Kacura Taro",
+   "Premijer"
+  ],
+  [
+   "Saiondži Kinmoči",
+   "Premijer"
+  ],
+  [
+   "Kacura Taro",
+   "Premijer"
+  ],
+  [
+   "Saiondži Kinmoči",
+   "Premijer"
+  ],
+  [
+   "Kacura Taro",
+   "Premijer"
+  ],
+  [
+   "Jamamoto Gonnohjoe",
+   "Premijer"
+  ],
+  [
+   "Okuma Šigenobu",
+   "Premijer"
+  ],
+  [
+   "Terauči Masatake",
+   "Premijer"
+  ],
+  [
+   "Hara Takaši",
+   "Premijer"
+  ],
+  [
+   "Takahaši Korekijo",
+   "Premijer"
+  ],
+  [
+   "Kato Tomosaburo",
+   "Premijer"
+  ],
+  [
+   "Jamamoto Gonnohjoe",
+   "Premijer"
+  ],
+  [
+   "Kijoura Keigo",
+   "Premijer"
+  ],
+  [
+   "Kato Takaaki",
+   "Premijer"
+  ],
+  [
+   "Vakacuki Reidžiro",
+   "Premijer"
+  ],
+  [
+   "Tanaka Giiči",
+   "Premijer"
+  ],
+  [
+   "Hamaguči Osači",
+   "Premijer"
+  ],
+  [
+   "Vakacuki Reidžiro",
+   "Premijer"
+  ],
+  [
+   "Inukai Cujoši",
+   "Premijer"
+  ],
+  [
+   "Saito Makoto",
+   "Premijer"
+  ],
+  [
+   "Okada Keisuke",
+   "Premijer"
+  ],
+  [
+   "Hirota Koki",
+   "Premijer"
+  ],
+  [
+   "Hajaši Sendžuro",
+   "Premijer"
+  ],
+  [
+   "Fumimaro Konoe",
+   "Premijer"
+  ],
+  [
+   "Hiranuma Kiičiro",
+   "Premijer"
+  ],
+  [
+   "Nobujuki Abe",
+   "Premijer"
+  ],
+  [
+   "Micumasa Jonai",
+   "Premijer"
+  ],
+  [
+   "Fumimaro Konoe",
+   "Premijer"
+  ],
+  [
+   "Hideki Todžo",
+   "Premijer"
+  ],
+  [
+   "Kuniaki Koiso",
+   "Premijer"
+  ],
+  [
+   "Kantaro Suzuki",
+   "Premijer"
+  ],
+  [
+   "Princ Naruhiko Higašikuni",
+   "Premijer"
+  ],
+  [
+   "Kidžuro Šidehara",
+   "Premijer"
+  ],
+  [
+   "Šigeru Jošida",
+   "Premijer"
+  ],
+  [
+   "Tecu Katajama",
+   "Premijer"
+  ],
+  [
+   "Hitoši Ašida",
+   "Premijer"
+  ],
+  [
+   "Šigeru Jošida",
+   "Premijer"
+  ],
+  [
+   "Ičiro Hatojama",
+   "Premijer"
+  ],
+  [
+   "Tanzan Išibaši",
+   "Premijer"
+  ],
+  [
+   "Nobusuke Kiši",
+   "Premijer"
+  ],
+  [
+   "Hajato Ikeda",
+   "Premijer"
+  ],
+  [
+   "Eisaku Sato",
+   "Premijer"
+  ],
+  [
+   "Kakuei Tanaka",
+   "Premijer"
+  ],
+  [
+   "Takeo Miki",
+   "Premijer"
+  ],
+  [
+   "Takeo Fukuda",
+   "Premijer"
+  ],
+  [
+   "Masajoši Ohira",
+   "Premijer"
+  ],
+  [
+   "Zenko Suzuki",
+   "Premijer"
+  ],
+  [
+   "Jasuhiro Nakasone",
+   "Premijer"
+  ],
+  [
+   "Noboru Takešita",
+   "Premijer"
+  ],
+  [
+   "Sosuke Uno",
+   "Premijer"
+  ],
+  [
+   "Tošiki Kaifu",
+   "Premijer"
+  ],
+  [
+   "Kiiči Mijazava",
+   "Premijer"
+  ],
+  [
+   "Morihiro Hosokava",
+   "Premijer"
+  ],
+  [
+   "Cutomu Hata",
+   "Premijer"
+  ],
+  [
+   "Tomiiči Murajama",
+   "Premijer"
+  ],
+  [
+   "Rjutaro Hašimoto",
+   "Premijer"
+  ],
+  [
+   "Keizo Obuči",
+   "Premijer"
+  ],
+  [
+   "Joširo Mori",
+   "Premijer"
+  ],
+  [
+   "Džuničiro Koizumi",
+   "Premijer"
+  ],
+  [
+   "Šinzo Abe",
+   "Premijer"
+  ],
+  [
+   "Jasuo Fukuda",
+   "Premijer"
+  ],
+  [
+   "Taro Aso",
+   "Premijer"
+  ],
+  [
+   "Jukio Hatojama",
+   "Premijer"
+  ],
+  [
+   "Naoto Kan",
+   "Premijer"
+  ],
+  [
+   "Jošihiko Noda",
+   "Premijer"
+  ],
+  [
+   "Šinzo Abe",
+   "Premijer"
+  ],
+  [
+   "Jošihide Suga",
+   "Premijer"
+  ],
+  [
+   "Fumio Kišida",
+   "Premijer"
+  ],
+  [
+   "Šigeru Išiba",
+   "Premijer"
+  ],
+  [
+   "Sanae Takaiči",
+   "Premijerka"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Džomon grnčarija",
+   "place": "Odai Jamamoto, Aomori",
+   "story": "Lovci-sakupljači u Japanu pravili su neku od najstarije grnčarije na svetu, utiskujući užad u glinu. Njihova kultura Džomon trajala je više od deset hiljada godina."
+  },
+  {
+   "title": "Pirinač stiže u Japan",
+   "place": "Itazuke, Fukuoka",
+   "story": "Doseljenici s Korejskog poluostrva doneli su gajenje pirinča na potopljenim poljima, bronzu i gvožđe na sever Kjušua; radiokarbonski datumi pomeraju prva pirinčana polja na oko 900. p. n. e. Kultura Jajoi proširila se po Honšuu."
+  },
+  {
+   "title": "Kraljica Himiko",
+   "place": "Makimuku, Nara",
+   "story": "Kineske hronike beleže da je Himiko, kraljica-šamanka zemlje Va, 239. poslala izaslanike na dvor Veja i dobila titulu „kraljica Vae, prijateljica Veja“."
+  },
+  {
+   "title": "Kofun grobnice",
+   "place": "Mozu, Sakai",
+   "story": "Kraljevi Jamata sahranjivani su u ogromnim humkama u obliku ključaonice, okruženim jarcima i glinenim figurama haniva. Najveća, Daisen kofun, duga je oko 486 metara."
+  },
+  {
+   "title": "Princ Šotoku",
+   "place": "Ikaruga, Nara",
+   "story": "Kao regent carice Suiko, princ Šotoku zalagao se za budizam i vlast po kineskom uzoru, a pripisuje mu se Ustav od sedamnaest članova iz 604. Njegov hram Horjudži čuva najstarije drvene građevine na svetu."
+  },
+  {
+   "title": "Nara, prva prestonica",
+   "place": "Heidžo-kjo, Nara",
+   "story": "Carica Genmei preselila je dvor u Heidžo-kjo, prestonicu podignutu na mreži ulica kao kineski Čangan pod Tangom. Tu su napisane prve japanske istorije, Kodžiki i Nihon šoki."
+  },
+  {
+   "title": "Veliki Buda u Todai-džiju",
+   "place": "Todai-dži, Nara",
+   "story": "Bronzani Veliki Buda cara Šomua, visok oko 15 metara, posvećen je obredom otvaranja očiju kojem su prisustvovali monasi čak iz Indije. Za njega je potrošen veći deo japanskog bakra."
+  },
+  {
+   "title": "Kjoto postaje prestonica",
+   "place": "Hejan-kjo (Kjoto)",
+   "story": "Car Kanmu preselio je prestonicu u Hejan-kjo, „prestonicu mira i spokoja“. Kjoto će ostati grad careva više od hiljadu godina."
+  },
+  {
+   "title": "Priča o Gendžiju",
+   "place": "Hejan-kjo (Kjoto)",
+   "story": "Murasaki Šikibu, dvorska dama na dvoru Hejan, pisala je do 1008. Priču o Gendžiju - često nazivanu prvim romanom na svetu. Bilo je to doba regenata iz roda Fudživara."
+  },
+  {
+   "title": "Dan-no-ura",
+   "place": "Moreuz Šimonoseki",
+   "story": "Flota Minamota uništila je Tairu na moru u moreuzu Šimonoseki, okončavši rat Genpei. Dečak-car Antoku nestao je zajedno s dvorom Taire."
+  },
+  {
+   "title": "Prvi šogunat",
+   "place": "Kamakura",
+   "story": "Minamoto no Joritomo imenovan je za šoguna i vladao je iz Kamakure. Gotovo sedam vekova stvarna vlast bila je u rukama ratničkih vlada, dok su carevi vladali u Kjotu."
+  },
+  {
+   "title": "Mongolske invazije",
+   "place": "Zaliv Hakata",
+   "story": "Kublaj-kan poslao je flote 1274. i 1281. Samuraji su branili kameni zid oko zaliva Hakata, a 1281. tajfun je uništio invazionu flotu - kamikaze, „božanski vetar“."
+  },
+  {
+   "title": "Šogunat Ašikaga",
+   "place": "Muromači, Kjoto",
+   "story": "Pošto je car Go-Daigo 1333. srušio Kamakuru, njegov general Ašikaga Takaudži okrenuo se protiv njega i postao šogun, vladajući iz kjotske četvrti Muromači."
+  },
+  {
+   "title": "Zlatni paviljon",
+   "place": "Kinkaku-dži, Kjoto",
+   "story": "Šogun Ašikaga Jošimicu sagradio je vilu prekrivenu zlatnim listićima kraj jezera na severu Kjota. Posle njegove smrti postala je hram; izgorela je 1950. i obnovljena 1955."
+  },
+  {
+   "title": "Rat Onin",
+   "place": "Kjoto",
+   "story": "Spor oko šogunovog naslednika doveo je velike gospodare do desetogodišnjih borbi u Kjotu, u kojima je izgoreo veliki deo grada. Šogunat se nikada nije oporavio: počelo je Sengoku, doba zaraćenih država."
+  },
+  {
+   "title": "Dolazak Portugalaca",
+   "place": "Tanegašima",
+   "story": "Portugalski trgovci koje je vetar izbacio na Tanegašimu doneli su prvo vatreno oružje; za nekoliko decenija japanski kovači pravili su ga na desetine hiljada. Franja Ksaverski doneo je hrišćanstvo 1549."
+  },
+  {
+   "title": "Nobunaga zauzima Kjoto",
+   "place": "Kjoto",
+   "story": "Oda Nobunaga, gospodar Ovarija, ušao je u Kjoto i postavio marionetskog šoguna. Masovnom upotrebom pušaka osvojio je središnji Japan pre svoje smrti u Honno-džiju 1582."
+  },
+  {
+   "title": "Hidejoši ujedinjuje Japan",
+   "place": "Odavara",
+   "story": "Tojotomi Hidejoši, sin pešaka koji se uzdigao pod Nobunagom, zauzeo je zamak Hodžoa u Odavari i pokorio poslednje nezavisne gospodare. Japan je prvi put posle više od jednog veka bio ujedinjen."
+  },
+  {
+   "title": "Invazije na Koreju",
+   "place": "Busan",
+   "story": "Hidejoši je poslao oko 150.000 ljudi u Koreju, navodno na putu da osvoji Kinu pod Mingom. Flota korejskog admirala I Sun-sina i vojske Minga odbile su ih; trupe su se povukle posle njegove smrti 1598."
+  },
+  {
+   "title": "Sekigahara",
+   "place": "Sekigahara, Gifu",
+   "story": "Istočna vojska Tokugave Iejasua sukobila se sa Zapadnom vojskom odanom Hidejošijevom nasledniku u maglovitom planinskom prolazu. Prebegavanja usred bitke donela su Iejasuu pobedu - i Japan."
+  },
+  {
+   "title": "Šogunat Tokugava",
+   "place": "Edo (Tokio)",
+   "story": "Car je Iejasua imenovao za šoguna. Vladajući iz Eda, njegova porodica čuvala je mir 265 godina, a daimjoi su morali da svaku drugu godinu provode na šogunovom dvoru."
+  },
+  {
+   "title": "Zatvorena zemlja",
+   "place": "Dedžima, Nagasaki",
+   "story": "Šogunat je zabranio hrišćanstvo, proterao Portugalce i zabranio Japancima odlazak u inostranstvo. Trgovati su mogli samo holandski i kineski brodovi, a Holanđani su bili ograničeni na sićušno ostrvo Dedžima."
+  },
+  {
+   "title": "Veliki talas",
+   "place": "Edo (Tokio)",
+   "story": "Hokusaijev drvorez talasa koji se nadvija nad čamcima, s planinom Fudži u daljini, bio je vrhunac umetnosti ukijo-e - slika „lebdećeg sveta“ građana Eda."
+  },
+  {
+   "title": "Crni brodovi",
+   "place": "Uraga, Edski zaliv",
+   "story": "Američki komodor Metju Peri uplovio je u Edski zaliv s četiri ratna broda i zahtevao da Japan otvori svoje luke. Sledeće godine šogunat je potpisao Konvenciju iz Kanagave."
+  },
+  {
+   "title": "Meidži restauracija",
+   "place": "Kjoto",
+   "story": "Samuraji iz Sacume i Čošua zbacili su poslednjeg šoguna i vratili vlast mladom caru Meidžiju. Prestonica je preseljena u Edo, preimenovan u Tokio, a Japan je krenuo u modernizaciju."
+  },
+  {
+   "title": "Meidži ustav",
+   "place": "Tokio",
+   "story": "Japan je postao prva ustavna monarhija u Aziji, s izabranim parlamentom - iako je car zadržao vrhovnu komandu nad vojskom i mornaricom."
+  },
+  {
+   "title": "Prvi kinesko-japanski rat",
+   "place": "Reka Jalu",
+   "story": "Modernizovana japanska mornarica i vojska porazile su Kinu pod dinastijom Ćing za nekoliko meseci. Kina se odrekla Tajvana i vlasti nad Korejom; Japan je dobio svoju prvu koloniju."
+  },
+  {
+   "title": "Rusko-japanski rat",
+   "place": "Cušimski moreuz",
+   "story": "Flota admirala Toga potopila je ili zarobila gotovo celu rusku Baltičku flotu kod Cušime - prvi poraz jedne evropske velike sile od azijske u modernom dobu."
+  },
+  {
+   "title": "Japan pripaja Koreju",
+   "place": "Seul",
+   "story": "Ugovor nametnut korejskoj vladi učinio je Koreju japanskom kolonijom. Trideset pet godina Korejci su živeli pod vojnom upravom, a kasnije su primoravani da uzmu japanska imena."
+  },
+  {
+   "title": "Veliki zemljotres u Kantou",
+   "place": "Tokio i Jokohama",
+   "story": "Zemljotres jačine 7,9 udario je u vreme ručka, a požari su progutali Tokio i Jokohamu. Poginulo je više od 100.000 ljudi, a rulje su ubile hiljade Korejaca lažno okrivljenih za požare."
+  },
+  {
+   "title": "Zauzimanje Mandžurije",
+   "place": "Mukden (Šenjang)",
+   "story": "Japanski oficiri digli su u vazduh deo sopstvene pruge kod Mukdena i okrivili Kinu, a zatim pregazili Mandžuriju i osnovali marionetsku državu Mandžukuo."
+  },
+  {
+   "title": "Perl Harbor",
+   "place": "Perl Harbor, Havaji",
+   "story": "Posle četiri godine rata u Kini i američkog naftnog embarga, japanski nosači napali su Pacifičku flotu SAD, ubivši više od 2.400 Amerikanaca, i krenuli u napad širom Jugoistočne Azije."
+  },
+  {
+   "title": "Hirošima i Nagasaki",
+   "place": "Hirošima",
+   "story": "Sjedinjene Države bacile su atomske bombe na Hirošimu 6. avgusta i na Nagasaki 9. avgusta. Ubijeno je oko 110.000 do 210.000 ljudi, većinom civila."
+  },
+  {
+   "title": "Japan kapitulira",
+   "place": "Tokijski zaliv",
+   "story": "Car Hirohito objavio je kapitulaciju preko radija 15. avgusta; akt je potpisan na brodu USS Misuri 2. septembra. Japansko carstvo je raspušteno, a zemlja okupirana."
+  },
+  {
+   "title": "Posleratni ustav",
+   "place": "Tokio",
+   "story": "Izrađen pod američkom okupacijom, novi ustav učinio je cara simbolom, dao ženama pravo glasa, a u članu 9 odrekao se rata. Nikada nije menjan."
+  },
+  {
+   "title": "Šinkansen",
+   "place": "Pruga Tokaido, kod planine Fudži",
+   "story": "Tokaido šinkansen otvoren je između Tokija i Osake, prva brza železnica na svetu, s brzinom do 210 km/h. Za šest decenija prevezao je milijarde ljudi, a nijedan putnik nije poginuo u nesreći."
+  },
+  {
+   "title": "Olimpijske igre u Tokiju",
+   "place": "Nacionalni stadion, Tokio",
+   "story": "Prve Olimpijske igre u Aziji otvorene su u Tokiju; plamen je upalio Jošinori Sakai, student rođen u Hirošimi na dan bombe. Igre su svetu objavile oporavak Japana."
+  },
+  {
+   "title": "Japansko privredno čudo",
+   "place": "Tokio",
+   "story": "Rastući oko 10% godišnje, Japan je prestigao Zapadnu Nemačku i postao druga privreda sveta. Tojota, Soni i Honda postali su poznata imena širom sveta."
+  },
+  {
+   "title": "Puca balon",
+   "place": "Tokijska berza",
+   "story": "Indeks Nikei dostigao je vrhunac krajem 1989, a zatim je 1990. izgubio trećinu vrednosti dok je pucao balon nekretnina i akcija - početak japanskih „izgubljenih decenija“ sporog rasta."
+  },
+  {
+   "title": "Zemljotres i cunami u Tohokuu",
+   "place": "Kod obale Tohokua",
+   "story": "Zemljotres jačine 9,0 podigao je cunami koji je opustošio severoistočnu obalu, ubio oko 18.500 ljudi i izazvao topljenje jezgara u nuklearnoj elektrani Fukušima Daiiči."
+  },
+  {
+   "title": "Doba Reiva",
+   "place": "Carska palata, Tokio",
+   "story": "Car Akihito postao je prvi koji je abdicirao posle dva veka, a presto je preuzeo njegov sin Naruhito, otvorivši doba Reiva - „lepa harmonija“."
+  }
+ ]
+}

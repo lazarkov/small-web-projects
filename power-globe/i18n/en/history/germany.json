@@ -1,0 +1,622 @@
+{
+ "leaders": [
+  [
+   "Arminius",
+   "Chief of the Cherusci"
+  ],
+  [
+   "Charlemagne",
+   "Emperor"
+  ],
+  [
+   "Louis the Pious",
+   "Emperor"
+  ],
+  [
+   "Louis the German",
+   "King of East Francia"
+  ],
+  [
+   "Henry the Fowler",
+   "King of East Francia"
+  ],
+  [
+   "Otto the Great",
+   "King, then Emperor"
+  ],
+  [
+   "Otto II",
+   "Emperor"
+  ],
+  [
+   "Otto III",
+   "Emperor"
+  ],
+  [
+   "Henry II",
+   "Emperor"
+  ],
+  [
+   "Conrad II",
+   "Emperor"
+  ],
+  [
+   "Henry III",
+   "Emperor"
+  ],
+  [
+   "Henry IV",
+   "Emperor"
+  ],
+  [
+   "Henry V",
+   "Emperor"
+  ],
+  [
+   "Lothair III",
+   "Emperor"
+  ],
+  [
+   "Conrad III",
+   "King of the Romans"
+  ],
+  [
+   "Frederick Barbarossa",
+   "Emperor"
+  ],
+  [
+   "Henry VI",
+   "Emperor"
+  ],
+  [
+   "Otto IV",
+   "Emperor"
+  ],
+  [
+   "Frederick II",
+   "Emperor"
+  ],
+  [
+   "Rudolf I",
+   "King of the Romans"
+  ],
+  [
+   "Louis IV",
+   "Emperor"
+  ],
+  [
+   "Charles IV",
+   "Emperor"
+  ],
+  [
+   "Sigismund",
+   "Emperor"
+  ],
+  [
+   "Frederick III",
+   "Emperor"
+  ],
+  [
+   "Maximilian I",
+   "Emperor"
+  ],
+  [
+   "Charles V",
+   "Emperor"
+  ],
+  [
+   "Ferdinand I",
+   "Emperor"
+  ],
+  [
+   "Maximilian II",
+   "Emperor"
+  ],
+  [
+   "Rudolf II",
+   "Emperor"
+  ],
+  [
+   "Matthias",
+   "Emperor"
+  ],
+  [
+   "Ferdinand II",
+   "Emperor"
+  ],
+  [
+   "Ferdinand III",
+   "Emperor"
+  ],
+  [
+   "Leopold I",
+   "Emperor"
+  ],
+  [
+   "Joseph I",
+   "Emperor"
+  ],
+  [
+   "Charles VI",
+   "Emperor"
+  ],
+  [
+   "Charles VII",
+   "Emperor"
+  ],
+  [
+   "Francis I",
+   "Emperor"
+  ],
+  [
+   "Joseph II",
+   "Emperor"
+  ],
+  [
+   "Leopold II",
+   "Emperor"
+  ],
+  [
+   "Francis II",
+   "Emperor"
+  ],
+  [
+   "Frederick William",
+   "Elector of Brandenburg (the Great Elector)"
+  ],
+  [
+   "Frederick I",
+   "King in Prussia"
+  ],
+  [
+   "Frederick William I",
+   "King in Prussia"
+  ],
+  [
+   "Frederick the Great",
+   "King of Prussia"
+  ],
+  [
+   "Frederick William II",
+   "King of Prussia"
+  ],
+  [
+   "Frederick William III",
+   "King of Prussia"
+  ],
+  [
+   "Frederick William IV",
+   "King of Prussia"
+  ],
+  [
+   "Wilhelm I",
+   "King, then Emperor"
+  ],
+  [
+   "Frederick III",
+   "Emperor"
+  ],
+  [
+   "Wilhelm II",
+   "Emperor"
+  ],
+  [
+   "Otto von Bismarck",
+   "Chancellor"
+  ],
+  [
+   "Leo von Caprivi",
+   "Chancellor"
+  ],
+  [
+   "Chlodwig zu Hohenlohe-Schillingsfürst",
+   "Chancellor"
+  ],
+  [
+   "Bernhard von Bülow",
+   "Chancellor"
+  ],
+  [
+   "Theobald von Bethmann Hollweg",
+   "Chancellor"
+  ],
+  [
+   "Georg Michaelis",
+   "Chancellor"
+  ],
+  [
+   "Georg von Hertling",
+   "Chancellor"
+  ],
+  [
+   "Prince Max of Baden",
+   "Chancellor"
+  ],
+  [
+   "Friedrich Ebert",
+   "President"
+  ],
+  [
+   "Paul von Hindenburg",
+   "President"
+  ],
+  [
+   "Philipp Scheidemann",
+   "Chancellor"
+  ],
+  [
+   "Gustav Bauer",
+   "Chancellor"
+  ],
+  [
+   "Hermann Müller",
+   "Chancellor"
+  ],
+  [
+   "Constantin Fehrenbach",
+   "Chancellor"
+  ],
+  [
+   "Joseph Wirth",
+   "Chancellor"
+  ],
+  [
+   "Wilhelm Cuno",
+   "Chancellor"
+  ],
+  [
+   "Gustav Stresemann",
+   "Chancellor"
+  ],
+  [
+   "Wilhelm Marx",
+   "Chancellor"
+  ],
+  [
+   "Hans Luther",
+   "Chancellor"
+  ],
+  [
+   "Wilhelm Marx",
+   "Chancellor"
+  ],
+  [
+   "Hermann Müller",
+   "Chancellor"
+  ],
+  [
+   "Heinrich Brüning",
+   "Chancellor"
+  ],
+  [
+   "Franz von Papen",
+   "Chancellor"
+  ],
+  [
+   "Kurt von Schleicher",
+   "Chancellor"
+  ],
+  [
+   "Adolf Hitler",
+   "Chancellor, then dictator"
+  ],
+  [
+   "Karl Dönitz",
+   "President"
+  ],
+  [
+   "Allied Control Council",
+   "Occupying powers"
+  ],
+  [
+   "Theodor Heuss",
+   "President (West)"
+  ],
+  [
+   "Heinrich Lübke",
+   "President (West)"
+  ],
+  [
+   "Gustav Heinemann",
+   "President (West)"
+  ],
+  [
+   "Walter Scheel",
+   "President (West)"
+  ],
+  [
+   "Karl Carstens",
+   "President (West)"
+  ],
+  [
+   "Richard von Weizsäcker",
+   "President"
+  ],
+  [
+   "Roman Herzog",
+   "President"
+  ],
+  [
+   "Johannes Rau",
+   "President"
+  ],
+  [
+   "Horst Köhler",
+   "President"
+  ],
+  [
+   "Christian Wulff",
+   "President"
+  ],
+  [
+   "Joachim Gauck",
+   "President"
+  ],
+  [
+   "Frank-Walter Steinmeier",
+   "President"
+  ],
+  [
+   "Konrad Adenauer",
+   "Chancellor (West)"
+  ],
+  [
+   "Ludwig Erhard",
+   "Chancellor (West)"
+  ],
+  [
+   "Kurt Georg Kiesinger",
+   "Chancellor (West)"
+  ],
+  [
+   "Willy Brandt",
+   "Chancellor (West)"
+  ],
+  [
+   "Helmut Schmidt",
+   "Chancellor (West)"
+  ],
+  [
+   "Helmut Kohl",
+   "Chancellor"
+  ],
+  [
+   "Wilhelm Pieck",
+   "President (East)"
+  ],
+  [
+   "Walter Ulbricht",
+   "Leader (East)"
+  ],
+  [
+   "Erich Honecker",
+   "Leader (East)"
+  ],
+  [
+   "Egon Krenz",
+   "Leader (East)"
+  ],
+  [
+   "Lothar de Maizière",
+   "Prime Minister (East)"
+  ],
+  [
+   "Gerhard Schröder",
+   "Chancellor"
+  ],
+  [
+   "Angela Merkel",
+   "Chancellor"
+  ],
+  [
+   "Olaf Scholz",
+   "Chancellor"
+  ],
+  [
+   "Friedrich Merz",
+   "Chancellor"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Teutoburg Forest",
+   "place": "Kalkriese",
+   "story": "Germanic tribes under Arminius ambushed and destroyed three Roman legions in September AD 9, and Rome never again tried to rule east of the Rhine."
+  },
+  {
+   "title": "Charlemagne",
+   "place": "Aachen",
+   "story": "The Frankish king Charlemagne, who ruled from his palace at Aachen, was crowned emperor by Pope Leo III in Rome on Christmas Day."
+  },
+  {
+   "title": "The Treaty of Verdun",
+   "place": "Verdun",
+   "story": "Charlemagne’s grandsons divided his empire into three; Louis the German’s eastern kingdom became the core of later Germany."
+  },
+  {
+   "title": "The Holy Roman Empire",
+   "place": "Rome",
+   "story": "Otto I, who had beaten the Magyars at the Lechfeld in 955, was crowned emperor in Rome - the start of the Holy Roman Empire, which lasted until 1806."
+  },
+  {
+   "title": "The walk to Canossa",
+   "place": "Canossa",
+   "story": "Excommunicated in a quarrel over who appointed bishops, Emperor Henry IV waited three days in the snow at Canossa before Pope Gregory VII lifted the ban."
+  },
+  {
+   "title": "The Golden Bull",
+   "place": "Nuremberg",
+   "story": "Charles IV fixed how seven prince-electors would choose each king of the Romans - the empire’s constitution for 450 years."
+  },
+  {
+   "title": "The Hanseatic League",
+   "place": "Lübeck",
+   "story": "Merchant towns led by Lübeck met in their first general diet; the Hanse’s cogs dominated Baltic and North Sea trade for two centuries."
+  },
+  {
+   "title": "Gutenberg’s press",
+   "place": "Mainz",
+   "story": "Johannes Gutenberg’s press with movable metal type made books cheap and fast to copy; his Bible, about 180 copies, was finished in Mainz by 1455."
+  },
+  {
+   "title": "Luther’s Theses",
+   "place": "Wittenberg",
+   "story": "Martin Luther challenged the sale of indulgences in 95 theses, by tradition nailed to the Castle Church door - the start of the Reformation that split Western Christianity."
+  },
+  {
+   "title": "The Peasants’ War",
+   "place": "Frankenhausen",
+   "story": "Some 300,000 peasants rose against their lords, demanding an end to serfdom; the princes crushed them, and perhaps 100,000 were killed."
+  },
+  {
+   "title": "The Thirty Years’ War",
+   "place": "Prague",
+   "story": "A religious war, fought largely on German soil, killed perhaps a third of the people of some regions through battle, famine and plague."
+  },
+  {
+   "title": "The Peace of Westphalia",
+   "place": "Münster",
+   "story": "Treaties signed at Münster and Osnabrück ended the war and left the empire a patchwork of some 300 near-sovereign states."
+  },
+  {
+   "title": "The Kingdom of Prussia",
+   "place": "Königsberg",
+   "story": "The Elector of Brandenburg crowned himself King in Prussia at Königsberg; his kingdom grew into Germany’s leading power."
+  },
+  {
+   "title": "Frederick the Great",
+   "place": "Potsdam",
+   "story": "Frederick II seized Silesia from Austria and made Prussia a great power - while composing flute sonatas and corresponding with Voltaire."
+  },
+  {
+   "title": "The end of the Holy Roman Empire",
+   "place": "Vienna",
+   "story": "Defeated by Napoleon, Francis II gave up the imperial crown, ending an empire that had lasted almost a thousand years."
+  },
+  {
+   "title": "The Battle of Leipzig",
+   "place": "Leipzig",
+   "story": "In the Battle of the Nations, half a million Prussian, Austrian, Russian and Swedish soldiers and Napoleon’s army fought for four days; Napoleon lost and retreated over the Rhine."
+  },
+  {
+   "title": "The Zollverein",
+   "place": "Berlin",
+   "story": "A customs union led by Prussia removed tariffs between most German states - an economic union decades before a political one."
+  },
+  {
+   "title": "The Frankfurt Parliament",
+   "place": "Frankfurt",
+   "story": "After the March revolutions, an elected all-German parliament met in St Paul’s Church and wrote a liberal constitution - which the king of Prussia refused."
+  },
+  {
+   "title": "German Unification",
+   "place": "Versailles",
+   "story": "After three wars engineered by Bismarck, Wilhelm I of Prussia was proclaimed German Emperor in the Hall of Mirrors at Versailles."
+  },
+  {
+   "title": "The Berlin Conference",
+   "place": "Berlin",
+   "story": "Bismarck hosted the European powers as they set the rules for dividing Africa; Germany took colonies in Togo, Cameroon, South West and East Africa and the Pacific."
+  },
+  {
+   "title": "Benz’s Motorwagen",
+   "place": "Mannheim",
+   "story": "Carl Benz patented a three-wheeled carriage driven by a petrol engine, the first practical car; in 1888 Bertha Benz drove it 106 km to show it worked."
+  },
+  {
+   "title": "Genocide in South West Africa",
+   "place": "Waterberg, Namibia",
+   "story": "After the Herero and Nama rose against colonial rule, German troops drove them into the desert and camps; tens of thousands died - the century’s first genocide."
+  },
+  {
+   "title": "The First World War",
+   "place": "Berlin",
+   "story": "Germany declared war on Russia and then France; by 1918 about two million German soldiers were dead."
+  },
+  {
+   "title": "The November Revolution",
+   "place": "Kiel",
+   "story": "Sailors mutinied at Kiel, revolution spread, the Kaiser abdicated and a republic was proclaimed in Berlin on 9 November."
+  },
+  {
+   "title": "The Treaty of Versailles",
+   "place": "Versailles",
+   "story": "Germany signed the peace in the Hall of Mirrors: it lost its colonies and an eighth of its land, accepted blame for the war and owed reparations."
+  },
+  {
+   "title": "The Weimar Republic",
+   "place": "Weimar",
+   "story": "An assembly meeting in Weimar gave Germany a democratic constitution, with votes for women; the republic lasted fourteen years."
+  },
+  {
+   "title": "Hyperinflation",
+   "place": "Berlin",
+   "story": "Prices doubled every few days; by November one US dollar cost 4.2 trillion marks, and savings were wiped out."
+  },
+  {
+   "title": "Hitler takes power",
+   "place": "Berlin",
+   "story": "Hitler was appointed chancellor and within months had abolished democracy, banned other parties and set up the first concentration camps."
+  },
+  {
+   "title": "Kristallnacht",
+   "place": "Berlin",
+   "story": "In a night of state-organised violence, synagogues were burned and Jewish shops smashed across Germany; 30,000 Jewish men were sent to camps."
+  },
+  {
+   "title": "War",
+   "place": "Westerplatte",
+   "story": "Germany invaded Poland, starting the Second World War in Europe."
+  },
+  {
+   "title": "The Wannsee Conference",
+   "place": "Wannsee, Berlin",
+   "story": "Senior officials coordinated the \"Final Solution\". The Holocaust murdered six million Jews."
+  },
+  {
+   "title": "Surrender",
+   "place": "Berlin",
+   "story": "Germany surrendered unconditionally; it was divided into four occupation zones, and Berlin into four sectors."
+  },
+  {
+   "title": "The Berlin Airlift",
+   "place": "Berlin Tempelhof",
+   "story": "When the Soviets cut the roads and railways to West Berlin, American and British planes flew in food and coal for more than a year - at the peak, one landing every minute."
+  },
+  {
+   "title": "Two Germanys",
+   "place": "Bonn",
+   "story": "The Federal Republic was founded in the west, with Bonn as its capital; the German Democratic Republic followed in the east in October."
+  },
+  {
+   "title": "The Miracle of Bern",
+   "place": "Bern",
+   "story": "West Germany beat the favourites Hungary 3-2 in the World Cup final in the rain at Bern - for many, the moment the post-war country found its feet."
+  },
+  {
+   "title": "The Berlin Wall",
+   "place": "Berlin",
+   "story": "East Germany sealed West Berlin overnight with barbed wire, then a wall, to stop people fleeing west."
+  },
+  {
+   "title": "Brandt kneels in Warsaw",
+   "place": "Warsaw",
+   "story": "At the memorial to the Warsaw Ghetto Uprising, Chancellor Willy Brandt knelt in silence - an apology that opened Germany’s reconciliation with the East."
+  },
+  {
+   "title": "Fall of the Berlin Wall",
+   "place": "Berlin",
+   "story": "After weeks of peaceful protest the border opened, and Berliners climbed the Wall at the Brandenburg Gate."
+  },
+  {
+   "title": "Reunification",
+   "place": "Berlin",
+   "story": "At midnight on 3 October the black, red and gold flag rose before the Reichstag: East and West Germany were one country again."
+  },
+  {
+   "title": "The euro",
+   "place": "Frankfurt",
+   "story": "Euro notes and coins replaced the Deutsche Mark; the European Central Bank that manages the currency sits in Frankfurt."
+  }
+ ]
+}

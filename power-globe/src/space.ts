@@ -24,8 +24,8 @@ import {
 import type { Clock } from './clock';
 import { lonLatToVec3, type Globe } from './globe';
 import { apolloModel, LunarFlight, lunarMission } from './lunar';
-import { OrbitFlight, orbitalMission } from './orbits';
-import type { Tour, TourStop } from './tour';
+import { craftName, OrbitFlight, orbitalMission } from './orbits';
+import { englishText, type Tour, type TourStop } from './tour';
 
 /**
  * What is above the globe: the Moon, and - from 1957 - the satellites.
@@ -113,7 +113,7 @@ const MENTIONS: Mention[] = [
 
 /** The space objects a stop's text names (at most two crafts, plus the Moon or Mars). */
 export function mentions(stop: TourStop): { kind: Mention['kind']; label: string; shape?: Shape }[] {
-  const text = `${stop.title} ${stop.story}`;
+  const text = englishText(stop);
   const out: { kind: Mention['kind']; label: string; shape?: Shape }[] = [];
   for (const m of MENTIONS) {
     const hit = text.match(m.test);
@@ -347,7 +347,7 @@ export function setupSpace(opts: { globe: Globe; clock: Clock; tour: Tour; year:
       }
       const el = document.createElement('div');
       el.className = 'space-label';
-      el.textContent = m.label;
+      el.textContent = craftName(m.label);
       labelHost.append(el);
       focus.push({ label: m.label, obj, el, slot: m.kind === 'craft' ? slot++ : -1, kind: m.kind });
     }

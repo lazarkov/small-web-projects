@@ -18,7 +18,47 @@ import {
 } from 'three';
 
 import { lonLatToVec3 } from './globe';
-import type { TourStop } from './tour';
+import { t } from './i18n';
+import { englishText, type TourStop } from './tour';
+
+/**
+ * A craft's or world's name as shown on its label. The English names stay the
+ * labels' identity (matched against cards and each other); only the shown
+ * text is translated.
+ */
+export function craftName(label: string): string {
+  const apollo = label.match(/^Apollo (\d+)$/);
+  if (apollo) return t('Apollo {n}', { n: apollo[1] });
+  const names: Record<string, () => string> = {
+    'The Moon': () => t('The Moon'),
+    Mars: () => t('Mars'),
+    'Apollo–Soyuz': () => t('Apollo–Soyuz'),
+    Apollo: () => t('Apollo'),
+    'International Space Station': () => t('International Space Station'),
+    Skylab: () => t('Skylab'),
+    Mir: () => t('Mir'),
+    Tiangong: () => t('Tiangong'),
+    'Hubble Space Telescope': () => t('Hubble Space Telescope'),
+    'James Webb Space Telescope': () => t('James Webb Space Telescope'),
+    'Sputnik 1': () => t('Sputnik 1'),
+    'Explorer 1': () => t('Explorer 1'),
+    Telstar: () => t('Telstar'),
+    'Voyager 1': () => t('Voyager 1'),
+    'Vostok 1': () => t('Vostok 1'),
+    'Vostok 6': () => t('Vostok 6'),
+    'Friendship 7': () => t('Friendship 7'),
+    'Freedom 7': () => t('Freedom 7'),
+    'Shenzhou 5': () => t('Shenzhou 5'),
+    'Crew Dragon': () => t('Crew Dragon'),
+    Soyuz: () => t('Soyuz'),
+    'Space Shuttle': () => t('Space Shuttle'),
+    Satellite: () => t('Satellite'),
+    'Orion · Artemis I': () => t('Orion · Artemis I'),
+    'Chang’e 4': () => t('Chang’e 4'),
+    'Chandrayaan-3': () => t('Chandrayaan-3'),
+  };
+  return names[label]?.() ?? label;
+}
 
 /**
  * Flights around the Earth. Open a card about Gagarin, Tereshkova, Glenn,
@@ -224,7 +264,7 @@ const MISSIONS: { test: RegExp; label: string; model: () => Group; kind?: 'subor
 /** The flight around the Earth a card describes, if any (not when it is about the Moon). */
 export function orbitalMission(stop: TourStop): OrbitSpec | null {
   // The title first: Shepard's story mentions Gagarin, but the card is about Freedom 7.
-  for (const text of [stop.title, `${stop.title} ${stop.story}`]) {
+  for (const text of [stop.en ?? stop.title, englishText(stop)]) {
     const m = MISSIONS.find((x) => x.test.test(text));
     if (m) return { label: m.label, model: m.model, kind: m.kind ?? 'orbit', lands: m.lands, site: [stop.lon, stop.lat], azimuth: m.azimuth };
   }
@@ -294,7 +334,7 @@ export class OrbitFlight {
     this.theta = 0;
     this.t = 0;
     this.phase = 'up';
-    this.label.textContent = spec.label;
+    this.label.textContent = craftName(spec.label);
     this.label.hidden = false;
     if (spec.kind === 'orbit') this.drawRing();
   }

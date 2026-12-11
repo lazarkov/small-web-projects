@@ -1,0 +1,348 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "Commander-in-Chief of the Continental Army"
+  ],
+  [
+   "George Washington",
+   "President"
+  ],
+  [
+   "John Adams",
+   "President"
+  ],
+  [
+   "Thomas Jefferson",
+   "President"
+  ],
+  [
+   "James Madison",
+   "President"
+  ],
+  [
+   "James Monroe",
+   "President"
+  ],
+  [
+   "John Quincy Adams",
+   "President"
+  ],
+  [
+   "Andrew Jackson",
+   "President"
+  ],
+  [
+   "Martin Van Buren",
+   "President"
+  ],
+  [
+   "William Henry Harrison",
+   "President"
+  ],
+  [
+   "John Tyler",
+   "President"
+  ],
+  [
+   "James K. Polk",
+   "President"
+  ],
+  [
+   "Zachary Taylor",
+   "President"
+  ],
+  [
+   "Millard Fillmore",
+   "President"
+  ],
+  [
+   "Franklin Pierce",
+   "President"
+  ],
+  [
+   "James Buchanan",
+   "President"
+  ],
+  [
+   "Abraham Lincoln",
+   "President"
+  ],
+  [
+   "Andrew Johnson",
+   "President"
+  ],
+  [
+   "Ulysses S. Grant",
+   "President"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "President"
+  ],
+  [
+   "James A. Garfield",
+   "President"
+  ],
+  [
+   "Chester A. Arthur",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "Benjamin Harrison",
+   "President"
+  ],
+  [
+   "Grover Cleveland",
+   "President"
+  ],
+  [
+   "William McKinley",
+   "President"
+  ],
+  [
+   "Theodore Roosevelt",
+   "President"
+  ],
+  [
+   "William Howard Taft",
+   "President"
+  ],
+  [
+   "Woodrow Wilson",
+   "President"
+  ],
+  [
+   "Warren G. Harding",
+   "President"
+  ],
+  [
+   "Calvin Coolidge",
+   "President"
+  ],
+  [
+   "Herbert Hoover",
+   "President"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "President"
+  ],
+  [
+   "Harry S. Truman",
+   "President"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "President"
+  ],
+  [
+   "John F. Kennedy",
+   "President"
+  ],
+  [
+   "Lyndon B. Johnson",
+   "President"
+  ],
+  [
+   "Richard Nixon",
+   "President"
+  ],
+  [
+   "Gerald Ford",
+   "President"
+  ],
+  [
+   "Jimmy Carter",
+   "President"
+  ],
+  [
+   "Ronald Reagan",
+   "President"
+  ],
+  [
+   "George H. W. Bush",
+   "President"
+  ],
+  [
+   "Bill Clinton",
+   "President"
+  ],
+  [
+   "George W. Bush",
+   "President"
+  ],
+  [
+   "Barack Obama",
+   "President"
+  ],
+  [
+   "Donald Trump",
+   "President"
+  ],
+  [
+   "Joe Biden",
+   "President"
+  ],
+  [
+   "Donald Trump",
+   "President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Cahokia",
+   "place": "Cahokia, Illinois",
+   "story": "Around 1050 Cahokia grew into the largest city north of Mexico, a planned Mississippian centre of earthen mounds and plazas home to perhaps 15,000 people."
+  },
+  {
+   "title": "The Haudenosaunee Confederacy",
+   "place": "Onondaga",
+   "story": "Five nations - the Mohawk, Oneida, Onondaga, Cayuga and Seneca - bound themselves under the Great Law of Peace, one of the oldest participatory governments in the world."
+  },
+  {
+   "title": "St. Augustine",
+   "place": "Florida",
+   "story": "Spain founded St. Augustine, now the oldest continuously inhabited European-founded settlement in the United States."
+  },
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "The Virginia Company planted the first permanent English settlement in North America. Most of its first colonists died within a year."
+  },
+  {
+   "title": "Enslaved Africans arrive in Virginia",
+   "place": "Point Comfort",
+   "story": "About twenty captive Africans were brought ashore at Point Comfort - the start of more than two centuries of slavery in the English colonies and the United States."
+  },
+  {
+   "title": "The Mayflower",
+   "place": "Plymouth, Massachusetts",
+   "story": "The Pilgrims landed at Plymouth after signing the Mayflower Compact, an early agreement to govern themselves by majority rule."
+  },
+  {
+   "title": "The French and Indian War",
+   "place": "Forks of the Ohio",
+   "story": "Britain and France fought for the continent. Britain won, but the war’s debts led it to tax the colonies - and the colonists to resist."
+  },
+  {
+   "title": "The Boston Tea Party",
+   "place": "Boston",
+   "story": "Colonists protesting taxation without representation dumped 342 chests of East India Company tea into Boston Harbor."
+  },
+  {
+   "title": "Lexington and Concord",
+   "place": "Massachusetts",
+   "story": "British troops and colonial militia exchanged the first shots of the American Revolutionary War - \"the shot heard round the world\"."
+  },
+  {
+   "title": "The Declaration of Independence",
+   "place": "Philadelphia",
+   "story": "The Continental Congress declared thirteen colonies free of Britain, holding that \"all men are created equal\" - an ideal the new nation would long fall short of."
+  },
+  {
+   "title": "The Constitution",
+   "place": "Philadelphia",
+   "story": "Delegates in Philadelphia wrote the Constitution, creating a federal government of three branches. It is the oldest written national constitution still in use."
+  },
+  {
+   "title": "The Louisiana Purchase",
+   "place": "New Orleans",
+   "story": "The United States bought about 2.1 million km² of land claimed by France, doubling its size for $15 million."
+  },
+  {
+   "title": "Lewis and Clark",
+   "place": "St. Louis",
+   "story": "Meriwether Lewis and William Clark set out to map the new territory, reaching the Pacific in 1805 with the help of the Shoshone guide Sacagawea."
+  },
+  {
+   "title": "The Trail of Tears",
+   "place": "Cherokee Nation",
+   "story": "Under the Indian Removal Act, the Cherokee were forced west at gunpoint; thousands died on the march to Indian Territory."
+  },
+  {
+   "title": "The California Gold Rush",
+   "place": "Coloma, California",
+   "story": "Gold found at Sutter’s Mill drew some 300,000 people west and made California a state within two years."
+  },
+  {
+   "title": "The Civil War begins",
+   "place": "Fort Sumter",
+   "story": "Confederate guns fired on Fort Sumter after eleven slave states seceded. Four years of war followed, killing more than 600,000."
+  },
+  {
+   "title": "Gettysburg",
+   "place": "Pennsylvania",
+   "story": "The war’s bloodiest battle turned back Lee’s invasion of the North. Months later Lincoln’s Gettysburg Address redefined the war as a new birth of freedom."
+  },
+  {
+   "title": "Slavery abolished",
+   "place": "Washington, D.C.",
+   "story": "The Thirteenth Amendment abolished slavery throughout the United States, months after Lincoln was assassinated."
+  },
+  {
+   "title": "The transcontinental railroad",
+   "place": "Promontory Summit, Utah",
+   "story": "A golden spike joined the Union Pacific and Central Pacific lines, cutting the journey coast to coast from months to about a week."
+  },
+  {
+   "title": "The first powered flight",
+   "place": "Kitty Hawk",
+   "story": "Orville and Wilbur Wright flew the first controlled, powered aeroplane for 12 seconds over the dunes of North Carolina."
+  },
+  {
+   "title": "America enters the First World War",
+   "place": "Washington, D.C.",
+   "story": "The United States declared war on Germany, and two million American troops reached France by the armistice."
+  },
+  {
+   "title": "Women win the vote",
+   "place": "Nashville",
+   "story": "Tennessee’s ratification by a single vote made the Nineteenth Amendment law: no citizen could be denied the vote on account of sex."
+  },
+  {
+   "title": "The Great Depression",
+   "place": "New York",
+   "story": "The Wall Street Crash began a depression that left a quarter of the workforce unemployed by 1933."
+  },
+  {
+   "title": "The New Deal",
+   "place": "Washington, D.C.",
+   "story": "Franklin Roosevelt’s programmes - Social Security, public works, bank regulation - remade the federal government’s role in American life."
+  },
+  {
+   "title": "Pearl Harbor",
+   "place": "Hawaii",
+   "story": "Japan’s surprise attack on the Pacific Fleet killed more than 2,400 Americans and brought the United States into the Second World War."
+  },
+  {
+   "title": "The atomic age",
+   "place": "Trinity site, New Mexico",
+   "story": "The first nuclear weapon was detonated in the New Mexico desert; within a month atomic bombs had destroyed Hiroshima and Nagasaki."
+  },
+  {
+   "title": "The March on Washington",
+   "place": "Washington, D.C.",
+   "story": "A quarter of a million people marched for civil rights, and Martin Luther King Jr. spoke of his dream. The Civil Rights Act followed in 1964."
+  },
+  {
+   "title": "Apollo 11",
+   "place": "Kennedy Space Center",
+   "story": "Neil Armstrong and Buzz Aldrin walked on the Moon, eight years after Kennedy set the goal."
+  },
+  {
+   "title": "September 11",
+   "place": "New York",
+   "story": "Al-Qaeda hijackers flew airliners into the World Trade Center and the Pentagon, killing nearly 3,000 people and leading to wars in Afghanistan and Iraq."
+  },
+  {
+   "title": "Obama elected",
+   "place": "Chicago",
+   "story": "Barack Obama was elected the first African American president, in the middle of the worst financial crisis since 1929."
+  }
+ ]
+}

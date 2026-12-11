@@ -1,0 +1,243 @@
+{
+ "leaders": [
+  [
+   "Sojourner Truth",
+   "Abolicionista y defensora de los derechos de las mujeres"
+  ],
+  [
+   "Frederick Douglass",
+   "Abolicionista, orador y estadista"
+  ],
+  [
+   "Harriet Tubman",
+   "Guía del Ferrocarril Subterráneo"
+  ],
+  [
+   "Booker T. Washington",
+   "Educador, fundador del Instituto Tuskegee"
+  ],
+  [
+   "Ida B. Wells",
+   "Periodista y activista contra los linchamientos"
+  ],
+  [
+   "W. E. B. Du Bois",
+   "Intelectual y cofundador de la NAACP"
+  ],
+  [
+   "Marcus Garvey",
+   "Líder del nacionalismo negro"
+  ],
+  [
+   "Langston Hughes",
+   "Poeta del Renacimiento de Harlem"
+  ],
+  [
+   "A. Philip Randolph",
+   "Líder sindical y de los derechos civiles"
+  ],
+  [
+   "Thurgood Marshall",
+   "Abogado de la NAACP, después juez del Tribunal Supremo"
+  ],
+  [
+   "Ella Baker",
+   "Organizadora y consejera del SNCC"
+  ],
+  [
+   "Rosa Parks",
+   "Activista del boicot de autobuses de Montgomery"
+  ],
+  [
+   "Medgar Evers",
+   "Secretario de campo de la NAACP en Misisipi"
+  ],
+  [
+   "Martin Luther King Jr.",
+   "Líder del movimiento por los derechos civiles"
+  ],
+  [
+   "Malcolm X",
+   "Ministro religioso y líder del nacionalismo negro"
+  ],
+  [
+   "Fannie Lou Hamer",
+   "Organizadora por el derecho al voto"
+  ],
+  [
+   "John Lewis",
+   "Líder del SNCC, después congresista"
+  ],
+  [
+   "Barack Obama",
+   "Presidente de Estados Unidos"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Llegan africanos esclavizados a Virginia",
+   "place": "Point Comfort (Virginia)",
+   "story": "Unos veinte africanos cautivos, tomados de un barco negrero portugués, fueron desembarcados en Point Comfort: el comienzo de más de dos siglos de esclavitud en la Norteamérica inglesa."
+  },
+  {
+   "title": "La rebelión de Nat Turner",
+   "place": "Condado de Southampton (Virginia)",
+   "story": "Nat Turner encabezó un levantamiento de esclavizados que mató a unos 60 blancos. Milicias y turbas mataron a muchos más negros como represalia, y los estados del Sur endurecieron los códigos de esclavos."
+  },
+  {
+   "title": "Harriet Tubman escapa",
+   "place": "Condado de Dorchester (Maryland)",
+   "story": "Tubman huyó de la esclavitud hasta Filadelfia y después regresó una y otra vez por el Ferrocarril Subterráneo, guiando a unas setenta personas hacia la libertad."
+  },
+  {
+   "title": "La sentencia Dred Scott",
+   "place": "Washington D. C.",
+   "story": "El Tribunal Supremo dictaminó que los afroamericanos, esclavizados o libres, no podían ser ciudadanos de Estados Unidos y no tenían derecho a demandar ante los tribunales federales."
+  },
+  {
+   "title": "La Proclamación de Emancipación",
+   "place": "Washington D. C.",
+   "story": "Lincoln declaró \"libres para siempre\" a los esclavizados de los estados rebeldes y abrió el ejército de la Unión a los soldados negros, de los que servirían casi 180 000."
+  },
+  {
+   "title": "Juneteenth",
+   "place": "Galveston (Texas)",
+   "story": "Las tropas de la Unión anunciaron en Galveston que todos los esclavizados de Texas eran libres. En diciembre, la 13.ª Enmienda abolió la esclavitud en todo el país."
+  },
+  {
+   "title": "La 14.ª Enmienda",
+   "place": "Washington D. C.",
+   "story": "La enmienda hizo ciudadanos a todos los nacidos en el país y prometió \"igual protección de las leyes\": la base de las posteriores victorias por los derechos civiles."
+  },
+  {
+   "title": "Hiram Revels llega al Senado",
+   "place": "Capitolio (Washington)",
+   "story": "Semanas después de que la 15.ª Enmienda prohibiera la discriminación racial en el voto, Revels, de Misisipi, se convirtió en el primer miembro afroamericano del Congreso. Cientos de cargos públicos negros ejercieron durante la Reconstrucción."
+  },
+  {
+   "title": "El Instituto Tuskegee",
+   "place": "Tuskegee (Alabama)",
+   "story": "Booker T. Washington abrió una escuela para maestros negros en el edificio de una iglesia. Se convirtió en una universidad destacada donde George Washington Carver enseñó casi cincuenta años."
+  },
+  {
+   "title": "Plessy contra Ferguson",
+   "place": "Washington D. C.",
+   "story": "El Tribunal Supremo avaló los vagones de tren segregados con la doctrina de \"separados pero iguales\", lo que dio cobertura legal a las leyes de Jim Crow en todo el Sur."
+  },
+  {
+   "title": "Se funda la NAACP",
+   "place": "Nueva York",
+   "story": "W. E. B. Du Bois, Ida B. Wells y otros fundaron la Asociación Nacional para el Progreso de las Personas de Color, que combatiría la segregación en los tribunales durante décadas."
+  },
+  {
+   "title": "La Gran Migración",
+   "place": "Chicago",
+   "story": "Huyendo de Jim Crow y en busca de empleo en las fábricas, unos seis millones de afroamericanos del Sur se trasladaron a ciudades del Norte y el Oeste entre 1916 y 1970, transformando las ciudades y la cultura de Estados Unidos."
+  },
+  {
+   "title": "La masacre racial de Tulsa",
+   "place": "Greenwood, Tulsa (Oklahoma)",
+   "story": "Una turba blanca destruyó Greenwood, un próspero barrio negro conocido como \"Black Wall Street\". Pudieron morir hasta 300 personas, y miles se quedaron sin hogar."
+  },
+  {
+   "title": "El Renacimiento de Harlem",
+   "place": "Harlem (Nueva York)",
+   "story": "Escritores, artistas y músicos como Langston Hughes, Zora Neale Hurston y Duke Ellington hicieron de Harlem la capital de un florecimiento de la cultura afroamericana."
+  },
+  {
+   "title": "Jackie Robinson",
+   "place": "Ebbets Field (Brooklyn)",
+   "story": "Robinson saltó al campo con los Brooklyn Dodgers, rompió la barrera racial de las Grandes Ligas de béisbol y soportó los insultos con una serenidad que conquistó a millones."
+  },
+  {
+   "title": "Brown contra el Consejo de Educación",
+   "place": "Washington D. C.",
+   "story": "Defendido por Thurgood Marshall, el caso terminó con una sentencia unánime del Tribunal Supremo según la cual las escuelas separadas son \"intrínsecamente desiguales\", lo que anuló Plessy en la enseñanza pública."
+  },
+  {
+   "title": "Emmett Till",
+   "place": "Money (Misisipi)",
+   "story": "El joven de 14 años de Chicago fue secuestrado y asesinado tras ser acusado de silbarle a una mujer blanca. El funeral con el ataúd abierto que organizó su madre conmocionó al país."
+  },
+  {
+   "title": "El boicot de autobuses de Montgomery",
+   "place": "Montgomery (Alabama)",
+   "story": "Días después de que Rosa Parks fuera detenida por negarse a ceder su asiento, los vecinos negros iniciaron un boicot de 381 días dirigido por un joven Martin Luther King Jr. Terminó con la desegregación de los autobuses."
+  },
+  {
+   "title": "Los Nueve de Little Rock",
+   "place": "Instituto Central de Little Rock",
+   "story": "Después de que el gobernador de Arkansas usara la Guardia Nacional para impedir la entrada a nueve estudiantes negros, el presidente Eisenhower envió a la 101.ª División Aerotransportada para escoltarlos al instituto."
+  },
+  {
+   "title": "Las sentadas de Greensboro",
+   "place": "Greensboro (Carolina del Norte)",
+   "story": "Cuatro universitarios negros se sentaron en la barra de un Woolworth’s reservada a blancos y se negaron a irse. Las sentadas se extendieron por el Sur y nació el SNCC."
+  },
+  {
+   "title": "Los Viajes de la Libertad",
+   "place": "Anniston (Alabama)",
+   "story": "Grupos integrados viajaron en autobús al Sur para poner a prueba las sentencias contra la segregación. Cerca de Anniston, una turba incendió su autobús, y los viajeros fueron golpeados en Birmingham y Montgomery."
+  },
+  {
+   "title": "Birmingham",
+   "place": "Parque Kelly Ingram (Birmingham)",
+   "story": "King escribió su \"Carta desde la cárcel de Birmingham\" durante la campaña. Las imágenes televisadas de la policía lanzando mangueras y perros contra niños que marchaban conmocionaron al país."
+  },
+  {
+   "title": "La Marcha sobre Washington",
+   "place": "Monumento a Lincoln (Washington)",
+   "story": "Unas 250 000 personas se reunieron ante el Monumento a Lincoln, donde King pronunció su discurso \"Tengo un sueño\"."
+  },
+  {
+   "title": "El atentado contra la iglesia bautista de la calle 16",
+   "place": "Birmingham (Alabama)",
+   "story": "Miembros del Ku Klux Klan pusieron una bomba en la iglesia un domingo por la mañana y mataron a cuatro niñas: Addie Mae Collins, Cynthia Wesley, Carole Robertson y Carol Denise McNair."
+  },
+  {
+   "title": "La Ley de Derechos Civiles",
+   "place": "La Casa Blanca",
+   "story": "El presidente Lyndon Johnson firmó la ley que prohibía la segregación en lugares públicos y la discriminación laboral por motivos de raza, color, religión, sexo u origen nacional."
+  },
+  {
+   "title": "Asesinato de Malcolm X",
+   "place": "Salón Audubon (Nueva York)",
+   "story": "Malcolm X, que había roto con la Nación del Islam y se acercaba a un mensaje más amplio de derechos humanos, fue asesinado a tiros cuando empezaba un discurso en Harlem."
+  },
+  {
+   "title": "El Domingo Sangriento de Selma",
+   "place": "Puente Edmund Pettus (Selma)",
+   "story": "Policías estatales golpearon a los manifestantes encabezados por John Lewis y Hosea Williams en el puente Edmund Pettus. Dos semanas después, miles de personas recorrieron a pie los 87 km hasta Montgomery."
+  },
+  {
+   "title": "La Ley de Derecho al Voto",
+   "place": "Capitolio (Washington)",
+   "story": "La ley prohibió las pruebas de alfabetización y sometió a supervisión federal a los estados discriminatorios. La inscripción de votantes negros en Misisipi pasó de cerca del 7 % a casi el 60 % en pocos años."
+  },
+  {
+   "title": "Asesinato de Martin Luther King Jr.",
+   "place": "Motel Lorraine (Memphis)",
+   "story": "King, que estaba en Memphis para apoyar a los basureros en huelga, recibió un disparo en el balcón de su motel. Estallaron disturbios en más de 100 ciudades, y días después el Congreso aprobó la Ley de Vivienda Justa."
+  },
+  {
+   "title": "El Día de Martin Luther King Jr.",
+   "place": "La Casa Blanca",
+   "story": "Tras una campaña de 15 años, el presidente Ronald Reagan firmó la ley que convirtió el cumpleaños de King en fiesta federal, celebrada por primera vez en 1986."
+  },
+  {
+   "title": "Barack Obama es elegido",
+   "place": "Grant Park (Chicago)",
+   "story": "Barack Obama ganó la presidencia, el primer afroamericano elegido para el cargo más alto del país, y habló ante una multitud de unas 240 000 personas en Chicago."
+  },
+  {
+   "title": "Las protestas por George Floyd",
+   "place": "Minneapolis (Minnesota)",
+   "story": "El asesinato de George Floyd a manos de un policía de Minneapolis desató protestas en miles de pueblos y ciudades de Estados Unidos, de las mayores de la historia del país."
+  },
+  {
+   "title": "Juneteenth se convierte en fiesta federal",
+   "place": "La Casa Blanca",
+   "story": "El presidente Joe Biden firmó la ley que convirtió Juneteenth en la primera nueva fiesta federal desde el Día de Martin Luther King Jr."
+  }
+ ]
+}

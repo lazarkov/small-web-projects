@@ -1,3 +1,5 @@
+import { isEnglish, LANG, num, t } from './i18n';
+
 /**
  * How years map onto the slider. Years are historical: -300 is 300 BC and
  * there is no year 0 (1 BC is followed by AD 1).
@@ -71,12 +73,20 @@ const trimmed = (v: number, digits: number): string => {
 export function formatYear(y: number): string {
   if (y < DEEP_TIME) {
     const ago = -y;
-    if (ago >= 1e9) return `${trimmed(ago / 1e9, 3)} billion years ago`;
-    if (ago >= 1e6) return `${trimmed(ago / 1e6, ago >= 1e8 ? 0 : 1)} million years ago`;
-    return `${(Math.round(ago / 1000) * 1000).toLocaleString('en-US')} years ago`;
+    // English keeps its own digits (toFixed); other languages write numbers their way.
+    const dec = (v: number, digits: number) => (isEnglish ? trimmed(v, digits) : num(v, digits));
+    // Chinese and Japanese count in 万 (10^4) and 亿/億 (10^8): "46亿年前", "6600万年前".
+    if (LANG === 'zh' || LANG === 'ja') {
+      const yi = LANG === 'zh' ? '亿' : '億';
+      if (ago >= 1e8) return `${trimmed(ago / 1e8, 2)}${yi}年前`;
+      if (ago >= 1e4) return `${trimmed(ago / 1e4, ago >= 1e6 ? 0 : 1)}万年前`;
+    }
+    if (ago >= 1e9) return t('{n} billion years ago', { n: dec(ago / 1e9, 3) });
+    if (ago >= 1e6) return t('{n} million years ago', { n: dec(ago / 1e6, ago >= 1e8 ? 0 : 1) });
+    return t('{n} years ago', { n: num(Math.round(ago / 1000) * 1000) });
   }
-  if (y < 0) return `${-y} BC`;
-  if (y < 1000) return `AD ${y}`;
+  if (y < 0) return t('{n} BC', { n: -y });
+  if (y < 1000) return t('AD {n}', { n: y });
   return String(y);
 }
 

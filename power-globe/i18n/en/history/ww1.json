@@ -1,0 +1,265 @@
+{
+ "leaders": [
+  [
+   "Woodrow Wilson",
+   "President of the US"
+  ],
+  [
+   "H. H. Asquith",
+   "Prime Minister of the UK"
+  ],
+  [
+   "David Lloyd George",
+   "Prime Minister of the UK"
+  ],
+  [
+   "George V",
+   "King of the UK"
+  ],
+  [
+   "Raymond Poincaré",
+   "President of France"
+  ],
+  [
+   "Georges Clemenceau",
+   "Prime Minister of France"
+  ],
+  [
+   "Nicholas II",
+   "Emperor of Russia"
+  ],
+  [
+   "Vladimir Lenin",
+   "Leader of Soviet Russia"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Prime Minister of Italy"
+  ],
+  [
+   "Wilhelm II",
+   "German Emperor"
+  ],
+  [
+   "Franz Joseph I",
+   "Emperor of Austria-Hungary"
+  ],
+  [
+   "Charles I",
+   "Emperor of Austria-Hungary"
+  ],
+  [
+   "Mehmed V",
+   "Ottoman Sultan"
+  ],
+  [
+   "Paul von Hindenburg",
+   "Chief of the German General Staff"
+  ],
+  [
+   "Ferdinand Foch",
+   "Supreme Allied Commander"
+  ],
+  [
+   "John J. Pershing",
+   "Commander of the American Expeditionary Forces"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Sarajevo",
+   "place": "Sarajevo",
+   "story": "The Bosnian Serb student Gavrilo Princip shot the heir to Austria-Hungary’s throne, Archduke Franz Ferdinand, and his wife Sophie - the spark of the July Crisis."
+  },
+  {
+   "title": "War on Serbia",
+   "place": "Belgrade",
+   "story": "Austria-Hungary declared war on Serbia. Alliances pulled in Russia, Germany, France and Britain within a week."
+  },
+  {
+   "title": "Germany invades Belgium",
+   "place": "Liège",
+   "story": "To outflank France, German armies marched through neutral Belgium. Britain, a guarantor of Belgian neutrality, declared war that night."
+  },
+  {
+   "title": "Tannenberg",
+   "place": "East Prussia",
+   "story": "Germany encircled and destroyed the Russian Second Army in East Prussia, taking about 90,000 prisoners and making Hindenburg a national hero."
+  },
+  {
+   "title": "The First Marne",
+   "place": "Marne valley",
+   "story": "French and British troops halted the German advance east of Paris. Both sides dug in, and trench lines soon ran from the North Sea to Switzerland."
+  },
+  {
+   "title": "The Christmas Truce",
+   "place": "Ploegsteert, Belgium",
+   "story": "Along parts of the Western Front, British and German soldiers stopped fighting, met in no man’s land, swapped gifts and buried their dead."
+  },
+  {
+   "title": "Poison gas at Ypres",
+   "place": "Ypres",
+   "story": "Germany released chlorine gas against French and Algerian troops - the first large-scale use of poison gas on the Western Front."
+  },
+  {
+   "title": "The Armenian genocide",
+   "place": "Constantinople",
+   "story": "Ottoman authorities arrested Armenian leaders in Constantinople, then deported Armenians into the Syrian desert. Around a million died in massacres and death marches."
+  },
+  {
+   "title": "Gallipoli",
+   "place": "Anzac Cove",
+   "story": "British, French, Australian and New Zealand troops landed on the Gallipoli peninsula to knock the Ottomans out of the war. Eight months later they withdrew."
+  },
+  {
+   "title": "The Lusitania",
+   "place": "Off Kinsale, Ireland",
+   "story": "A German U-boat torpedoed the British liner Lusitania; 1,198 people died, 128 of them Americans, turning US opinion against Germany."
+  },
+  {
+   "title": "Italy enters the war",
+   "place": "Isonzo River",
+   "story": "Italy joined the Allies and attacked Austria-Hungary along the Isonzo and the Alps, beginning years of costly mountain warfare."
+  },
+  {
+   "title": "The Serbian retreat",
+   "place": "Albanian mountains",
+   "story": "Invaded by Germany, Austria-Hungary and Bulgaria, the Serbian army, the king and thousands of civilians retreated over the snowbound Albanian mountains to the Adriatic, to be shipped to Corfu."
+  },
+  {
+   "title": "Verdun",
+   "place": "Verdun",
+   "story": "Germany attacked the French fortress city to bleed France white. The battle lasted ten months and caused some 700,000 casualties on both sides."
+  },
+  {
+   "title": "The fall of Kut",
+   "place": "Kut, Mesopotamia",
+   "story": "After a five-month siege, about 13,000 British and Indian troops surrendered to the Ottomans at Kut-al-Amara on the Tigris - one of Britain’s worst defeats of the war."
+  },
+  {
+   "title": "Jutland",
+   "place": "North Sea",
+   "story": "The British Grand Fleet and the German High Seas Fleet met in the war’s only great clash of battleships. Britain lost more ships but kept control of the sea."
+  },
+  {
+   "title": "The Brusilov Offensive",
+   "place": "Lutsk",
+   "story": "General Aleksei Brusilov’s surprise attack shattered Austro-Hungarian lines in Galicia - Russia’s greatest success of the war."
+  },
+  {
+   "title": "The Arab Revolt",
+   "place": "Mecca",
+   "story": "Sharif Hussein of Mecca rose against Ottoman rule with British support; T. E. Lawrence fought alongside his son Faisal."
+  },
+  {
+   "title": "The Somme",
+   "place": "Somme, France",
+   "story": "On the first day the British Army suffered more than 57,000 casualties, the worst in its history. By November over a million men had been killed or wounded."
+  },
+  {
+   "title": "Romania enters the war",
+   "place": "Bucharest",
+   "story": "Romania joined the Allies and invaded Transylvania. German, Austro-Hungarian and Bulgarian armies struck back and took Bucharest by December."
+  },
+  {
+   "title": "The Zimmermann Telegram",
+   "place": "Washington, D.C.",
+   "story": "US newspapers published a German offer, decoded by British intelligence, of an alliance with Mexico against the United States - weeks after Germany resumed unrestricted submarine warfare."
+  },
+  {
+   "title": "The February Revolution",
+   "place": "Petrograd",
+   "story": "Bread riots and mutinies in Petrograd brought down the Romanovs. Tsar Nicholas II abdicated a week later, ending three centuries of the dynasty."
+  },
+  {
+   "title": "America enters the war",
+   "place": "Washington, D.C.",
+   "story": "Congress declared war on Germany at President Wilson’s request, to make the world \"safe for democracy\". Some two million Americans would serve in France."
+  },
+  {
+   "title": "Vimy Ridge",
+   "place": "Vimy, France",
+   "story": "All four divisions of the Canadian Corps attacked together for the first time and took the heavily fortified ridge in four days."
+  },
+  {
+   "title": "Passchendaele",
+   "place": "Passchendaele, Belgium",
+   "story": "British and dominion troops attacked through Flanders mud for more than three months to gain about eight kilometers of ground."
+  },
+  {
+   "title": "Caporetto",
+   "place": "Kobarid",
+   "story": "A German and Austro-Hungarian breakthrough using gas and infiltration tactics sent the Italian army reeling back nearly to Venice."
+  },
+  {
+   "title": "The October Revolution",
+   "place": "Petrograd",
+   "story": "Lenin’s Bolsheviks seized the Winter Palace and power in Russia, promising \"peace, land and bread\". Civil war soon followed."
+  },
+  {
+   "title": "Jerusalem",
+   "place": "Jerusalem",
+   "story": "British forces under General Allenby took Jerusalem from the Ottomans; Allenby entered the Old City on foot two days later."
+  },
+  {
+   "title": "The Fourteen Points",
+   "place": "Washington, D.C.",
+   "story": "President Wilson set out American war aims to Congress: open diplomacy, free trade, self-determination for nations and a league of nations to keep the peace."
+  },
+  {
+   "title": "Brest-Litovsk",
+   "place": "Brest-Litovsk",
+   "story": "Bolshevik Russia made peace with the Central Powers, giving up Poland, the Baltic lands, Finland and Ukraine."
+  },
+  {
+   "title": "The flu pandemic",
+   "place": "Camp Funston, Kansas",
+   "story": "One of the first recorded outbreaks of a deadly influenza struck an Army camp in Kansas. Spread by troopships and trenches, the pandemic killed tens of millions worldwide."
+  },
+  {
+   "title": "The Spring Offensive",
+   "place": "St. Quentin",
+   "story": "With troops freed from the east, Germany launched a series of massive attacks to win before the Americans arrived in strength, gaining ground but exhausting its army."
+  },
+  {
+   "title": "Belleau Wood",
+   "place": "Belleau Wood, France",
+   "story": "US Marines fought for three weeks to clear German troops from a forest near the Marne, blunting the German drive on Paris."
+  },
+  {
+   "title": "Amiens",
+   "place": "Amiens",
+   "story": "Allied tanks, infantry and aircraft broke the German line. Ludendorff called it \"the black day of the German Army\"; the Hundred Days Offensive began."
+  },
+  {
+   "title": "Megiddo",
+   "place": "Plain of Sharon, Palestine",
+   "story": "General Allenby broke the Ottoman line north of Jaffa; cavalry swept behind it, and within weeks British, Australian and Arab forces entered Damascus."
+  },
+  {
+   "title": "The Meuse-Argonne",
+   "place": "Argonne Forest",
+   "story": "More than a million American soldiers attacked through the Argonne. With over 26,000 American dead, it remains the deadliest battle in US history."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "Italian, British and French troops crossed the Piave and split the Austro-Hungarian armies. Austria-Hungary signed an armistice at Villa Giusti on November 3."
+  },
+  {
+   "title": "The Ottoman armistice",
+   "place": "Mudros, Lemnos",
+   "story": "On board HMS Agamemnon in Mudros harbour, the Ottoman Empire signed an armistice with the Allies, opening the Dardanelles and ending its war."
+  },
+  {
+   "title": "The Armistice",
+   "place": "Compiègne",
+   "story": "Germany signed the armistice in a railway carriage in the forest of Compiègne. The guns fell silent at the eleventh hour of the eleventh day of the eleventh month."
+  },
+  {
+   "title": "The Treaty of Versailles",
+   "place": "Versailles",
+   "story": "Signed in the Hall of Mirrors five years to the day after Sarajevo, the treaty took German territory, imposed reparations and blamed Germany for the war."
+  }
+ ]
+}

@@ -1,0 +1,798 @@
+{
+ "discoveries": [
+  {
+   "title": "La escritura y los números",
+   "byLabel": "Escribas sumerios",
+   "place": "Uruk",
+   "story": "Los contables de Uruk imprimían números y signos en arcilla: una de las escrituras más antiguas que se conocen, inventada para llevar cuentas. El cómputo sumerio dio lugar al sistema de base 60 que aún divide nuestras horas y círculos."
+  },
+  {
+   "title": "La pirámide escalonada de Zoser",
+   "byLabel": "",
+   "place": "Saqqara",
+   "story": "Imhotep, visir del faraón Zoser, diseñó el primer gran edificio de piedra de la historia: seis gradas superpuestas de unos 62 metros de altura. Los egipcios posteriores lo veneraron como dios de la medicina y la sabiduría."
+  },
+  {
+   "title": "Plimpton 322",
+   "byLabel": "un escriba babilonio",
+   "place": "Larsa (Babilonia)",
+   "story": "Una tablilla de arcilla babilónica enumera conjuntos de números que cumplen a² + b² = c², escritos en base 60 más de mil años antes de Pitágoras."
+  },
+  {
+   "title": "El papiro matemático Rhind",
+   "byLabel": "",
+   "place": "Tebas",
+   "story": "El escriba Ahmes copió 84 problemas de fracciones, áreas y volúmenes de graneros, con una estimación de π de unos 3,16, a partir de un original del Imperio Medio."
+  },
+  {
+   "title": "El papiro Edwin Smith",
+   "byLabel": "médicos egipcios desconocidos",
+   "place": "Tebas",
+   "story": "El texto quirúrgico más antiguo que se conoce expone 48 casos de lesiones, cada uno con exploración, diagnóstico y tratamiento: una medicina razonada a partir del cuerpo, no de la magia."
+  },
+  {
+   "title": "Pitágoras",
+   "byLabel": "",
+   "place": "Crotona",
+   "story": "Pitágoras fundó en Crotona una escuela que sostenía que todo es número. El teorema que lleva su nombre ya se conocía antes en Babilonia, pero los matemáticos griegos hicieron de la demostración el corazón de la disciplina."
+  },
+  {
+   "title": "Los átomos",
+   "byLabel": "",
+   "place": "Abdera",
+   "story": "Demócrito, siguiendo a Leucipo, sostuvo que todo está hecho de diminutas partículas indivisibles (atomos, \"lo que no se puede cortar\") que se mueven en el vacío. La química le dio en líneas generales la razón dos mil años después."
+  },
+  {
+   "title": "La medicina hipocrática",
+   "byLabel": "",
+   "place": "Cos",
+   "story": "La escuela hipocrática enseñó que las enfermedades tienen causas naturales, no divinas, y llevó cuidadosos historiales clínicos. Los médicos aún prestan un juramento que lleva ese nombre."
+  },
+  {
+   "title": "Aristóteles",
+   "byLabel": "",
+   "place": "Atenas",
+   "story": "Aristóteles escribió sobre el movimiento, la astronomía y la biología, y clasificó cientos de animales por observación. Su física se mantuvo casi dos mil años, hasta que Galileo la desmontó."
+  },
+  {
+   "title": "Los Elementos de Euclides",
+   "byLabel": "",
+   "place": "Alejandría",
+   "story": "Trece libros construyen la geometría y la teoría de números a partir de unos pocos axiomas mediante demostraciones rigurosas. Los Elementos se usaron como libro de texto durante más de dos mil años."
+  },
+  {
+   "title": "Arquímedes",
+   "byLabel": "",
+   "place": "Siracusa",
+   "story": "Arquímedes descubrió las leyes de la palanca y de la flotación, acotó π entre 3 10⁄71 y 3 1⁄7 y se acercó al cálculo integral. Murió cuando Roma tomó Siracusa en el 212 a. C."
+  },
+  {
+   "title": "La medición de la Tierra",
+   "byLabel": "",
+   "place": "Siena y Alejandría",
+   "story": "Comparando el sol de mediodía en Siena, donde estaba en el cenit, con su ángulo en Alejandría, Eratóstenes calculó la circunferencia de la Tierra, probablemente con un error de entre el 10 y el 15 % respecto al valor real."
+  },
+  {
+   "title": "El mecanismo de Anticitera",
+   "byLabel": "constructores griegos desconocidos",
+   "place": "Anticitera",
+   "story": "Un tren de engranajes de bronce accionado con manivela reproducía los movimientos del Sol y la Luna y predecía eclipses. No se conoce nada tan complejo hasta más de mil años después."
+  },
+  {
+   "title": "El papel",
+   "byLabel": "",
+   "place": "Luoyang",
+   "story": "El funcionario de la corte Cai Lun presentó un método para hacer papel con corteza, cáñamo y trapos. Un material de escritura barato difundió el saber por Asia, llegó al mundo islámico en el siglo VIII y después a Europa."
+  },
+  {
+   "title": "El sismoscopio de Zhang Heng",
+   "byLabel": "",
+   "place": "Luoyang",
+   "story": "Zhang Heng construyó una vasija de bronce que dejaba caer una bola de la boca de un dragón en dirección a un terremoto lejano. El astrónomo de la corte también cartografió las estrellas y estimó π."
+  },
+  {
+   "title": "El Almagesto de Ptolomeo",
+   "byLabel": "",
+   "place": "Alejandría",
+   "story": "El modelo geocéntrico de Ptolomeo predecía las posiciones de los planetas lo bastante bien como para mantenerse catorce siglos, y su Geografía cartografió el mundo conocido con coordenadas."
+  },
+  {
+   "title": "Galeno",
+   "byLabel": "",
+   "place": "Roma",
+   "story": "Galeno, médico de emperadores, basó su anatomía en la disección de animales y su medicina en la experimentación. Sus escritos dominaron la medicina europea e islámica durante mil trescientos años."
+  },
+  {
+   "title": "Aryabhata",
+   "byLabel": "",
+   "place": "Kusumapura",
+   "story": "En el Aryabhatiya, Aryabhata trabajó con números posicionales, dio π como 3,1416 y propuso que la Tierra gira sobre su eje."
+  },
+  {
+   "title": "El cero como número",
+   "byLabel": "",
+   "place": "Bhinmal",
+   "story": "Brahmagupta expuso reglas para la aritmética con el cero y los números negativos. Los numerales indios con cero pasaron por el mundo islámico a Europa y se convirtieron en las cifras que se usan en todas partes. En la imagen: el manuscrito Bakhshali, con su punto para el cero."
+  },
+  {
+   "title": "El álgebra",
+   "byLabel": "",
+   "place": "Bagdad",
+   "story": "En la Casa de la Sabiduría de Bagdad, al-Juarismi escribió el libro cuyo título nos dio la palabra \"álgebra\" (al-jabr); su propio nombre nos dio \"algoritmo\"."
+  },
+  {
+   "title": "El Libro de óptica",
+   "byLabel": "",
+   "place": "El Cairo",
+   "story": "Alhacén demostró que vemos gracias a la luz que entra en el ojo y puso a prueba sus ideas con experimentos controlados: una obra fundacional de la óptica y de la ciencia experimental."
+  },
+  {
+   "title": "El Canon de medicina",
+   "byLabel": "",
+   "place": "Hamadán",
+   "story": "El Canon de Avicena organizó en un solo sistema la medicina de Grecia, Persia y la India. Fue libro de texto de referencia en las universidades europeas hasta el siglo XVII."
+  },
+  {
+   "title": "La brújula magnética",
+   "byLabel": "",
+   "place": "Zhenjiang",
+   "story": "En sus Ensayos del estanque de los sueños, Shen Kuo dio la primera descripción clara de una brújula de aguja magnética y de la declinación magnética, la diferencia entre el norte magnético y el geográfico."
+  },
+  {
+   "title": "Liber Abaci",
+   "byLabel": "",
+   "place": "Pisa",
+   "story": "Fibonacci mostró a los mercaderes europeos cuánto facilitaban la contabilidad los números indoarábigos, y planteó el problema de los conejos que da lugar a su famosa sucesión."
+  },
+  {
+   "title": "El Sol en el centro",
+   "byLabel": "",
+   "place": "Frombork",
+   "story": "Publicado cuando moría, el De revolutionibus de Copérnico situó el Sol en el centro, con la Tierra como un planeta más entre los otros."
+  },
+  {
+   "title": "La anatomía de Vesalio",
+   "byLabel": "",
+   "place": "Padua",
+   "story": "Andrés Vesalio diseccionó él mismo cuerpos humanos y publicó una anatomía precisa en la Fabrica, que corrigió errores heredados de Galeno."
+  },
+  {
+   "title": "Las leyes de Kepler",
+   "byLabel": "",
+   "place": "Praga",
+   "story": "A partir de las observaciones de Tycho Brahe, Kepler demostró que Marte se mueve en una elipse, no en un círculo, y barre áreas iguales en tiempos iguales: sus dos primeras leyes del movimiento planetario."
+  },
+  {
+   "title": "El telescopio de Galileo",
+   "byLabel": "",
+   "place": "Padua",
+   "story": "Galileo apuntó un telescopio al cielo y descubrió montañas en la Luna y cuatro lunas que giraban alrededor de Júpiter: pruebas contra un universo centrado en la Tierra. Su Sidereus Nuncius lo hizo famoso en toda Europa."
+  },
+  {
+   "title": "Los logaritmos",
+   "byLabel": "",
+   "place": "Edimburgo",
+   "story": "Los logaritmos de John Napier convirtieron la multiplicación en suma y ahorraron a astrónomos y navegantes años de cálculos: \"duplicaron la vida del astrónomo\", como dijo después Laplace."
+  },
+  {
+   "title": "La circulación de la sangre",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "William Harvey demostró mediante mediciones y experimentos que el corazón bombea la sangre por el cuerpo en un circuito cerrado."
+  },
+  {
+   "title": "La geometría analítica",
+   "byLabel": "",
+   "place": "Leiden",
+   "story": "En La Géométrie, Descartes unió el álgebra y la geometría: las curvas se convirtieron en ecuaciones sobre los ejes x e y, las coordenadas que llevan su nombre."
+  },
+  {
+   "title": "La ley de Boyle",
+   "byLabel": "",
+   "place": "Oxford",
+   "story": "Con una bomba de aire construida por Robert Hooke, Robert Boyle demostró que la presión y el volumen de un gas varían de forma inversa, y defendió una química basada en el experimento."
+  },
+  {
+   "title": "Los microorganismos",
+   "byLabel": "",
+   "place": "Delft",
+   "story": "Con microscopios de una sola lente fabricados por él mismo, Antonie van Leeuwenhoek vio bacterias y protistas (\"animálculos\"): la primera persona que se sepa que lo hizo."
+  },
+  {
+   "title": "El cálculo",
+   "byLabel": "",
+   "place": "Leipzig",
+   "story": "Leibniz publicó su cálculo diferencial, con la notación dx que aún se usa. Newton había desarrollado su propia versión años antes, y siguió una amarga disputa por la prioridad."
+  },
+  {
+   "title": "Los Principia de Newton",
+   "byLabel": "",
+   "place": "Cambridge",
+   "story": "Newton expuso las leyes del movimiento y la gravitación universal, y explicó la caída de los cuerpos en la Tierra y las órbitas de los planetas con un mismo conjunto de leyes."
+  },
+  {
+   "title": "Systema Naturae",
+   "byLabel": "",
+   "place": "Leiden",
+   "story": "Carlos Linneo clasificó los seres vivos en categorías anidadas con nombres latinos de dos partes, el sistema que los biólogos aún usan."
+  },
+  {
+   "title": "Los siete puentes de Königsberg",
+   "byLabel": "",
+   "place": "Königsberg",
+   "story": "Euler demostró que ningún paseo podía cruzar cada uno de los siete puentes de Königsberg exactamente una vez, y fundó la teoría de grafos. Se convirtió en el matemático más prolífico de la historia."
+  },
+  {
+   "title": "La máquina de vapor de Watt",
+   "byLabel": "",
+   "place": "Glasgow",
+   "story": "James Watt patentó el condensador separado, que hizo las máquinas de vapor varias veces más eficientes. La energía del carbón impulsó la Revolución Industrial."
+  },
+  {
+   "title": "La química moderna",
+   "byLabel": "",
+   "place": "París",
+   "story": "El Tratado elemental de Lavoisier dio nombre al oxígeno y al hidrógeno, enumeró los elementos conocidos y estableció la conservación de la masa. Fue guillotinado en 1794."
+  },
+  {
+   "title": "La vacunación",
+   "byLabel": "",
+   "place": "Berkeley (Gloucestershire)",
+   "story": "Edward Jenner inoculó la viruela bovina a un niño y demostró que lo protegía de la viruela: la primera vacuna. La viruela se declaró erradicada en 1980."
+  },
+  {
+   "title": "La pila eléctrica",
+   "byLabel": "",
+   "place": "Pavía",
+   "story": "Alessandro Volta apiló discos de zinc y cobre separados por paños empapados en salmuera y obtuvo la primera fuente constante de corriente eléctrica."
+  },
+  {
+   "title": "Disquisitiones Arithmeticae",
+   "byLabel": "",
+   "place": "Brunswick",
+   "story": "A los 24 años, Carl Friedrich Gauss publicó el libro que fundó la teoría de números moderna, incluida la aritmética modular en la que se basa la criptografía actual."
+  },
+  {
+   "title": "La teoría atómica",
+   "byLabel": "",
+   "place": "Mánchester",
+   "story": "John Dalton propuso que cada elemento está formado por átomos de un peso característico, que se combinan en proporciones sencillas: la idea de Demócrito hecha cuantitativa."
+  },
+  {
+   "title": "La inducción electromagnética",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "Michael Faraday demostró que un campo magnético variable genera una corriente eléctrica: el principio de todo generador y transformador."
+  },
+  {
+   "title": "El primer programa",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "Las notas de Ada Lovelace sobre la máquina analítica de Charles Babbage incluían un algoritmo para los números de Bernoulli y preveían máquinas que trabajaran con símbolos además de con números."
+  },
+  {
+   "title": "El origen de las especies",
+   "byLabel": "",
+   "place": "Downe (Kent)",
+   "story": "Charles Darwin expuso la evolución por selección natural, respaldada por veinte años de pruebas. Alfred Russel Wallace había llegado a la misma idea por su cuenta."
+  },
+  {
+   "title": "Las ecuaciones de Maxwell",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "James Clerk Maxwell unificó la electricidad, el magnetismo y la luz: la luz es una onda electromagnética. La teoría predijo las ondas de radio, que Hertz encontró en 1887."
+  },
+  {
+   "title": "Las leyes de la herencia",
+   "byLabel": "",
+   "place": "Brno",
+   "story": "Los experimentos de Gregor Mendel con miles de plantas de guisante mostraron que los caracteres se transmiten en proporciones fijas. Ignorados hasta 1900, se convirtieron en la base de la genética."
+  },
+  {
+   "title": "La tabla periódica",
+   "byLabel": "",
+   "place": "San Petersburgo",
+   "story": "Dmitri Mendeléiev ordenó los elementos por peso y comportamiento y dejó huecos para los aún no descubiertos. El galio, el escandio y el germanio los llenaron en 17 años."
+  },
+  {
+   "title": "El teléfono",
+   "byLabel": "",
+   "place": "Boston",
+   "story": "Alexander Graham Bell patentó el teléfono y días después pronunció las primeras palabras a través de él: \"Señor Watson, venga aquí, quiero verlo\"."
+  },
+  {
+   "title": "Gérmenes y vacunas",
+   "byLabel": "",
+   "place": "París",
+   "story": "Louis Pasteur demostró que los microbios causan la fermentación y las enfermedades e ideó la pasteurización; en 1885 aplicó la primera vacuna contra la rabia a un niño mordido, que sobrevivió."
+  },
+  {
+   "title": "Los rayos X",
+   "byLabel": "",
+   "place": "Wurzburgo",
+   "story": "Wilhelm Röntgen descubrió unos rayos que atravesaban la carne pero no el hueso. Su imagen de la mano de su esposa dio la vuelta al mundo en pocas semanas."
+  },
+  {
+   "title": "La radiactividad",
+   "byLabel": "",
+   "place": "París",
+   "story": "Marie y Pierre Curie descubrieron el polonio y el radio. Marie Curie fue la primera persona en ganar premios Nobel en dos ciencias, física y química."
+  },
+  {
+   "title": "El cuanto",
+   "byLabel": "",
+   "place": "Berlín",
+   "story": "Para explicar la luz de los objetos calientes, Max Planck propuso que la energía se presenta en paquetes discretos, los cuantos. Él lo consideró un truco matemático; fue el inicio de la física cuántica."
+  },
+  {
+   "title": "El año milagroso de Einstein",
+   "byLabel": "",
+   "place": "Berna",
+   "story": "Mientras trabajaba en la oficina de patentes suiza, Einstein publicó artículos sobre los cuantos de luz, el movimiento browniano, la relatividad especial y E = mc²."
+  },
+  {
+   "title": "El núcleo atómico",
+   "byLabel": "",
+   "place": "Mánchester",
+   "story": "El equipo de Rutherford disparó partículas alfa contra una lámina de oro, y unas pocas rebotaron hacia atrás: la masa de un átomo se concentra en un núcleo diminuto y denso."
+  },
+  {
+   "title": "La relatividad general",
+   "byLabel": "",
+   "place": "Berlín",
+   "story": "Einstein describió la gravedad como la curvatura del espacio-tiempo. La desviación de la luz de las estrellas alrededor del Sol durante el eclipse de 1919 lo hizo mundialmente famoso."
+  },
+  {
+   "title": "La mecánica cuántica",
+   "byLabel": "",
+   "place": "Bruselas",
+   "story": "Heisenberg en 1925 y Schrödinger en 1926 construyeron la mecánica cuántica. En el congreso Solvay de 1927, donde 17 de los 29 asistentes ganaron premios Nobel, sus fundadores discutieron sobre su significado."
+  },
+  {
+   "title": "La penicilina",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "Alexander Fleming observó que un moho mataba las bacterias de una placa de cultivo. Convertida en fármaco por Florey y Chain en los años cuarenta, la penicilina abrió la era de los antibióticos."
+  },
+  {
+   "title": "El universo en expansión",
+   "byLabel": "",
+   "place": "Monte Wilson",
+   "story": "Edwin Hubble demostró que las galaxias se alejan a velocidades proporcionales a su distancia: el universo se expande."
+  },
+  {
+   "title": "La incompletitud",
+   "byLabel": "",
+   "place": "Viena",
+   "story": "Kurt Gödel demostró que todo sistema consistente de axiomas lo bastante rico para la aritmética contiene enunciados verdaderos que no puede demostrar."
+  },
+  {
+   "title": "La máquina de Turing",
+   "byLabel": "",
+   "place": "Cambridge",
+   "story": "Alan Turing definió la computación misma con una máquina imaginaria y demostró que hay problemas que ningún algoritmo podrá resolver jamás."
+  },
+  {
+   "title": "La fisión nuclear",
+   "byLabel": "",
+   "place": "Berlín",
+   "story": "Otto Hahn y Fritz Strassmann hallaron bario tras bombardear uranio con neutrones; Lise Meitner y Otto Frisch lo explicaron como la división del núcleo en dos."
+  },
+  {
+   "title": "ENIAC",
+   "byLabel": "",
+   "place": "Filadelfia",
+   "story": "La primera computadora electrónica de propósito general usaba unas 18 000 válvulas de vacío y se programaba recableándola, un trabajo hecho en gran parte por seis programadoras."
+  },
+  {
+   "title": "El transistor",
+   "byLabel": "",
+   "place": "Murray Hill",
+   "story": "En los Laboratorios Bell, Bardeen, Brattain y Shockley construyeron el primer transistor. Hoy hay miles de millones en cada chip de computadora."
+  },
+  {
+   "title": "La teoría de la información",
+   "byLabel": "",
+   "place": "Murray Hill",
+   "story": "Claude Shannon mostró cómo medir la información en bits y cuánta puede pasar por un canal con ruido: la base de la comunicación digital."
+  },
+  {
+   "title": "La doble hélice",
+   "byLabel": "",
+   "place": "Cambridge",
+   "story": "Usando imágenes de rayos X de Rosalind Franklin y Raymond Gosling, James Watson y Francis Crick descifraron la doble hélice del ADN y cómo se copian los genes."
+  },
+  {
+   "title": "El Sputnik",
+   "byLabel": "",
+   "place": "Baikonur",
+   "story": "La Unión Soviética lanzó el Sputnik 1, el primer satélite artificial. La conmoción en EE. UU. dio lugar a la NASA, la DARPA y un aumento de la financiación científica."
+  },
+  {
+   "title": "El eco del Big Bang",
+   "byLabel": "",
+   "place": "Holmdel",
+   "story": "Arno Penzias y Robert Wilson detectaron un débil siseo de microondas procedente de todas las direcciones: la radiación de fondo cósmico que dejó el Big Bang."
+  },
+  {
+   "title": "ARPANET",
+   "byLabel": "",
+   "place": "Los Ángeles",
+   "story": "El primer mensaje de ARPANET, precursora de Internet, fue de la UCLA a Stanford. El sistema se cayó tras dos letras: \"lo\"."
+  },
+  {
+   "title": "El microprocesador",
+   "byLabel": "",
+   "place": "Santa Clara",
+   "story": "El 4004 de Intel reunió todo el procesador de una computadora en un solo chip, con 2300 transistores."
+  },
+  {
+   "title": "La World Wide Web",
+   "byLabel": "",
+   "place": "CERN (Ginebra)",
+   "story": "Tim Berners-Lee propuso la web en el CERN. En 1991 ya funcionaba el primer sitio web, servido desde su computadora NeXT."
+  },
+  {
+   "title": "El último teorema de Fermat",
+   "byLabel": "",
+   "place": "Princeton",
+   "story": "Andrew Wiles demostró una afirmación que Fermat había garabateado en un margen en 1637, 357 años después y tras una laboriosa corrección con Richard Taylor."
+  },
+  {
+   "title": "Un planeta alrededor de otro sol",
+   "byLabel": "",
+   "place": "Alta Provenza",
+   "story": "Michel Mayor y Didier Queloz descubrieron 51 Pegasi b, el primer planeta conocido que orbita una estrella similar al Sol. Hoy se conocen miles."
+  },
+  {
+   "title": "El genoma humano",
+   "byLabel": "",
+   "place": "Bethesda",
+   "story": "El Proyecto Genoma Humano terminó de leer las aproximadamente tres mil millones de letras del ADN humano, dos años antes de lo previsto."
+  },
+  {
+   "title": "La conjetura de Poincaré",
+   "byLabel": "",
+   "place": "San Petersburgo",
+   "story": "Grigori Perelmán publicó su demostración en internet. Rechazó tanto la Medalla Fields como un Premio del Milenio de un millón de dólares."
+  },
+  {
+   "title": "El bosón de Higgs",
+   "byLabel": "",
+   "place": "CERN (Ginebra)",
+   "story": "En el Gran Colisionador de Hadrones, los físicos encontraron el bosón de Higgs, predicho en 1964: la última pieza que faltaba del modelo estándar de la física de partículas."
+  },
+  {
+   "title": "La edición genética CRISPR",
+   "byLabel": "",
+   "place": "Berkeley",
+   "story": "Jennifer Doudna y Emmanuelle Charpentier demostraron que un sistema de defensa bacteriano puede programarse para cortar el ADN en el punto elegido: edición genética precisa."
+  },
+  {
+   "title": "Las ondas gravitacionales",
+   "byLabel": "",
+   "place": "Livingston",
+   "story": "LIGO detectó ondulaciones del espacio-tiempo producidas por la fusión de dos agujeros negros a más de mil millones de años luz, un siglo después de que Einstein predijera esas ondas."
+  },
+  {
+   "title": "Un agujero negro, visto",
+   "byLabel": "",
+   "place": "Atacama",
+   "story": "Radiotelescopios conectados por todo el planeta en una sola antena del tamaño de la Tierra obtuvieron la imagen de la sombra del agujero negro del centro de la galaxia M87."
+  },
+  {
+   "title": "AlphaFold",
+   "byLabel": "",
+   "place": "Londres",
+   "story": "AlphaFold, de DeepMind, predijo estructuras de proteínas con una precisión casi experimental y resolvió un problema de la biología de hace cincuenta años. Sus creadores compartieron el Nobel de Química de 2024."
+  }
+ ],
+ "people": [
+  {
+   "name": "Imhotep"
+  },
+  {
+   "name": "Ahmes"
+  },
+  {
+   "name": "Pitágoras"
+  },
+  {
+   "name": "Leucipo"
+  },
+  {
+   "name": "Demócrito"
+  },
+  {
+   "name": "Hipócrates"
+  },
+  {
+   "name": "Aristóteles"
+  },
+  {
+   "name": "Euclides"
+  },
+  {
+   "name": "Arquímedes"
+  },
+  {
+   "name": "Eratóstenes"
+  },
+  {
+   "name": "Cai Lun"
+  },
+  {
+   "name": "Zhang Heng"
+  },
+  {
+   "name": "Ptolomeo"
+  },
+  {
+   "name": "Galeno"
+  },
+  {
+   "name": "Aryabhata"
+  },
+  {
+   "name": "Brahmagupta"
+  },
+  {
+   "name": "Muhammad ibn Musa al-Juarismi"
+  },
+  {
+   "name": "Alhacén (Ibn al-Haytham)"
+  },
+  {
+   "name": "Avicena"
+  },
+  {
+   "name": "Shen Kuo"
+  },
+  {
+   "name": "Fibonacci"
+  },
+  {
+   "name": "Nicolás Copérnico"
+  },
+  {
+   "name": "Andrés Vesalio"
+  },
+  {
+   "name": "Tycho Brahe"
+  },
+  {
+   "name": "John Napier"
+  },
+  {
+   "name": "Galileo Galilei"
+  },
+  {
+   "name": "Johannes Kepler"
+  },
+  {
+   "name": "William Harvey"
+  },
+  {
+   "name": "René Descartes"
+  },
+  {
+   "name": "Robert Boyle"
+  },
+  {
+   "name": "Antonie van Leeuwenhoek"
+  },
+  {
+   "name": "Robert Hooke"
+  },
+  {
+   "name": "Isaac Newton"
+  },
+  {
+   "name": "Gottfried Wilhelm Leibniz"
+  },
+  {
+   "name": "Carlos Linneo"
+  },
+  {
+   "name": "Leonhard Euler"
+  },
+  {
+   "name": "James Watt"
+  },
+  {
+   "name": "Antoine Lavoisier"
+  },
+  {
+   "name": "Alessandro Volta"
+  },
+  {
+   "name": "Edward Jenner"
+  },
+  {
+   "name": "John Dalton"
+  },
+  {
+   "name": "Carl Friedrich Gauss"
+  },
+  {
+   "name": "Michael Faraday"
+  },
+  {
+   "name": "Charles Babbage"
+  },
+  {
+   "name": "Charles Darwin"
+  },
+  {
+   "name": "Ada Lovelace"
+  },
+  {
+   "name": "Gregor Mendel"
+  },
+  {
+   "name": "Louis Pasteur"
+  },
+  {
+   "name": "Alfred Russel Wallace"
+  },
+  {
+   "name": "James Clerk Maxwell"
+  },
+  {
+   "name": "Dmitri Mendeléiev"
+  },
+  {
+   "name": "Wilhelm Röntgen"
+  },
+  {
+   "name": "Alexander Graham Bell"
+  },
+  {
+   "name": "Max Planck"
+  },
+  {
+   "name": "Pierre Curie"
+  },
+  {
+   "name": "Marie Curie"
+  },
+  {
+   "name": "Ernest Rutherford"
+  },
+  {
+   "name": "Lise Meitner"
+  },
+  {
+   "name": "Albert Einstein"
+  },
+  {
+   "name": "Otto Hahn"
+  },
+  {
+   "name": "Alexander Fleming"
+  },
+  {
+   "name": "Erwin Schrödinger"
+  },
+  {
+   "name": "Edwin Hubble"
+  },
+  {
+   "name": "Howard Florey"
+  },
+  {
+   "name": "Werner Heisenberg"
+  },
+  {
+   "name": "Fritz Strassmann"
+  },
+  {
+   "name": "Walter Houser Brattain"
+  },
+  {
+   "name": "Otto Robert Frisch"
+  },
+  {
+   "name": "Ernst Chain"
+  },
+  {
+   "name": "Kurt Gödel"
+  },
+  {
+   "name": "Serguéi Koroliov"
+  },
+  {
+   "name": "John Bardeen"
+  },
+  {
+   "name": "John Mauchly"
+  },
+  {
+   "name": "William Shockley"
+  },
+  {
+   "name": "Alan Turing"
+  },
+  {
+   "name": "Claude Shannon"
+  },
+  {
+   "name": "Francis Crick"
+  },
+  {
+   "name": "J. Presper Eckert"
+  },
+  {
+   "name": "Rosalind Franklin"
+  },
+  {
+   "name": "James Watson"
+  },
+  {
+   "name": "Peter Higgs"
+  },
+  {
+   "name": "François Englert"
+  },
+  {
+   "name": "Rainer Weiss"
+  },
+  {
+   "name": "Arno Allan Penzias"
+  },
+  {
+   "name": "Leonard Kleinrock"
+  },
+  {
+   "name": "Robert Woodrow Wilson"
+  },
+  {
+   "name": "Barry Barish"
+  },
+  {
+   "name": "Ted Hoff"
+  },
+  {
+   "name": "Kip Thorne"
+  },
+  {
+   "name": "Federico Faggin"
+  },
+  {
+   "name": "Michel Mayor"
+  },
+  {
+   "name": "Francis Collins"
+  },
+  {
+   "name": "Andrew Wiles"
+  },
+  {
+   "name": "Tim Berners-Lee"
+  },
+  {
+   "name": "Richard Taylor"
+  },
+  {
+   "name": "Jennifer Doudna"
+  },
+  {
+   "name": "Didier Queloz"
+  },
+  {
+   "name": "Grigori Perelmán"
+  },
+  {
+   "name": "Sheperd Doeleman"
+  },
+  {
+   "name": "Emmanuelle Charpentier"
+  },
+  {
+   "name": "Demis Hassabis"
+  },
+  {
+   "name": "John Jumper"
+  }
+ ]
+}

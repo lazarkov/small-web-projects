@@ -3490,3 +3490,52 @@ body.scene-playing .army-labels {
 .rank-bar {
   transition: width 0.15s linear;
 }
+
+/* The language picker, beside Share. */
+.lang-pick {
+  position: relative;
+  pointer-events: auto;
+}
+.lang-btn {
+  width: auto;
+  min-width: 34px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 600 11px/1 inherit;
+  font-family: inherit;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  min-width: 170px;
+  background: var(--panel-solid, rgba(18, 20, 26, 0.96));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.lang-menu a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+}
+.lang-menu a:hover,
+.lang-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+  outline: none;
+}
+.lang-menu a[aria-current='true'] {
+  color: var(--text-primary);
+  font-weight: 600;
+}

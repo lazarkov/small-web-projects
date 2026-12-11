@@ -1,0 +1,422 @@
+{
+ "leaders": [
+  [
+   "Vlastimir",
+   "Principe"
+  ],
+  [
+   "Mutimir",
+   "Principe"
+  ],
+  [
+   "Časlav",
+   "Principe"
+  ],
+  [
+   "Stefan Nemanja",
+   "Gran principe"
+  ],
+  [
+   "Stefano il Primo Incoronato",
+   "Gran principe, re dal 1217"
+  ],
+  [
+   "Stefan Radoslav",
+   "Re"
+  ],
+  [
+   "Stefan Vladislav",
+   "Re"
+  ],
+  [
+   "Stefan Uroš I",
+   "Re"
+  ],
+  [
+   "Stefan Dragutin",
+   "Re"
+  ],
+  [
+   "Stefan Milutin",
+   "Re"
+  ],
+  [
+   "Stefan Dečanski",
+   "Re"
+  ],
+  [
+   "Stefan Dušan",
+   "Re, imperatore dal 1346"
+  ],
+  [
+   "Stefan Uroš V",
+   "Imperatore"
+  ],
+  [
+   "Principe Lazar",
+   "Principe"
+  ],
+  [
+   "Stefan Lazarević",
+   "Principe, despota dal 1402"
+  ],
+  [
+   "Đurađ Branković",
+   "Despota"
+  ],
+  [
+   "Lazar Branković",
+   "Despota"
+  ],
+  [
+   "Karađorđe",
+   "Capo supremo dell'insurrezione"
+  ],
+  [
+   "Miloš Obrenović",
+   "Principe"
+  ],
+  [
+   "Mihailo Obrenović",
+   "Principe"
+  ],
+  [
+   "Alessandro Karađorđević",
+   "Principe"
+  ],
+  [
+   "Miloš Obrenović",
+   "Principe"
+  ],
+  [
+   "Mihailo Obrenović",
+   "Principe"
+  ],
+  [
+   "Milan Obrenović",
+   "Principe, re dal 1882"
+  ],
+  [
+   "Alessandro Obrenović",
+   "Re"
+  ],
+  [
+   "Pietro I",
+   "Re"
+  ],
+  [
+   "Alessandro I",
+   "Reggente, poi re"
+  ],
+  [
+   "Principe Paolo",
+   "Reggente"
+  ],
+  [
+   "Pietro II",
+   "Re"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro"
+  ],
+  [
+   "Nikola Pašić",
+   "Primo ministro della Jugoslavia"
+  ],
+  [
+   "Milan Nedić",
+   "Capo del governo insediato dai tedeschi"
+  ],
+  [
+   "Josip Broz Tito",
+   "Primo ministro, poi presidente della Jugoslavia"
+  ],
+  [
+   "Ivan Stambolić",
+   "Presidente della Presidenza della Serbia"
+  ],
+  [
+   "Slobodan Milošević",
+   "Presidente della Serbia"
+  ],
+  [
+   "Slobodan Milošević",
+   "Presidente della Jugoslavia"
+  ],
+  [
+   "Milan Milutinović",
+   "Presidente della Serbia"
+  ],
+  [
+   "Vojislav Koštunica",
+   "Presidente della Jugoslavia"
+  ],
+  [
+   "Zoran Đinđić",
+   "Primo ministro"
+  ],
+  [
+   "Zoran Živković",
+   "Primo ministro"
+  ],
+  [
+   "Vojislav Koštunica",
+   "Primo ministro"
+  ],
+  [
+   "Boris Tadić",
+   "Presidente"
+  ],
+  [
+   "Mirko Cvetković",
+   "Primo ministro"
+  ],
+  [
+   "Ivica Dačić",
+   "Primo ministro"
+  ],
+  [
+   "Tomislav Nikolić",
+   "Presidente"
+  ],
+  [
+   "Aleksandar Vučić",
+   "Primo ministro"
+  ],
+  [
+   "Aleksandar Vučić",
+   "Presidente"
+  ],
+  [
+   "Ana Brnabić",
+   "Primo ministro"
+  ],
+  [
+   "Miloš Vučević",
+   "Primo ministro"
+  ],
+  [
+   "Đuro Macut",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "I Serbi diventano cristiani",
+   "place": "Ras",
+   "story": "Sotto il principe Mutimir i Serbi furono battezzati secondo il rito bizantino, con l'aiuto dei discepoli di Cirillo e Metodio, che portarono la liturgia slava."
+  },
+  {
+   "title": "Stefan Nemanja",
+   "place": "Ras",
+   "story": "Stefan Nemanja divenne gran principe della Rascia e fondò la dinastia Nemanjić, che governò la Serbia per due secoli; concluse la vita come monaco Simeone sul Monte Athos."
+  },
+  {
+   "title": "Studenica",
+   "place": "Studenica",
+   "story": "La chiesa monastica della Vergine a Studenica, in marmo bianco e con i suoi affreschi, voluta da Nemanja, divenne il modello dell'architettura sacra serba e il luogo di sepoltura della dinastia."
+  },
+  {
+   "title": "Il Regno di Serbia",
+   "place": "Žiča",
+   "story": "Il figlio di Nemanja, Stefano, fu incoronato re di Serbia con una corona inviata da papa Onorio III - ricordato come Stefano il Primo Incoronato."
+  },
+  {
+   "title": "San Sava",
+   "place": "Žiča",
+   "story": "Sava, fratello di Stefano, ottenne per la Chiesa serba l'indipendenza da Costantinopoli e ne divenne il primo arcivescovo; i suoi testi scolastici e le sue leggi ne fecero il santo patrono della Serbia."
+  },
+  {
+   "title": "Dušan incoronato imperatore",
+   "place": "Skopje",
+   "story": "Dopo aver strappato a Bisanzio Macedonia, Albania, Epiro e Tessaglia, il re Stefan Dušan fu incoronato «imperatore dei Serbi e dei Greci» a Pasqua a Skopje."
+  },
+  {
+   "title": "La Marica",
+   "place": "Černomen, sulla Marica",
+   "story": "Un esercito ottomano sorprese e annientò i signori serbi Vukašin e Uglješa sulla Marica; l'impero di Dušan, già diviso, si frantumò in signorie rivali."
+  },
+  {
+   "title": "La battaglia del Kosovo",
+   "place": "Kosovo Polje",
+   "story": "L'esercito del principe Lazar affrontò quello del sultano Murad I nella Piana dei Merli; morirono entrambi i sovrani. La battaglia, nel giorno di san Vito, divenne il centro della memoria epica serba."
+  },
+  {
+   "title": "Belgrado capitale della Serbia",
+   "place": "Belgrado",
+   "story": "Il despota Stefan Lazarević, vassallo dell'Ungheria, fece per la prima volta di Belgrado la sua capitale, ricostruendone la fortezza, e vi scrisse poesie."
+  },
+  {
+   "title": "La caduta di Smederevo",
+   "place": "Smederevo",
+   "story": "Gli Ottomani presero Smederevo, l'ultima capitale del Despotato, e la Serbia divenne parte dell'Impero ottomano per più di 350 anni."
+  },
+  {
+   "title": "La Grande migrazione",
+   "place": "Szentendre, Ungheria",
+   "story": "Dopo una guerra asburgica fallita contro gli Ottomani, il patriarca Arsenije III guidò decine di migliaia di Serbi verso nord, oltre il Danubio e la Sava, nell'Ungheria asburgica."
+  },
+  {
+   "title": "La prima insurrezione serba",
+   "place": "Orašac",
+   "story": "Dopo che i giannizzeri avevano assassinato i notabili serbi, i capi del pascialato di Belgrado si riunirono a Orašac e scelsero il commerciante di bestiame Karađorđe per guidare la rivolta; prese Belgrado nel 1806 e fu schiacciata nel 1813."
+  },
+  {
+   "title": "La seconda insurrezione serba",
+   "place": "Takovo",
+   "story": "La domenica delle Palme Miloš Obrenović sollevò una nuova rivolta a Takovo; combattendo e trattando ottenne per la Serbia l'autogoverno, riconosciuto dal sultano come principato nel 1830."
+  },
+  {
+   "title": "La Costituzione di Sretenje",
+   "place": "Kragujevac",
+   "story": "La prima costituzione serba, tra le più liberali d'Europa all'epoca, abolì gli obblighi feudali; sotto la pressione di Russia, Austria e Sublime Porta, Miloš la sospese in poche settimane."
+  },
+  {
+   "title": "L'ultima guarnigione ottomana se ne va",
+   "place": "Fortezza di Belgrado",
+   "story": "La diplomazia del principe Mihailo ottenne il ritiro delle guarnigioni ottomane; le chiavi della fortezza di Belgrado gli furono consegnate a Kalemegdan."
+  },
+  {
+   "title": "L'indipendenza a Berlino",
+   "place": "Berlino",
+   "story": "Dopo la guerra del 1876–78 le grandi potenze riunite al Congresso di Berlino riconobbero la Serbia come stato indipendente, ingrandito attorno a Niš."
+  },
+  {
+   "title": "Il Regno di Serbia",
+   "place": "Belgrado",
+   "story": "Il principe Milan Obrenović si proclamò re; il moderno Regno di Serbia durò fino all'ingresso nella Jugoslavia nel 1918."
+  },
+  {
+   "title": "Il colpo di stato di maggio",
+   "place": "Belgrado",
+   "story": "Ufficiali dell'esercito uccisero nel palazzo l'impopolare re Alessandro Obrenović e la regina Draga; Pietro Karađorđević divenne re, e si affermò il governo parlamentare."
+  },
+  {
+   "title": "Le guerre balcaniche",
+   "place": "Kumanovo",
+   "story": "Alleata con Bulgaria, Grecia e Montenegro, la Serbia sconfisse gli Ottomani a Kumanovo; nel 1913 aveva preso il Kosovo e la Macedonia settentrionale, quasi raddoppiando la propria superficie."
+  },
+  {
+   "title": "L'attentato di Sarajevo",
+   "place": "Sarajevo",
+   "story": "Gavrilo Princip, serbo-bosniaco del movimento Giovane Bosnia armato con l'aiuto di ufficiali serbi, uccise l'erede al trono austriaco; un mese dopo l'Austria-Ungheria dichiarò guerra alla Serbia."
+  },
+  {
+   "title": "Il Cer",
+   "place": "Monte Cer",
+   "story": "L'esercito del generale Stepa Stepanović respinse oltre la Drina la prima invasione austro-ungarica - la prima vittoria alleata della guerra. A dicembre la Serbia vinse di nuovo sulla Kolubara."
+  },
+  {
+   "title": "La ritirata attraverso l'Albania",
+   "place": "Montagne albanesi",
+   "story": "Invaso da Germania, Austria-Ungheria e Bulgaria, l'esercito serbo, il vecchio re Pietro e molti civili si ritirarono attraverso le montagne albanesi innevate fino all'Adriatico; decine di migliaia morirono di freddo, fame e malattie."
+  },
+  {
+   "title": "Kajmakčalan",
+   "place": "Kajmakčalan",
+   "story": "Ricostituito a Corfù e trasportato sul fronte di Salonicco, l'esercito serbo conquistò la vetta di 2524 metri del Kajmakčalan, in vista della patria."
+  },
+  {
+   "title": "Dobro Pole",
+   "place": "Dobro Pole",
+   "story": "Truppe serbe e francesi sfondarono la linea bulgara sul fronte di Salonicco; la Bulgaria chiese la pace e l'esercito serbo liberò Belgrado il 1º novembre."
+  },
+  {
+   "title": "La Jugoslavia",
+   "place": "Belgrado",
+   "story": "Il principe reggente Alessandro proclamò il Regno dei Serbi, Croati e Sloveni; ribattezzato Jugoslavia nel 1929, unì gli Slavi del sud sotto la dinastia serba."
+  },
+  {
+   "title": "Invasione e occupazione",
+   "place": "Belgrado",
+   "story": "Pochi giorni dopo un colpo di stato contro il patto con Hitler, la Germania bombardò Belgrado e l'Asse smembrò la Jugoslavia. Partigiani e cetnici opposero resistenza, combattendosi anche tra loro; le rappresaglie tedesche uccisero migliaia di civili."
+  },
+  {
+   "title": "La liberazione di Belgrado",
+   "place": "Belgrado",
+   "story": "I partigiani di Tito e l'Armata Rossa sovietica cacciarono i tedeschi da Belgrado dopo una settimana di combattimenti strada per strada."
+  },
+  {
+   "title": "La Jugoslavia di Tito",
+   "place": "Belgrado",
+   "story": "La monarchia fu abolita e la Jugoslavia divenne una repubblica federale comunista di sei repubbliche, con la Serbia comprendente due province autonome, Voivodina e Kosovo."
+  },
+  {
+   "title": "Tito dice no a Stalin",
+   "place": "Belgrado",
+   "story": "Espulsa dal Cominform, la Jugoslavia seguì una propria via tra i blocchi, con aiuti occidentali e, in seguito, frontiere aperte per i suoi lavoratori."
+  },
+  {
+   "title": "Il Movimento dei non allineati",
+   "place": "Belgrado",
+   "story": "Tito ospitò a Belgrado il primo vertice del Movimento dei non allineati, con Nehru, Nasser, Sukarno e Nkrumah - 25 stati che non aderivano a nessuno dei due blocchi della guerra fredda."
+  },
+  {
+   "title": "Milošević",
+   "place": "Gazimestan, Kosovo",
+   "story": "Slobodan Milošević, che aveva posto fine all'autonomia di Kosovo e Voivodina, parlò a una folla immensa nel 600º anniversario della battaglia del Kosovo, avvertendo di «battaglie armate» a venire."
+  },
+  {
+   "title": "Le guerre jugoslave",
+   "place": "Vukovar, Croazia",
+   "story": "Le guerre in Slovenia, Croazia e Bosnia (1991–95) uccisero circa 130.000 persone. Il tribunale dell'ONU condannò persone di tutte le parti, per lo più serbi; l'uccisione di circa 8000 uomini a Srebrenica da parte delle forze serbo-bosniache è stata giudicata genocidio."
+  },
+  {
+   "title": "Sanzioni e iperinflazione",
+   "place": "Belgrado",
+   "story": "Sotto le sanzioni dell'ONU, i prezzi nella Jugoslavia residua aumentarono di oltre il 300 milioni per cento nel solo gennaio 1994 - una delle peggiori iperinflazioni di sempre."
+  },
+  {
+   "title": "Il Kosovo e i bombardamenti NATO",
+   "place": "Belgrado",
+   "story": "Mentre le forze jugoslave combattevano l'Esercito di liberazione del Kosovo e circa 800.000 albanesi del Kosovo venivano cacciati o fuggivano, la NATO bombardò la Jugoslavia per 78 giorni; circa 500 civili morirono nei bombardamenti."
+  },
+  {
+   "title": "La Rivoluzione dei bulldozer",
+   "place": "Belgrado",
+   "story": "Quando Milošević rifiutò di ammettere la sconfitta elettorale, centinaia di migliaia di persone convergettero su Belgrado; un bulldozer caricò la sede della televisione di stato, il parlamento fu occupato, e il giorno dopo egli cedette."
+  },
+  {
+   "title": "Zoran Đinđić",
+   "place": "Belgrado",
+   "story": "Il primo ministro Zoran Đinđić, che aveva consegnato Milošević al tribunale dell'Aia, fu ucciso da un cecchino legato alla criminalità organizzata e a un'ex unità delle forze speciali."
+  },
+  {
+   "title": "La Serbia da sola",
+   "place": "Belgrado",
+   "story": "Il Montenegro votò per l'indipendenza, ponendo fine all'unione di Serbia e Montenegro; la Serbia tornò a essere uno stato separato per la prima volta dal 1918."
+  },
+  {
+   "title": "Il Kosovo dichiara l'indipendenza",
+   "place": "Pristina",
+   "story": "L'assemblea del Kosovo dichiarò l'indipendenza. La Serbia, con Russia, Cina e cinque stati dell'UE, non la riconosce; la riconosce un centinaio di membri dell'ONU."
+  },
+  {
+   "title": "Đoković numero uno al mondo",
+   "place": "Wimbledon, Londra",
+   "story": "Novak Đoković, che aveva imparato il tennis a Belgrado negli anni delle sanzioni, vinse Wimbledon e divenne numero uno al mondo; avrebbe poi vinto il record di 24 titoli del Grande Slam in singolare."
+  },
+  {
+   "title": "Il crollo della pensilina di Novi Sad",
+   "place": "Novi Sad",
+   "story": "La pensilina di cemento della stazione di Novi Sad, appena ristrutturata, crollò uccidendo 16 persone; le proteste contro la corruzione guidate dagli studenti divennero le più grandi dal 2000."
+  }
+ ]
+}

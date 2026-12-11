@@ -1,4 +1,5 @@
 import { track } from './analytics';
+import { t } from './i18n';
 import { share, shareUrl } from './share';
 import { formatYear } from './timescale';
 import type { Tour, TourStop } from './tour';
@@ -148,7 +149,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
       return {
         kind, stop,
         context: `${when(stop)} · ${place}`,
-        prompt: 'Which event is this?',
+        prompt: t('Which event is this?'),
         clue: blankWords(stop.story, [stop.title]),
         options: options(stop.title, pick3(near.map((s) => s.title))),
       };
@@ -165,7 +166,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
       return {
         kind, stop,
         context: `${stop.title} · ${stop.place}`,
-        prompt: 'When did this happen?',
+        prompt: t('When did this happen?'),
         clue: blankYears(stop.story),
         options: options(formatYear(stop.year), pick3(years.map(formatYear))),
       };
@@ -178,7 +179,9 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     const surname = (name: string) =>
       name.split(/\s+/).filter((w) => w.length > 2 && !/^(Jr|Sr|II|III|IV)\.?$/.test(w)).pop() ?? name;
     const named = people.filter((p) => new RegExp(`(?<![\\p{L}])${escapeRe(surname(p.name))}(?![\\p{L}])`, 'u').test(text));
-    const prefix = (stop.peoplePrefix ?? 'By').replace(/:$/, '');
+    // The prefix may come translated ("In power:" in the page's language): read it as the English.
+    const raw = (stop.peoplePrefix ?? 'By').replace(/:$/, '');
+    const prefix = raw === t('By').replace(/:$/, '') ? 'By' : raw === t('In power:').replace(/:$/, '') ? 'In power' : raw;
     // Wrong answers: people of the same timeline who were NOT about at the time,
     // so "who was in power?" has one right answer.
     const about = (p: { from?: number; to?: number }) =>
@@ -193,7 +196,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
       return {
         kind, stop,
         context: `${when(stop)} · ${blankWords(stop.title, [right.name])}`,
-        prompt: 'Who was it?',
+        prompt: t('Who was it?'),
         clue: blankWords(stop.story, [right.name]),
         options: options(right.name, pick3(others)),
       };
@@ -202,7 +205,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     // a discovery, or who held power. "Who was active?" is too loose to ask.
     if (prefix !== 'By' && prefix !== 'In power') return null;
     const right = people[Math.floor(Math.random() * people.length)];
-    const prompt = prefix === 'By' ? 'Who was behind it?' : 'Which of these leaders was in power at the time?';
+    const prompt = prefix === 'By' ? t('Who was behind it?') : t('Which of these leaders was in power at the time?');
     return {
       kind, stop,
       context: `${when(stop)} · ${stop.title}`,
@@ -214,7 +217,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
 
   function renderLives(): void {
     hearts.replaceChildren();
-    hearts.setAttribute('aria-label', `${lives} of ${LIVES} lives left`);
+    hearts.setAttribute('aria-label', t('{n} of {total} lives left', { n: lives, total: LIVES }));
     for (let i = 0; i < LIVES; i++) hearts.append(el('span', i < lives ? 'heart' : 'heart is-lost', i < lives ? '♥' : '♡'));
   }
 
@@ -251,7 +254,7 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     const q = questions[at];
     answered = false;
     removed = new Set();
-    kicker.textContent = `Question ${at + 1} of ${questions.length}`;
+    kicker.textContent = t('Question {n} of {total}', { n: at + 1, total: questions.length });
     renderLives();
     renderQuestion();
     void tour.travel(q.stop);
@@ -289,12 +292,12 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
       const fifty = el('button', 'quiz-help', '50:50');
       fifty.type = 'button';
       fifty.disabled = used5050;
-      fifty.title = used5050 ? 'Already used this game' : 'Remove two wrong answers (once a game)';
+      fifty.title = used5050 ? t('Already used this game') : t('Remove two wrong answers (once a game)');
       fifty.addEventListener('click', help5050);
-      const source = el('button', 'quiz-help', 'Look it up on Wikipedia');
+      const source = el('button', 'quiz-help', t('Look it up on Wikipedia'));
       source.type = 'button';
       source.disabled = usedSource;
-      source.title = usedSource ? 'Already used this game' : 'Open the source article in a new tab (once a game)';
+      source.title = usedSource ? t('Already used this game') : t('Open the source article in a new tab (once a game)');
       source.addEventListener('click', helpSource);
       helps.append(fifty, source);
       body.append(helps);
@@ -337,8 +340,10 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
         'p',
         right ? 'quiz-verdict is-right' : 'quiz-verdict is-wrong',
         right
-          ? 'Correct!'
-          : `${lives > 0 ? 'Not quite' : 'Out of lives'} - it was ${q.options.find((o) => o.correct)!.label}.`
+          ? t('Correct!')
+          : lives > 0
+            ? t('Not quite - it was {answer}.', { answer: q.options.find((o) => o.correct)!.label })
+            : t('Out of lives - it was {answer}.', { answer: q.options.find((o) => o.correct)!.label })
       )
     );
     const card = el('div', q.stop.image ? 'quiz-story' : 'quiz-story no-image');
@@ -351,13 +356,13 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     const text = el('div');
     text.append(el('h3', '', q.stop.title), el('p', 'quiz-place', `${when(q.stop)} · ${q.stop.place}`), el('p', '', q.stop.story));
     if (q.stop.image && q.stop.credit.artist) {
-      text.append(el('p', 'quiz-credit', `Image: ${q.stop.credit.artist} · ${q.stop.credit.license}`));
+      text.append(el('p', 'quiz-credit', t('Image: {artist} · {license}', { artist: q.stop.credit.artist, license: q.stop.credit.license })));
     }
     card.append(text);
     reveal.append(card);
 
     const last = lives <= 0 || at + 1 >= questions.length;
-    const next = el('button', 'quiz-option quiz-continue', last ? 'See your score' : 'Next question');
+    const next = el('button', 'quiz-option quiz-continue', last ? t('See your score') : t('Next question'));
     next.type = 'button';
     onEnter = () => (last ? finish() : (at++, ask()));
     next.addEventListener('click', () => onEnter?.());
@@ -375,31 +380,39 @@ export function setupQuiz(tour: Tour, timeline: { id: string; title: string }): 
     localStorage.setItem(bestKey, String(best));
     track('quiz_end', { score, questions: questions.length, lives, completed: done, used_5050: used5050, used_wikipedia: usedSource });
 
-    kicker.textContent = done ? 'Round complete' : 'Game over';
+    kicker.textContent = done ? t('Round complete') : t('Game over');
     renderLives();
     body.replaceChildren();
     const result = el('div', 'quiz-result');
     result.append(
       el('p', 'quiz-score', `${score} / ${questions.length}`),
-      el('p', 'quiz-q', done ? `You finished ${timeline.title} with ${lives} ${lives === 1 ? 'life' : 'lives'} left.` : `You ran out of lives on question ${at + 1}.`),
-      el('p', 'quiz-place', isBest ? 'A new best score for this timeline!' : `Your best: ${best} / ${questions.length}`)
+      el(
+        'p',
+        'quiz-q',
+        done
+          ? lives === 1
+            ? t('You finished {title} with 1 life left.', { title: timeline.title })
+            : t('You finished {title} with {n} lives left.', { title: timeline.title, n: lives })
+          : t('You ran out of lives on question {n}.', { n: at + 1 })
+      ),
+      el('p', 'quiz-place', isBest ? t('A new best score for this timeline!') : t('Your best: {best} / {total}', { best, total: questions.length }))
     );
     const actions = el('div', 'quiz-actions');
-    const again = el('button', 'play-btn quiz-next', 'Play again');
+    const again = el('button', 'play-btn quiz-next', t('Play again'));
     again.type = 'button';
     again.addEventListener('click', () => start('again'));
-    const back = el('button', 'play-btn quiz-next', 'Back to the timeline');
+    const back = el('button', 'play-btn quiz-next', t('Back to the timeline'));
     back.type = 'button';
     back.addEventListener('click', () => {
       track('quiz_back', { score });
       close();
     });
-    const brag = el('button', 'play-btn quiz-next', 'Share your score');
+    const brag = el('button', 'play-btn quiz-next', t('Share your score'));
     brag.type = 'button';
     brag.addEventListener('click', () =>
       void share({
-        title: `${timeline.title} quiz · Timelines`,
-        text: `I scored ${score}/${questions.length} on the ${timeline.title} quiz on Timelines. Can you beat it?`,
+        title: t('{title} quiz · Timelines', { title: timeline.title }),
+        text: t('I scored {score}/{total} on the {title} quiz on Timelines. Can you beat it?', { score, total: questions.length, title: timeline.title }),
         url: shareUrl(true),
         content: 'quiz_score',
       })

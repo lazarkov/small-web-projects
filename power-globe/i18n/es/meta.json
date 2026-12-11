@@ -1,0 +1,1036 @@
+{
+ "site": {
+  "titleTag": "Timelines: historia interactiva en un globo 3D",
+  "description": "Viaja por la historia en un globo 3D realista: EE. UU., la Segunda Guerra Mundial, el Imperio romano, los presidentes, el espacio, el sistema solar y más.",
+  "intro": "Timelines es una máquina del tiempo interactiva y gratuita. Elige una historia, arrastra el control deslizante a través de los años y observa cómo cambian las fronteras, los imperios y las ciudades en un globo realista, o pulsa Reproducir para una visita guiada que vuela a cada momento decisivo y cuenta su historia."
+ },
+ "usa": {
+  "title": "Historia de EE. UU.",
+  "summary": "De Cahokia y los haudenosaunee a la independencia, la guerra civil, el siglo americano y el 11-S, con cada presidente en su mandato.",
+  "span": "c. 1050 – hoy",
+  "seo": {
+   "titleTag": "Historia de EE. UU.: línea de tiempo y mapa de 1050 a hoy",
+   "description": "Historia de EE. UU. en un globo 3D: de Cahokia a la independencia, la guerra de Secesión, las guerras mundiales y el 11-S, con presidentes y fronteras de cada época.",
+   "intro": "Una línea de tiempo interactiva de la historia de Estados Unidos: las civilizaciones nativas americanas, las colonias, la Revolución y la Declaración de Independencia, la expansión hacia el oeste, la guerra de Secesión y el fin de la esclavitud, las guerras mundiales, los derechos civiles, la llegada a la Luna y el siglo XXI. Cada presidente de EE. UU. aparece a lo largo de sus años en el cargo, y el mapa muestra las fronteras de cada época."
+  }
+ },
+ "ww2": {
+  "title": "Segunda Guerra Mundial",
+  "summary": "De la guerra en China y la invasión de Polonia a Pearl Harbor, el Día D, Stalingrado, las bombas atómicas y la rendición de Japón.",
+  "span": "1939 – 1945",
+  "people": {
+   "heading": "Estados en",
+   "prefix": "Estados:",
+   "active": "en existencia"
+  },
+  "territory": {
+   "note": "Superficie aproximada bajo el control de cada potencia, incluidas colonias y territorios ocupados, en la fecha de la tarjeta (a mitad de año al navegar), interpolada entre cifras anuales. Estimaciones entre cifras con fuentes.",
+   "powers": [
+    {
+     "label": "Imperio británico"
+    },
+    {
+     "label": "Unión Soviética"
+    },
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "China libre"
+    },
+    {
+     "label": "Imperio del Japón"
+    },
+    {
+     "label": "Alemania nazi"
+    },
+    {
+     "label": "Italia fascista"
+    }
+   ]
+  },
+  "casualties": {
+   "note": "Muertes militares y civiles aproximadas hasta la fecha, por todas las causas de la guerra, incluidos el Holocausto y las hambrunas de guerra. El total de cada país es una estimación intermedia (Wikipedia, Bajas de la Segunda Guerra Mundial), repartida entre los años según cuándo se produjeron los combates y las matanzas; aproximada, sobre todo entre años.",
+   "powers": [
+    {
+     "label": "Unión Soviética"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Alemania"
+    },
+    {
+     "label": "Polonia"
+    },
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Reino Unido"
+    },
+    {
+     "label": "Estados Unidos"
+    }
+   ]
+  },
+  "soldiers": {
+   "note": "Hombres en armas en las fuerzas armadas de cada potencia, a mitad de año, interpolados entre cifras anuales. Sobre todo de Mark Harrison, The Economics of World War II (1998); las cifras de China y de los años de preguerra son estimaciones más aproximadas.",
+   "powers": [
+    {
+     "label": "Unión Soviética"
+    },
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "Alemania nazi"
+    },
+    {
+     "label": "Imperio del Japón"
+    },
+    {
+     "label": "Reino Unido"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Italia fascista"
+    },
+    {
+     "label": "Francia"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Segunda Guerra Mundial: cronología y mapa interactivo (1939–1945)",
+   "description": "La Segunda Guerra Mundial en un globo 3D interactivo: Pearl Harbor, el Día D, Midway, Stalingrado, Iwo Jima e Hiroshima, con fechas, líderes y mapas, 1937–1945.",
+   "intro": "Sigue la Segunda Guerra Mundial batalla a batalla en un globo 3D, desde la invasión japonesa de China y la invasión de Polonia por Hitler en 1939 hasta la rendición de Japón en 1945. Descubre el ataque a Pearl Harbor, Dunkerque, la batalla de Inglaterra, la Operación Barbarroja, Midway, Stalingrado, el Día D, la batalla de las Ardenas, Iwo Jima, Okinawa y los bombardeos atómicos de Hiroshima y Nagasaki, junto con el Holocausto y la retaguardia, y los líderes que libraron la guerra, de Roosevelt, Churchill y Stalin a Hitler y Tōjō."
+  }
+ },
+ "rome": {
+  "title": "El Imperio romano",
+  "summary": "De una ciudad sobre siete colinas a un imperio en torno al Mediterráneo: César, Augusto, Constantino, la caída de Occidente y de Constantinopla.",
+  "span": "753 a. C. – 1453 d. C.",
+  "seo": {
+   "titleTag": "Imperio romano: cronología y mapa interactivo de su auge y caída",
+   "description": "Explora el Imperio romano en un globo 3D interactivo: la República, Julio César, Augusto y los grandes emperadores, la caída de Roma en 476 y Constantinopla.",
+   "intro": "Una línea de tiempo de la antigua Roma en un globo 3D, desde la fundación de la ciudad en el 753 a. C., pasando por la República romana, las guerras púnicas y Aníbal, Julio César y los idus de marzo, hasta Augusto y los emperadores que le siguieron: Nerón, Trajano, Adriano, Marco Aurelio y Constantino. Observa cómo las fronteras del Imperio romano crecen hasta su máxima extensión, se dividen en Oriente y Occidente, y descubre por qué Roma cayó en 476 mientras el Imperio bizantino duró hasta 1453."
+  }
+ },
+ "presidents": {
+  "title": "Presidentes de EE. UU.",
+  "summary": "Las 47 presidencias, de George Washington a Donald Trump: el momento decisivo de cada mandato, de la compra de Luisiana al New Deal.",
+  "span": "1789 – hoy",
+  "seo": {
+   "titleTag": "Presidentes de EE. UU. en orden: cronología y mapa interactivo",
+   "description": "Los presidentes de EE. UU. en orden, de George Washington a Donald Trump, en un globo 3D interactivo, con el momento decisivo de cada una de las 47 presidencias.",
+   "intro": "Una lista de los presidentes de EE. UU. en orden, de George Washington en 1789 a Donald Trump hoy, sobre un globo interactivo. Cada una de las 47 presidencias (Grover Cleveland y Donald Trump ejercieron cada uno dos mandatos no consecutivos) está ligada al momento decisivo de su mandato: la compra de Luisiana, la Proclamación de Emancipación, el New Deal, la Ley de Derechos Civiles, el 11 de septiembre y más. Desliza por los años para ver quién era presidente y dónde ocurrió la historia."
+  }
+ },
+ "civil-war": {
+  "title": "La guerra de Secesión",
+  "summary": "Del Compromiso de Misuri y la secesión a Fort Sumter, Gettysburg, Appomattox y el auge y la caída de la Reconstrucción.",
+  "span": "1820 – 1877",
+  "seo": {
+   "titleTag": "Guerra de Secesión de EE. UU.: cronología y mapa interactivo",
+   "description": "La guerra de Secesión en un globo interactivo: la secesión, Fort Sumter, Antietam, Gettysburg, Vicksburg, la marcha de Sherman, Appomattox y la Reconstrucción.",
+   "intro": "Una línea de tiempo de la guerra de Secesión en un mapa interactivo, del Compromiso de Misuri, el caso Dred Scott y la incursión de John Brown a la elección de Lincoln y la secesión. Sigue las grandes batallas de la guerra civil estadounidense (Fort Sumter, Bull Run, Shiloh, Antietam, Gettysburg, Vicksburg y la marcha de Sherman hacia el mar), la Proclamación de Emancipación, la rendición de Lee en Appomattox y el asesinato de Lincoln, hasta la Reconstrucción, las enmiendas 13.ª, 14.ª y 15.ª y su fin en 1877."
+  }
+ },
+ "power": {
+  "title": "El poder de las naciones",
+  "summary": "La parte del poder mundial de cada país (riqueza, población, ejército, armas nucleares, comercio y tecnología), con los imperios, banderas y fronteras de cada época.",
+  "span": "1700–2025",
+  "seo": {
+   "titleTag": "El poder de las naciones 1700–2025: mapa del poder mundial",
+   "description": "¿Qué países dominaron el mundo? El poder mundial de 1700 a hoy en un globo 3D: imperios, PIB, ejércitos, armas nucleares, comercio y tecnología.",
+   "intro": "Un mapa interactivo de las grandes potencias de 1700 a 2025. La parte del poder mundial de cada país se calcula cada año a partir de su economía, población, fuerzas armadas, gasto militar, arsenal nuclear, comercio y tecnología, y los imperios se dibujan con las colonias que gobernaban. Sigue el auge y la caída del Imperio británico, Estados Unidos, Rusia y la Unión Soviética, Japón y China, con las guerras, revoluciones y cracs bursátiles que los movieron."
+  }
+ },
+ "us-expansion": {
+  "title": "Cómo EE. UU. obtuvo su forma",
+  "summary": "De trece colonias a cincuenta estados: los tratados, compras, guerras y deportaciones que trazaron el mapa, de Jamestown a Hawái.",
+  "span": "1607 – 1959",
+  "seo": {
+   "titleTag": "Expansión territorial de EE. UU.: mapa y cronología",
+   "description": "Cómo Estados Unidos pasó de trece colonias a cincuenta estados: la compra de Luisiana, Texas, Oregón, la Cesión mexicana, Alaska y Hawái en un mapa 3D.",
+   "intro": "¿Cómo obtuvo Estados Unidos su forma? Esta línea de tiempo con mapa interactivo recorre la expansión territorial de EE. UU. desde las Trece Colonias y el Tratado de París hasta la compra de Luisiana, Florida, la anexión de Texas, el Tratado de Oregón, la Cesión mexicana y la Venta de La Mesilla; después, Alaska, Hawái, Puerto Rico, Guam y los demás territorios. También señala el coste del Destino Manifiesto para las naciones nativas, del Sendero de Lágrimas a Wounded Knee, y cuándo se unió a la Unión cada estado clave."
+  }
+ },
+ "egypt": {
+  "title": "El antiguo Egipto",
+  "summary": "Tres mil años de faraones a orillas del Nilo: las pirámides, Hatshepsut, Akenatón, Tutankamón, Ramsés II y Cleopatra.",
+  "span": "c. 3100 a. C. – 30 a. C.",
+  "seo": {
+   "titleTag": "Antiguo Egipto: cronología de faraones, pirámides y dinastías",
+   "description": "El antiguo Egipto en un globo 3D: las pirámides de Guiza, los Imperios Antiguo, Medio y Nuevo, Tutankamón, Ramsés II y Cleopatra, 3100-30 a. C.",
+   "intro": "Una línea de tiempo del antiguo Egipto en un globo 3D, desde la unificación del Alto y el Bajo Egipto hacia el 3100 a. C. hasta la muerte de Cleopatra en el 30 a. C. Sigue a los constructores de pirámides del Imperio Antiguo en Guiza y Saqqara, el Imperio Medio y los faraones del Imperio Nuevo (Hatshepsut, Tutmosis III, Akenatón y Nefertiti, Tutankamón y Ramsés II), y después la conquista persa, Alejandro Magno y la dinastía ptolemaica, con una lista de los principales faraones y sus fechas."
+  }
+ },
+ "ww1": {
+  "title": "Primera Guerra Mundial",
+  "summary": "De los disparos de Sarajevo, pasando por las trincheras de Verdún y el Somme, la entrada de Estados Unidos y la Revolución rusa, hasta el Armisticio.",
+  "span": "1914 – 1918",
+  "territory": {
+   "note": "Superficie aproximada bajo el control de cada potencia, incluidas colonias y territorios ocupados, a mitad de año, interpolada entre cifras anuales. Estimaciones a partir de los cambios fronterizos de cada año.",
+   "powers": [
+    {
+     "label": "Imperio británico"
+    },
+    {
+     "label": "Imperio ruso",
+     "endLabel": "fuera de la guerra"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Imperio del Japón"
+    },
+    {
+     "label": "Rumania",
+     "endLabel": "fuera de la guerra"
+    },
+    {
+     "label": "Serbia",
+     "endLabel": "bajo ocupación"
+    },
+    {
+     "label": "Imperio alemán",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Imperio otomano",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Austria-Hungría",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Bulgaria",
+     "endLabel": "armisticio"
+    }
+   ]
+  },
+  "casualties": {
+   "note": "Muertes militares y civiles aproximadas hasta la fecha, por todas las causas de la guerra, incluidas hambrunas y enfermedades y, en el caso del Imperio otomano, el genocidio armenio. Cada total es una estimación intermedia (Wikipedia, Bajas de la Primera Guerra Mundial), repartida entre los años según cuándo se produjeron los combates; aproximada entre años.",
+   "powers": [
+    {
+     "label": "Imperio ruso"
+    },
+    {
+     "label": "Imperio otomano"
+    },
+    {
+     "label": "Imperio alemán"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Austria-Hungría"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Imperio británico"
+    },
+    {
+     "label": "Serbia"
+    },
+    {
+     "label": "Rumania"
+    },
+    {
+     "label": "Bulgaria"
+    },
+    {
+     "label": "Estados Unidos"
+    }
+   ]
+  },
+  "soldiers": {
+   "note": "Hombres en armas en las fuerzas de cada potencia a mitad de año (desde su entrada en la guerra), interpolados entre cifras anuales; aproximados, según las cifras de movilización de Wikipedia. El recuento del ejército ruso termina en Brest-Litovsk.",
+   "powers": [
+    {
+     "label": "Imperio ruso",
+     "endLabel": "fuera de la guerra"
+    },
+    {
+     "label": "Imperio alemán",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Imperio británico"
+    },
+    {
+     "label": "Austria-Hungría",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Imperio otomano",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Bulgaria",
+     "endLabel": "armisticio"
+    },
+    {
+     "label": "Rumania",
+     "endLabel": "fuera de la guerra"
+    },
+    {
+     "label": "Serbia"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Primera Guerra Mundial: cronología y mapa interactivo (1914–1918)",
+   "description": "La Primera Guerra Mundial en un globo 3D: Sarajevo, el Marne, Galípoli, Verdún, el Somme, la entrada de EE. UU. y el Armisticio, con fechas y líderes.",
+   "intro": "Sigue la Primera Guerra Mundial, la Gran Guerra, en un globo 3D desde el asesinato del archiduque Francisco Fernando en 1914 hasta el Armisticio del 11 de noviembre de 1918 y el Tratado de Versalles. Descubre la guerra de trincheras en el frente occidental en el Marne, Verdún, el Somme y Passchendaele, Galípoli y Tannenberg, el hundimiento del Lusitania, la Revolución rusa, la entrada de EE. UU. en la guerra y la ofensiva Mosa-Argonne, con los líderes de los Aliados y de las Potencias Centrales, de Wilson y Lloyd George al káiser Guillermo II."
+  }
+ },
+ "space": {
+  "title": "Exploración espacial",
+  "summary": "Del primer cohete de Goddard y el Sputnik a Gagarin, los alunizajes del Apolo, el transbordador, la EEI, SpaceX y Artemis.",
+  "span": "1926 – hoy",
+  "people": {
+   "heading": "Activos en",
+   "prefix": "A la cabeza:",
+   "active": "en activo"
+  },
+  "seo": {
+   "titleTag": "Carrera espacial: cronología del Sputnik a la Luna y Marte",
+   "description": "La exploración espacial en un globo 3D: Sputnik, Gagarin, el Apolo 11, el transbordador espacial, la EEI, los róveres de Marte, SpaceX y Artemis.",
+   "intro": "Una línea de tiempo de la exploración espacial en un globo interactivo, desde el primer cohete de combustible líquido de Robert Goddard en 1926 hasta la carrera espacial entre Estados Unidos y la Unión Soviética (el Sputnik, Yuri Gagarin, John Glenn y el alunizaje del Apolo 11) y después el transbordador espacial, los desastres del Challenger y el Columbia, el telescopio espacial Hubble, la Estación Espacial Internacional, los róveres de Marte, los cohetes reutilizables de SpaceX, el telescopio espacial James Webb y las misiones Artemis de la NASA. Cada acontecimiento está situado en el lugar de lanzamiento o el centro de control de misión donde ocurrió."
+  }
+ },
+ "solar": {
+  "title": "El sistema solar",
+  "summary": "Cómo se formaron el Sol y los planetas a partir de una nube de gas y polvo, y qué les ha pasado desde entonces: cada planeta, la Luna, el cinturón de asteroides y el de Kuiper, y los grandes impactos.",
+  "span": "hace 4600 millones de años – hoy",
+  "seo": {
+   "titleTag": "Sistema solar: cómo se formaron el Sol y los planetas",
+   "description": "El sistema solar en 3D a lo largo de 4600 millones de años: la nebulosa solar, Júpiter, la Tierra, el impacto que formó la Luna, Marte, los anillos de Saturno.",
+   "intro": "Observa cómo se forma el sistema solar en 3D, desde una nube de gas y polvo que colapsa hace 4600 millones de años hasta los ocho planetas actuales. Mira cómo se condensan los primeros sólidos, cómo Júpiter crece primero y migra, cómo Marte se forma en pocos millones de años, cómo la Tierra se funde y la Luna nace de un impacto gigante, cómo los planetas gigantes se desplazan hacia fuera, el bombardeo intenso tardío, los ríos de Marte, la primera vida en la Tierra, la Tierra bola de nieve, el impacto que acabó con los dinosaurios, el cometa Shoemaker-Levy 9 chocando contra Júpiter y Plutón convirtiéndose en planeta enano."
+  }
+ },
+ "science": {
+  "title": "Ciencia y descubrimientos",
+  "summary": "Los grandes descubrimientos de las matemáticas, la ciencia, la medicina y la ingeniería, y las personas que los hicieron: cuándo nacieron, cuándo vivieron y qué descubrieron.",
+  "span": "3200 a. C. – hoy",
+  "seo": {
+   "titleTag": "Historia de la ciencia: cronología de descubrimientos y científicos",
+   "description": "Historia de la ciencia en un globo 3D: 81 grandes descubrimientos, de la escritura sumeria a AlphaFold, y sus científicos: cuándo y dónde vivieron.",
+   "intro": "Una línea de tiempo de la historia de la ciencia, las matemáticas, la medicina y la ingeniería, desde la primera escritura en Sumer y las pirámides de Egipto, pasando por la geometría griega, la revolución científica y la era de la electricidad, hasta el ADN, el transistor y la inteligencia artificial. Cada científico y matemático aparece desde su nacimiento hasta su muerte, para que veas quiénes vivieron al mismo tiempo, y cada descubrimiento está situado donde se hizo."
+  }
+ },
+ "exploration": {
+  "title": "La era de los descubrimientos",
+  "summary": "De las flotas del tesoro de Zheng He y Colón a Magallanes, Cook, Lewis y Clark y la carrera hacia los polos: los viajes que cartografiaron el mundo.",
+  "span": "1405 – 1911",
+  "people": {
+   "heading": "En el mar en",
+   "prefix": "Exploradores de la época:",
+   "active": "explorando"
+  },
+  "seo": {
+   "titleTag": "Era de los descubrimientos: mapa de exploradores y viajes",
+   "description": "Mapa interactivo de la era de los descubrimientos: Colón, Vasco da Gama, Magallanes, los conquistadores, el capitán Cook, Lewis y Clark y la carrera polar.",
+   "intro": "Sigue la era de los descubrimientos en un globo 3D, desde las flotas del tesoro de Zheng He en 1405 hasta Amundsen en el polo sur en 1911. Descubre dónde desembarcó Colón en 1492, cómo llegó Vasco da Gama a la India, la ruta de la circunnavegación de Magallanes, la conquista española de los imperios azteca e inca, Jamestown y el Mayflower, el capitán Cook en el Pacífico y el viaje de Lewis y Clark hacia el oeste: una línea de tiempo de exploradores y viajes para estudiantes y aficionados a la historia."
+  }
+ },
+ "cold-war": {
+  "title": "La Guerra Fría",
+  "summary": "De Yalta y el telón de acero a Berlín, Cuba, Vietnam y Afganistán, y la caída del Muro y el fin de la Unión Soviética.",
+  "span": "1945 – 1991",
+  "population": {
+   "note": "Habitantes de cada país, dentro de sus fronteras de la época (solo Alemania Occidental hasta 1990), interpolados entre cifras quinquenales. Estimaciones de la ONU y del Proyecto Maddison.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Unión Soviética"
+    },
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "Alemania Occidental"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Reino Unido"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Polonia"
+    }
+   ]
+  },
+  "gdp": {
+   "note": "Producto interior bruto en dólares internacionales de 1990 (Geary-Khamis), es decir, producción real comparable entre países y años, del Proyecto Maddison, interpolado entre cifras quinquenales. Las cifras soviéticas y del bloque del Este son reconstrucciones y menos seguras.",
+   "powers": [
+    {
+     "label": "Estados Unidos"
+    },
+    {
+     "label": "Unión Soviética"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "Alemania Occidental"
+    },
+    {
+     "label": "Reino Unido"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Polonia"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Guerra Fría: cronología y mapa de EE. UU. contra la URSS",
+   "description": "La Guerra Fría en un globo 3D, 1945-1991: el telón de acero, el Muro de Berlín, la crisis de los misiles de Cuba, Corea, Vietnam y la caída de la URSS.",
+   "intro": "Una línea de tiempo de la Guerra Fría entre Estados Unidos y la Unión Soviética en un mapa interactivo, desde la Conferencia de Yalta y el telón de acero hasta la Doctrina Truman, el Plan Marshall, el puente aéreo de Berlín y la OTAN; la carrera de armamento nuclear, la guerra de Corea y la guerra de Vietnam; el Muro de Berlín y la crisis de los misiles de Cuba; la distensión, la guerra soviética en Afganistán, Reagan y Gorbachov; y la caída del Muro de Berlín en 1989 y el colapso de la Unión Soviética en 1991. Aparecen todos los presidentes de EE. UU. y los líderes soviéticos."
+  }
+ },
+ "empires": {
+  "title": "Los mayores imperios",
+  "summary": "De la Acad de Sargón y Persia a Roma, los mongoles, los otomanos, la China Qing y el Imperio británico: los mayores imperios de la historia, su auge y su caída.",
+  "span": "2334 a. C. – 1997",
+  "seo": {
+   "titleTag": "Los mayores imperios de la historia: mapa interactivo",
+   "description": "Los mayores imperios de la historia en un mapa 3D: Persia, Roma, los mongoles, los otomanos, la China Ming y Qing, España, Rusia y el Imperio británico.",
+   "intro": "¿Cuál fue el mayor imperio de la historia? Observa el auge y la caída de los grandes imperios en un globo 3D, desde la Acad de Sargón hacia el 2334 a. C. hasta la devolución de Hong Kong en 1997. Compara el Imperio persa, Alejandro Magno, el Imperio romano en su apogeo, los califatos islámicos, el Imperio mongol (el mayor imperio continuo de la historia), los imperios otomano, español, mogol, Qing y ruso, y el Imperio británico, el más grande de todos en su apogeo hacia 1920."
+  }
+ },
+ "civil-rights": {
+  "title": "El movimiento por los derechos civiles y la historia afroamericana",
+  "summary": "De 1619 y la esclavitud, pasando por la emancipación y Jim Crow, a Brown contra el Consejo de Educación, Montgomery, Selma, la Ley de Derecho al Voto y Obama.",
+  "span": "1619 – hoy",
+  "people": {
+   "heading": "Activos en",
+   "prefix": "Líderes de la época:",
+   "active": "en activo"
+  },
+  "seo": {
+   "titleTag": "Derechos civiles e historia afroamericana: cronología y mapa",
+   "description": "Historia afroamericana y derechos civiles en un globo 3D: esclavitud, emancipación, Jim Crow, el caso Brown, Montgomery, Selma, MLK y Obama.",
+   "intro": "Una línea de tiempo del movimiento por los derechos civiles y de la historia afroamericana en un mapa interactivo. Empieza en 1619 con la esclavitud y sigue con el Ferrocarril Subterráneo, la emancipación y el Juneteenth, la Reconstrucción, Jim Crow y Plessy contra Ferguson, la Gran Migración y el Renacimiento de Harlem. Después llega el movimiento moderno: Brown contra el Consejo de Educación, Rosa Parks y el boicot de autobuses de Montgomery, los Nueve de Little Rock, las sentadas, los Viajes de la Libertad, la Marcha sobre Washington, la Ley de Derechos Civiles, Selma y la Ley de Derecho al Voto, el asesinato de Martin Luther King Jr. y la elección de Barack Obama."
+  }
+ },
+ "native-nations": {
+  "title": "Historia de los nativos americanos",
+  "summary": "De los cazadores clovis, Cahokia y los haudenosaunee al Sendero de Lágrimas, Wounded Knee, Alcatraz y la soberanía tribal actual.",
+  "span": "c. 11 000 a. C. – hoy",
+  "people": {
+   "heading": "Líderes activos en",
+   "prefix": "Líderes de la época:",
+   "active": "en activo"
+  },
+  "seo": {
+   "titleTag": "Historia de los nativos americanos: cronología y mapa",
+   "description": "Los nativos americanos en un globo 3D: Cahokia, los haudenosaunee, el Sendero de Lágrimas, Little Bighorn, Wounded Knee y las naciones tribales de hoy.",
+   "intro": "Una línea de tiempo de la historia de los nativos americanos en un mapa interactivo, desde los cazadores clovis y los constructores de montículos de Poverty Point y Cahokia hasta las naciones tribales de hoy. Sigue la Confederación haudenosaunee, la rebelión de los indios pueblo, Tecumseh, la Ley de Traslado Forzoso de los Indios y el Sendero de Lágrimas, las guerras de las Llanuras de Sand Creek a Little Bighorn y Wounded Knee, los internados, los locutores de códigos navajos, Alcatraz, Standing Rock y McGirt contra Oklahoma, con líderes nativos de Pontiac y Toro Sentado a Wilma Mankiller."
+  }
+ },
+ "uk": {
+  "title": "Historia del Reino Unido",
+  "summary": "De la Britania romana y 1066, pasando por la Carta Magna, el imperio y la industria, al NHS y el Brexit, con sus monarcas y primeros ministros.",
+  "span": "43 d. C. – hoy",
+  "territory": {
+   "note": "Superficie aproximada que gobernaba cada potencia, colonias incluidas: Inglaterra, después Gran Bretaña y su imperio (los dominios contados hasta 1947, después solo las colonias), Francia, España y Rusia con los suyos, Alemania como Sacro Imperio y después como Reich. Aproximada antes de 1800; las reclamaciones coloniales varían según la fuente.",
+   "powers": [
+    {
+     "label": "Gran Bretaña (e imperio)"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Rusia / URSS"
+    },
+    {
+     "label": "Alemania"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población en la metrópoli, sin contar las colonias: Inglaterra (con Gales) hasta 1602, después los tres reinos bajo una corona, el Reino Unido desde 1801 (sin los 26 condados irlandeses desde 1922). Los rivales, en sus fronteras de la época; Alemania como los territorios alemanes. Cifras del Proyecto Maddison y de censos, redondeadas; aproximadas antes de 1700.",
+   "powers": [
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Rusia / URSS"
+    },
+    {
+     "label": "Alemania"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia del Reino Unido: cronología, mapa, monarcas y premiers",
+   "description": "Historia británica en un globo 3D: la Britania romana, 1066, la Carta Magna, los Tudor, el imperio, las guerras mundiales y el Brexit, con monarcas y premiers.",
+   "intro": "Una línea de tiempo interactiva de la historia británica, desde la conquista romana y la invasión normanda de 1066, pasando por la Carta Magna, los Tudor, la guerra civil, la unión de Inglaterra y Escocia, la Revolución Industrial y el Imperio británico, hasta las guerras mundiales, el NHS y el Brexit. Los reyes y reinas de Inglaterra y Gran Bretaña y los principales primeros ministros aparecen a lo largo de sus años en el poder."
+  }
+ },
+ "china": {
+  "title": "Historia de China",
+  "summary": "Tres mil años: huesos oraculares, el primer emperador, la Ruta de la Seda, las grandes dinastías, el siglo de la humillación, Mao y el ascenso de China.",
+  "span": "c. 1250 a. C. – hoy",
+  "territory": {
+   "note": "China: el mayor Estado que gobernaba desde China en cada fecha (los Song en 1200, los Yuan desde 1279, la China libre en 1938); la estepa: xiongnu, xianbei, rouran, turcos, uigures, kitanos, el Imperio mongol, dzungares, Mongolia. Cifras aproximadas de Taagepera y de la lista de mayores imperios de Wikipedia; las antiguas, inciertas.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "Imperios de la estepa"
+    },
+    {
+     "label": "Rusia"
+    },
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "India"
+    }
+   ]
+  },
+  "population": {
+   "note": "Dentro de las fronteras actuales de cada país (Rusia: los territorios de la antigua URSS hasta 1991). Estimaciones del Proyecto Maddison y de McEvedy–Jones, censos chinos de 609, 742 y 1393 (que contaban de menos), cifras de la ONU para 2024; las antiguas, inciertas.",
+   "powers": [
+    {
+     "label": "China"
+    },
+    {
+     "label": "India"
+    },
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "Rusia"
+    },
+    {
+     "label": "Estados Unidos"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de China: línea de tiempo, mapa y dinastías",
+   "description": "3500 años de historia china en un globo 3D: los Shang, el primer emperador, la Ruta de la Seda, las grandes dinastías, Mao y el ascenso de China.",
+   "intro": "Una línea de tiempo interactiva de la historia de China y sus dinastías: los Shang y los Zhou, Qin Shi Huang y la Gran Muralla, los Han y la Ruta de la Seda, los Tang, Song, Yuan, Ming y Qing, las guerras del Opio, la República, Mao Zedong y la República Popular, y la reforma y el ascenso de China. El mapa muestra las fronteras de cada dinastía y época."
+  }
+ },
+ "russia": {
+  "title": "Historia de Rusia",
+  "summary": "De Rúrik y la Rus de Kiev, pasando por los zares, la revolución y la Unión Soviética, a la Rusia actual, con sus gobernantes, de príncipes a presidentes.",
+  "span": "862 d. C. – hoy",
+  "seo": {
+   "titleTag": "Historia de Rusia: línea de tiempo, mapa y gobernantes",
+   "description": "Historia de Rusia en un globo 3D: la Rus de Kiev, los zares, Pedro el Grande, la revolución y la URSS, con cada gobernante, de príncipes a presidentes.",
+   "intro": "Una línea de tiempo interactiva de la historia de Rusia: Rúrik y la Rus de Kiev, la invasión mongola, Moscovia e Iván el Terrible, Pedro el Grande y Catalina la Grande, la invasión de Napoleón, la revolución de 1917, Lenin y Stalin, la Unión Soviética y la Guerra Fría, y la Federación de Rusia. Cada zar, líder soviético y presidente aparece a lo largo de sus años en el poder."
+  }
+ },
+ "canada": {
+  "title": "Historia de Canadá",
+  "summary": "De los nórdicos en L’Anse aux Meadows y Nueva Francia a la Confederación, Vimy, la Carta de Derechos y Nunavut, con cada primer ministro.",
+  "span": "c. 1000 – hoy",
+  "seo": {
+   "titleTag": "Historia de Canadá: línea de tiempo, mapa y primeros ministros",
+   "description": "La historia de Canadá en un globo 3D: los nórdicos, Nueva Francia, la Confederación, Vimy y Nunavut, con cada primer ministro y las fronteras de cada época.",
+   "intro": "Una línea de tiempo interactiva de la historia de Canadá: los pueblos indígenas y los nórdicos en L’Anse aux Meadows, Nueva Francia y el comercio de pieles, el dominio británico, la Confederación de 1867, el ferrocarril hasta el Pacífico, las guerras mundiales, la Revolución Tranquila y el Canadá moderno. Cada primer ministro aparece a lo largo de sus años en el cargo, y el mapa muestra las fronteras de cada época."
+  }
+ },
+ "germany": {
+  "title": "Historia de Alemania",
+  "summary": "Del bosque de Teutoburgo y Carlomagno, pasando por el Sacro Imperio, Lutero y Prusia, a dos guerras mundiales, la división y la reunificación.",
+  "span": "9 d. C. – hoy",
+  "territory": {
+   "note": "Superficie aproximada que gobernaba cada potencia en su época, incluidas colonias y, en tiempo de guerra, territorios ocupados: Alemania como Imperio franco y Sacro Imperio, Confederación Germánica, Reich con sus colonias y después las dos Alemanias juntas. Aproximada antes de 1800; las reclamaciones coloniales varían según la fuente.",
+   "powers": [
+    {
+     "label": "Alemania"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Austria (Habsburgo)"
+    },
+    {
+     "label": "Rusia / URSS"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población de cada país en la metrópoli, sin contar las colonias: Alemania en los territorios alemanes (las fronteras del Reich de cada época desde 1871), Gran Bretaña como Inglaterra y después las coronas de las islas británicas, Austria como los territorios de los Habsburgo. Cifras del Proyecto Maddison y de censos, redondeadas; aproximadas antes de 1700.",
+   "powers": [
+    {
+     "label": "Alemania"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Austria (Habsburgo)"
+    },
+    {
+     "label": "Rusia / URSS"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Alemania: línea de tiempo, mapa y líderes",
+   "description": "Historia de Alemania en un globo 3D: Teutoburgo, Carlomagno, el Sacro Imperio, Lutero, Prusia, dos guerras mundiales, la división y la reunificación.",
+   "intro": "Una línea de tiempo interactiva de la historia de Alemania: las tribus germánicas y Roma, Carlomagno y el Sacro Imperio Romano Germánico, la Reforma y la guerra de los Treinta Años, Prusia y Federico el Grande, la unificación bajo Bismarck, la Primera Guerra Mundial, la República de Weimar, la Alemania nazi y la Segunda Guerra Mundial, el Muro de Berlín y la reunificación. Sus emperadores, reyes y cancilleres aparecen a lo largo de sus años en el poder."
+  }
+ },
+ "france": {
+  "title": "Historia de Francia",
+  "summary": "De la Massalia griega y la Galia romana, pasando por Carlomagno, Juana de Arco, Versalles, la Revolución y Napoleón, a dos guerras mundiales y la Quinta República, con sus reyes, emperadores y presidentes.",
+  "span": "c. 600 a. C. – hoy",
+  "territory": {
+   "note": "Territorio que cada potencia poseía o reclamaba, colonias incluidas (la cifra de Francia en 1700 cuenta las vastas y poco ocupadas reclamaciones de Nueva Francia y Luisiana). Estimaciones redondeadas de los artículos de Wikipedia sobre imperios y de Taagepera; los límites de los imperios eran imprecisos, así que tómalas como órdenes de magnitud.",
+   "powers": [
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Alemania"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población de cada metrópoli (sin sus colonias), dentro de las fronteras de la época: Alemania como los territorios alemanes del Sacro Imperio antes de 1871, los dos Estados alemanes en 1949-1990. Del Proyecto Maddison y de censos nacionales, redondeadas; las cifras anteriores a 1800 son estimaciones.",
+   "powers": [
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Alemania"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Francia: cronología y mapa de la Galia a hoy",
+   "description": "Historia de Francia en un globo 3D: la Galia, Carlomagno, Juana de Arco, Versalles, la Revolución, Napoleón, dos guerras mundiales y la Quinta República.",
+   "intro": "Sigue la historia de Francia en un globo 3D, con sus fronteras y su imperio cambiando a lo largo de los siglos: la Massalia griega y la conquista de la Galia por César en Alesia, Clodoveo y los francos, Carlomagno, Hugo Capeto y los reyes Capetos, la guerra de los Cien Años y Juana de Arco en Orleans, las guerras de religión y el Edicto de Nantes, Luis XIV en Versalles, la Revolución francesa y la toma de la Bastilla, Napoleón de Austerlitz a Waterloo, 1848, el París de Haussmann y la torre Eiffel, Verdún, la caída de Francia y la Liberación, De Gaulle y la Quinta República, Mayo del 68 y el euro, con cada rey, emperador, presidente y primer ministro de la época moderna."
+  }
+ },
+ "india": {
+  "title": "Historia de la India",
+  "summary": "Cinco mil años: las ciudades del Indo, Buda, Ashoka, los Gupta, los Chola y los mogoles, el Raj, Gandhi, la independencia y la mayor democracia del mundo.",
+  "span": "c. 2600 a. C. – hoy",
+  "territory": {
+   "note": "India: el mayor Estado del subcontinente en cada fecha (la extensión de la civilización del Indo, Maurya, Kushán, Gupta, sultanato de Delhi, mogoles, marathas, la India británica con sus estados principescos, la República); China y Persia/Irán, igualmente, su Estado de la época. Cifras aproximadas de Taagepera y de la lista de mayores imperios de Wikipedia; las antiguas, inciertas.",
+   "powers": [
+    {
+     "label": "India"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Persia / Irán"
+    },
+    {
+     "label": "Gran Bretaña / Imperio británico"
+    },
+    {
+     "label": "Pakistán"
+    }
+   ]
+  },
+  "population": {
+   "note": "India: todo el subcontinente hasta 1947, después la República; China, Irán y el Reino Unido dentro de sus fronteras actuales (Irán en el 500 a. C.: el Imperio aqueménida). Estimaciones del Proyecto Maddison hasta 2000, cifras de la ONU después; las antiguas son conjeturas fundadas.",
+   "powers": [
+    {
+     "label": "India"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Persia / Irán"
+    },
+    {
+     "label": "Reino Unido"
+    },
+    {
+     "label": "Pakistán"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de la India: línea de tiempo, mapa e imperios",
+   "description": "Historia de la India en un globo 3D: las ciudades del Indo, Buda, Ashoka, los Gupta, los Chola, los mogoles, el Raj, Gandhi y la independencia.",
+   "intro": "Una línea de tiempo interactiva de la historia de la India, desde las ciudades de ladrillo del valle del Indo en Mohenjo-Daro y Harappa hasta el país más poblado del mundo. Sigue la época védica y Buda, el Imperio maurya de Chandragupta y Ashoka, la edad de oro gupta de Aryabhata y el cero, la armada chola y los templos del sur, el sultanato de Delhi, Vijayanagara y el Imperio mogol de Babur, Akbar y el Taj Mahal, los marathas, la Compañía de las Indias Orientales y Plassey, la rebelión de 1857 y el Raj británico, la Marcha de la Sal de Gandhi, la independencia y la partición en 1947, la República y las misiones de la India a la Luna y a Marte, con los emperadores, virreyes, presidentes y primeros ministros, y las fronteras de cada época."
+  }
+ },
+ "italy": {
+  "title": "Historia de Italia",
+  "summary": "De la caída de Roma, pasando por los lombardos, Venecia y el Renacimiento, a Garibaldi, la unificación, el fascismo, la República y el milagro económico.",
+  "span": "476 d. C. – hoy",
+  "territory": {
+   "note": "Superficie gobernada, incluidas las colonias (en el caso de Italia: Eritrea, Somalia, Libia, el Dodecaneso, Etiopía, Albania). Cifras redondeadas de los artículos de Wikipedia sobre países e imperios; los años intermedios se interpolan.",
+   "powers": [
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Austria (Austria-Hungría 1867–1918)"
+    },
+    {
+     "label": "Alemania (Prusia hasta 1871)"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población dentro de las fronteras actuales de cada país: estimaciones del Proyecto Maddison antes de 1950, censos y cifras de la ONU después. Las cifras antiguas son aproximadas.",
+   "powers": [
+    {
+     "label": "Italia"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Alemania"
+    },
+    {
+     "label": "España"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Italia: cronología y mapa de la caída de Roma a hoy",
+   "description": "Italia en un globo 3D interactivo: los lombardos, Venecia, el Renacimiento, Garibaldi y la unificación, Mussolini, la República y cada presidente del Consejo.",
+   "intro": "Sigue la historia de Italia en un globo 3D, desde la caída del Imperio romano de Occidente en 476 hasta hoy: la Rávena de Teodorico, los lombardos, el reino normando de Sicilia, las repúblicas marítimas de Venecia y Génova, Dante, los Médici y el Renacimiento en Florencia (la cúpula de Brunelleschi, la Última Cena de Leonardo, el David de Miguel Ángel y la Capilla Sixtina), Galileo, el Reino de Italia de Napoleón, el Risorgimento de Cavour y los Mil de Garibaldi, la unificación en 1861 y Roma como capital en 1870, el frente italiano de la Primera Guerra Mundial, Mussolini y el fascismo, el referéndum de 1946 que hizo de Italia una república, el milagro económico, los Juegos Olímpicos de Roma y el euro, con sus reyes, presidentes y presidentes del Consejo, sus colonias y su población."
+  }
+ },
+ "japan": {
+  "title": "Historia de Japón",
+  "summary": "De la cerámica Jōmon y los reyes de Yamato, pasando por los shogunes, los Barcos Negros de Perry y la Restauración Meiji, al imperio, la derrota, el shinkansen y la era Reiwa.",
+  "span": "c. 14 000 a. C. – hoy",
+  "territory": {
+   "note": "Territorio que gobernaba cada Estado, incluidas colonias y Estados títere (Manchukuo desde 1932; el máximo bélico de 1942 cuenta los territorios ocupados). Japón antes de 1869 excluye Ezo (Hokkaidō); China es el principal Estado que gobernaba desde China; Corea, los Estados de la península (las dos Coreas después de 1945); Rusia, la URSS hasta 1991. Cifras aproximadas de Wikipedia y Taagepera.",
+   "powers": [
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Corea"
+    },
+    {
+     "label": "Rusia"
+    },
+    {
+     "label": "Estados Unidos"
+    }
+   ]
+  },
+  "population": {
+   "note": "Dentro de las fronteras actuales de cada país (Corea: toda la península; Rusia: los territorios de la antigua URSS hasta 1991). Estimaciones de Farris y del Proyecto Maddison antes de 1950, cifras de la ONU después; las antiguas, inciertas.",
+   "powers": [
+    {
+     "label": "Japón"
+    },
+    {
+     "label": "China"
+    },
+    {
+     "label": "Corea"
+    },
+    {
+     "label": "Rusia"
+    },
+    {
+     "label": "Estados Unidos"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Japón: cronología y mapa del Jōmon a la era Reiwa",
+   "description": "Historia de Japón en un globo 3D: Nara y Heian, los shogunes y samuráis, Sekigahara, Perry, la Restauración Meiji, la Segunda Guerra Mundial y el Japón actual.",
+   "intro": "Una línea de tiempo de la historia de Japón en un globo 3D, desde la cerámica Jōmon y el cultivo de arroz Yayoi hasta la reina Himiko, los túmulos Kofun y el príncipe Shōtoku; el Gran Buda de Nara y la corte Heian de La historia de Genji; el shogunato Kamakura, las invasiones mongolas y el kamikaze; los Ashikaga, la guerra Ōnin y los estados en guerra; Nobunaga, Hideyoshi e Ieyasu en Sekigahara; Edo y el país cerrado; los Barcos Negros de Perry, la Restauración Meiji y el Imperio del Japón; la Segunda Guerra Mundial, la constitución de posguerra, el shinkansen y los Juegos Olímpicos de Tokio de 1964, el milagro económico, el terremoto de 2011 y la era Reiwa, con cada emperador destacado, cada shōgun y cada primer ministro desde 1885."
+  }
+ },
+ "netherlands": {
+  "title": "Historia de los Países Bajos",
+  "summary": "De la rebelión bátava y las inundaciones, pasando por la rebelión neerlandesa, la VOC y el Siglo de Oro, al imperio, la ocupación, la liberación y el Plan Delta.",
+  "span": "69 d. C. – hoy",
+  "territory": {
+   "note": "Territorio gobernado, incluidas las colonias. Las superficies coloniales tempranas (factorías, el control creciente de las Indias) son estimaciones aproximadas; las posteriores, de Wikipedia. Gran Bretaña se cuenta sin sus dominios después de 1945.",
+   "powers": [
+    {
+     "label": "Países Bajos"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Inglaterra / Gran Bretaña"
+    },
+    {
+     "label": "Francia"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población dentro de las fronteras actuales de cada país (el Reino Unido en el caso de Gran Bretaña), sin colonias: estimaciones del Proyecto Maddison antes de 1950, censos y cifras de la ONU después. Las cifras antiguas son aproximadas.",
+   "powers": [
+    {
+     "label": "Países Bajos"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Inglaterra / Gran Bretaña"
+    },
+    {
+     "label": "Francia"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de los Países Bajos: cronología y mapa interactivo",
+   "description": "Los Países Bajos en un globo 3D: la rebelión neerlandesa, la VOC y el Siglo de Oro, el imperio, las inundaciones, la ocupación, la liberación y el Plan Delta.",
+   "intro": "Sigue la historia de los Países Bajos en un globo 3D: la rebelión bátava contra Roma, los frisones y los vikingos en Dorestad, las grandes inundaciones, los Países Bajos borgoñones, Erasmo, la rebelión de Guillermo el Taciturno y la guerra de los Ochenta Años, la Compañía Neerlandesa de las Indias Orientales y el Siglo de Oro de Rembrandt y la tulipomanía, Nueva Ámsterdam, Batavia y El Cabo, Guillermo III y la Revolución Gloriosa, la República Bátava y el reino de 1815, la separación de Bélgica, la ocupación alemana, Ana Frank, el Invierno del Hambre y la liberación de 1945, la independencia de Indonesia, la inundación de 1953 y el Plan Delta, con sus estatúderes, reyes, reinas y primeros ministros, su imperio y su población."
+  }
+ },
+ "portugal": {
+  "title": "Historia de Portugal",
+  "summary": "De Lusitania y Alfonso Enríquez, pasando por Aljubarrota, Enrique el Navegante y Vasco da Gama, al terremoto de Lisboa, Salazar y la Revolución de los Claveles, con sus reyes, presidentes y primeros ministros.",
+  "span": "139 a. C. – hoy",
+  "territory": {
+   "note": "Territorio que cada potencia poseía o reclamaba, colonias incluidas: el imperio portugués alcanzó su máximo hacia 1800 con Brasil. Estimaciones redondeadas de los artículos de Wikipedia sobre imperios y de Taagepera; antes de 1500 las cifras corresponden a los reinos metropolitanos. Tómalas como órdenes de magnitud.",
+   "powers": [
+    {
+     "label": "Portugal"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Países Bajos"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población de cada metrópoli (sin sus colonias), dentro de las fronteras de la época; España antes de 1479 cuenta juntos los reinos cristianos y al-Ándalus. Del Proyecto Maddison y de censos nacionales, redondeadas; las cifras medievales son estimaciones aproximadas.",
+   "powers": [
+    {
+     "label": "Portugal"
+    },
+    {
+     "label": "España"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Países Bajos"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Portugal: cronología y mapa de Lusitania a hoy",
+   "description": "Historia de Portugal en un globo 3D: Alfonso Enríquez, Aljubarrota, Enrique el Navegante, Vasco da Gama, Brasil, 1755, Salazar y la Revolución de los Claveles.",
+   "intro": "Sigue la historia de Portugal en un globo 3D, con su reino y su imperio marítimo cambiando a lo largo de los siglos: Viriato y la Lusitania romana, Alfonso Enríquez y la fundación del reino, el sitio de Lisboa, Aljubarrota y la alianza inglesa, Ceuta, Enrique el Navegante y los viajes a lo largo de África, Bartolomeu Dias, la ruta de Vasco da Gama a la India, Cabral y Brasil, Goa, Macao y Japón, Camões, la Unión Ibérica y la Restauración de 1640, el oro de Brasil, el terremoto de Lisboa de 1755 y la Baixa reconstruida por Pombal, la huida de la corte a Río, la República de 1910, el Estado Novo de Salazar, la guerra colonial, la Revolución de los Claveles del 25 de abril de 1974, Europa y la Expo 98, con sus reyes, presidentes y primeros ministros."
+  }
+ },
+ "samurai": {
+  "title": "Historia de los samuráis",
+  "summary": "De los Taira y los Minamoto, pasando por los shogunes, los estados en guerra, Nagashino y Sekigahara, a los 47 rōnin, la prohibición de las espadas y la última resistencia en Shiroyama.",
+  "span": "939 – 1877",
+  "seo": {
+   "titleTag": "Historia de los samuráis: cronología de la guerra Genpei a 1877",
+   "description": "Los samuráis en un globo 3D: Taira y Minamoto, los shogunes, las invasiones mongolas, los estados en guerra, Sekigahara, los 47 rōnin y la rebelión de Satsuma.",
+   "intro": "Una línea de tiempo de los samuráis en un globo 3D, desde los primeros guerreros provinciales del período Heian y la rivalidad de los Taira y los Minamoto en la guerra Genpei, Ichi-no-Tani y Dan-no-ura, hasta Minamoto no Yoritomo, el primer shōgun, y el shogunato Kamakura que se enfrentó a las invasiones mongolas. Sigue a los Ashikaga, la guerra Ōnin y los daimyō del período Sengoku (Takeda Shingen y Uesugi Kenshin en Kawanakajima, los arcabuces de Oda Nobunaga en Nagashino, el incidente de Honnō-ji, la caza de espadas de Hideyoshi y la victoria de Tokugawa Ieyasu en Sekigahara) y después la larga paz de Edo de los 47 rōnin, Musashi y el Hagakure, hasta la guerra Boshin, la prohibición de las espadas de 1876 y la última resistencia de Saigō Takamori en Shiroyama en 1877."
+  }
+ },
+ "serbia": {
+  "title": "Historia de Serbia",
+  "summary": "De los reyes Nemanjić y el imperio de Dušan, pasando por Kosovo en 1389, el dominio otomano y los levantamientos, a la independencia, dos guerras mundiales, Yugoslavia, los años noventa y la actualidad.",
+  "span": "c. 870 – hoy",
+  "territory": {
+   "note": "Superficie de cada Estado en su época. Serbia se cuenta con Yugoslavia en 1918–1992 y, después de 2008, sin Kosovo (34 100 millas cuadradas con él, como reclama Serbia). Las cifras medievales son estimaciones aproximadas; las modernas, de Wikipedia.",
+   "powers": [
+    {
+     "label": "Serbia / Yugoslavia"
+    },
+    {
+     "label": "Imperio bizantino"
+    },
+    {
+     "label": "Imperio otomano / Turquía"
+    },
+    {
+     "label": "Hungría / Austria de los Habsburgo"
+    },
+    {
+     "label": "Bulgaria"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población de cada Estado en su época, según los censos donde los hay (Serbia: 1834–1910; Yugoslavia: 1921–1991; Serbia sin Kosovo desde 2002). Las cifras otomanas y antiguas son estimaciones.",
+   "powers": [
+    {
+     "label": "Serbia / Yugoslavia"
+    },
+    {
+     "label": "Imperio otomano / Turquía"
+    },
+    {
+     "label": "Hungría / Austria de los Habsburgo"
+    },
+    {
+     "label": "Bulgaria"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de Serbia: línea de tiempo y mapa interactivo de los Nemanjić a hoy",
+   "description": "Serbia en un globo 3D: la dinastía Nemanjić, Dušan, Kosovo 1389, los levantamientos, la independencia, las guerras mundiales, Yugoslavia y los años noventa.",
+   "intro": "Sigue la historia de Serbia en un globo 3D: la cristianización de los serbios, Esteban Nemanja y la dinastía Nemanjić, san Sava y los monasterios, el imperio de Esteban Dušan, la batalla de Kosovo de 1389 y el Despotado, el dominio otomano, el Primer Levantamiento Serbio de Karađorđe en 1804 y el Segundo de Miloš Obrenović en 1815, la independencia en el Congreso de Berlín de 1878, el Reino de Serbia, las guerras de los Balcanes, la Primera Guerra Mundial (Cer, la retirada a través de Albania, Kajmakčalan y el frente de Salónica), Yugoslavia y Tito, las guerras y sanciones de los años noventa, la Revolución de las Excavadoras de 2000 y la Serbia actual, con sus príncipes, reyes, presidentes y primeros ministros."
+  }
+ },
+ "spain": {
+  "title": "Historia de España",
+  "summary": "De la Hispania romana y al-Ándalus, pasando por la Reconquista, 1492 y un imperio mundial, a la guerra civil, Franco y la democracia, con sus reyes, califas y presidentes del Gobierno.",
+  "span": "218 a. C. – hoy",
+  "territory": {
+   "note": "Territorio que cada potencia poseía o reclamaba, colonias incluidas: el imperio español en su apogeo, hacia 1800, abarcaba gran parte de América, de California a la Patagonia. Estimaciones redondeadas de los artículos de Wikipedia sobre imperios y de Taagepera; tómalas como órdenes de magnitud.",
+   "powers": [
+    {
+     "label": "España"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Portugal"
+    }
+   ]
+  },
+  "population": {
+   "note": "Población de cada metrópoli (sin sus colonias), dentro de las fronteras de la época. Del Proyecto Maddison y de censos nacionales, redondeadas; las cifras anteriores a 1800 son estimaciones.",
+   "powers": [
+    {
+     "label": "España"
+    },
+    {
+     "label": "Francia"
+    },
+    {
+     "label": "Gran Bretaña"
+    },
+    {
+     "label": "Portugal"
+    }
+   ]
+  },
+  "seo": {
+   "titleTag": "Historia de España: cronología y mapa de Hispania a hoy",
+   "description": "Historia de España en un globo 3D: la Hispania romana, al-Ándalus, la Reconquista, 1492, la Armada, el Siglo de Oro, la Guerra Civil, Franco y la democracia.",
+   "intro": "Sigue la historia de España en un globo 3D, con sus reinos y su imperio cambiando a lo largo de los siglos: la Hispania romana y el acueducto de Segovia, los visigodos, la conquista musulmana de 711 y el Califato de Córdoba, Covadonga y la Reconquista, el Cid, las Navas de Tolosa y la Alhambra, los Reyes Católicos, la caída de Granada y el viaje de Colón de 1492, Carlos V y un imperio donde nunca se ponía el sol, la Armada Invencible, Cervantes, Velázquez y el Siglo de Oro, los Borbones, Goya y la guerra contra Napoleón, la pérdida de América, la Segunda República y la Guerra Civil española, la dictadura de Franco, la Transición a la democracia y los Juegos Olímpicos de Barcelona, con sus reyes, califas, dictadores y presidentes del Gobierno."
+  }
+ }
+}

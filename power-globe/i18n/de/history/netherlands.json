@@ -1,0 +1,422 @@
+{
+ "leaders": [
+  [
+   "Gaius Julius Civilis",
+   "Anführer des Bataveraufstands"
+  ],
+  [
+   "Redbad",
+   "König der Friesen"
+  ],
+  [
+   "Philipp der Gute",
+   "Herzog von Burgund, Graf von Holland"
+  ],
+  [
+   "Karl der Kühne",
+   "Herzog von Burgund"
+  ],
+  [
+   "Maria von Burgund",
+   "Herzogin"
+  ],
+  [
+   "Philipp der Schöne",
+   "Herr der Niederlande"
+  ],
+  [
+   "Karl V.",
+   "Herr der Niederlande, Kaiser"
+  ],
+  [
+   "Philipp II.",
+   "König von Spanien, Herr der Niederlande"
+  ],
+  [
+   "Wilhelm von Oranien",
+   "Statthalter"
+  ],
+  [
+   "Johan van Oldenbarnevelt",
+   "Landesadvokat von Holland"
+  ],
+  [
+   "Moritz von Oranien",
+   "Statthalter"
+  ],
+  [
+   "Friedrich Heinrich",
+   "Statthalter"
+  ],
+  [
+   "Wilhelm II. von Oranien",
+   "Statthalter"
+  ],
+  [
+   "Johan de Witt",
+   "Ratspensionär"
+  ],
+  [
+   "Wilhelm III.",
+   "Statthalter (ab 1689 König von England)"
+  ],
+  [
+   "Wilhelm IV.",
+   "Statthalter"
+  ],
+  [
+   "Wilhelm V.",
+   "Statthalter"
+  ],
+  [
+   "Rutger Jan Schimmelpenninck",
+   "Ratspensionär"
+  ],
+  [
+   "Louis Bonaparte",
+   "König von Holland"
+  ],
+  [
+   "Wilhelm I.",
+   "Souveräner Fürst, ab 1815 König"
+  ],
+  [
+   "Wilhelm II.",
+   "König"
+  ],
+  [
+   "Wilhelm III.",
+   "König"
+  ],
+  [
+   "Wilhelmina",
+   "Königin"
+  ],
+  [
+   "Juliana",
+   "Königin"
+  ],
+  [
+   "Beatrix",
+   "Königin"
+  ],
+  [
+   "Willem-Alexander",
+   "König"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Regierungschef"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Regierungschef"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Regierungschef"
+  ],
+  [
+   "Abraham Kuyper",
+   "Ministerpräsident"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Ministerpräsident"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Ministerpräsident"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Ministerpräsident"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Ministerpräsident"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Ministerpräsident"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Ministerpräsident"
+  ],
+  [
+   "Pieter Gerbrandy",
+   "Ministerpräsident (im Exil)"
+  ],
+  [
+   "Willem Schermerhorn",
+   "Ministerpräsident"
+  ],
+  [
+   "Louis Beel",
+   "Ministerpräsident"
+  ],
+  [
+   "Willem Drees",
+   "Ministerpräsident"
+  ],
+  [
+   "Louis Beel",
+   "Ministerpräsident"
+  ],
+  [
+   "Jan de Quay",
+   "Ministerpräsident"
+  ],
+  [
+   "Victor Marijnen",
+   "Ministerpräsident"
+  ],
+  [
+   "Jo Cals",
+   "Ministerpräsident"
+  ],
+  [
+   "Jelle Zijlstra",
+   "Ministerpräsident"
+  ],
+  [
+   "Piet de Jong",
+   "Ministerpräsident"
+  ],
+  [
+   "Barend Biesheuvel",
+   "Ministerpräsident"
+  ],
+  [
+   "Joop den Uyl",
+   "Ministerpräsident"
+  ],
+  [
+   "Dries van Agt",
+   "Ministerpräsident"
+  ],
+  [
+   "Ruud Lubbers",
+   "Ministerpräsident"
+  ],
+  [
+   "Wim Kok",
+   "Ministerpräsident"
+  ],
+  [
+   "Jan Peter Balkenende",
+   "Ministerpräsident"
+  ],
+  [
+   "Mark Rutte",
+   "Ministerpräsident"
+  ],
+  [
+   "Dick Schoof",
+   "Ministerpräsident"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Der Bataveraufstand",
+   "place": "Nijmegen",
+   "story": "Die Bataver im Rheindelta erhoben sich unter Julius Civilis gegen Rom und zerstörten die Kastelle entlang des Flusses, bevor sie im Jahr 70 Frieden schlossen."
+  },
+  {
+   "title": "Bonifatius in Dokkum",
+   "place": "Dokkum",
+   "story": "Der englische Missionar Bonifatius wurde in Dokkum von Friesen erschlagen, die er bekehren wollte; binnen einer Generation wurde Friesland Teil der fränkischen, christlichen Welt."
+  },
+  {
+   "title": "Amsterdam",
+   "place": "Amsterdam",
+   "story": "Graf Floris V. befreite die Leute, die am Damm in der Amstel wohnten, vom Zoll – die erste Erwähnung Amsterdams, damals ein Fischerdorf."
+  },
+  {
+   "title": "Die Luciaflut",
+   "place": "Zuiderzee",
+   "story": "Eine Sturmflut der Nordsee durchbrach die Dünen, tötete vielleicht 50.000 Menschen und verwandelte einen See in die Zuiderzee, einen Meeresarm."
+  },
+  {
+   "title": "Die Elisabethenflut",
+   "place": "Dordrecht",
+   "story": "In einem Novembersturm brachen die Deiche, und der Polder Grote Waard bei Dordrecht ertrank; Dutzende Dörfer gingen unter, und die Sümpfe des Biesbosch entstanden."
+  },
+  {
+   "title": "Die burgundischen Niederlande",
+   "place": "Den Haag",
+   "story": "Philipp der Gute, Herzog von Burgund, übernahm Holland, Seeland und Hennegau und vereinte die meisten Niederlande unter einem Herrscher und einer Generalstaatenversammlung."
+  },
+  {
+   "title": "Erasmus",
+   "place": "Rotterdam",
+   "story": "Desiderius Erasmus von Rotterdam veröffentlichte das Lob der Torheit und 1516 sein griechisches Neues Testament – der führende Gelehrte der nördlichen Renaissance."
+  },
+  {
+   "title": "Der Bildersturm",
+   "place": "Antwerpen",
+   "story": "Calvinistische Mengen räumten und zerschlugen in Hunderten Kirchen der Niederlande die Bilder; Philipp II. schickte den Herzog von Alba mit einem Heer, um sie zu bestrafen."
+  },
+  {
+   "title": "Der Niederländische Aufstand",
+   "place": "Heiligerlee",
+   "story": "Die Truppen Wilhelms von Oranien gewannen bei Heiligerlee eine erste Schlacht gegen Spanien – der Beginn des Achtzigjährigen Krieges um die Unabhängigkeit der nördlichen Provinzen."
+  },
+  {
+   "title": "Die Wassergeusen nehmen Brielle",
+   "place": "Brielle",
+   "story": "Aufständische Kaperfahrer nahmen den Hafen Brielle ein; in Holland und Seeland schloss sich eine Stadt nach der anderen dem Aufstand an."
+  },
+  {
+   "title": "Der Entsatz von Leiden",
+   "place": "Leiden",
+   "story": "Die Aufständischen durchstachen die Deiche und fuhren mit flachen Booten über die überfluteten Felder zur hungernden Stadt; die Spanier flohen, und die Leidener bekamen Hering und Weißbrot."
+  },
+  {
+   "title": "Die Utrechter Union",
+   "place": "Utrecht",
+   "story": "Die nördlichen Provinzen schlossen sich zur gemeinsamen Verteidigung zusammen – faktisch die Gründungsurkunde der Niederländischen Republik."
+  },
+  {
+   "title": "Der Plakkaat van Verlatinghe",
+   "place": "Den Haag",
+   "story": "Die Generalstaaten erklärten, Philipp II. habe als Tyrann seine Herrschaft über sie verwirkt – eine Unabhängigkeitserklärung."
+  },
+  {
+   "title": "Wilhelm von Oranien",
+   "place": "Delft",
+   "story": "Wilhelm von Oranien, Anführer des Aufstands und „Vater des Vaterlandes“, wurde in seinem Haus in Delft von einem Katholiken erschossen, der Philipps II. Belohnung wollte."
+  },
+  {
+   "title": "Die Niederländische Ostindien-Kompanie",
+   "place": "Amsterdam",
+   "story": "Die Generalstaaten verliehen der VOC das Monopol auf den Asienhandel; als erstes Unternehmen, das Aktien an die Öffentlichkeit verkaufte, führte sie zwei Jahrhunderte lang Kriege und verwaltete Kolonien."
+  },
+  {
+   "title": "Batavia",
+   "place": "Jakarta",
+   "story": "Jan Pieterszoon Coen zerstörte Jayakarta und baute Batavia, die asiatische Hauptstadt der VOC; zwei Jahre später ließ er den Großteil der Bewohner der Banda-Inseln töten oder versklaven, um die Muskatnuss zu kontrollieren."
+  },
+  {
+   "title": "Nieuw Amsterdam",
+   "place": "Manhattan",
+   "story": "Peter Minuit kaufte den Lenape Manhattan für Waren im Wert von 60 Gulden ab; dort wuchs Nieuw Amsterdam, bis die Engländer es 1664 einnahmen und in New York umbenannten."
+  },
+  {
+   "title": "Die Tulpenmanie",
+   "place": "Haarlem",
+   "story": "Die Preise seltener Tulpenzwiebeln, in Wirtshausauktionen gehandelt, stiegen auf mehr als den Jahreslohn eines Handwerkers – und brachen im Februar 1637 in Haarlem ein."
+  },
+  {
+   "title": "Die Nachtwache",
+   "place": "Amsterdam",
+   "story": "Rembrandt vollendete sein riesiges Gruppenporträt der Amsterdamer Bürgerwehr, auf dem Höhepunkt eines Goldenen Zeitalters der Malerei von Vermeer bis Frans Hals."
+  },
+  {
+   "title": "Der Frieden von Münster",
+   "place": "Münster",
+   "story": "Spanien erkannte die Unabhängigkeit der Niederländischen Republik an und beendete den Achtzigjährigen Krieg."
+  },
+  {
+   "title": "Die Kapkolonie",
+   "place": "Kapstadt",
+   "story": "Jan van Riebeeck richtete am Kap der Guten Hoffnung eine Versorgungsstation der VOC ein; ihre Siedler wurden zu den Afrikanern (Buren), und die Khoikhoi verloren ihr Land."
+  },
+  {
+   "title": "Der Überfall auf den Medway",
+   "place": "Chatham, England",
+   "story": "Michiel de Ruyters Flotte durchbrach die Kette über den Medway, verbrannte vor Anker liegende englische Kriegsschiffe und schleppte das Flaggschiff Royal Charles ab."
+  },
+  {
+   "title": "Das Katastrophenjahr",
+   "place": "Den Haag",
+   "story": "Frankreich, England und zwei deutsche Fürstbistümer griffen zugleich an; die Niederländer fluteten die Wasserlinie, um Holland zu retten, ein Mob lynchte Johan de Witt, und Wilhelm III. übernahm die Macht."
+  },
+  {
+   "title": "Die Glorreiche Revolution",
+   "place": "Torbay, England",
+   "story": "Wilhelm III. segelte mit rund 450 Schiffen und landete in England; Jakob II. floh, und Wilhelm und Maria bestiegen den englischen Thron."
+  },
+  {
+   "title": "Die Batavische Republik",
+   "place": "Amsterdam",
+   "story": "Französische Revolutionsheere überquerten die zugefrorenen Flüsse, der Statthalter floh nach England, und niederländische Patrioten riefen die Batavische Republik aus; Napoleon gliederte das Land später Frankreich an."
+  },
+  {
+   "title": "Das Königreich der Niederlande",
+   "place": "Den Haag",
+   "story": "Nach Napoleons Sturz wurde Wilhelm I. von Oranien zum König eines Vereinigten Königreichs der Niederlande ausgerufen, das das heutige Belgien und Luxemburg einschloss."
+  },
+  {
+   "title": "Belgien spaltet sich ab",
+   "place": "Brüssel",
+   "story": "Nach einem Tumult in einer Brüsseler Oper erhoben sich die südlichen Provinzen und erklärten Belgien für unabhängig; Wilhelm I. erkannte dies erst 1839 an."
+  },
+  {
+   "title": "Thorbeckes Verfassung",
+   "place": "Den Haag",
+   "story": "Aufgeschreckt von den Revolutionen von 1848, akzeptierte Wilhelm II. Johan Thorbeckes Verfassung, die die Minister dem Parlament verantwortlich machte – die Grundlage der niederländischen Demokratie."
+  },
+  {
+   "title": "Abschaffung der Sklaverei",
+   "place": "Paramaribo, Suriname",
+   "story": "Die Niederlande schafften am 1. Juli die Sklaverei in Suriname und auf den Antillen ab, als einer der letzten europäischen Staaten; die Befreiten mussten noch zehn Jahre auf den Plantagen arbeiten."
+  },
+  {
+   "title": "Der Abschlussdeich",
+   "place": "Den Oever",
+   "story": "Der 32 km lange Abschlussdeich riegelte die Zuiderzee ab und machte sie zum Süßwassersee IJsselmeer; neue Polder, darunter Flevoland, wurden ihm abgewonnen."
+  },
+  {
+   "title": "Die Bombardierung Rotterdams",
+   "place": "Rotterdam",
+   "story": "Deutschland überfiel die neutralen Niederlande; als die Luftwaffe die Rotterdamer Innenstadt bombardierte und rund 850 Menschen tötete, kapitulierte das Land. Die Königin regierte von London aus."
+  },
+  {
+   "title": "Der Februarstreik",
+   "place": "Amsterdam",
+   "story": "Amsterdamer streikten gegen die ersten Razzien gegen Juden – der einzige Massenprotest gegen die Verfolgung im besetzten Europa. 102.000 der 140.000 Juden des Landes wurden ermordet."
+  },
+  {
+   "title": "Anne Frank",
+   "place": "Prinsengracht, Amsterdam",
+   "story": "Nach zwei Jahren im Versteck eines Hinterhauses wurde die Familie Frank verraten und verhaftet; Anne starb Monate später in Bergen-Belsen. Ihr Tagebuch wird in aller Welt gelesen."
+  },
+  {
+   "title": "Der Hungerwinter",
+   "place": "Amsterdam",
+   "story": "Nachdem die Alliierten bei Arnheim gestoppt worden waren und ein Eisenbahnstreik begonnen hatte, sperrten die Deutschen die Lebensmittel für die westlichen Städte; rund 20.000 Menschen starben an Hunger und Kälte, viele aßen Tulpenzwiebeln."
+  },
+  {
+   "title": "Die Befreiung der Niederlande",
+   "place": "Wageningen",
+   "story": "Kanadische, britische und polnische Truppen befreiten die letzten besetzten Provinzen; die Deutschen unterzeichneten ihre Kapitulation in Wageningen, und alliierte Flugzeuge warfen Lebensmittel über Holland ab."
+  },
+  {
+   "title": "Die Unabhängigkeit Indonesiens",
+   "place": "Amsterdam",
+   "story": "Nach vier Jahren Krieg, darunter zwei großen niederländischen Offensiven, übertrugen die Niederlande im Königlichen Palast in Amsterdam die Souveränität an Indonesien."
+  },
+  {
+   "title": "Die Hollandsturmflut",
+   "place": "Seeland",
+   "story": "Eine Sturmflut bei Springflut brach in der Nacht die Deiche Seelands und Südhollands; 1.836 Menschen ertranken, und der Deltaplan wurde entworfen, damit so etwas nie wieder geschieht."
+  },
+  {
+   "title": "Die Deltawerke",
+   "place": "Oosterschelde",
+   "story": "Königin Beatrix eröffnete das 9 km lange Oosterschelde-Sturmflutwehr, dessen 62 Stahltore für die Gezeiten offen bleiben und nur bei Sturm geschlossen werden."
+  },
+  {
+   "title": "Der Vertrag von Maastricht",
+   "place": "Maastricht",
+   "story": "Zwölf Staaten unterzeichneten in Maastricht den Vertrag zur Gründung der Europäischen Union und ihrer gemeinsamen Währung; 2002 ersetzten Euro-Banknoten und -Münzen den Gulden."
+  },
+  {
+   "title": "Die ersten gleichgeschlechtlichen Ehen",
+   "place": "Amsterdam",
+   "story": "Kurz nach Mitternacht traute der Bürgermeister von Amsterdam vier Paare – die ersten rechtsgültigen gleichgeschlechtlichen Ehen der Welt."
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "leaders": [
+  [
+   "Rómulo",
+   "Rey"
+  ],
+  [
+   "Tarquinio el Soberbio",
+   "Rey"
+  ],
+  [
+   "Sila",
+   "Dictador"
+  ],
+  [
+   "Julio César",
+   "Dictador"
+  ],
+  [
+   "Augusto",
+   "Emperador"
+  ],
+  [
+   "Tiberio",
+   "Emperador"
+  ],
+  [
+   "Calígula",
+   "Emperador"
+  ],
+  [
+   "Claudio",
+   "Emperador"
+  ],
+  [
+   "Nerón",
+   "Emperador"
+  ],
+  [
+   "Vespasiano",
+   "Emperador"
+  ],
+  [
+   "Tito",
+   "Emperador"
+  ],
+  [
+   "Domiciano",
+   "Emperador"
+  ],
+  [
+   "Nerva",
+   "Emperador"
+  ],
+  [
+   "Trajano",
+   "Emperador"
+  ],
+  [
+   "Adriano",
+   "Emperador"
+  ],
+  [
+   "Antonino Pío",
+   "Emperador"
+  ],
+  [
+   "Marco Aurelio",
+   "Emperador"
+  ],
+  [
+   "Cómodo",
+   "Emperador"
+  ],
+  [
+   "Septimio Severo",
+   "Emperador"
+  ],
+  [
+   "Caracalla",
+   "Emperador"
+  ],
+  [
+   "Alejandro Severo",
+   "Emperador"
+  ],
+  [
+   "Aureliano",
+   "Emperador"
+  ],
+  [
+   "Diocleciano",
+   "Emperador"
+  ],
+  [
+   "Constantino el Grande",
+   "Emperador"
+  ],
+  [
+   "Juliano",
+   "Emperador"
+  ],
+  [
+   "Teodosio I",
+   "Emperador"
+  ],
+  [
+   "Honorio",
+   "Emperador de Occidente"
+  ],
+  [
+   "Valentiniano III",
+   "Emperador de Occidente"
+  ],
+  [
+   "Rómulo Augústulo",
+   "Emperador de Occidente"
+  ],
+  [
+   "Justiniano I",
+   "Emperador bizantino"
+  ],
+  [
+   "Heraclio",
+   "Emperador bizantino"
+  ],
+  [
+   "Basilio II",
+   "Emperador bizantino"
+  ],
+  [
+   "Alejo I Comneno",
+   "Emperador bizantino"
+  ],
+  [
+   "Constantino XI Paleólogo",
+   "Emperador bizantino"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La fundación de Roma",
+   "place": "Monte Palatino (Roma)",
+   "story": "Según la tradición, Rómulo fundó Roma en el Palatino en el 753 a. C. tras matar a su gemelo Remo. La arqueología muestra cabañas en la colina hacia esa época."
+  },
+  {
+   "title": "La República",
+   "place": "Foro Romano",
+   "story": "Los romanos expulsaron a su último rey, Tarquinio el Soberbio, hacia el 509 a. C. y pusieron el poder en manos de dos cónsules elegidos cada año y de un Senado de ancianos."
+  },
+  {
+   "title": "Las Doce Tablas",
+   "place": "Foro Romano",
+   "story": "Presionada por los plebeyos, Roma puso por escrito sus leyes en doce tablas de bronce expuestas en el Foro hacia el 450 a. C.: la base del derecho romano."
+  },
+  {
+   "title": "Los galos saquean Roma",
+   "place": "Río Alia",
+   "story": "Los galos de Breno derrotaron al ejército romano en el Alia y saquearon la ciudad hacia el 390 a. C. Después Roma se reconstruyó y se rodeó con la Muralla Servia."
+  },
+  {
+   "title": "La Vía Apia",
+   "place": "Vía Apia (Roma)",
+   "story": "El censor Apio Claudio empezó una calzada pavimentada de Roma a Capua, la primera gran vía romana, construida para llevar legiones al sur. Aún hoy se pueden recorrer tramos a pie."
+  },
+  {
+   "title": "La primera guerra púnica",
+   "place": "Mesina (Sicilia)",
+   "story": "Una disputa por Mesina arrastró a Roma a la guerra con Cartago por el control de Sicilia. Roma construyó su primera flota de verdad y venció tras 23 años."
+  },
+  {
+   "title": "Aníbal cruza los Alpes",
+   "place": "Alpes occidentales",
+   "story": "El general cartaginés Aníbal llevó un ejército con elefantes de guerra desde Hispania, a través de los Alpes, hasta Italia, abriendo la segunda guerra púnica."
+  },
+  {
+   "title": "Cannas",
+   "place": "Cannas (Apulia)",
+   "story": "Aníbal rodeó y destruyó en una sola tarde a un ejército romano mucho mayor: uno de los días más sangrientos de la guerra antigua. Roma se negó a rendirse."
+  },
+  {
+   "title": "La destrucción de Cartago",
+   "place": "Cartago",
+   "story": "Tras un asedio de tres años, Roma arrasó Cartago y convirtió su territorio en la provincia de África. Ese mismo año saqueó Corinto y se hizo dueña del Mediterráneo."
+  },
+  {
+   "title": "Espartaco",
+   "place": "Capua",
+   "story": "El gladiador Espartaco escapó de una escuela de Capua y reunió un ejército de decenas de miles de esclavos que derrotó a las legiones romanas durante dos años."
+  },
+  {
+   "title": "Alesia",
+   "place": "Alesia (Galia)",
+   "story": "Julio César sitió al caudillo galo Vercingétorix en Alesia y rechazó a un ejército de socorro desde detrás de sus propias murallas. Su victoria completó la conquista de la Galia."
+  },
+  {
+   "title": "El cruce del Rubicón",
+   "place": "Río Rubicón",
+   "story": "Conminado a renunciar a su ejército, César cruzó el Rubicón hacia Italia con una legión e inició una guerra civil contra Pompeyo y el Senado."
+  },
+  {
+   "title": "Los idus de marzo",
+   "place": "Teatro de Pompeyo (Roma)",
+   "story": "Unos sesenta senadores encabezados por Bruto y Casio mataron a puñaladas a César semanas después de que fuera nombrado dictador vitalicio. Su acto desencadenó otra serie de guerras civiles."
+  },
+  {
+   "title": "Accio",
+   "place": "Accio (Grecia)",
+   "story": "La flota de Octavio, al mando de Agripa, derrotó a Marco Antonio y Cleopatra frente al oeste de Grecia. En menos de un año ambos habían muerto y Egipto era de Roma."
+  },
+  {
+   "title": "Augusto, el primer emperador",
+   "place": "Roma",
+   "story": "El Senado dio a Octavio el nombre de Augusto. Manteniendo las formas de la República, gobernó como primer ciudadano durante 41 años e inició dos siglos de Pax Romana."
+  },
+  {
+   "title": "El bosque de Teutoburgo",
+   "place": "Kalkriese (Alemania)",
+   "story": "Las tribus germánicas de Arminio emboscaron y aniquilaron tres legiones al mando de Varo. Roma renunció a conquistar Germania, y el Rin se convirtió en su frontera."
+  },
+  {
+   "title": "El gran incendio de Roma",
+   "place": "Circo Máximo (Roma)",
+   "story": "Un incendio iniciado cerca del Circo Máximo ardió seis días y arrasó gran parte de la ciudad. Nerón culpó a los cristianos y construyó su Domus Aurea sobre las ruinas."
+  },
+  {
+   "title": "La caída de Jerusalén",
+   "place": "Jerusalén",
+   "story": "Tito aplastó la revuelta judía sitiando Jerusalén e incendiando el Segundo Templo. Su botín está esculpido en el Arco de Tito, en Roma."
+  },
+  {
+   "title": "El Vesubio sepulta Pompeya",
+   "place": "Pompeya",
+   "story": "El Vesubio entró en erupción y sepultó Pompeya y Herculano bajo ceniza y piedra pómez, conservando para los arqueólogos calles, frescos y los moldes de las víctimas."
+  },
+  {
+   "title": "El Coliseo",
+   "place": "Roma",
+   "story": "Tito inauguró el Anfiteatro Flavio con 100 días de juegos. Con capacidad para unas 50 000 personas, fue el mayor anfiteatro jamás construido."
+  },
+  {
+   "title": "El imperio en su apogeo",
+   "place": "Ctesifonte (Mesopotamia)",
+   "story": "Trajano conquistó Dacia y avanzó por Mesopotamia hasta tomar la capital parta. A su muerte, en 117, el imperio alcanzó su mayor extensión, de Escocia al golfo Pérsico."
+  },
+  {
+   "title": "El Muro de Adriano",
+   "place": "Northumberland (Britania)",
+   "story": "Adriano optó por conservar en lugar de expandir, y ordenó levantar un muro de piedra de 117 km a través del norte de Britania para marcar el límite del imperio."
+  },
+  {
+   "title": "El fin de la Pax Romana",
+   "place": "Vindobona (Viena)",
+   "story": "El emperador filósofo Marco Aurelio murió en campaña junto al Danubio. El mal gobierno de su hijo Cómodo suele considerarse el fin de la edad de oro de Roma."
+  },
+  {
+   "title": "Ciudadanía para todos",
+   "place": "Roma",
+   "story": "Caracalla concedió la ciudadanía romana a casi todos los hombres libres del imperio, en parte, según los autores antiguos, para ampliar la base tributaria."
+  },
+  {
+   "title": "La Tetrarquía",
+   "place": "Nicomedia",
+   "story": "Tras cincuenta años de golpes, peste e invasiones, Diocleciano repartió el gobierno entre cuatro emperadores, cada uno con su propia capital y su ejército."
+  },
+  {
+   "title": "El puente Milvio",
+   "place": "Puente Milvio (Roma)",
+   "story": "Constantino derrotó a su rival Majencio a las afueras de Roma después de ver, según dijo, un signo de Cristo. Al año siguiente, el Edicto de Milán legalizó el cristianismo."
+  },
+  {
+   "title": "Constantinopla",
+   "place": "Constantinopla",
+   "story": "Constantino consagró una nueva capital sobre la antigua ciudad griega de Bizancio, que guardaba los estrechos entre Europa y Asia. Sobreviviría a Roma mil años."
+  },
+  {
+   "title": "Adrianópolis",
+   "place": "Adrianópolis (Tracia)",
+   "story": "Refugiados godos que habían cruzado el Danubio destruyeron un ejército romano de Oriente y mataron al emperador Valente: un golpe del que el imperio nunca se recuperó del todo."
+  },
+  {
+   "title": "División entre Oriente y Occidente",
+   "place": "Milán",
+   "story": "Teodosio I, que había hecho del cristianismo la religión del Estado, murió en Milán. El imperio pasó a sus dos hijos y nunca más lo gobernó un solo hombre."
+  },
+  {
+   "title": "Alarico saquea Roma",
+   "place": "Roma",
+   "story": "Los visigodos de Alarico saquearon Roma durante tres días: la primera vez en 800 años que la ciudad caía ante un enemigo extranjero."
+  },
+  {
+   "title": "La caída de Occidente",
+   "place": "Rávena",
+   "story": "El general germánico Odoacro depuso al niño emperador Rómulo Augústulo y envió las insignias imperiales a Constantinopla. El Imperio de Occidente había terminado."
+  },
+  {
+   "title": "Santa Sofía",
+   "place": "Constantinopla",
+   "story": "Justiniano, que reconquistó Italia y el norte de África y codificó el derecho romano, consagró la iglesia con cúpula de Santa Sofía, durante siglos el mayor edificio del mundo."
+  },
+  {
+   "title": "La cuarta cruzada",
+   "place": "Constantinopla",
+   "story": "Los cruzados que se dirigían a Egipto se volvieron contra Constantinopla, la saquearon y se repartieron el imperio. Los bizantinos recuperaron la ciudad en 1261, pero nunca recobraron su fuerza."
+  },
+  {
+   "title": "La caída de Constantinopla",
+   "place": "Constantinopla",
+   "story": "El sultán otomano Mehmed II abrió brecha en las murallas con cañones gigantes tras un asedio de 53 días. El último emperador, Constantino XI, murió combatiendo: el fin del Estado romano."
+  }
+ ]
+}

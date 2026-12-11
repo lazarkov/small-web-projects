@@ -36,6 +36,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { AIR, REAL_MAPS, SPIN, TILT, atmosphere, beltRocks, clouds, corona, nightLights } from './realism';
 
 import { MOBILE_QUERY } from '../mobile';
+import { t } from '../i18n';
 import { PLANETS, earthLook, earthMolten, formation, marsWet, orbitAU, planet, type PlanetId } from './model';
 
 const planetColor = (id: PlanetId): number => planet(id).color;
@@ -185,7 +186,7 @@ export class SolarStage {
     this.overview = document.createElement('button');
     this.overview.type = 'button';
     this.overview.className = 'solar-overview';
-    this.overview.textContent = '↩ Whole system';
+    this.overview.textContent = t('↩ Whole system');
     this.overview.hidden = true;
     this.overview.addEventListener('click', () => {
       this.onOverview?.();
@@ -228,7 +229,7 @@ export class SolarStage {
     this.sunGlow = new Sprite(new SpriteMaterial({ map: glowTexture(), color: 0xffd27a, blending: AdditiveBlending, depthWrite: false, transparent: true }));
     this.sunGlow.scale.setScalar(7);
     this.scene.add(this.sun, this.sunGlow);
-    this.sunLabel = this.makeLabel('sun', 'Sun');
+    this.sunLabel = this.makeLabel('sun', t('Sun'));
 
     this.earthTextures = {
       magma: rockyTexture(['#3a0d05', '#8a1d07', '#ff5a12', '#ffb347'], 0.9, 11),

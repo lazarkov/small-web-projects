@@ -8,7 +8,8 @@
  * Gregorian calendar is used throughout, as JavaScript dates are.
  */
 
-import { fromAstronomical } from './timescale';
+import { isEnglish, LANG, LANGUAGES, t } from './i18n';
+import { formatYear, fromAstronomical } from './timescale';
 
 const DEG = Math.PI / 180;
 const DAY_MS = 86_400_000;
@@ -45,10 +46,16 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
 
 /** "Tue 29 Oct 1929", "Sat 21 Jun 300 BC" (proleptic Gregorian calendar). */
-export function formatDate(t: Date): string {
-  const y = fromAstronomical(t.getUTCFullYear());
-  const year = y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : String(y);
-  return `${WEEKDAYS[t.getUTCDay()]} ${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${year}`;
+export function formatDate(when: Date): string {
+  const y = fromAstronomical(when.getUTCFullYear());
+  if (isEnglish) {
+    const year = y < 0 ? `${-y} BC` : y < 1000 ? `AD ${y}` : String(y);
+    return `${WEEKDAYS[when.getUTCDay()]} ${when.getUTCDate()} ${MONTHS[when.getUTCMonth()]} ${year}`;
+  }
+  // Weekday, day and month as the language writes them; the year (BC/AD) from formatYear.
+  const tag = LANGUAGES.find((l) => l.code === LANG)!.tags[0];
+  const date = when.toLocaleDateString(tag, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return t('{date} {year}', { date, year: formatYear(y) });
 }
 
 /** "14:32:07 UTC" */

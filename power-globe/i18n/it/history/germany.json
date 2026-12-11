@@ -1,0 +1,622 @@
+{
+ "leaders": [
+  [
+   "Arminio",
+   "Capo dei Cherusci"
+  ],
+  [
+   "Carlo Magno",
+   "Imperatore"
+  ],
+  [
+   "Ludovico il Pio",
+   "Imperatore"
+  ],
+  [
+   "Ludovico il Germanico",
+   "Re della Francia orientale"
+  ],
+  [
+   "Enrico l'Uccellatore",
+   "Re della Francia orientale"
+  ],
+  [
+   "Ottone il Grande",
+   "Re, poi imperatore"
+  ],
+  [
+   "Ottone II",
+   "Imperatore"
+  ],
+  [
+   "Ottone III",
+   "Imperatore"
+  ],
+  [
+   "Enrico II",
+   "Imperatore"
+  ],
+  [
+   "Corrado II",
+   "Imperatore"
+  ],
+  [
+   "Enrico III",
+   "Imperatore"
+  ],
+  [
+   "Enrico IV",
+   "Imperatore"
+  ],
+  [
+   "Enrico V",
+   "Imperatore"
+  ],
+  [
+   "Lotario III",
+   "Imperatore"
+  ],
+  [
+   "Corrado III",
+   "Re dei Romani"
+  ],
+  [
+   "Federico Barbarossa",
+   "Imperatore"
+  ],
+  [
+   "Enrico VI",
+   "Imperatore"
+  ],
+  [
+   "Ottone IV",
+   "Imperatore"
+  ],
+  [
+   "Federico II",
+   "Imperatore"
+  ],
+  [
+   "Rodolfo I",
+   "Re dei Romani"
+  ],
+  [
+   "Ludovico IV",
+   "Imperatore"
+  ],
+  [
+   "Carlo IV",
+   "Imperatore"
+  ],
+  [
+   "Sigismondo",
+   "Imperatore"
+  ],
+  [
+   "Federico III",
+   "Imperatore"
+  ],
+  [
+   "Massimiliano I",
+   "Imperatore"
+  ],
+  [
+   "Carlo V",
+   "Imperatore"
+  ],
+  [
+   "Ferdinando I",
+   "Imperatore"
+  ],
+  [
+   "Massimiliano II",
+   "Imperatore"
+  ],
+  [
+   "Rodolfo II",
+   "Imperatore"
+  ],
+  [
+   "Mattia",
+   "Imperatore"
+  ],
+  [
+   "Ferdinando II",
+   "Imperatore"
+  ],
+  [
+   "Ferdinando III",
+   "Imperatore"
+  ],
+  [
+   "Leopoldo I",
+   "Imperatore"
+  ],
+  [
+   "Giuseppe I",
+   "Imperatore"
+  ],
+  [
+   "Carlo VI",
+   "Imperatore"
+  ],
+  [
+   "Carlo VII",
+   "Imperatore"
+  ],
+  [
+   "Francesco I",
+   "Imperatore"
+  ],
+  [
+   "Giuseppe II",
+   "Imperatore"
+  ],
+  [
+   "Leopoldo II",
+   "Imperatore"
+  ],
+  [
+   "Francesco II",
+   "Imperatore"
+  ],
+  [
+   "Federico Guglielmo",
+   "Elettore di Brandeburgo (il Grande Elettore)"
+  ],
+  [
+   "Federico I",
+   "Re in Prussia"
+  ],
+  [
+   "Federico Guglielmo I",
+   "Re in Prussia"
+  ],
+  [
+   "Federico il Grande",
+   "Re di Prussia"
+  ],
+  [
+   "Federico Guglielmo II",
+   "Re di Prussia"
+  ],
+  [
+   "Federico Guglielmo III",
+   "Re di Prussia"
+  ],
+  [
+   "Federico Guglielmo IV",
+   "Re di Prussia"
+  ],
+  [
+   "Guglielmo I",
+   "Re, poi imperatore"
+  ],
+  [
+   "Federico III",
+   "Imperatore"
+  ],
+  [
+   "Guglielmo II",
+   "Imperatore"
+  ],
+  [
+   "Otto von Bismarck",
+   "Cancelliere"
+  ],
+  [
+   "Leo von Caprivi",
+   "Cancelliere"
+  ],
+  [
+   "Chlodwig zu Hohenlohe-Schillingsfürst",
+   "Cancelliere"
+  ],
+  [
+   "Bernhard von Bülow",
+   "Cancelliere"
+  ],
+  [
+   "Theobald von Bethmann Hollweg",
+   "Cancelliere"
+  ],
+  [
+   "Georg Michaelis",
+   "Cancelliere"
+  ],
+  [
+   "Georg von Hertling",
+   "Cancelliere"
+  ],
+  [
+   "Principe Max von Baden",
+   "Cancelliere"
+  ],
+  [
+   "Friedrich Ebert",
+   "Presidente"
+  ],
+  [
+   "Paul von Hindenburg",
+   "Presidente"
+  ],
+  [
+   "Philipp Scheidemann",
+   "Cancelliere"
+  ],
+  [
+   "Gustav Bauer",
+   "Cancelliere"
+  ],
+  [
+   "Hermann Müller",
+   "Cancelliere"
+  ],
+  [
+   "Constantin Fehrenbach",
+   "Cancelliere"
+  ],
+  [
+   "Joseph Wirth",
+   "Cancelliere"
+  ],
+  [
+   "Wilhelm Cuno",
+   "Cancelliere"
+  ],
+  [
+   "Gustav Stresemann",
+   "Cancelliere"
+  ],
+  [
+   "Wilhelm Marx",
+   "Cancelliere"
+  ],
+  [
+   "Hans Luther",
+   "Cancelliere"
+  ],
+  [
+   "Wilhelm Marx",
+   "Cancelliere"
+  ],
+  [
+   "Hermann Müller",
+   "Cancelliere"
+  ],
+  [
+   "Heinrich Brüning",
+   "Cancelliere"
+  ],
+  [
+   "Franz von Papen",
+   "Cancelliere"
+  ],
+  [
+   "Kurt von Schleicher",
+   "Cancelliere"
+  ],
+  [
+   "Adolf Hitler",
+   "Cancelliere, poi dittatore"
+  ],
+  [
+   "Karl Dönitz",
+   "Presidente"
+  ],
+  [
+   "Consiglio di controllo alleato",
+   "Potenze occupanti"
+  ],
+  [
+   "Theodor Heuss",
+   "Presidente (Ovest)"
+  ],
+  [
+   "Heinrich Lübke",
+   "Presidente (Ovest)"
+  ],
+  [
+   "Gustav Heinemann",
+   "Presidente (Ovest)"
+  ],
+  [
+   "Walter Scheel",
+   "Presidente (Ovest)"
+  ],
+  [
+   "Karl Carstens",
+   "Presidente (Ovest)"
+  ],
+  [
+   "Richard von Weizsäcker",
+   "Presidente"
+  ],
+  [
+   "Roman Herzog",
+   "Presidente"
+  ],
+  [
+   "Johannes Rau",
+   "Presidente"
+  ],
+  [
+   "Horst Köhler",
+   "Presidente"
+  ],
+  [
+   "Christian Wulff",
+   "Presidente"
+  ],
+  [
+   "Joachim Gauck",
+   "Presidente"
+  ],
+  [
+   "Frank-Walter Steinmeier",
+   "Presidente"
+  ],
+  [
+   "Konrad Adenauer",
+   "Cancelliere (Ovest)"
+  ],
+  [
+   "Ludwig Erhard",
+   "Cancelliere (Ovest)"
+  ],
+  [
+   "Kurt Georg Kiesinger",
+   "Cancelliere (Ovest)"
+  ],
+  [
+   "Willy Brandt",
+   "Cancelliere (Ovest)"
+  ],
+  [
+   "Helmut Schmidt",
+   "Cancelliere (Ovest)"
+  ],
+  [
+   "Helmut Kohl",
+   "Cancelliere"
+  ],
+  [
+   "Wilhelm Pieck",
+   "Presidente (Est)"
+  ],
+  [
+   "Walter Ulbricht",
+   "Leader (Est)"
+  ],
+  [
+   "Erich Honecker",
+   "Leader (Est)"
+  ],
+  [
+   "Egon Krenz",
+   "Leader (Est)"
+  ],
+  [
+   "Lothar de Maizière",
+   "Primo ministro (Est)"
+  ],
+  [
+   "Gerhard Schröder",
+   "Cancelliere"
+  ],
+  [
+   "Angela Merkel",
+   "Cancelliere"
+  ],
+  [
+   "Olaf Scholz",
+   "Cancelliere"
+  ],
+  [
+   "Friedrich Merz",
+   "Cancelliere"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La foresta di Teutoburgo",
+   "place": "Kalkriese",
+   "story": "Le tribù germaniche guidate da Arminio tesero un'imboscata e distrussero tre legioni romane nel settembre del 9 d.C., e Roma non tentò mai più di governare a est del Reno."
+  },
+  {
+   "title": "Carlo Magno",
+   "place": "Aquisgrana",
+   "story": "Il re franco Carlo Magno, che governava dal suo palazzo di Aquisgrana, fu incoronato imperatore da papa Leone III a Roma il giorno di Natale."
+  },
+  {
+   "title": "Il trattato di Verdun",
+   "place": "Verdun",
+   "story": "I nipoti di Carlo Magno divisero il suo impero in tre; il regno orientale di Ludovico il Germanico divenne il nucleo della futura Germania."
+  },
+  {
+   "title": "Il Sacro Romano Impero",
+   "place": "Roma",
+   "story": "Ottone I, che aveva sconfitto i Magiari a Lechfeld nel 955, fu incoronato imperatore a Roma - l'inizio del Sacro Romano Impero, durato fino al 1806."
+  },
+  {
+   "title": "L'umiliazione di Canossa",
+   "place": "Canossa",
+   "story": "Scomunicato in una disputa su chi dovesse nominare i vescovi, l'imperatore Enrico IV attese tre giorni nella neve a Canossa prima che papa Gregorio VII revocasse la scomunica."
+  },
+  {
+   "title": "La Bolla d'oro",
+   "place": "Norimberga",
+   "story": "Carlo IV stabilì come sette principi elettori avrebbero scelto ogni re dei Romani - la costituzione dell'impero per 450 anni."
+  },
+  {
+   "title": "La Lega anseatica",
+   "place": "Lubecca",
+   "story": "Le città mercantili guidate da Lubecca si riunirono nella loro prima dieta generale; le cocche dell'Hansa dominarono il commercio del Baltico e del Mare del Nord per due secoli."
+  },
+  {
+   "title": "La stampa di Gutenberg",
+   "place": "Magonza",
+   "story": "La stampa a caratteri mobili metallici di Johannes Gutenberg rese i libri economici e rapidi da copiare; la sua Bibbia, in circa 180 copie, fu completata a Magonza entro il 1455."
+  },
+  {
+   "title": "Le tesi di Lutero",
+   "place": "Wittenberg",
+   "story": "Martin Lutero contestò la vendita delle indulgenze in 95 tesi, secondo la tradizione affisse alla porta della chiesa del castello - l'inizio della Riforma che divise la cristianità occidentale."
+  },
+  {
+   "title": "La guerra dei contadini",
+   "place": "Frankenhausen",
+   "story": "Circa 300.000 contadini insorsero contro i loro signori, chiedendo la fine della servitù; i principi li schiacciarono, e ne furono uccisi forse 100.000."
+  },
+  {
+   "title": "La guerra dei Trent'anni",
+   "place": "Praga",
+   "story": "Una guerra di religione, combattuta in gran parte su suolo tedesco, uccise forse un terzo della popolazione di alcune regioni tra battaglie, carestie e pestilenze."
+  },
+  {
+   "title": "La pace di Vestfalia",
+   "place": "Münster",
+   "story": "I trattati firmati a Münster e Osnabrück posero fine alla guerra e lasciarono l'impero un mosaico di circa 300 stati quasi sovrani."
+  },
+  {
+   "title": "Il Regno di Prussia",
+   "place": "Königsberg",
+   "story": "L'elettore di Brandeburgo si incoronò re in Prussia a Königsberg; il suo regno divenne la principale potenza della Germania."
+  },
+  {
+   "title": "Federico il Grande",
+   "place": "Potsdam",
+   "story": "Federico II strappò la Slesia all'Austria e fece della Prussia una grande potenza - componendo nel frattempo sonate per flauto e corrispondendo con Voltaire."
+  },
+  {
+   "title": "La fine del Sacro Romano Impero",
+   "place": "Vienna",
+   "story": "Sconfitto da Napoleone, Francesco II rinunciò alla corona imperiale, ponendo fine a un impero durato quasi mille anni."
+  },
+  {
+   "title": "La battaglia di Lipsia",
+   "place": "Lipsia",
+   "story": "Nella battaglia delle nazioni, mezzo milione di soldati prussiani, austriaci, russi e svedesi e l'esercito di Napoleone combatterono per quattro giorni; Napoleone perse e si ritirò oltre il Reno."
+  },
+  {
+   "title": "Lo Zollverein",
+   "place": "Berlino",
+   "story": "Un'unione doganale guidata dalla Prussia abolì i dazi tra la maggior parte degli stati tedeschi - un'unione economica decenni prima di quella politica."
+  },
+  {
+   "title": "Il Parlamento di Francoforte",
+   "place": "Francoforte",
+   "story": "Dopo le rivoluzioni di marzo, un parlamento pantedesco eletto si riunì nella chiesa di San Paolo e scrisse una costituzione liberale - che il re di Prussia rifiutò."
+  },
+  {
+   "title": "L'unificazione tedesca",
+   "place": "Versailles",
+   "story": "Dopo tre guerre orchestrate da Bismarck, Guglielmo I di Prussia fu proclamato imperatore tedesco nella Galleria degli specchi di Versailles."
+  },
+  {
+   "title": "La conferenza di Berlino",
+   "place": "Berlino",
+   "story": "Bismarck ospitò le potenze europee mentre fissavano le regole per spartirsi l'Africa; la Germania prese colonie in Togo, Camerun, Africa del Sud-Ovest e Africa orientale e nel Pacifico."
+  },
+  {
+   "title": "La Motorwagen di Benz",
+   "place": "Mannheim",
+   "story": "Carl Benz brevettò un veicolo a tre ruote mosso da un motore a benzina, la prima automobile pratica; nel 1888 Bertha Benz la guidò per 106 km per dimostrare che funzionava."
+  },
+  {
+   "title": "Genocidio nell'Africa del Sud-Ovest",
+   "place": "Waterberg, Namibia",
+   "story": "Dopo che Herero e Nama si erano ribellati al dominio coloniale, le truppe tedesche li spinsero nel deserto e nei campi; morirono decine di migliaia di persone - il primo genocidio del secolo."
+  },
+  {
+   "title": "La Prima guerra mondiale",
+   "place": "Berlino",
+   "story": "La Germania dichiarò guerra alla Russia e poi alla Francia; nel 1918 erano morti circa due milioni di soldati tedeschi."
+  },
+  {
+   "title": "La Rivoluzione di novembre",
+   "place": "Kiel",
+   "story": "I marinai si ammutinarono a Kiel, la rivoluzione si diffuse, il Kaiser abdicò e il 9 novembre fu proclamata la repubblica a Berlino."
+  },
+  {
+   "title": "Il trattato di Versailles",
+   "place": "Versailles",
+   "story": "La Germania firmò la pace nella Galleria degli specchi: perse le colonie e un ottavo del territorio, accettò la responsabilità della guerra e dovette pagare riparazioni."
+  },
+  {
+   "title": "La Repubblica di Weimar",
+   "place": "Weimar",
+   "story": "Un'assemblea riunita a Weimar diede alla Germania una costituzione democratica, con il voto alle donne; la repubblica durò quattordici anni."
+  },
+  {
+   "title": "L'iperinflazione",
+   "place": "Berlino",
+   "story": "I prezzi raddoppiavano ogni pochi giorni; a novembre un dollaro americano costava 4200 miliardi di marchi, e i risparmi furono spazzati via."
+  },
+  {
+   "title": "Hitler prende il potere",
+   "place": "Berlino",
+   "story": "Hitler fu nominato cancelliere e in pochi mesi abolì la democrazia, mise fuori legge gli altri partiti e aprì i primi campi di concentramento."
+  },
+  {
+   "title": "La Notte dei cristalli",
+   "place": "Berlino",
+   "story": "In una notte di violenza organizzata dallo stato, in tutta la Germania furono incendiate sinagoghe e devastati negozi ebrei; 30.000 uomini ebrei furono deportati nei campi."
+  },
+  {
+   "title": "La guerra",
+   "place": "Westerplatte",
+   "story": "La Germania invase la Polonia, dando inizio alla Seconda guerra mondiale in Europa."
+  },
+  {
+   "title": "La conferenza di Wannsee",
+   "place": "Wannsee, Berlino",
+   "story": "Alti funzionari coordinarono la «soluzione finale». L'Olocausto sterminò sei milioni di ebrei."
+  },
+  {
+   "title": "La resa",
+   "place": "Berlino",
+   "story": "La Germania si arrese senza condizioni; fu divisa in quattro zone di occupazione, e Berlino in quattro settori."
+  },
+  {
+   "title": "Il ponte aereo per Berlino",
+   "place": "Berlino Tempelhof",
+   "story": "Quando i sovietici tagliarono strade e ferrovie verso Berlino Ovest, aerei americani e britannici portarono cibo e carbone per oltre un anno - nel momento di punta, un atterraggio al minuto."
+  },
+  {
+   "title": "Due Germanie",
+   "place": "Bonn",
+   "story": "A ovest fu fondata la Repubblica Federale, con capitale Bonn; a ottobre seguì a est la Repubblica Democratica Tedesca."
+  },
+  {
+   "title": "Il miracolo di Berna",
+   "place": "Berna",
+   "story": "La Germania Ovest batté la favorita Ungheria 3-2 nella finale dei Mondiali sotto la pioggia di Berna - per molti, il momento in cui il paese del dopoguerra si rimise in piedi."
+  },
+  {
+   "title": "Il Muro di Berlino",
+   "place": "Berlino",
+   "story": "In una notte la Germania Est chiuse Berlino Ovest con il filo spinato, poi con un muro, per impedire la fuga verso ovest."
+  },
+  {
+   "title": "Brandt in ginocchio a Varsavia",
+   "place": "Varsavia",
+   "story": "Al monumento alla rivolta del ghetto di Varsavia, il cancelliere Willy Brandt si inginocchiò in silenzio - una richiesta di perdono che aprì la riconciliazione della Germania con l'Est."
+  },
+  {
+   "title": "La caduta del Muro di Berlino",
+   "place": "Berlino",
+   "story": "Dopo settimane di proteste pacifiche il confine si aprì, e i berlinesi salirono sul Muro alla Porta di Brandeburgo."
+  },
+  {
+   "title": "La riunificazione",
+   "place": "Berlino",
+   "story": "A mezzanotte del 3 ottobre la bandiera nera, rossa e oro fu issata davanti al Reichstag: Germania Est e Ovest erano di nuovo un solo paese."
+  },
+  {
+   "title": "L'euro",
+   "place": "Francoforte",
+   "story": "Banconote e monete in euro sostituirono il marco tedesco; la Banca centrale europea che gestisce la moneta ha sede a Francoforte."
+  }
+ ]
+}

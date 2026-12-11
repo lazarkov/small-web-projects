@@ -1,0 +1,243 @@
+{
+ "leaders": [
+  [
+   "Sojourner Truth",
+   "Abolitionist and women’s rights advocate"
+  ],
+  [
+   "Frederick Douglass",
+   "Abolitionist, orator and statesman"
+  ],
+  [
+   "Harriet Tubman",
+   "Underground Railroad conductor"
+  ],
+  [
+   "Booker T. Washington",
+   "Educator, founder of Tuskegee Institute"
+  ],
+  [
+   "Ida B. Wells",
+   "Journalist and anti-lynching crusader"
+  ],
+  [
+   "W. E. B. Du Bois",
+   "Scholar and NAACP co-founder"
+  ],
+  [
+   "Marcus Garvey",
+   "Black nationalist leader"
+  ],
+  [
+   "Langston Hughes",
+   "Harlem Renaissance poet"
+  ],
+  [
+   "A. Philip Randolph",
+   "Labor and civil rights leader"
+  ],
+  [
+   "Thurgood Marshall",
+   "NAACP lawyer, then Supreme Court justice"
+  ],
+  [
+   "Ella Baker",
+   "Organizer and SNCC adviser"
+  ],
+  [
+   "Rosa Parks",
+   "Activist of the Montgomery bus boycott"
+  ],
+  [
+   "Medgar Evers",
+   "NAACP field secretary in Mississippi"
+  ],
+  [
+   "Martin Luther King Jr.",
+   "Leader of the civil rights movement"
+  ],
+  [
+   "Malcolm X",
+   "Minister and Black nationalist leader"
+  ],
+  [
+   "Fannie Lou Hamer",
+   "Voting rights organizer"
+  ],
+  [
+   "John Lewis",
+   "SNCC leader, later congressman"
+  ],
+  [
+   "Barack Obama",
+   "President of the United States"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Enslaved Africans arrive in Virginia",
+   "place": "Point Comfort, Virginia",
+   "story": "About twenty captive Africans, taken from a Portuguese slave ship, were brought ashore at Point Comfort - the start of more than two centuries of slavery in English North America."
+  },
+  {
+   "title": "Nat Turner’s rebellion",
+   "place": "Southampton County, Virginia",
+   "story": "Nat Turner led enslaved people in an uprising that killed about 60 white people. Militias and mobs killed far more Black people in reprisal, and Southern states tightened slave codes."
+  },
+  {
+   "title": "Harriet Tubman escapes",
+   "place": "Dorchester County, Maryland",
+   "story": "Tubman fled slavery to Philadelphia, then returned again and again along the Underground Railroad, guiding some seventy people to freedom."
+  },
+  {
+   "title": "The Dred Scott decision",
+   "place": "Washington, D.C.",
+   "story": "The Supreme Court ruled that Black Americans, enslaved or free, could not be citizens of the United States and had no right to sue in federal court."
+  },
+  {
+   "title": "The Emancipation Proclamation",
+   "place": "Washington, D.C.",
+   "story": "Lincoln declared enslaved people in the rebelling states \"forever free\" and opened the Union army to Black soldiers, nearly 180,000 of whom would serve."
+  },
+  {
+   "title": "Juneteenth",
+   "place": "Galveston, Texas",
+   "story": "Union troops announced in Galveston that all enslaved people in Texas were free. That December the 13th Amendment abolished slavery nationwide."
+  },
+  {
+   "title": "The 14th Amendment",
+   "place": "Washington, D.C.",
+   "story": "The amendment made everyone born in the country a citizen and promised \"equal protection of the laws\" - the foundation of later civil rights victories."
+  },
+  {
+   "title": "Hiram Revels enters the Senate",
+   "place": "U.S. Capitol, Washington",
+   "story": "Weeks after the 15th Amendment barred racial discrimination in voting, Revels of Mississippi became the first Black member of Congress. Hundreds of Black officials served during Reconstruction."
+  },
+  {
+   "title": "Tuskegee Institute",
+   "place": "Tuskegee, Alabama",
+   "story": "Booker T. Washington opened a school for Black teachers in a church building. It grew into a leading university where George Washington Carver taught for nearly fifty years."
+  },
+  {
+   "title": "Plessy v. Ferguson",
+   "place": "Washington, D.C.",
+   "story": "The Supreme Court upheld segregated railway cars under the doctrine of \"separate but equal\", giving legal cover to Jim Crow laws across the South."
+  },
+  {
+   "title": "The NAACP is founded",
+   "place": "New York City",
+   "story": "W. E. B. Du Bois, Ida B. Wells and others founded the National Association for the Advancement of Colored People, which would fight segregation in the courts for decades."
+  },
+  {
+   "title": "The Great Migration",
+   "place": "Chicago",
+   "story": "Fleeing Jim Crow and seeking factory jobs, some six million Black Southerners moved to Northern and Western cities between 1916 and 1970, remaking American cities and culture."
+  },
+  {
+   "title": "The Tulsa race massacre",
+   "place": "Greenwood, Tulsa, Oklahoma",
+   "story": "A white mob destroyed Greenwood, a prosperous Black district known as \"Black Wall Street\". As many as 300 people may have been killed and thousands left homeless."
+  },
+  {
+   "title": "The Harlem Renaissance",
+   "place": "Harlem, New York City",
+   "story": "Writers, artists and musicians such as Langston Hughes, Zora Neale Hurston and Duke Ellington made Harlem the capital of a flowering of Black culture."
+  },
+  {
+   "title": "Jackie Robinson",
+   "place": "Ebbets Field, Brooklyn",
+   "story": "Robinson took the field for the Brooklyn Dodgers, breaking Major League Baseball’s color line and enduring abuse with a composure that won over millions."
+  },
+  {
+   "title": "Brown v. Board of Education",
+   "place": "Washington, D.C.",
+   "story": "Argued by Thurgood Marshall, the case ended with a unanimous Supreme Court ruling that separate schools are \"inherently unequal\", overturning Plessy in public education."
+  },
+  {
+   "title": "Emmett Till",
+   "place": "Money, Mississippi",
+   "story": "The 14-year-old from Chicago was abducted and murdered after being accused of whistling at a white woman. His mother’s open-casket funeral shocked the nation."
+  },
+  {
+   "title": "The Montgomery bus boycott",
+   "place": "Montgomery, Alabama",
+   "story": "Days after Rosa Parks was arrested for refusing to give up her seat, Black residents began a 381-day boycott led by a young Martin Luther King Jr. It ended in desegregated buses."
+  },
+  {
+   "title": "The Little Rock Nine",
+   "place": "Little Rock Central High School",
+   "story": "After Arkansas’s governor used the National Guard to block nine Black students, President Eisenhower sent the 101st Airborne to escort them into Central High."
+  },
+  {
+   "title": "The Greensboro sit-ins",
+   "place": "Greensboro, North Carolina",
+   "story": "Four Black college students sat down at a whites-only Woolworth’s lunch counter and refused to leave. Sit-ins spread across the South, and SNCC was born."
+  },
+  {
+   "title": "The Freedom Rides",
+   "place": "Anniston, Alabama",
+   "story": "Integrated groups rode buses into the South to test desegregation rulings. Near Anniston a mob firebombed their bus, and riders were beaten in Birmingham and Montgomery."
+  },
+  {
+   "title": "Birmingham",
+   "place": "Kelly Ingram Park, Birmingham",
+   "story": "King wrote his \"Letter from Birmingham Jail\" during the campaign. Televised images of police turning fire hoses and dogs on marching children shocked the nation."
+  },
+  {
+   "title": "The March on Washington",
+   "place": "Lincoln Memorial, Washington",
+   "story": "About 250,000 people gathered at the Lincoln Memorial, where King delivered his \"I Have a Dream\" speech."
+  },
+  {
+   "title": "The 16th Street Baptist Church bombing",
+   "place": "Birmingham, Alabama",
+   "story": "Ku Klux Klan members bombed the church on a Sunday morning, killing four girls - Addie Mae Collins, Cynthia Wesley, Carole Robertson and Carol Denise McNair."
+  },
+  {
+   "title": "The Civil Rights Act",
+   "place": "The White House",
+   "story": "President Lyndon Johnson signed the law banning segregation in public places and discrimination in employment on the basis of race, color, religion, sex or national origin."
+  },
+  {
+   "title": "Malcolm X is assassinated",
+   "place": "Audubon Ballroom, New York City",
+   "story": "Malcolm X, who had broken with the Nation of Islam and was moving toward a broader human rights message, was shot dead as he began a speech in Harlem."
+  },
+  {
+   "title": "Bloody Sunday at Selma",
+   "place": "Edmund Pettus Bridge, Selma",
+   "story": "State troopers beat marchers led by John Lewis and Hosea Williams on the Edmund Pettus Bridge. Two weeks later thousands marched the 54 miles to Montgomery."
+  },
+  {
+   "title": "The Voting Rights Act",
+   "place": "U.S. Capitol, Washington",
+   "story": "The law outlawed literacy tests and put federal oversight on discriminatory states. Black voter registration in Mississippi rose from about 7 percent to nearly 60 percent within a few years."
+  },
+  {
+   "title": "Martin Luther King Jr. is assassinated",
+   "place": "Lorraine Motel, Memphis",
+   "story": "King, in Memphis to support striking sanitation workers, was shot on his motel balcony. Riots broke out in more than 100 cities, and days later Congress passed the Fair Housing Act."
+  },
+  {
+   "title": "Martin Luther King Jr. Day",
+   "place": "The White House",
+   "story": "After a 15-year campaign, President Ronald Reagan signed the bill making King’s birthday a federal holiday, first observed in 1986."
+  },
+  {
+   "title": "Barack Obama is elected",
+   "place": "Grant Park, Chicago",
+   "story": "Barack Obama won the presidency, becoming the first Black American elected to the nation’s highest office, and spoke to a crowd of some 240,000 in Chicago."
+  },
+  {
+   "title": "The George Floyd protests",
+   "place": "Minneapolis, Minnesota",
+   "story": "The murder of George Floyd by a Minneapolis police officer set off protests in thousands of American towns and cities, among the largest in the nation’s history."
+  },
+  {
+   "title": "Juneteenth becomes a federal holiday",
+   "place": "The White House",
+   "story": "President Joe Biden signed the law making Juneteenth the first new federal holiday since Martin Luther King Jr. Day."
+  }
+ ]
+}

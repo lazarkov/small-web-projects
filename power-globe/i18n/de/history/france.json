@@ -1,0 +1,647 @@
+{
+ "leaders": [
+  [
+   "Vercingetorix",
+   "Fürst der Arverner"
+  ],
+  [
+   "Chlodwig I.",
+   "König der Franken"
+  ],
+  [
+   "Karl Martell",
+   "Hausmeier"
+  ],
+  [
+   "Pippin der Jüngere",
+   "König der Franken"
+  ],
+  [
+   "Karl der Große",
+   "König der Franken, ab 800 Kaiser"
+  ],
+  [
+   "Ludwig der Fromme",
+   "Kaiser"
+  ],
+  [
+   "Karl der Kahle",
+   "König des Westfrankenreichs"
+  ],
+  [
+   "Hugo Capet",
+   "König von Frankreich"
+  ],
+  [
+   "Robert II.",
+   "König von Frankreich"
+  ],
+  [
+   "Heinrich I.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp I.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig VI.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig VII.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp II. August",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig VIII.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig IX.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp III.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp IV.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig X.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp V.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl IV.",
+   "König von Frankreich"
+  ],
+  [
+   "Philipp VI.",
+   "König von Frankreich"
+  ],
+  [
+   "Johann II.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl V.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl VI.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl VII.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig XI.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl VIII.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig XII.",
+   "König von Frankreich"
+  ],
+  [
+   "Franz I.",
+   "König von Frankreich"
+  ],
+  [
+   "Heinrich II.",
+   "König von Frankreich"
+  ],
+  [
+   "Franz II.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl IX.",
+   "König von Frankreich"
+  ],
+  [
+   "Heinrich III.",
+   "König von Frankreich"
+  ],
+  [
+   "Heinrich IV.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig XIII.",
+   "König von Frankreich"
+  ],
+  [
+   "Kardinal Richelieu",
+   "Leitender Minister"
+  ],
+  [
+   "Kardinal Mazarin",
+   "Leitender Minister"
+  ],
+  [
+   "Ludwig XIV.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig XV.",
+   "König von Frankreich"
+  ],
+  [
+   "Ludwig XVI.",
+   "König von Frankreich"
+  ],
+  [
+   "Maximilien Robespierre",
+   "Wohlfahrtsausschuss"
+  ],
+  [
+   "Napoleon Bonaparte",
+   "Erster Konsul"
+  ],
+  [
+   "Napoleon I.",
+   "Kaiser der Franzosen"
+  ],
+  [
+   "Ludwig XVIII.",
+   "König von Frankreich"
+  ],
+  [
+   "Napoleon I.",
+   "Kaiser der Franzosen (Herrschaft der Hundert Tage)"
+  ],
+  [
+   "Ludwig XVIII.",
+   "König von Frankreich"
+  ],
+  [
+   "Karl X.",
+   "König von Frankreich"
+  ],
+  [
+   "Louis-Philippe I.",
+   "König der Franzosen"
+  ],
+  [
+   "Louis-Napoléon Bonaparte",
+   "Präsident"
+  ],
+  [
+   "Napoleon III.",
+   "Kaiser der Franzosen"
+  ],
+  [
+   "Adolphe Thiers",
+   "Präsident"
+  ],
+  [
+   "Patrice de MacMahon",
+   "Präsident"
+  ],
+  [
+   "Jules Grévy",
+   "Präsident"
+  ],
+  [
+   "Sadi Carnot",
+   "Präsident"
+  ],
+  [
+   "Jean Casimir-Perier",
+   "Präsident"
+  ],
+  [
+   "Félix Faure",
+   "Präsident"
+  ],
+  [
+   "Émile Loubet",
+   "Präsident"
+  ],
+  [
+   "Armand Fallières",
+   "Präsident"
+  ],
+  [
+   "Raymond Poincaré",
+   "Präsident"
+  ],
+  [
+   "Paul Deschanel",
+   "Präsident"
+  ],
+  [
+   "Alexandre Millerand",
+   "Präsident"
+  ],
+  [
+   "Gaston Doumergue",
+   "Präsident"
+  ],
+  [
+   "Paul Doumer",
+   "Präsident"
+  ],
+  [
+   "Albert Lebrun",
+   "Präsident"
+  ],
+  [
+   "Georges Clemenceau",
+   "Premierminister"
+  ],
+  [
+   "Georges Clemenceau",
+   "Premierminister"
+  ],
+  [
+   "Léon Blum",
+   "Premierminister"
+  ],
+  [
+   "Philippe Pétain",
+   "Chef des Französischen Staates (Vichy)"
+  ],
+  [
+   "Charles de Gaulle",
+   "Führer des Freien Frankreich, dann der Provisorischen Regierung"
+  ],
+  [
+   "Vincent Auriol",
+   "Präsident"
+  ],
+  [
+   "René Coty",
+   "Präsident"
+  ],
+  [
+   "Charles de Gaulle",
+   "Präsident"
+  ],
+  [
+   "Georges Pompidou",
+   "Präsident"
+  ],
+  [
+   "Valéry Giscard d’Estaing",
+   "Präsident"
+  ],
+  [
+   "François Mitterrand",
+   "Präsident"
+  ],
+  [
+   "Jacques Chirac",
+   "Präsident"
+  ],
+  [
+   "Nicolas Sarkozy",
+   "Präsident"
+  ],
+  [
+   "François Hollande",
+   "Präsident"
+  ],
+  [
+   "Emmanuel Macron",
+   "Präsident"
+  ],
+  [
+   "Michel Debré",
+   "Premierminister"
+  ],
+  [
+   "Georges Pompidou",
+   "Premierminister"
+  ],
+  [
+   "Maurice Couve de Murville",
+   "Premierminister"
+  ],
+  [
+   "Jacques Chaban-Delmas",
+   "Premierminister"
+  ],
+  [
+   "Pierre Messmer",
+   "Premierminister"
+  ],
+  [
+   "Jacques Chirac",
+   "Premierminister"
+  ],
+  [
+   "Raymond Barre",
+   "Premierminister"
+  ],
+  [
+   "Pierre Mauroy",
+   "Premierminister"
+  ],
+  [
+   "Laurent Fabius",
+   "Premierminister"
+  ],
+  [
+   "Jacques Chirac",
+   "Premierminister"
+  ],
+  [
+   "Michel Rocard",
+   "Premierminister"
+  ],
+  [
+   "Édith Cresson",
+   "Premierministerin"
+  ],
+  [
+   "Pierre Bérégovoy",
+   "Premierminister"
+  ],
+  [
+   "Édouard Balladur",
+   "Premierminister"
+  ],
+  [
+   "Alain Juppé",
+   "Premierminister"
+  ],
+  [
+   "Lionel Jospin",
+   "Premierminister"
+  ],
+  [
+   "Jean-Pierre Raffarin",
+   "Premierminister"
+  ],
+  [
+   "Dominique de Villepin",
+   "Premierminister"
+  ],
+  [
+   "François Fillon",
+   "Premierminister"
+  ],
+  [
+   "Jean-Marc Ayrault",
+   "Premierminister"
+  ],
+  [
+   "Manuel Valls",
+   "Premierminister"
+  ],
+  [
+   "Bernard Cazeneuve",
+   "Premierminister"
+  ],
+  [
+   "Édouard Philippe",
+   "Premierminister"
+  ],
+  [
+   "Jean Castex",
+   "Premierminister"
+  ],
+  [
+   "Élisabeth Borne",
+   "Premierministerin"
+  ],
+  [
+   "Gabriel Attal",
+   "Premierminister"
+  ],
+  [
+   "Michel Barnier",
+   "Premierminister"
+  ],
+  [
+   "François Bayrou",
+   "Premierminister"
+  ],
+  [
+   "Sébastien Lecornu",
+   "Premierminister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Das griechische Massalia",
+   "place": "Marseille",
+   "story": "Griechische Siedler aus Phokaia in Kleinasien gründeten Massalia, das heutige Marseille – Frankreichs älteste Stadt und ein Handelshafen zwischen dem Mittelmeer und dem keltischen Hinterland."
+  },
+  {
+   "title": "Alesia",
+   "place": "Alise-Sainte-Reine",
+   "story": "Julius Caesar belagerte den Gallierfürsten Vercingetorix in Alesia und wehrte ein Entsatzheer ab; dessen Kapitulation beendete den Widerstand Galliens gegen Rom."
+  },
+  {
+   "title": "Chlodwig, König der Franken",
+   "place": "Reims",
+   "story": "Chlodwig einte die Franken, besiegte den letzten römischen Machthaber in Gallien und ließ sich in Reims katholisch taufen, wo tausend Jahre lang die französischen Könige gekrönt werden sollten."
+  },
+  {
+   "title": "Die Schlacht von Tours und Poitiers",
+   "place": "bei Poitiers",
+   "story": "Karl Martells fränkisches Heer hielt zwischen Tours und Poitiers eine umayyadische Streitmacht aus al-Andalus auf und beendete die Raubzüge über die Pyrenäen nach Norden."
+  },
+  {
+   "title": "Karl der Große wird zum Kaiser gekrönt",
+   "place": "Alt-St.-Peter, Rom",
+   "story": "Am Weihnachtstag krönte Papst Leo III. den König der Franken zum Kaiser der Römer. Sein Reich erstreckte sich von den Pyrenäen bis zur Elbe."
+  },
+  {
+   "title": "Hugo Capet",
+   "place": "Noyon",
+   "story": "Die Adligen wählten Hugo Capet zum König. Seine Nachkommen – Kapetinger, Valois und Bourbonen – regierten Frankreich mehr als 800 Jahre lang."
+  },
+  {
+   "title": "Notre-Dame de Paris",
+   "place": "Paris",
+   "story": "Bischof Maurice de Sully begann die gotische Kathedrale auf der Île de la Cité; gebaut wurde fast zwei Jahrhunderte lang."
+  },
+  {
+   "title": "Der Hundertjährige Krieg",
+   "place": "Crécy",
+   "story": "Eduard III. von England beanspruchte die französische Krone und begann einen Krieg, der mit Unterbrechungen bis 1453 dauerte – mit verlorenen Schlachten bei Crécy, Poitiers und Azincourt."
+  },
+  {
+   "title": "Jeanne d’Arc",
+   "place": "Orléans",
+   "story": "Ein siebzehnjähriges Bauernmädchen aus Domrémy ritt mit einem Entsatzheer in das belagerte Orléans; binnen zehn Tagen war die englische Belagerung aufgehoben, und Karl VII. wurde in Reims gekrönt."
+  },
+  {
+   "title": "Das Ende des Hundertjährigen Krieges",
+   "place": "Castillon",
+   "story": "Französische Kanonen zerschlugen bei Castillon das letzte englische Heer. England behielt nur Calais, das 1558 verloren ging."
+  },
+  {
+   "title": "Die Bartholomäusnacht",
+   "place": "Paris",
+   "story": "In den Hugenottenkriegen töteten katholische Mobs in Paris und anderen Städten über mehrere Wochen Tausende protestantische Hugenotten."
+  },
+  {
+   "title": "Das Edikt von Nantes",
+   "place": "Nantes",
+   "story": "Heinrich IV., ein zum Katholizismus übergetretener Protestant, gewährte den Hugenotten Religionsfreiheit und beendete 36 Jahre Religionskrieg."
+  },
+  {
+   "title": "Québec",
+   "place": "Québec",
+   "story": "Samuel de Champlain gründete Québec am Sankt-Lorenz-Strom, das Herz Neufrankreichs – einer Kolonie, die schließlich große Teile Nordamerikas beanspruchte."
+  },
+  {
+   "title": "Versailles",
+   "place": "Versailles",
+   "story": "Ludwig XIV. verlegte Hof und Regierung in seinen riesigen Palast vor Paris, wo Tausende Adlige unter den Augen des Sonnenkönigs lebten."
+  },
+  {
+   "title": "Die Encyclopédie",
+   "place": "Paris",
+   "story": "Diderot und d’Alembert begannen mit der Veröffentlichung ihrer Encyclopédie, 28 Bände, die den Glauben der Aufklärung an Vernunft, Wissenschaft und Freiheit darlegten."
+  },
+  {
+   "title": "Die Französische Revolution",
+   "place": "Paris",
+   "story": "Am 14. Juli stürmte die Menge die Festung Bastille; Wochen später schaffte die Nationalversammlung die Feudalprivilegien ab und verkündete die Erklärung der Menschen- und Bürgerrechte."
+  },
+  {
+   "title": "Die Terrorherrschaft",
+   "place": "Paris",
+   "story": "Im Januar wurde Ludwig XVI. hingerichtet. Angesichts von Krieg und Aufständen ließ der Wohlfahrtsausschuss bis zum Sturz Robespierres 1794 rund 17.000 Menschen offiziell hinrichten."
+  },
+  {
+   "title": "Napoleon wird Kaiser",
+   "place": "Notre-Dame, Paris",
+   "story": "Napoleon Bonaparte krönte sich in Notre-Dame selbst zum Kaiser der Franzosen. Sein im selben Jahr erlassener Code civil prägt bis heute das Recht in ganz Europa."
+  },
+  {
+   "title": "Austerlitz",
+   "place": "Austerlitz, Mähren",
+   "story": "Napoleon schlug den russischen und den österreichischen Kaiser in seinem größten Sieg, als er beim Aufklaren des Morgennebels die Pratzener Höhen stürmte."
+  },
+  {
+   "title": "Der Marsch auf Moskau",
+   "place": "Moskau",
+   "story": "Napoleon fiel mit rund 600.000 Mann in Russland ein und erreichte das brennende Moskau. Weniger als einer von fünf kehrte vom Rückzug durch den Winter zurück."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo, Belgien",
+   "story": "Aus dem Exil auf Elba zurückgekehrt, wurde Napoleon bei Brüssel von Wellington und Blücher geschlagen und nach St. Helena verbannt, wo er starb."
+  },
+  {
+   "title": "Die Julirevolution",
+   "place": "Paris",
+   "story": "Drei Tage auf den Barrikaden stürzten Karl X. Im selben Sommer marschierte Frankreich in Algerien ein – der Beginn eines neuen Kolonialreichs."
+  },
+  {
+   "title": "Die Revolution von 1848",
+   "place": "Paris",
+   "story": "Paris erhob sich erneut; die Zweite Republik gab jedem Mann das Wahlrecht und schaffte die Sklaverei in den Kolonien endgültig ab."
+  },
+  {
+   "title": "Haussmanns Paris",
+   "place": "Paris",
+   "story": "Unter Napoleon III. schlug Baron Haussmann breite Boulevards, Parks und Kanalisation durch das mittelalterliche Paris und schuf die Stadt, die die meisten Besucher heute kennen."
+  },
+  {
+   "title": "Der Deutsch-Französische Krieg",
+   "place": "Sedan",
+   "story": "Napoleon III. geriet bei Sedan mit seiner Armee in Gefangenschaft. Die Dritte Republik kämpfte weiter, verlor aber Elsass und Lothringen an das neue Deutsche Kaiserreich."
+  },
+  {
+   "title": "Die Pariser Kommune",
+   "place": "Paris",
+   "story": "Das radikale Paris regierte sich zwei Monate lang selbst, bis die Armee die Stadt in der „Blutwoche“ Ende Mai zurückeroberte."
+  },
+  {
+   "title": "Der Eiffelturm",
+   "place": "Champ de Mars, Paris",
+   "story": "Gustave Eiffels 300 Meter hoher Eisenturm, in gut zwei Jahren für die Weltausstellung zum Revolutionsjubiläum gebaut, war vier Jahrzehnte lang das höchste Bauwerk der Erde."
+  },
+  {
+   "title": "Die Dreyfus-Affäre",
+   "place": "Paris",
+   "story": "Émile Zolas „J’accuse…!“ griff den Fall von Alfred Dreyfus auf, einem jüdischen Offizier, der zu Unrecht wegen Hochverrats verurteilt worden war; die Affäre spaltete Frankreich bis zu seiner Rehabilitierung 1906."
+  },
+  {
+   "title": "Die erste Marneschlacht",
+   "place": "an der Marne",
+   "story": "Französische und britische Armeen, manche Verstärkungen bekanntlich in Pariser Taxis herangebracht, stoppten den deutschen Vormarsch vor Paris."
+  },
+  {
+   "title": "Verdun",
+   "place": "Verdun",
+   "story": "Zehn Monate lang hielten die Franzosen Verdun – „Sie werden nicht durchkommen“ –, versorgt von Lastwagen auf einer einzigen Straße, der Voie Sacrée. Rund 700.000 Mann wurden getötet, verwundet oder vermisst."
+  },
+  {
+   "title": "Der Versailler Vertrag",
+   "place": "Versailles",
+   "story": "Im Spiegelsaal, wo 1871 das Deutsche Kaiserreich proklamiert worden war, unterzeichnete Deutschland den Frieden, der Elsass-Lothringen an Frankreich zurückgab."
+  },
+  {
+   "title": "Der Fall Frankreichs",
+   "place": "Compiègne",
+   "story": "Deutschland überrannte Frankreich in sechs Wochen. Pétain unterzeichnete einen Waffenstillstand und führte das kollaborierende Vichy-Regime; von London aus rief de Gaulle die Franzosen zum Weiterkämpfen auf."
+  },
+  {
+   "title": "D-Day",
+   "place": "Normandie",
+   "story": "Alliierte Armeen landeten an fünf Stränden der Normandie – die größte Landungsoperation der Geschichte – und begannen die Befreiung Frankreichs."
+  },
+  {
+   "title": "Die Befreiung von Paris",
+   "place": "Paris",
+   "story": "Die Résistance erhob sich, und die französische 2. Panzerdivision unter General Leclerc zog in die Stadt ein; die deutsche Besatzung kapitulierte, und de Gaulle schritt die Champs-Élysées hinab."
+  },
+  {
+   "title": "Frauen wählen",
+   "place": "Paris",
+   "story": "Bei den Kommunalwahlen im April 1945 wählten französische Frauen zum ersten Mal, nach einer Verordnung der provisorischen Regierung de Gaulles ein Jahr zuvor."
+  },
+  {
+   "title": "Die Fünfte Republik",
+   "place": "Paris",
+   "story": "Als der Algerienkrieg einen Bürgerkrieg heraufbeschwor, kehrte de Gaulle an die Macht zurück, und die Wähler billigten eine Verfassung mit einem starken Präsidenten."
+  },
+  {
+   "title": "Die Unabhängigkeit Algeriens",
+   "place": "Algier",
+   "story": "Acht Jahre Krieg endeten mit den Verträgen von Évian; Algerien wurde unabhängig, und rund 800.000 europäische Siedler gingen nach Frankreich."
+  },
+  {
+   "title": "Mai 1968",
+   "place": "Quartier Latin, Paris",
+   "story": "Studentenproteste und ein Generalstreik von rund zehn Millionen Arbeitern legten Frankreich lahm und erschütterten die Regierung de Gaulles."
+  },
+  {
+   "title": "Der Euro",
+   "place": "Paris",
+   "story": "Euromünzen und -scheine ersetzten den Franc, eine Währung, die erstmals 1360 geprägt worden war."
+  },
+  {
+   "title": "Notre-Dame brennt",
+   "place": "Paris",
+   "story": "Ein Feuer zerstörte Dach und Vierungsturm der Kathedrale. In fünf Jahren wiederaufgebaut, wurde sie im Dezember 2024 wiedereröffnet."
+  },
+  {
+   "title": "Die Olympischen Spiele in Paris",
+   "place": "Paris",
+   "story": "Paris richtete die Spiele ein Jahrhundert nach den letzten aus und eröffnete sie mit einer Bootsparade auf der Seine."
+  }
+ ]
+}

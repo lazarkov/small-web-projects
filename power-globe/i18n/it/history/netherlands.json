@@ -1,0 +1,422 @@
+{
+ "leaders": [
+  [
+   "Gaio Giulio Civile",
+   "Capo della rivolta batava"
+  ],
+  [
+   "Radbodo",
+   "Re dei Frisoni"
+  ],
+  [
+   "Filippo il Buono",
+   "Duca di Borgogna, conte d'Olanda"
+  ],
+  [
+   "Carlo il Temerario",
+   "Duca di Borgogna"
+  ],
+  [
+   "Maria di Borgogna",
+   "Duchessa"
+  ],
+  [
+   "Filippo il Bello",
+   "Signore dei Paesi Bassi"
+  ],
+  [
+   "Carlo V",
+   "Signore dei Paesi Bassi, imperatore"
+  ],
+  [
+   "Filippo II",
+   "Re di Spagna, signore dei Paesi Bassi"
+  ],
+  [
+   "Guglielmo il Taciturno",
+   "Statolder"
+  ],
+  [
+   "Johan van Oldenbarnevelt",
+   "Avvocato generale d'Olanda"
+  ],
+  [
+   "Maurizio d'Orange",
+   "Statolder"
+  ],
+  [
+   "Federico Enrico",
+   "Statolder"
+  ],
+  [
+   "Guglielmo II d'Orange",
+   "Statolder"
+  ],
+  [
+   "Johan de Witt",
+   "Gran pensionario"
+  ],
+  [
+   "Guglielmo III",
+   "Statolder (re d'Inghilterra dal 1689)"
+  ],
+  [
+   "Guglielmo IV",
+   "Statolder"
+  ],
+  [
+   "Guglielmo V",
+   "Statolder"
+  ],
+  [
+   "Rutger Jan Schimmelpenninck",
+   "Gran pensionario"
+  ],
+  [
+   "Luigi Bonaparte",
+   "Re d'Olanda"
+  ],
+  [
+   "Guglielmo I",
+   "Principe sovrano, re dal 1815"
+  ],
+  [
+   "Guglielmo II",
+   "Re"
+  ],
+  [
+   "Guglielmo III",
+   "Re"
+  ],
+  [
+   "Guglielmina",
+   "Regina"
+  ],
+  [
+   "Giuliana",
+   "Regina"
+  ],
+  [
+   "Beatrice",
+   "Regina"
+  ],
+  [
+   "Guglielmo Alessandro",
+   "Re"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Capo del governo"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Capo del governo"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Capo del governo"
+  ],
+  [
+   "Abraham Kuyper",
+   "Primo ministro"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Primo ministro"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Primo ministro"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Primo ministro"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Primo ministro"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Primo ministro"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Primo ministro"
+  ],
+  [
+   "Pieter Gerbrandy",
+   "Primo ministro (in esilio)"
+  ],
+  [
+   "Willem Schermerhorn",
+   "Primo ministro"
+  ],
+  [
+   "Louis Beel",
+   "Primo ministro"
+  ],
+  [
+   "Willem Drees",
+   "Primo ministro"
+  ],
+  [
+   "Louis Beel",
+   "Primo ministro"
+  ],
+  [
+   "Jan de Quay",
+   "Primo ministro"
+  ],
+  [
+   "Victor Marijnen",
+   "Primo ministro"
+  ],
+  [
+   "Jo Cals",
+   "Primo ministro"
+  ],
+  [
+   "Jelle Zijlstra",
+   "Primo ministro"
+  ],
+  [
+   "Piet de Jong",
+   "Primo ministro"
+  ],
+  [
+   "Barend Biesheuvel",
+   "Primo ministro"
+  ],
+  [
+   "Joop den Uyl",
+   "Primo ministro"
+  ],
+  [
+   "Dries van Agt",
+   "Primo ministro"
+  ],
+  [
+   "Ruud Lubbers",
+   "Primo ministro"
+  ],
+  [
+   "Wim Kok",
+   "Primo ministro"
+  ],
+  [
+   "Jan Peter Balkenende",
+   "Primo ministro"
+  ],
+  [
+   "Mark Rutte",
+   "Primo ministro"
+  ],
+  [
+   "Dick Schoof",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La rivolta dei Batavi",
+   "place": "Nimega",
+   "story": "I Batavi del delta del Reno, guidati da Giulio Civile, insorsero contro Roma e ne distrussero i forti lungo il fiume prima di fare la pace nel 70."
+  },
+  {
+   "title": "Bonifacio a Dokkum",
+   "place": "Dokkum",
+   "story": "Il missionario inglese Bonifacio fu ucciso dai Frisoni a Dokkum mentre cercava di convertirli; in una generazione la Frisia entrò nel mondo franco e cristiano."
+  },
+  {
+   "title": "Amsterdam",
+   "place": "Amsterdam",
+   "story": "Il conte Floris V esentò dai pedaggi gli abitanti della diga sull'Amstel - la prima menzione di Amsterdam, allora un villaggio di pescatori."
+  },
+  {
+   "title": "L'alluvione di Santa Lucia",
+   "place": "Zuiderzee",
+   "story": "Una mareggiata del Mare del Nord sfondò le dune, uccidendo forse 50.000 persone e trasformando un lago nello Zuiderzee, un braccio di mare."
+  },
+  {
+   "title": "L'alluvione di Santa Elisabetta",
+   "place": "Dordrecht",
+   "story": "Le dighe cedettero in una tempesta di novembre e il polder della Grote Waard presso Dordrecht fu sommerso; decine di villaggi andarono perduti, e si formarono le paludi del Biesbosch."
+  },
+  {
+   "title": "I Paesi Bassi borgognoni",
+   "place": "L'Aia",
+   "story": "Filippo il Buono, duca di Borgogna, prese Olanda, Zelanda e Hainaut, riunendo gran parte dei Paesi Bassi sotto un solo sovrano e un solo Stati Generali."
+  },
+  {
+   "title": "Erasmo",
+   "place": "Rotterdam",
+   "story": "Erasmo da Rotterdam pubblicò l'Elogio della follia e, nel 1516, il suo Nuovo Testamento greco - il massimo studioso del Rinascimento nordico."
+  },
+  {
+   "title": "La furia iconoclasta",
+   "place": "Anversa",
+   "story": "Folle calviniste spogliarono e distrussero le immagini di centinaia di chiese nei Paesi Bassi; Filippo II mandò il duca d'Alba con un esercito a punirle."
+  },
+  {
+   "title": "La rivolta olandese",
+   "place": "Heiligerlee",
+   "story": "Le forze di Guglielmo d'Orange vinsero una prima battaglia contro la Spagna a Heiligerlee - l'inizio della guerra degli ottant'anni per l'indipendenza delle province settentrionali."
+  },
+  {
+   "title": "I Pezzenti del mare prendono Brielle",
+   "place": "Brielle",
+   "story": "Corsari ribelli si impadronirono del porto di Brielle; una città dopo l'altra in Olanda e Zelanda passò alla rivolta."
+  },
+  {
+   "title": "La liberazione di Leida",
+   "place": "Leida",
+   "story": "I ribelli tagliarono le dighe e navigarono con barche a fondo piatto sui campi allagati fino alla città affamata; gli spagnoli fuggirono, e agli abitanti di Leida furono dati aringhe e pane bianco."
+  },
+  {
+   "title": "L'Unione di Utrecht",
+   "place": "Utrecht",
+   "story": "Le province settentrionali si legarono in un'unione per la difesa comune - di fatto l'atto di fondazione della Repubblica delle Province Unite."
+  },
+  {
+   "title": "L'Atto di abiura",
+   "place": "L'Aia",
+   "story": "Gli Stati Generali dichiararono che Filippo II, in quanto tiranno, aveva perso il diritto di governarli - una dichiarazione d'indipendenza."
+  },
+  {
+   "title": "Guglielmo il Taciturno",
+   "place": "Delft",
+   "story": "Guglielmo d'Orange, capo della rivolta e «padre della patria», fu ucciso a colpi di pistola nella sua casa di Delft da un cattolico che mirava alla taglia di Filippo II."
+  },
+  {
+   "title": "La Compagnia olandese delle Indie orientali",
+   "place": "Amsterdam",
+   "story": "Gli Stati Generali concessero alla VOC il monopolio del commercio asiatico; prima compagnia a vendere azioni al pubblico, per due secoli combatté guerre e amministrò colonie."
+  },
+  {
+   "title": "Batavia",
+   "place": "Giacarta",
+   "story": "Jan Pieterszoon Coen rase al suolo Jayakarta e costruì Batavia, la capitale asiatica della VOC; due anni dopo fece uccidere o ridurre in schiavitù gran parte degli abitanti delle isole Banda per controllare la noce moscata."
+  },
+  {
+   "title": "Nuova Amsterdam",
+   "place": "Manhattan",
+   "story": "Peter Minuit acquistò Manhattan dai Lenape in cambio di merci per 60 fiorini; vi crebbe Nuova Amsterdam, finché gli inglesi la presero nel 1664 e la ribattezzarono New York."
+  },
+  {
+   "title": "La febbre dei tulipani",
+   "place": "Haarlem",
+   "story": "I prezzi dei bulbi di tulipano rari, scambiati in aste nelle taverne, salirono oltre il salario annuo di un artigiano - poi crollarono ad Haarlem nel febbraio 1637."
+  },
+  {
+   "title": "La Ronda di notte",
+   "place": "Amsterdam",
+   "story": "Rembrandt completò il suo enorme ritratto di gruppo della milizia civica di Amsterdam, nel pieno di un Secolo d'oro di pittori da Vermeer a Frans Hals."
+  },
+  {
+   "title": "La pace di Münster",
+   "place": "Münster",
+   "story": "La Spagna riconobbe l'indipendenza della Repubblica delle Province Unite, ponendo fine alla guerra degli ottant'anni."
+  },
+  {
+   "title": "La Colonia del Capo",
+   "place": "Città del Capo",
+   "story": "Jan van Riebeeck fondò una stazione di rifornimento della VOC al Capo di Buona Speranza; i suoi coloni divennero gli afrikaner, e i Khoikhoi persero la loro terra."
+  },
+  {
+   "title": "L'incursione nel Medway",
+   "place": "Chatham, Inghilterra",
+   "story": "La flotta di Michiel de Ruyter spezzò la catena sul Medway, incendiò navi da guerra inglesi alla fonda e rimorchiò via l'ammiraglia Royal Charles."
+  },
+  {
+   "title": "L'anno del disastro",
+   "place": "L'Aia",
+   "story": "Francia, Inghilterra e due principati vescovili tedeschi attaccarono insieme; gli olandesi allagarono la Linea d'acqua per salvare l'Olanda, una folla linciò Johan de Witt e Guglielmo III prese il potere."
+  },
+  {
+   "title": "La Gloriosa rivoluzione",
+   "place": "Torbay, Inghilterra",
+   "story": "Guglielmo III salpò con circa 450 navi e sbarcò in Inghilterra; Giacomo II fuggì, e Guglielmo e Maria salirono al trono inglese."
+  },
+  {
+   "title": "La Repubblica Batava",
+   "place": "Amsterdam",
+   "story": "Gli eserciti rivoluzionari francesi attraversarono i fiumi gelati, lo statolder fuggì in Inghilterra e i Patrioti olandesi proclamarono la Repubblica Batava; Napoleone annesse poi il paese alla Francia."
+  },
+  {
+   "title": "Il Regno dei Paesi Bassi",
+   "place": "L'Aia",
+   "story": "Dopo la caduta di Napoleone, Guglielmo I d'Orange fu proclamato re di un Regno Unito dei Paesi Bassi che comprendeva gli attuali Belgio e Lussemburgo."
+  },
+  {
+   "title": "Il Belgio si separa",
+   "place": "Bruxelles",
+   "story": "Dopo una sommossa durante un'opera a Bruxelles, le province meridionali insorsero e proclamarono l'indipendenza del Belgio; Guglielmo I la accettò solo nel 1839."
+  },
+  {
+   "title": "La costituzione di Thorbecke",
+   "place": "L'Aia",
+   "story": "Spaventato dalle rivoluzioni del 1848, Guglielmo II accettò la costituzione di Johan Thorbecke, che rendeva i ministri responsabili davanti al parlamento - la base della democrazia olandese."
+  },
+  {
+   "title": "L'abolizione della schiavitù",
+   "place": "Paramaribo, Suriname",
+   "story": "Il 1º luglio i Paesi Bassi abolirono la schiavitù in Suriname e nelle Antille, tra gli ultimi stati europei a farlo; i liberati dovettero lavorare altri dieci anni nelle piantagioni."
+  },
+  {
+   "title": "L'Afsluitdijk",
+   "place": "Den Oever",
+   "story": "La diga di chiusura di 32 km isolò lo Zuiderzee, trasformandolo nel lago d'acqua dolce IJsselmeer; ne furono prosciugati nuovi polder, tra cui il Flevoland."
+  },
+  {
+   "title": "Il bombardamento di Rotterdam",
+   "place": "Rotterdam",
+   "story": "La Germania invase i Paesi Bassi neutrali; quando la Luftwaffe bombardò il cuore di Rotterdam, uccidendo circa 850 persone, il paese si arrese. La regina governò da Londra."
+  },
+  {
+   "title": "Lo sciopero di febbraio",
+   "place": "Amsterdam",
+   "story": "Gli abitanti di Amsterdam scioperarono contro le prime retate di ebrei - l'unica protesta di massa contro le persecuzioni nell'Europa occupata. 102.000 dei 140.000 ebrei del paese furono assassinati."
+  },
+  {
+   "title": "Anna Frank",
+   "place": "Prinsengracht, Amsterdam",
+   "story": "Dopo due anni nascosta in un alloggio segreto, la famiglia Frank fu tradita e arrestata; Anna morì a Bergen-Belsen pochi mesi dopo. Il suo diario è letto in tutto il mondo."
+  },
+  {
+   "title": "L'inverno della fame",
+   "place": "Amsterdam",
+   "story": "Dopo che gli Alleati erano stati fermati ad Arnhem e dopo uno sciopero ferroviario, i tedeschi tagliarono i viveri alle città occidentali; circa 20.000 persone morirono di fame e di freddo, molte mangiando bulbi di tulipano."
+  },
+  {
+   "title": "La liberazione dei Paesi Bassi",
+   "place": "Wageningen",
+   "story": "Truppe canadesi, britanniche e polacche liberarono le ultime province occupate; i tedeschi firmarono la resa a Wageningen, e gli aerei alleati lanciarono viveri sull'Olanda."
+  },
+  {
+   "title": "L'indipendenza dell'Indonesia",
+   "place": "Amsterdam",
+   "story": "Dopo quattro anni di guerra, comprese due grandi offensive olandesi, i Paesi Bassi trasferirono la sovranità all'Indonesia nel Palazzo reale di Amsterdam."
+  },
+  {
+   "title": "L'alluvione del Mare del Nord",
+   "place": "Zelanda",
+   "story": "Una mareggiata con l'alta marea sigiziale ruppe nella notte le dighe della Zelanda e dell'Olanda Meridionale; annegarono 1836 persone, e fu redatto il Piano Delta perché non accadesse mai più."
+  },
+  {
+   "title": "Il Piano Delta",
+   "place": "Schelda orientale",
+   "story": "La regina Beatrice inaugurò la barriera antimareggiata della Schelda orientale, lunga 9 km, con 62 paratoie d'acciaio lasciate aperte per le maree e chiuse solo durante le tempeste."
+  },
+  {
+   "title": "Il trattato di Maastricht",
+   "place": "Maastricht",
+   "story": "Dodici paesi firmarono a Maastricht il trattato che fondava l'Unione europea e la sua moneta unica; banconote e monete in euro sostituirono il fiorino nel 2002."
+  },
+  {
+   "title": "I primi matrimoni tra persone dello stesso sesso",
+   "place": "Amsterdam",
+   "story": "Subito dopo mezzanotte, il sindaco di Amsterdam unì in matrimonio quattro coppie - i primi matrimoni legali tra persone dello stesso sesso al mondo."
+  }
+ ]
+}

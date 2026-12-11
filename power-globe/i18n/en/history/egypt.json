@@ -1,0 +1,290 @@
+{
+ "leaders": [
+  [
+   "Narmer",
+   "Pharaoh"
+  ],
+  [
+   "Djoser",
+   "Pharaoh"
+  ],
+  [
+   "Sneferu",
+   "Pharaoh"
+  ],
+  [
+   "Khufu",
+   "Pharaoh"
+  ],
+  [
+   "Khafre",
+   "Pharaoh"
+  ],
+  [
+   "Menkaure",
+   "Pharaoh"
+  ],
+  [
+   "Unas",
+   "Pharaoh"
+  ],
+  [
+   "Pepi II",
+   "Pharaoh"
+  ],
+  [
+   "Mentuhotep II",
+   "Pharaoh"
+  ],
+  [
+   "Amenemhat I",
+   "Pharaoh"
+  ],
+  [
+   "Senusret III",
+   "Pharaoh"
+  ],
+  [
+   "Amenemhat III",
+   "Pharaoh"
+  ],
+  [
+   "Ahmose I",
+   "Pharaoh"
+  ],
+  [
+   "Thutmose I",
+   "Pharaoh"
+  ],
+  [
+   "Thutmose III",
+   "Pharaoh"
+  ],
+  [
+   "Hatshepsut",
+   "Pharaoh"
+  ],
+  [
+   "Amenhotep III",
+   "Pharaoh"
+  ],
+  [
+   "Akhenaten",
+   "Pharaoh"
+  ],
+  [
+   "Tutankhamun",
+   "Pharaoh"
+  ],
+  [
+   "Seti I",
+   "Pharaoh"
+  ],
+  [
+   "Ramesses II",
+   "Pharaoh"
+  ],
+  [
+   "Ramesses III",
+   "Pharaoh"
+  ],
+  [
+   "Smendes",
+   "Pharaoh"
+  ],
+  [
+   "Piye",
+   "Pharaoh"
+  ],
+  [
+   "Taharqa",
+   "Pharaoh"
+  ],
+  [
+   "Psamtik I",
+   "Pharaoh"
+  ],
+  [
+   "Nectanebo II",
+   "Pharaoh"
+  ],
+  [
+   "Alexander the Great",
+   "King"
+  ],
+  [
+   "Ptolemy I Soter",
+   "Pharaoh"
+  ],
+  [
+   "Ptolemy II Philadelphus",
+   "Pharaoh"
+  ],
+  [
+   "Cleopatra",
+   "Pharaoh"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Two Lands united",
+   "place": "Hierakonpolis",
+   "story": "C. 3100 BC King Narmer of Upper Egypt brought the Nile valley and delta under one crown. His carved palette shows him smiting a northern enemy."
+  },
+  {
+   "title": "The Step Pyramid",
+   "place": "Saqqara",
+   "story": "The architect Imhotep stacked six stone platforms over King Djoser’s tomb, creating the first pyramid and one of the oldest large cut-stone buildings in the world."
+  },
+  {
+   "title": "The Bent Pyramid",
+   "place": "Dahshur",
+   "story": "King Sneferu’s builders changed the angle halfway up when the structure began to fail. He went on to build the Red Pyramid, the first true smooth-sided pyramid."
+  },
+  {
+   "title": "The Great Pyramid",
+   "place": "Giza",
+   "story": "Built for King Khufu from some 2.3 million stone blocks, the Great Pyramid stood 481 feet tall and was the tallest structure on Earth for more than 3,800 years."
+  },
+  {
+   "title": "The Great Sphinx",
+   "place": "Giza",
+   "story": "Carved from the bedrock beside the causeway of King Khafre, the Sphinx - a lion with a king’s head - is the largest monolithic statue in the world."
+  },
+  {
+   "title": "The Pyramid Texts",
+   "place": "Saqqara",
+   "story": "The burial chamber of King Unas was covered in spells to guide the king to the afterlife - among the oldest religious texts known anywhere."
+  },
+  {
+   "title": "The Old Kingdom collapses",
+   "place": "Herakleopolis",
+   "story": "After the very long reign of Pepi II, royal power crumbled amid low Nile floods and famine. Rival dynasties at Herakleopolis and Thebes split the country."
+  },
+  {
+   "title": "The Middle Kingdom",
+   "place": "Deir el-Bahari, Thebes",
+   "story": "Mentuhotep II of Thebes reunited Egypt by war, opening the Middle Kingdom, an age of classic literature and art. His terraced tomb temple rose at Deir el-Bahari."
+  },
+  {
+   "title": "Forts in Nubia",
+   "place": "Semna, Nubia",
+   "story": "Senusret III campaigned up the Nile and fixed Egypt’s southern border at Semna with a chain of mud-brick fortresses guarding the trade in Nubian gold."
+  },
+  {
+   "title": "The Hyksos",
+   "place": "Avaris",
+   "story": "Rulers of Near Eastern origin, the Hyksos, took power in the delta from their capital at Avaris, bringing the horse-drawn chariot and the composite bow."
+  },
+  {
+   "title": "The New Kingdom",
+   "place": "Thebes",
+   "story": "Ahmose I drove out the Hyksos and reunited Egypt. The New Kingdom that followed was Egypt’s imperial age, with armies reaching Syria and the Fourth Cataract."
+  },
+  {
+   "title": "Hatshepsut",
+   "place": "Deir el-Bahari",
+   "story": "Hatshepsut, regent for the young Thutmose III, took the full titles of a king. She sent a trade expedition to Punt and built a great colonnaded temple at Deir el-Bahari."
+  },
+  {
+   "title": "Megiddo",
+   "place": "Megiddo, Canaan",
+   "story": "Thutmose III led his army through a narrow pass to surprise a coalition of Canaanite kings - the first battle recorded in reliable detail."
+  },
+  {
+   "title": "Akhenaten’s city",
+   "place": "Amarna",
+   "story": "Akhenaten turned Egypt to the worship of one god, the sun disk Aten, and built a new capital at Amarna. He and Queen Nefertiti were shown in a strikingly new, natural style."
+  },
+  {
+   "title": "Tutankhamun",
+   "place": "Valley of the Kings",
+   "story": "The boy king who restored the old gods died at about 19. His small tomb, found nearly intact by Howard Carter in 1922, held his gold mask and over 5,000 objects."
+  },
+  {
+   "title": "Kadesh",
+   "place": "Kadesh, Syria",
+   "story": "Ramesses II fought the Hittites at Kadesh in perhaps the largest chariot battle ever fought. Neither side won, though Ramesses carved his victory on temples across Egypt."
+  },
+  {
+   "title": "Abu Simbel",
+   "place": "Abu Simbel, Nubia",
+   "story": "Ramesses II cut two temples into a Nubian cliff, fronted by four 66-foot statues of himself. In the 1960s they were moved block by block above the rising Lake Nasser."
+  },
+  {
+   "title": "The first peace treaty",
+   "place": "Pi-Ramesses",
+   "story": "Ramesses II and the Hittite king Hattusili III agreed to peace and mutual defense - one of the earliest known peace treaties, with copies surviving from both sides."
+  },
+  {
+   "title": "The Sea Peoples",
+   "place": "Medinet Habu",
+   "story": "Ramesses III fought off seaborne invaders in the delta, as the Bronze Age world around Egypt collapsed. His temple at Medinet Habu shows the battle."
+  },
+  {
+   "title": "The first recorded strike",
+   "place": "Deir el-Medina",
+   "story": "C. 1155 BC the royal tomb builders of Deir el-Medina laid down their tools when their grain rations ran late - the first labor strike on record."
+  },
+  {
+   "title": "The Third Intermediate Period",
+   "place": "Tanis",
+   "story": "The New Kingdom ended with the country split between kings ruling from Tanis in the delta and the high priests of Amun at Thebes."
+  },
+  {
+   "title": "The Kushite pharaohs",
+   "place": "Memphis",
+   "story": "Piye, king of Kush in modern Sudan, sailed north and took Memphis. His successors ruled Egypt as the 25th Dynasty, the \"Black Pharaohs\"."
+  },
+  {
+   "title": "The Assyrians invade",
+   "place": "Memphis",
+   "story": "The Assyrian king Esarhaddon stormed Memphis and drove the Kushite pharaoh Taharqa south. Assyrian armies sacked Thebes in 663 BC."
+  },
+  {
+   "title": "The Saite revival",
+   "place": "Sais",
+   "story": "Psamtik I of Sais threw off Assyrian control and reunited Egypt, hiring Greek mercenaries and reviving the art and style of the Old Kingdom."
+  },
+  {
+   "title": "Persia conquers Egypt",
+   "place": "Pelusium",
+   "story": "The Persian king Cambyses II defeated Psamtik III at Pelusium, the gateway to the delta. Egypt became a province of the Achaemenid Empire."
+  },
+  {
+   "title": "The last native pharaoh",
+   "place": "Memphis",
+   "story": "Persia reconquered Egypt and Nectanebo II fled south. No Egyptian-born ruler would govern the country again for more than 2,000 years."
+  },
+  {
+   "title": "Alexandria",
+   "place": "Alexandria",
+   "story": "Alexander the Great took Egypt from Persia without a fight, visited the oracle at Siwa, and founded a new city on the coast that would bear his name."
+  },
+  {
+   "title": "The Ptolemies",
+   "place": "Alexandria",
+   "story": "Alexander’s general Ptolemy, who had seized Egypt after his death, crowned himself king. His Greek-speaking dynasty ruled for 275 years as pharaohs."
+  },
+  {
+   "title": "The Library of Alexandria",
+   "place": "Alexandria",
+   "story": "The Ptolemies founded a great library and research center, the Mouseion, that set out to collect every book in the world. The Pharos lighthouse rose in the harbor nearby."
+  },
+  {
+   "title": "The Rosetta Stone",
+   "place": "Memphis",
+   "story": "Priests at Memphis issued a decree for Ptolemy V in hieroglyphs, Demotic and Greek. A copy found at Rosetta in 1799 let scholars decipher hieroglyphs."
+  },
+  {
+   "title": "Caesar and Cleopatra",
+   "place": "Alexandria",
+   "story": "Julius Caesar, chasing Pompey, became caught up in the war between Cleopatra and her brother. Besieged in Alexandria, he won and put Cleopatra on the throne."
+  },
+  {
+   "title": "The death of Cleopatra",
+   "place": "Alexandria",
+   "story": "After defeat at Actium, Antony and then Cleopatra took their own lives as Octavian entered Alexandria. Egypt became a Roman province, ending 3,000 years of pharaohs."
+  }
+ ]
+}

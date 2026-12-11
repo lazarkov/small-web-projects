@@ -2,7 +2,7 @@ import { firstFlight, goldenSpike, mayflower, teaParty } from './early';
 import { september11, trinity } from './modern';
 import { declaration, fortSumter, goldRush, jamestown } from './more';
 import type { SceneBuilder, SceneDef } from './types';
-import type { TourStop } from '../tour';
+import { englishTitle, type TourStop } from '../tour';
 
 /**
  * Which events have a scene: matched on the card's title, in any timeline,
@@ -39,6 +39,6 @@ const MORE = import.meta.glob<{ SCENES: SceneDef[] }>('./*-scenes.ts', { eager: 
 const SCENES: SceneDef[] = [...US_SCENES, ...Object.values(MORE).flatMap((m) => m.SCENES ?? [])];
 
 export function sceneFor(stop: TourStop): SceneEntry | null {
-  const s = SCENES.find((x) => x.test.test(stop.title));
+  const s = SCENES.find((x) => x.test.test(englishTitle(stop)));
   return s ? { build: s.build, caption: s.caption } : null;
 }

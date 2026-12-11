@@ -1,3 +1,4 @@
+import { isEnglish, LANG, localUrl } from './i18n';
 /**
  * Prepared timelines, kept in the browser's IndexedDB so reopening one skips
  * the loading and preparation. Entries are keyed by build: a new deploy has
@@ -58,7 +59,10 @@ export async function cachePut(name: string, value: unknown): Promise<void> {
  * Fetch JSON, from the cache when this build already stored it. `report`
  * hears whether it came from the cache.
  */
-export async function cachedJson<T>(name: string, url: string, report?: (cached: boolean) => void): Promise<T> {
+export async function cachedJson<T>(name: string, englishUrl: string, report?: (cached: boolean) => void): Promise<T> {
+  // Content with a translation comes from the language's own copy, cached apart.
+  const url = localUrl(englishUrl);
+  if (!isEnglish) name = `${name}@${LANG}`;
   const hit = await cacheGet<T>(name);
   if (hit) {
     report?.(true);

@@ -1,0 +1,260 @@
+{
+ "leaders": [
+  [
+   "Harry S. Truman",
+   "US President"
+  ],
+  [
+   "Joseph Stalin",
+   "Soviet leader"
+  ],
+  [
+   "Winston Churchill",
+   "UK Prime Minister"
+  ],
+  [
+   "Ho Chi Minh",
+   "North Vietnamese leader"
+  ],
+  [
+   "Mao Zedong",
+   "Chinese Communist Party Chairman"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "US President"
+  ],
+  [
+   "Nikita Khrushchev",
+   "Soviet leader"
+  ],
+  [
+   "Fidel Castro",
+   "Cuban leader"
+  ],
+  [
+   "John F. Kennedy",
+   "US President"
+  ],
+  [
+   "Lyndon B. Johnson",
+   "US President"
+  ],
+  [
+   "Leonid Brezhnev",
+   "Soviet leader"
+  ],
+  [
+   "Richard Nixon",
+   "US President"
+  ],
+  [
+   "Gerald Ford",
+   "US President"
+  ],
+  [
+   "Jimmy Carter",
+   "US President"
+  ],
+  [
+   "Margaret Thatcher",
+   "UK Prime Minister"
+  ],
+  [
+   "Lech Wałęsa",
+   "Polish Solidarity leader"
+  ],
+  [
+   "Ronald Reagan",
+   "US President"
+  ],
+  [
+   "Yuri Andropov",
+   "Soviet leader"
+  ],
+  [
+   "Konstantin Chernenko",
+   "Soviet leader"
+  ],
+  [
+   "Mikhail Gorbachev",
+   "Soviet leader"
+  ],
+  [
+   "George H. W. Bush",
+   "US President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Yalta",
+   "place": "Livadia Palace, Crimea",
+   "story": "Roosevelt, Churchill and Stalin planned the postwar world. Stalin promised free elections in Poland - a pledge whose breaking helped start the Cold War."
+  },
+  {
+   "title": "Potsdam",
+   "place": "Potsdam, Germany",
+   "story": "Truman, Stalin and Churchill (replaced midway by Attlee) divided Germany into occupation zones. Truman hinted to Stalin of a powerful new weapon; Stalin already knew from his spies."
+  },
+  {
+   "title": "The Iron Curtain",
+   "place": "Fulton, Missouri",
+   "story": "At Westminster College, Churchill warned that \"an iron curtain has descended across the Continent\" from the Baltic to the Adriatic."
+  },
+  {
+   "title": "The Truman Doctrine",
+   "place": "Washington, D.C.",
+   "story": "Asking Congress for aid to Greece and Turkey, Truman pledged to support free peoples resisting subjugation - the policy of containment."
+  },
+  {
+   "title": "The Marshall Plan",
+   "place": "Harvard University, Cambridge",
+   "story": "Secretary of State George Marshall proposed rebuilding Europe with American aid. About $13 billion flowed to Western Europe; Stalin made the Eastern Bloc refuse it."
+  },
+  {
+   "title": "The Berlin Airlift",
+   "place": "Tempelhof Airport, Berlin",
+   "story": "Stalin cut every road and rail line into West Berlin. For eleven months American and British planes flew in food and coal, until the blockade was lifted."
+  },
+  {
+   "title": "NATO",
+   "place": "Washington, D.C.",
+   "story": "Twelve nations signed the North Atlantic Treaty: an attack on one would be an attack on all. It was America’s first peacetime military alliance."
+  },
+  {
+   "title": "The Soviet bomb",
+   "place": "Semipalatinsk Test Site",
+   "story": "The Soviet Union tested its first atomic bomb, years earlier than Washington expected. The nuclear arms race had begun."
+  },
+  {
+   "title": "Communist China",
+   "place": "Tiananmen, Beijing",
+   "story": "Mao Zedong proclaimed the People’s Republic of China after the Communists won the civil war. In America, the question \"who lost China?\" fueled the Red Scare."
+  },
+  {
+   "title": "The Korean War",
+   "place": "38th parallel, Korea",
+   "story": "North Korea invaded the South. US-led UN forces, then Chinese armies, joined in; three years of war ended in an armistice close to where it began."
+  },
+  {
+   "title": "The Hungarian Revolution",
+   "place": "Budapest",
+   "story": "Hungarians rose against Soviet rule and their government announced it would leave the Warsaw Pact. Soviet tanks crushed the uprising; some 2,500 Hungarians were killed."
+  },
+  {
+   "title": "Sputnik",
+   "place": "Baikonur Cosmodrome",
+   "story": "The first satellite showed that Soviet rockets could reach anywhere on Earth. Americans feared a \"missile gap\", and Washington poured money into science and NASA."
+  },
+  {
+   "title": "The Cuban Revolution",
+   "place": "Havana",
+   "story": "Fidel Castro’s guerrillas drove out the dictator Fulgencio Batista. Within two years Castro had allied Cuba with Moscow, 90 miles from Florida."
+  },
+  {
+   "title": "The U-2 incident",
+   "place": "Near Sverdlovsk",
+   "story": "A Soviet missile shot down Francis Gary Powers’ CIA spy plane. Washington’s cover story collapsed when Khrushchev produced the pilot alive, and a Paris summit fell apart."
+  },
+  {
+   "title": "The Bay of Pigs",
+   "place": "Bay of Pigs, Cuba",
+   "story": "About 1,400 CIA-trained Cuban exiles landed to overthrow Castro and were defeated within three days - an early humiliation for President Kennedy."
+  },
+  {
+   "title": "The Berlin Wall",
+   "place": "Berlin",
+   "story": "Overnight East Germany sealed the border through Berlin with barbed wire, then concrete, to stop millions fleeing west. At least 140 people died trying to cross."
+  },
+  {
+   "title": "The Cuban Missile Crisis",
+   "place": "San Cristóbal, Cuba",
+   "story": "U-2 photos revealed Soviet nuclear missiles in Cuba. For thirteen days the world stood closer to nuclear war than ever, until Khrushchev agreed to remove them."
+  },
+  {
+   "title": "America goes to war in Vietnam",
+   "place": "Da Nang, Vietnam",
+   "story": "The first US combat troops, 3,500 Marines, waded ashore at Da Nang. By 1968 more than half a million Americans were fighting in Vietnam."
+  },
+  {
+   "title": "The Tet Offensive",
+   "place": "Saigon",
+   "story": "North Vietnamese and Viet Cong forces struck more than 100 cities at once, even the US Embassy in Saigon. A military failure for them, it turned American opinion against the war."
+  },
+  {
+   "title": "The Prague Spring is crushed",
+   "place": "Prague",
+   "story": "Alexander Dubček promised \"socialism with a human face\". Some 250,000 Warsaw Pact troops invaded overnight to end the reforms."
+  },
+  {
+   "title": "Nixon goes to China",
+   "place": "Beijing",
+   "story": "Nixon met Mao in Beijing, ending more than two decades of hostility and exploiting the split between China and the Soviet Union."
+  },
+  {
+   "title": "Détente and SALT I",
+   "place": "Moscow",
+   "story": "Nixon and Brezhnev signed the first treaties to limit nuclear arsenals, the high point of détente between the superpowers."
+  },
+  {
+   "title": "The fall of Saigon",
+   "place": "Saigon",
+   "story": "North Vietnamese tanks rolled into Saigon as the last Americans fled by helicopter from embassy rooftops. Vietnam was reunified under Communist rule."
+  },
+  {
+   "title": "The Helsinki Accords",
+   "place": "Helsinki",
+   "story": "Thirty-five nations accepted Europe’s postwar borders and pledged to respect human rights - promises dissidents across the Eastern Bloc would hold their rulers to."
+  },
+  {
+   "title": "The Soviet invasion of Afghanistan",
+   "place": "Kabul",
+   "story": "Soviet troops invaded to prop up a Communist government. A decade of war against US-armed mujahideen followed, killing perhaps a million Afghans."
+  },
+  {
+   "title": "Solidarity",
+   "place": "Gdańsk Shipyard",
+   "story": "Striking shipyard workers led by Lech Wałęsa won the first independent trade union in the Soviet bloc. Ten million Poles joined within a year."
+  },
+  {
+   "title": "Able Archer",
+   "place": "SHAPE, Mons, Belgium",
+   "story": "A NATO exercise simulating nuclear release alarmed Soviet leaders already braced for a surprise attack - the most dangerous moment since Cuba, many historians believe."
+  },
+  {
+   "title": "Chernobyl",
+   "place": "Chernobyl, Ukrainian SSR",
+   "story": "Reactor No. 4 exploded, spreading radiation across Europe. The cover-up that followed pushed Gorbachev toward glasnost, openness."
+  },
+  {
+   "title": "Reykjavík",
+   "place": "Höfði House, Reykjavík",
+   "story": "Reagan and Gorbachev came close to agreeing to abolish all nuclear weapons, before the talks broke down over Reagan’s Star Wars missile defense."
+  },
+  {
+   "title": "The INF Treaty",
+   "place": "The White House, Washington",
+   "story": "Reagan and Gorbachev agreed to destroy an entire class of nuclear missiles - nearly 2,700 of them - the first treaty to cut the arsenals rather than cap them."
+  },
+  {
+   "title": "The fall of the Berlin Wall",
+   "place": "Berlin",
+   "story": "A bungled announcement sent crowds to the checkpoints, and the guards opened the gates. Within weeks Communist rule collapsed across Eastern Europe."
+  },
+  {
+   "title": "German reunification",
+   "place": "Berlin",
+   "story": "East Germany joined the Federal Republic, and a united Germany stayed in NATO - with Moscow’s consent."
+  },
+  {
+   "title": "The August coup",
+   "place": "Moscow",
+   "story": "Hard-liners put Gorbachev under house arrest. Boris Yeltsin rallied crowds from atop a tank outside the Russian parliament, and the coup failed within three days."
+  },
+  {
+   "title": "The end of the Soviet Union",
+   "place": "The Kremlin, Moscow",
+   "story": "Gorbachev resigned on television and the red flag was lowered over the Kremlin. The Soviet Union split into fifteen countries, and the Cold War was over."
+  }
+ ]
+}

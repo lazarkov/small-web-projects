@@ -1,0 +1,454 @@
+{
+ "leaders": [
+  [
+   "Leovigild",
+   "King of the Visigoths"
+  ],
+  [
+   "Reccared I",
+   "King of the Visigoths"
+  ],
+  [
+   "Roderic",
+   "King of the Visigoths"
+  ],
+  [
+   "Pelagius",
+   "King of Asturias"
+  ],
+  [
+   "Abd al-Rahman I",
+   "Emir of Córdoba"
+  ],
+  [
+   "Abd al-Rahman III",
+   "Emir, then Caliph of Córdoba"
+  ],
+  [
+   "Al-Hakam II",
+   "Caliph of Córdoba"
+  ],
+  [
+   "Almanzor",
+   "Chief minister (hajib) of Córdoba"
+  ],
+  [
+   "Sancho III",
+   "King of Pamplona (Navarre)"
+  ],
+  [
+   "Alfonso VI",
+   "King of León and Castile"
+  ],
+  [
+   "Alfonso VIII",
+   "King of Castile"
+  ],
+  [
+   "James I",
+   "King of Aragon"
+  ],
+  [
+   "Ferdinand III",
+   "King of Castile and León"
+  ],
+  [
+   "Alfonso X",
+   "King of Castile and León"
+  ],
+  [
+   "Muhammad V",
+   "Sultan of Granada"
+  ],
+  [
+   "Isabella I",
+   "Queen of Castile"
+  ],
+  [
+   "Ferdinand II",
+   "King of Aragon"
+  ],
+  [
+   "Muhammad XII (Boabdil)",
+   "Sultan of Granada"
+  ],
+  [
+   "Charles I (Emperor Charles V)",
+   "King"
+  ],
+  [
+   "Philip II",
+   "King"
+  ],
+  [
+   "Philip III",
+   "King"
+  ],
+  [
+   "Philip IV",
+   "King"
+  ],
+  [
+   "Charles II",
+   "King"
+  ],
+  [
+   "Philip V",
+   "King"
+  ],
+  [
+   "Louis I",
+   "King"
+  ],
+  [
+   "Philip V",
+   "King"
+  ],
+  [
+   "Ferdinand VI",
+   "King"
+  ],
+  [
+   "Charles III",
+   "King"
+  ],
+  [
+   "Charles IV",
+   "King"
+  ],
+  [
+   "Ferdinand VII",
+   "King"
+  ],
+  [
+   "Joseph Bonaparte",
+   "King (imposed by Napoleon)"
+  ],
+  [
+   "Ferdinand VII",
+   "King"
+  ],
+  [
+   "Isabella II",
+   "Queen"
+  ],
+  [
+   "Amadeo I",
+   "King"
+  ],
+  [
+   "Emilio Castelar",
+   "President of the First Republic"
+  ],
+  [
+   "Alfonso XII",
+   "King"
+  ],
+  [
+   "Maria Christina of Austria",
+   "Regent"
+  ],
+  [
+   "Alfonso XIII",
+   "King"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Prime Minister"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Prime Minister"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Prime Minister"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Prime Minister"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Prime Minister"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Prime Minister"
+  ],
+  [
+   "Miguel Primo de Rivera",
+   "Dictator (Prime Minister)"
+  ],
+  [
+   "Niceto Alcalá-Zamora",
+   "President of the Republic"
+  ],
+  [
+   "Manuel Azaña",
+   "Prime Minister"
+  ],
+  [
+   "Manuel Azaña",
+   "President of the Republic"
+  ],
+  [
+   "Francisco Largo Caballero",
+   "Prime Minister"
+  ],
+  [
+   "Juan Negrín",
+   "Prime Minister"
+  ],
+  [
+   "Francisco Franco",
+   "Head of State (dictator)"
+  ],
+  [
+   "Luis Carrero Blanco",
+   "Prime Minister"
+  ],
+  [
+   "Carlos Arias Navarro",
+   "Prime Minister"
+  ],
+  [
+   "Juan Carlos I",
+   "King"
+  ],
+  [
+   "Felipe VI",
+   "King"
+  ],
+  [
+   "Adolfo Suárez",
+   "Prime Minister"
+  ],
+  [
+   "Leopoldo Calvo-Sotelo",
+   "Prime Minister"
+  ],
+  [
+   "Felipe González",
+   "Prime Minister"
+  ],
+  [
+   "José María Aznar",
+   "Prime Minister"
+  ],
+  [
+   "José Luis Rodríguez Zapatero",
+   "Prime Minister"
+  ],
+  [
+   "Mariano Rajoy",
+   "Prime Minister"
+  ],
+  [
+   "Pedro Sánchez",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Roman Hispania",
+   "place": "Empúries",
+   "story": "A Roman army landed at the Greek port of Emporion to fight Carthage. Rome’s conquest of the peninsula took two centuries, ending under Augustus in 19 BC."
+  },
+  {
+   "title": "The Aqueduct of Segovia",
+   "place": "Segovia",
+   "story": "Around AD 100 the Romans built an aqueduct of granite blocks laid without mortar; its 167 arches still stand in the middle of Segovia."
+  },
+  {
+   "title": "The Visigoths turn Catholic",
+   "place": "Toledo",
+   "story": "At the Third Council of Toledo King Reccared led the Visigoths from Arian to Catholic Christianity, uniting rulers and Hispano-Roman subjects in one church."
+  },
+  {
+   "title": "The Muslim conquest",
+   "place": "Guadalete",
+   "story": "Tariq ibn Ziyad crossed the strait - Gibraltar is named after him, Jabal Tariq - and defeated King Roderic. Within a decade most of the peninsula was al-Andalus."
+  },
+  {
+   "title": "Covadonga",
+   "place": "Covadonga, Asturias",
+   "story": "In the Asturian mountains the nobleman Pelagius beat a Muslim force - traditionally the start of the Reconquista and of the kingdom of Asturias."
+  },
+  {
+   "title": "The Great Mosque of Córdoba",
+   "place": "Córdoba",
+   "story": "Abd al-Rahman I, an Umayyad prince who had escaped to Spain, began the mosque of red-and-white striped arches; it grew for two centuries and became a cathedral in 1236."
+  },
+  {
+   "title": "The Caliphate of Córdoba",
+   "place": "Córdoba",
+   "story": "Abd al-Rahman III proclaimed himself caliph. Córdoba, with its libraries and paved, lit streets, became the largest city in western Europe."
+  },
+  {
+   "title": "Alfonso VI takes Toledo",
+   "place": "Toledo",
+   "story": "Castile took Toledo, the old Visigothic capital, after the caliphate broke into rival taifa kingdoms. Its translators later brought Arabic learning to Europe."
+  },
+  {
+   "title": "El Cid",
+   "place": "Valencia",
+   "story": "Rodrigo Díaz de Vivar, a Castilian soldier who fought for Christian and Muslim rulers alike, took Valencia and ruled it until his death in 1099."
+  },
+  {
+   "title": "Las Navas de Tolosa",
+   "place": "Santa Elena, Jaén",
+   "story": "Castile, Aragon and Navarre together crushed the Almohad caliphate; within forty years Córdoba and Seville were Christian and only Granada remained Muslim."
+  },
+  {
+   "title": "The Alhambra",
+   "place": "Granada",
+   "story": "The Nasrid sultans of Granada built palaces of carved stucco, tile and water on the hill above the city; Muhammad V added the Court of the Lions."
+  },
+  {
+   "title": "Ferdinand and Isabella",
+   "place": "Valladolid",
+   "story": "Isabella of Castile married Ferdinand of Aragon in secret. Their two crowns, joined in 1479, made the core of the Spanish state."
+  },
+  {
+   "title": "The Spanish Inquisition",
+   "place": "Seville",
+   "story": "Under the crown’s control, the Inquisition pursued converts from Judaism and Islam suspected of secret practice; it was abolished only in 1834."
+  },
+  {
+   "title": "The Fall of Granada",
+   "place": "Granada",
+   "story": "After a ten-year war, Sultan Muhammad XII handed the keys of the Alhambra to Ferdinand and Isabella, ending almost eight centuries of Muslim rule in Iberia."
+  },
+  {
+   "title": "The expulsion of the Jews",
+   "place": "Granada",
+   "story": "The Catholic Monarchs ordered Spain’s Jews to convert or leave by the end of July; tens of thousands went into exile, the Sephardim, across the Mediterranean."
+  },
+  {
+   "title": "Columbus sets sail",
+   "place": "Palos de la Frontera",
+   "story": "Backed by Isabella, Christopher Columbus left Palos with the Santa María, the Pinta and the Niña, sailing west for Asia. Ten weeks later he reached the Bahamas."
+  },
+  {
+   "title": "Charles V",
+   "place": "Frankfurt",
+   "story": "Charles I of Spain was elected Holy Roman Emperor, ruling Spain, the Netherlands, much of Italy, Austria and the Americas - an empire on which the sun never set."
+  },
+  {
+   "title": "The fall of Tenochtitlan",
+   "place": "Mexico City",
+   "story": "Hernán Cortés and tens of thousands of Indigenous allies took the Aztec capital after a siege, as smallpox ravaged its people. Peru fell to Pizarro a decade later."
+  },
+  {
+   "title": "El Escorial",
+   "place": "San Lorenzo de El Escorial",
+   "story": "Philip II, who had made Madrid his capital, began a granite palace, monastery and royal tomb in the hills north-west of the city."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Gulf of Patras",
+   "story": "A Holy League fleet led by Philip II’s half-brother Don John of Austria beat the Ottoman navy in the last great battle of oared galleys. Cervantes was wounded aboard."
+  },
+  {
+   "title": "The Spanish Armada",
+   "place": "English Channel",
+   "story": "Philip II sent some 130 ships up the Channel to escort an invasion army from Flanders. English fire ships, the fight off Gravelines and Atlantic storms broke the fleet."
+  },
+  {
+   "title": "Don Quixote",
+   "place": "La Mancha",
+   "story": "Miguel de Cervantes published the first part of his novel of an old gentleman of La Mancha who rides out as a knight and tilts at windmills."
+  },
+  {
+   "title": "The expulsion of the Moriscos",
+   "place": "Valencia",
+   "story": "Philip III expelled the Moriscos, descendants of Spain’s converted Muslims - some 300,000 people by 1614 - emptying villages across Valencia and Aragon."
+  },
+  {
+   "title": "Las Meninas",
+   "place": "Royal Alcázar, Madrid",
+   "story": "Diego Velázquez painted the infanta Margarita, her maids and himself at his easel - the high point of a Golden Age of Spanish painting and letters."
+  },
+  {
+   "title": "The War of the Spanish Succession",
+   "place": "Madrid",
+   "story": "The last Habsburg king left Spain to a French Bourbon, Philip V. Europe went to war over it; at Utrecht in 1713 Spain kept its throne but gave up Gibraltar and its lands in Europe."
+  },
+  {
+   "title": "The Second of May",
+   "place": "Madrid",
+   "story": "Madrid rose against Napoleon’s occupying army, starting the Peninsular War - the guerrilla war Goya recorded in The Disasters of War."
+  },
+  {
+   "title": "The Constitution of Cádiz",
+   "place": "Cádiz",
+   "story": "In a besieged Cádiz, the Cortes proclaimed one of the most liberal constitutions of its time, with sovereignty in the nation, not the king."
+  },
+  {
+   "title": "Ayacucho",
+   "place": "Ayacucho, Peru",
+   "story": "The defeat of the last royalist army in Peru ended Spanish rule on the American mainland, after fifteen years of wars of independence."
+  },
+  {
+   "title": "The Disaster of ’98",
+   "place": "Santiago de Cuba",
+   "story": "A short war with the United States cost Spain Cuba, Puerto Rico, Guam and the Philippines - the last of its empire in the Americas and Asia."
+  },
+  {
+   "title": "The Second Republic",
+   "place": "Madrid",
+   "story": "After republicans swept the cities in local elections, Alfonso XIII left the country and crowds proclaimed a republic in the Puerta del Sol."
+  },
+  {
+   "title": "The Civil War",
+   "place": "Madrid",
+   "story": "An army uprising led by Franco and other generals failed in half the country, starting three years of war in which some 500,000 people died."
+  },
+  {
+   "title": "Guernica",
+   "place": "Guernica",
+   "story": "German and Italian aircraft fighting for Franco bombed the Basque town on market day; Picasso’s painting of it became an image of war’s suffering."
+  },
+  {
+   "title": "Franco’s dictatorship",
+   "place": "Madrid",
+   "story": "Franco declared the war over on 1 April and ruled as dictator for 36 years; hundreds of thousands were imprisoned or went into exile."
+  },
+  {
+   "title": "The Spanish miracle",
+   "place": "Benidorm",
+   "story": "A stabilisation plan opened the economy; tourism and industry boomed, and Spain grew faster than any country in the world but Japan through the 1960s."
+  },
+  {
+   "title": "The transition to democracy",
+   "place": "Madrid",
+   "story": "Franco died on 20 November and Juan Carlos became king. He backed reformers; free elections were held in 1977 and a democratic constitution approved in 1978."
+  },
+  {
+   "title": "The 23-F coup attempt",
+   "place": "Congress of Deputies, Madrid",
+   "story": "Civil Guards stormed parliament and held the deputies overnight; the coup collapsed after King Juan Carlos appeared on television in defence of the constitution."
+  },
+  {
+   "title": "Joining Europe",
+   "place": "Madrid",
+   "story": "Spain and Portugal joined the European Community together; EU funds paid for new motorways, high-speed rail and airports."
+  },
+  {
+   "title": "The Barcelona Olympics",
+   "place": "Montjuïc, Barcelona",
+   "story": "Barcelona remade its seafront for the Games, opened when a Paralympic archer lit the cauldron with a flaming arrow; Seville held a World’s Fair the same year."
+  },
+  {
+   "title": "The Madrid train bombings",
+   "place": "Atocha, Madrid",
+   "story": "Jihadist bombs on four commuter trains killed 193 people, the deadliest terrorist attack in Spain’s history, three days before a general election."
+  },
+  {
+   "title": "The Catalan referendum",
+   "place": "Barcelona",
+   "story": "Catalonia’s government held an independence vote the courts had banned; its declaration of independence weeks later led to direct rule from Madrid."
+  }
+ ]
+}

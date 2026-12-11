@@ -1,6 +1,7 @@
 import type { Vector3 } from 'three';
 
 import type { Globe } from './globe';
+import { t } from './i18n';
 import { formatDate, formatHours, formatTime, solarHours, subsolarPoint } from './sky';
 import { toAstronomical } from './timescale';
 
@@ -49,8 +50,10 @@ export class Clock {
     this.el.date.textContent = formatDate(this.date);
     this.el.time.textContent = formatTime(this.date);
     const [lon] = this.globe.viewCentre();
-    this.el.local.textContent =
-      `local solar time at ${Math.abs(lon).toFixed(0)}°${lon < 0 ? 'W' : 'E'}: ` +
-      formatHours(solarHours(this.date, lon));
+    this.el.local.textContent = t('local solar time at {lon}°{side}: {time}', {
+      lon: Math.abs(lon).toFixed(0),
+      side: lon < 0 ? t('W') : t('E'),
+      time: formatHours(solarHours(this.date, lon)),
+    });
   }
 }

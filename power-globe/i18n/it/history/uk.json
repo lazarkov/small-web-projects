@@ -1,0 +1,722 @@
+{
+ "leaders": [
+  [
+   "Alfredo il Grande",
+   "Re del Wessex"
+  ],
+  [
+   "Atelstano",
+   "Re degli inglesi"
+  ],
+  [
+   "Canuto",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo il Confessore",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Aroldo II",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Guglielmo I",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Guglielmo II",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico I",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Stefano",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico II",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Riccardo I",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Giovanni",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico III",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo I",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo II",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo III",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Riccardo II",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico IV",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico V",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico VI",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo IV",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Riccardo III",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico VII",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Enrico VIII",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Edoardo VI",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Maria I",
+   "Regina d'Inghilterra"
+  ],
+  [
+   "Elisabetta I",
+   "Regina d'Inghilterra"
+  ],
+  [
+   "Giacomo I",
+   "Re d'Inghilterra e di Scozia"
+  ],
+  [
+   "Carlo I",
+   "Re"
+  ],
+  [
+   "Oliver Cromwell",
+   "Lord protettore"
+  ],
+  [
+   "Carlo II",
+   "Re"
+  ],
+  [
+   "Giacomo II",
+   "Re"
+  ],
+  [
+   "Guglielmo III",
+   "Re"
+  ],
+  [
+   "Maria II",
+   "Regina"
+  ],
+  [
+   "Anna",
+   "Regina"
+  ],
+  [
+   "Giorgio I",
+   "Re"
+  ],
+  [
+   "Giorgio II",
+   "Re"
+  ],
+  [
+   "Giorgio III",
+   "Re"
+  ],
+  [
+   "Giorgio IV",
+   "Re"
+  ],
+  [
+   "Guglielmo IV",
+   "Re"
+  ],
+  [
+   "Vittoria",
+   "Regina"
+  ],
+  [
+   "Edoardo VII",
+   "Re"
+  ],
+  [
+   "Giorgio V",
+   "Re"
+  ],
+  [
+   "Edoardo VIII",
+   "Re"
+  ],
+  [
+   "Giorgio VI",
+   "Re"
+  ],
+  [
+   "Elisabetta II",
+   "Regina"
+  ],
+  [
+   "Carlo III",
+   "Re"
+  ],
+  [
+   "Roberto I di Scozia",
+   "Re di Scozia"
+  ],
+  [
+   "Edoardo V",
+   "Re d'Inghilterra"
+  ],
+  [
+   "Richard Cromwell",
+   "Lord protettore"
+  ],
+  [
+   "Robert Walpole",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Wilmington",
+   "Primo ministro"
+  ],
+  [
+   "Henry Pelham",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Newcastle",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Devonshire",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Newcastle",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Bute",
+   "Primo ministro"
+  ],
+  [
+   "George Grenville",
+   "Primo ministro"
+  ],
+  [
+   "Marchese di Rockingham",
+   "Primo ministro"
+  ],
+  [
+   "William Pitt il Vecchio",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Grafton",
+   "Primo ministro"
+  ],
+  [
+   "Lord North",
+   "Primo ministro"
+  ],
+  [
+   "Marchese di Rockingham",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Shelburne",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Portland",
+   "Primo ministro"
+  ],
+  [
+   "William Pitt il Giovane",
+   "Primo ministro"
+  ],
+  [
+   "Henry Addington",
+   "Primo ministro"
+  ],
+  [
+   "William Pitt il Giovane",
+   "Primo ministro"
+  ],
+  [
+   "Lord Grenville",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Portland",
+   "Primo ministro"
+  ],
+  [
+   "Spencer Perceval",
+   "Primo ministro"
+  ],
+  [
+   "Lord Liverpool",
+   "Primo ministro"
+  ],
+  [
+   "George Canning",
+   "Primo ministro"
+  ],
+  [
+   "Visconte Goderich",
+   "Primo ministro"
+  ],
+  [
+   "Duca di Wellington",
+   "Primo ministro"
+  ],
+  [
+   "Conte Grey",
+   "Primo ministro"
+  ],
+  [
+   "Lord Melbourne",
+   "Primo ministro"
+  ],
+  [
+   "Robert Peel",
+   "Primo ministro"
+  ],
+  [
+   "Lord Melbourne",
+   "Primo ministro"
+  ],
+  [
+   "Robert Peel",
+   "Primo ministro"
+  ],
+  [
+   "Lord John Russell",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Derby",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Aberdeen",
+   "Primo ministro"
+  ],
+  [
+   "Lord Palmerston",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Derby",
+   "Primo ministro"
+  ],
+  [
+   "Lord Palmerston",
+   "Primo ministro"
+  ],
+  [
+   "Conte Russell",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Derby",
+   "Primo ministro"
+  ],
+  [
+   "Benjamin Disraeli",
+   "Primo ministro"
+  ],
+  [
+   "William Gladstone",
+   "Primo ministro"
+  ],
+  [
+   "Benjamin Disraeli",
+   "Primo ministro"
+  ],
+  [
+   "William Gladstone",
+   "Primo ministro"
+  ],
+  [
+   "Lord Salisbury",
+   "Primo ministro"
+  ],
+  [
+   "William Gladstone",
+   "Primo ministro"
+  ],
+  [
+   "Lord Salisbury",
+   "Primo ministro"
+  ],
+  [
+   "William Gladstone",
+   "Primo ministro"
+  ],
+  [
+   "Conte di Rosebery",
+   "Primo ministro"
+  ],
+  [
+   "Lord Salisbury",
+   "Primo ministro"
+  ],
+  [
+   "Arthur Balfour",
+   "Primo ministro"
+  ],
+  [
+   "Henry Campbell-Bannerman",
+   "Primo ministro"
+  ],
+  [
+   "H. H. Asquith",
+   "Primo ministro"
+  ],
+  [
+   "David Lloyd George",
+   "Primo ministro"
+  ],
+  [
+   "Bonar Law",
+   "Primo ministro"
+  ],
+  [
+   "Stanley Baldwin",
+   "Primo ministro"
+  ],
+  [
+   "Ramsay MacDonald",
+   "Primo ministro"
+  ],
+  [
+   "Stanley Baldwin",
+   "Primo ministro"
+  ],
+  [
+   "Ramsay MacDonald",
+   "Primo ministro"
+  ],
+  [
+   "Stanley Baldwin",
+   "Primo ministro"
+  ],
+  [
+   "Neville Chamberlain",
+   "Primo ministro"
+  ],
+  [
+   "Winston Churchill",
+   "Primo ministro"
+  ],
+  [
+   "Clement Attlee",
+   "Primo ministro"
+  ],
+  [
+   "Winston Churchill",
+   "Primo ministro"
+  ],
+  [
+   "Anthony Eden",
+   "Primo ministro"
+  ],
+  [
+   "Harold Macmillan",
+   "Primo ministro"
+  ],
+  [
+   "Alec Douglas-Home",
+   "Primo ministro"
+  ],
+  [
+   "Harold Wilson",
+   "Primo ministro"
+  ],
+  [
+   "Edward Heath",
+   "Primo ministro"
+  ],
+  [
+   "Harold Wilson",
+   "Primo ministro"
+  ],
+  [
+   "James Callaghan",
+   "Primo ministro"
+  ],
+  [
+   "Margaret Thatcher",
+   "Primo ministro"
+  ],
+  [
+   "John Major",
+   "Primo ministro"
+  ],
+  [
+   "Tony Blair",
+   "Primo ministro"
+  ],
+  [
+   "Gordon Brown",
+   "Primo ministro"
+  ],
+  [
+   "David Cameron",
+   "Primo ministro"
+  ],
+  [
+   "Theresa May",
+   "Primo ministro"
+  ],
+  [
+   "Boris Johnson",
+   "Primo ministro"
+  ],
+  [
+   "Liz Truss",
+   "Primo ministro"
+  ],
+  [
+   "Rishi Sunak",
+   "Primo ministro"
+  ],
+  [
+   "Keir Starmer",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La conquista romana",
+   "place": "Richborough",
+   "story": "L'imperatore Claudio inviò quattro legioni oltre la Manica. La Britannia rimase una provincia romana per quasi quattro secoli."
+  },
+  {
+   "title": "Il Vallo di Adriano",
+   "place": "Northumberland",
+   "story": "Adriano ordinò un muro lungo 117 km attraverso la Britannia settentrionale, dal Tyne al Solway, a segnare il confine dell'impero."
+  },
+  {
+   "title": "I Vichinghi a Lindisfarne",
+   "place": "Lindisfarne",
+   "story": "Predoni norreni saccheggiarono il monastero dell'isola, dando inizio a due secoli di incursioni e insediamenti vichinghi."
+  },
+  {
+   "title": "Alfredo il Grande",
+   "place": "Edington",
+   "story": "Alfredo del Wessex sconfisse la Grande armata danese a Edington, salvando l'ultimo regno anglosassone; suo nipote Atelstano unificò l'Inghilterra."
+  },
+  {
+   "title": "La conquista normanna",
+   "place": "Hastings",
+   "story": "Guglielmo di Normandia sconfisse re Aroldo a Hastings. Signori normanni, parole francesi e castelli di pietra trasformarono l'Inghilterra."
+  },
+  {
+   "title": "Il Domesday Book",
+   "place": "Winchester",
+   "story": "Guglielmo fece censire ogni feudo d'Inghilterra - terre, aratri, mulini e bestiame - in un registro conservato ancora oggi negli Archivi nazionali."
+  },
+  {
+   "title": "La Magna Carta",
+   "place": "Runnymede",
+   "story": "In un prato sul Tamigi, i baroni ribelli costrinsero re Giovanni a sigillare una carta che poneva il re sotto la legge - «a nessuno negheremo la giustizia»."
+  },
+  {
+   "title": "Bannockburn",
+   "place": "Stirling",
+   "story": "Roberto I di Scozia sbaragliò un esercito inglese molto più numeroso, assicurando l'indipendenza della Scozia per altri tre secoli."
+  },
+  {
+   "title": "La peste nera",
+   "place": "Melcombe, Dorset",
+   "story": "La peste sbarcò nel Dorset e uccise forse da un terzo a metà della popolazione inglese; la scarsità di manodopera che seguì allentò la servitù della gleba."
+  },
+  {
+   "title": "Azincourt",
+   "place": "Azincourt, Francia",
+   "story": "L'esercito di Enrico V, inferiore di numero e con gli arcieri in prima linea, sconfisse i cavalieri francesi nella guerra dei cent'anni."
+  },
+  {
+   "title": "Bosworth Field",
+   "place": "Leicestershire",
+   "story": "Riccardo III morì in battaglia; Enrico Tudor prese la corona, ponendo fine alla guerra delle due rose."
+  },
+  {
+   "title": "La rottura con Roma",
+   "place": "Londra",
+   "story": "Per annullare il suo primo matrimonio, Enrico VIII si fece nominare dal Parlamento capo della Chiesa d'Inghilterra, e in seguito soppresse i monasteri."
+  },
+  {
+   "title": "L'Invincibile Armata",
+   "place": "Canale della Manica",
+   "story": "La flotta d'invasione di Filippo II fu dispersa dai brulotti inglesi e dalle tempeste - una vittoria che fece di Elisabetta I una leggenda."
+  },
+  {
+   "title": "Il Globe Theatre",
+   "place": "Bankside, Londra",
+   "story": "La compagnia di Shakespeare costruì il Globe sulla riva sud del Tamigi; a settembre un visitatore svizzero vi vide il Giulio Cesare, tra i primi drammi messi in scena."
+  },
+  {
+   "title": "L'Unione delle corone",
+   "place": "Edimburgo",
+   "story": "Giacomo VI di Scozia ereditò il trono d'Inghilterra: un solo re, due regni."
+  },
+  {
+   "title": "La guerra civile",
+   "place": "Edgehill",
+   "story": "Re e Parlamento entrarono in guerra. Carlo I fu decapitato nel 1649 e l'Inghilterra divenne per breve tempo una repubblica sotto Oliver Cromwell."
+  },
+  {
+   "title": "Il grande incendio di Londra",
+   "place": "Londra",
+   "story": "Un incendio partito da un forno di Pudding Lane bruciò per quattro giorni e distrusse 13.000 case e la vecchia cattedrale di St Paul; al suo posto sorse la nuova cattedrale di Wren."
+  },
+  {
+   "title": "La Gloriosa rivoluzione",
+   "place": "Torbay",
+   "story": "Guglielmo d'Orange sbarcò e Giacomo II fuggì. La Dichiarazione dei diritti che seguì fissò i limiti del potere regio."
+  },
+  {
+   "title": "La Gran Bretagna",
+   "place": "Edimburgo",
+   "story": "I parlamenti d'Inghilterra e di Scozia si fusero in un unico Regno di Gran Bretagna."
+  },
+  {
+   "title": "La macchina a vapore di Watt",
+   "place": "Glasgow",
+   "story": "James Watt brevettò una macchina con condensatore separato che usava un quarto del carbone - la forza motrice di filande, miniere e fabbriche della rivoluzione industriale."
+  },
+  {
+   "title": "Trafalgar",
+   "place": "Capo Trafalgar",
+   "story": "Nelson distrusse le flotte francese e spagnola, dando alla Gran Bretagna il dominio dei mari per un secolo; morì nella battaglia."
+  },
+  {
+   "title": "L'abolizione della tratta degli schiavi",
+   "place": "Londra",
+   "story": "Il Parlamento vietò la tratta britannica degli schiavi dopo una lunga campagna abolizionista; la schiavitù stessa fu abolita in gran parte dell'impero nel 1833."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo, Belgio",
+   "story": "L'esercito britannico e alleato di Wellington tenne il suo crinale per tutto il giorno finché arrivarono i prussiani di Blücher; Napoleone fu sconfitto definitivamente."
+  },
+  {
+   "title": "La Rocket di Stephenson",
+   "place": "Rainhill, Lancashire",
+   "story": "La Rocket di George e Robert Stephenson vinse le prove di Rainhill raggiungendo i 48 km/h; l'anno seguente viaggiò sulla Liverpool-Manchester, la prima ferrovia tra due città."
+  },
+  {
+   "title": "La grande riforma elettorale",
+   "place": "Londra",
+   "story": "Il diritto di voto fu esteso e i «borghi putridi» aboliti - il primo passo verso la democrazia di massa."
+  },
+  {
+   "title": "La Grande esposizione",
+   "place": "Hyde Park, Londra",
+   "story": "Sei milioni di visitatori vennero al Crystal Palace, un padiglione di ferro e vetro a Hyde Park, per vedere le meraviglie industriali di un paese all'apice della sua potenza."
+  },
+  {
+   "title": "Il Raj britannico",
+   "place": "Allahabad, India",
+   "story": "Dopo la rivolta indiana del 1857 la Corona tolse l'India alla Compagnia delle Indie orientali; al suo apice l'impero governava un quarto della popolazione mondiale."
+  },
+  {
+   "title": "La Somme",
+   "place": "Somme, Francia",
+   "story": "Il primo giorno l'esercito britannico subì quasi 60.000 perdite - il giorno peggiore della sua storia."
+  },
+  {
+   "title": "Il voto alle donne",
+   "place": "Londra",
+   "story": "Dopo decenni di lotte delle suffragiste, le donne sopra i 30 anni ottennero il voto; la parità del diritto di voto seguì nel 1928."
+  },
+  {
+   "title": "Lo Stato Libero d'Irlanda",
+   "place": "Dublino",
+   "story": "Dopo una guerra d'indipendenza, ventisei contee irlandesi lasciarono il Regno Unito; l'Irlanda del Nord rimase."
+  },
+  {
+   "title": "Dunkerque",
+   "place": "Dunkerque, Francia",
+   "story": "Navi da guerra e centinaia di piccole imbarcazioni civili portarono via dalle spiagge e dal porto di Dunkerque 338.000 soldati britannici e francesi in nove giorni."
+  },
+  {
+   "title": "La battaglia d'Inghilterra",
+   "place": "Kent",
+   "story": "La RAF respinse la Luftwaffe per tutta l'estate, e Hitler accantonò l'invasione della Gran Bretagna."
+  },
+  {
+   "title": "Il D-Day",
+   "place": "Normandia",
+   "story": "Truppe britanniche, americane e canadesi sbarcarono su cinque spiagge della Normandia - la più grande invasione dal mare della storia, lanciata dalla costa meridionale dell'Inghilterra."
+  },
+  {
+   "title": "L'indipendenza indiana",
+   "place": "Nuova Delhi",
+   "story": "A mezzanotte India e Pakistan divennero indipendenti. La Spartizione sradicò circa 15 milioni di persone e ne morirono centinaia di migliaia - l'inizio della fine dell'impero."
+  },
+  {
+   "title": "L'NHS",
+   "place": "Manchester",
+   "story": "Nacque il Servizio sanitario nazionale, gratuito al momento delle cure - il primo paziente fu curato al Park Hospital vicino a Manchester."
+  },
+  {
+   "title": "L'incoronazione di Elisabetta II",
+   "place": "Abbazia di Westminster",
+   "story": "Elisabetta II fu incoronata nell'abbazia di Westminster e tornò a palazzo sulla Gold State Coach; circa 27 milioni di britannici seguirono la cerimonia in televisione."
+  },
+  {
+   "title": "L'ingresso in Europa",
+   "place": "Bruxelles",
+   "story": "Il Regno Unito entrò nella Comunità economica europea, insieme a Irlanda e Danimarca."
+  },
+  {
+   "title": "La restituzione di Hong Kong",
+   "place": "Hong Kong",
+   "story": "A mezzanotte la Gran Bretagna restituì Hong Kong alla Cina dopo 156 anni - per molti, la fine dell'Impero britannico."
+  },
+  {
+   "title": "L'accordo del Venerdì santo",
+   "place": "Belfast",
+   "story": "Un accordo pose in gran parte fine ai Troubles, tre decenni di conflitto in Irlanda del Nord che avevano ucciso più di 3500 persone."
+  },
+  {
+   "title": "La Brexit",
+   "place": "Londra",
+   "story": "Gli elettori scelsero di lasciare l'Unione europea con il 52 contro il 48 per cento; il Regno Unito uscì nel gennaio 2020."
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import { track } from '../analytics';
 import { cachedJson } from '../cache';
+import { isEnglish, LANG, LANGUAGES, num, t } from '../i18n';
 import { Lifelines } from '../lifelines';
 import { sequential } from '../palette';
 import { PLANETS, formation, orbitAU, planet, status, type PlanetId } from '../solar/model';
@@ -37,6 +38,11 @@ interface SolarEvent {
 const NOW = 2025;
 const G = 1e9;
 
+const LOCALE = LANGUAGES.find((l) => l.code === LANG)!.tags[0];
+/** Fixed decimals (English exactly as toFixed writes them). */
+const fixed = (v: number, d: number): string =>
+  isEnglish ? v.toFixed(d) : v.toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
+
 /** Most of the story is in the first 100 million years: the slider gives it room. */
 function solarScale(): TimeScale {
   const s = piecewiseScale([
@@ -55,23 +61,28 @@ function solarScale(): TimeScale {
   return {
     ...s,
     ticks: [-4.6 * G, -4.56 * G, -4.5 * G, -4 * G, -3 * G, -2 * G, -1 * G, -66e6, NOW],
-    tickLabel: (y) => (y >= NOW ? 'Today' : -y >= G ? `${+(-y / G).toFixed(3)}B` : `${Math.round(-y / 1e6)}M`),
+    tickLabel: (y) =>
+      y >= NOW
+        ? t('Today')
+        : -y >= G
+          ? t('{n}B', { n: isEnglish ? String(+(-y / G).toFixed(3)) : num(-y / G, 3) })
+          : t('{n}M', { n: Math.round(-y / 1e6) }),
   };
 }
 
 /** Earth's eons, and two spans worth seeing on the strip. */
 const SPANS = [
-  { id: 'forming', from: -4.5668 * G, to: -4.535 * G, title: 'The planets form', detail: 'Jupiter first; Earth over some tens of millions of years' },
-  { id: 'hadean', from: -4.567 * G, to: -4.031 * G, title: 'Hadean eon', detail: 'Earth’s first eon: magma, then the first crust and oceans' },
-  { id: 'lhb', from: -4.1 * G, to: -3.8 * G, title: 'Late Heavy Bombardment', detail: 'A storm of impacts on the Moon and the inner planets (debated)' },
-  { id: 'archean', from: -4.031 * G, to: -2.5 * G, title: 'Archean eon', detail: 'The first life, in oceans under an oxygen-free sky' },
-  { id: 'proterozoic', from: -2.5 * G, to: -538.8e6, title: 'Proterozoic eon', detail: 'Oxygen builds up; Snowball Earth; the first complex cells' },
-  { id: 'phanerozoic', from: -538.8e6, to: null, title: 'Phanerozoic eon', detail: 'Animals and plants: from the Cambrian to today' },
+  { id: 'forming', from: -4.5668 * G, to: -4.535 * G, title: t('The planets form'), detail: t('Jupiter first; Earth over some tens of millions of years') },
+  { id: 'hadean', from: -4.567 * G, to: -4.031 * G, title: t('Hadean eon'), detail: t('Earth’s first eon: magma, then the first crust and oceans') },
+  { id: 'lhb', from: -4.1 * G, to: -3.8 * G, title: t('Late Heavy Bombardment'), detail: t('A storm of impacts on the Moon and the inner planets (debated)') },
+  { id: 'archean', from: -4.031 * G, to: -2.5 * G, title: t('Archean eon'), detail: t('The first life, in oceans under an oxygen-free sky') },
+  { id: 'proterozoic', from: -2.5 * G, to: -538.8e6, title: t('Proterozoic eon'), detail: t('Oxygen builds up; Snowball Earth; the first complex cells') },
+  { id: 'phanerozoic', from: -538.8e6, to: null, title: t('Phanerozoic eon'), detail: t('Animals and plants: from the Cambrian to today') },
 ];
 
 const BODY_KIND: Record<string, string> = {
-  sun: 'The Sun', moon: 'The Moon', cloud: 'The solar nebula', disk: 'The young disk', belt: 'The asteroid belt',
-  kuiper: 'The Kuiper belt', oort: 'The Oort cloud', whole: 'The Solar System',
+  sun: t('The Sun'), moon: t('The Moon'), cloud: t('The solar nebula'), disk: t('The young disk'), belt: t('The asteroid belt'),
+  kuiper: t('The Kuiper belt'), oort: t('The Oort cloud'), whole: t('The Solar System'),
 };
 
 export const SOLAR: TimelineDef = {
@@ -80,10 +91,10 @@ export const SOLAR: TimelineDef = {
 
   async mount(ctx) {
     const { globe, tour } = ctx;
-    ctx.progress('Loading the Solar System', 0.4);
+    ctx.progress(t('Loading the Solar System'), 0.4);
     const data = await cachedJson<{ events: SolarEvent[] }>('history-solar', 'data/history/solar.json');
     const events = data.events;
-    ctx.progress('Building the planets', 0.75);
+    ctx.progress(t('Building the planets'), 0.75);
 
     globe.setHidden(true);
     const stage = new SolarStage($('globe'));
@@ -111,12 +122,12 @@ export const SOLAR: TimelineDef = {
           tour.stop();
           ctx.setYear(s.from + 1);
         },
-        label: 'Earth’s eons and the age of the planets: each a bar over its years, with a dot for each event',
+        label: t('Earth’s eons and the age of the planets: each a bar over its years, with a dot for each event'),
       }
     );
 
     // ------------------------------------------------------------ panel
-    const fmtAU = (au: number) => `${au < 10 ? au.toFixed(2) : au.toFixed(1)} AU`;
+    const fmtAU = (au: number) => t('{n} AU', { n: fixed(au, au < 10 ? 2 : 1) });
 
     /** The list's rows, built once and updated in place as the years go by (bars slide, numbers count). */
     const rows = new Map<PlanetId, { btn: HTMLButtonElement; meta: HTMLElement; bar: HTMLElement; value: HTMLElement }>();
@@ -132,7 +143,7 @@ export const SOLAR: TimelineDef = {
         main.className = 'rank-main';
         const name = document.createElement('span');
         name.className = 'rank-name';
-        name.textContent = p.dwarf ? `${p.name} (dwarf)` : p.name;
+        name.textContent = p.dwarf ? t('{name} (dwarf)', { name: p.name }) : p.name;
         const meta = document.createElement('span');
         meta.className = 'rank-meta';
         const bar = document.createElement('span');
@@ -148,13 +159,13 @@ export const SOLAR: TimelineDef = {
       }
       const note = document.createElement('li');
       note.className = 'rank-empire territory-note';
-      note.textContent = 'Distance from the Sun in AU (1 AU = Earth’s distance, 150 million km). The bar: how much of its mass each had gathered.';
+      note.textContent = t('Distance from the Sun in AU (1 AU = Earth’s distance, 150 million km). The bar: how much of its mass each had gathered.');
       host.append(note);
     }
 
     function renderList(year: number): void {
       if (!rows.size) buildList();
-      $('ranking-title').textContent = `The planets, ${formatYear(year)}`;
+      $('ranking-title').textContent = t('The planets, {year}', { year: formatYear(year) });
       for (const p of PLANETS) {
         const r = rows.get(p.id)!;
         const f = formation(p.id, year);
@@ -200,16 +211,16 @@ export const SOLAR: TimelineDef = {
       detailNow = now;
       const h = document.createElement('p');
       h.className = 'detail-section';
-      h.textContent = 'Today';
+      h.textContent = t('Today');
       const dl = document.createElement('dl');
       dl.className = 'detail-facts';
       for (const [k, v] of [
-        ['Diameter', p.facts.diameter],
-        ['Mass', p.facts.mass],
-        ['Distance from the Sun', p.facts.distance],
-        ['A day', p.facts.day],
-        ['A year', p.facts.year],
-        ['Moons', p.facts.moons],
+        [t('Diameter'), p.facts.diameter],
+        [t('Mass'), p.facts.mass],
+        [t('Distance from the Sun'), p.facts.distance],
+        [t('A day'), p.facts.day],
+        [t('A year'), p.facts.year],
+        [t('Moons'), p.facts.moons],
       ]) {
         const dt = document.createElement('dt');
         dt.textContent = k;
@@ -224,7 +235,7 @@ export const SOLAR: TimelineDef = {
       if (list.length) {
         const h2 = document.createElement('p');
         h2.className = 'detail-section';
-        h2.textContent = 'Its story';
+        h2.textContent = t('Its story');
         const ul = document.createElement('ul');
         ul.className = 'detail-discoveries';
         for (const { e, i } of list) {
@@ -279,9 +290,9 @@ export const SOLAR: TimelineDef = {
     };
     // On its card, the card's main actor acts it out - until the card closes...
     tour.onCard = (stop) => {
-      const act = stop && CARD_MOMENTS[stop.title];
+      const act = stop && CARD_MOMENTS[stop.en ?? stop.title];
       if (!act) return;
-      track('solar_moment', { moment: stop.title, how: 'card' });
+      track('solar_moment', { moment: stop.en ?? stop.title, how: 'card' });
       act(stage, () => tour.openStop === stop);
     };
     // ...or when the slider is dragged across it.
@@ -316,8 +327,10 @@ export const SOLAR: TimelineDef = {
       const line = document.createElement('span');
       line.className = 'tooltip-sub';
       line.textContent = isPlanet
-        ? `${status(id as PlanetId, year)}${formation(id as PlanetId, year) > 0 ? ` · ${fmtAU(orbitAU(id as PlanetId, year))} from the Sun` : ''} - click to fly there`
-        : 'click to fly there';
+        ? formation(id as PlanetId, year) > 0
+          ? t('{status} · {au} from the Sun - click to fly there', { status: status(id as PlanetId, year), au: fmtAU(orbitAU(id as PlanetId, year)) })
+          : t('{status} - click to fly there', { status: status(id as PlanetId, year) })
+        : t('click to fly there');
       tip.append(b, document.createElement('br'), line);
       tip.hidden = false;
       placeTooltip(tip, { clientX: x, clientY: y } as PointerEvent);
@@ -342,7 +355,7 @@ export const SOLAR: TimelineDef = {
       if (!tour.playing && !tour.openStop && !selected) stage.frameFor(year);
       const formed = PLANETS.filter((p) => !p.dwarf && formation(p.id, year) >= 1).length;
       const made = events.filter((e) => e.year <= year).length;
-      $('year-note').textContent = `${formed} of 8 planets formed · ${made} of ${events.length} events`;
+      $('year-note').textContent = t('{formed} of 8 planets formed · {n} of {total} events', { formed, n: made, total: events.length });
       strip.draw();
     }
 
@@ -354,36 +367,28 @@ export const SOLAR: TimelineDef = {
     };
 
     // ------------------------------------------------ "How it works" sheet
-    $('how').innerHTML = `
-      <h3>How this timeline works</h3>
-      <p class="hint">Drag the slider through 4.6 billion years and the Solar System changes with
-      it: the cloud collapses into a spinning disk, the planets grow and wander, the gas clears,
-      Earth melts and gains its Moon, oceans and life. Press Play for a guided tour, or click a
-      planet - on the stage or in the list - to fly to it and see its facts; hover one to light up
-      its orbit. Drag to look around; scroll or pinch to zoom.</p>
-      <p class="hint">Some moments play out as you reach them - by the tour or by dragging the
-      slider past: Theia striking Earth and the Moon gathering from the debris, the Late Heavy
-      Bombardment, the asteroid that ended the dinosaurs, and comet Shoemaker-Levy 9 hitting
-      Jupiter.</p>
-      <p class="hint">Not to scale: distances are drawn on a square-root scale and planets far
-      larger than they are, so all of it fits on one screen.</p>`;
-    renderLegend('just begun', 'fully formed');
+    $('how').innerHTML = [
+      '',
+      t('<h3>How this timeline works</h3>'),
+      t(`<p class="hint">Drag the slider through 4.6 billion years and the Solar System changes with it: the cloud collapses into a spinning disk, the planets grow and wander, the gas clears, Earth melts and gains its Moon, oceans and life. Press Play for a guided tour, or click a planet - on the stage or in the list - to fly to it and see its facts; hover one to light up its orbit. Drag to look around; scroll or pinch to zoom.</p>`),
+      t(`<p class="hint">Some moments play out as you reach them - by the tour or by dragging the slider past: Theia striking Earth and the Moon gathering from the debris, the Late Heavy Bombardment, the asteroid that ended the dinosaurs, and comet Shoemaker-Levy 9 hitting Jupiter.</p>`),
+      t(`<p class="hint">Not to scale: distances are drawn on a square-root scale and planets far larger than they are, so all of it fits on one screen.</p>`),
+    ].join('\n      ');
+    renderLegend(t('just begun'), t('fully formed'));
     renderKey([
-      ['key-life', 'an eon of Earth’s history, or a span of the Solar System’s'],
-      ['key-dot', 'event mark - click, or press Play'],
+      ['key-life', t('an eon of Earth’s history, or a span of the Solar System’s')],
+      ['key-dot', t('event mark - click, or press Play')],
     ]);
     renderSources([
-      { label: 'Events and dates', cite: 'Written for this timeline from the scientific literature summarised on Wikipedia (first solids: Connelly et al. 2012; Jupiter: Kruijer et al. 2017; Mars: Dauphas & Pourmand 2011; zircons: Wilde et al. 2001)' },
-      { label: 'Planet facts', cite: 'NASA planetary fact sheets; moon counts as of 2025' },
-      { label: 'Planet, Sun, ring and Milky Way maps', cite: 'Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA mission data; Earth’s day and night maps: NASA Blue Marble and Black Marble' },
-      { label: 'Geological eons', cite: 'International Commission on Stratigraphy chart' },
-      { label: 'Event images', cite: 'The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons' },
+      { label: t('Events and dates'), cite: t('Written for this timeline from the scientific literature summarised on Wikipedia (first solids: Connelly et al. 2012; Jupiter: Kruijer et al. 2017; Mars: Dauphas & Pourmand 2011; zircons: Wilde et al. 2001)') },
+      { label: t('Planet facts'), cite: t('NASA planetary fact sheets; moon counts as of 2025') },
+      { label: t('Planet, Sun, ring and Milky Way maps'), cite: t('Solar System Scope (solarsystemscope.com), CC BY 4.0, based on NASA mission data; Earth’s day and night maps: NASA Blue Marble and Black Marble') },
+      { label: t('Geological eons'), cite: t('International Commission on Stratigraphy chart') },
+      { label: t('Event images'), cite: t('The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons') },
     ]);
-    $('caveats').textContent =
-      'Dates this old are estimates, most with uncertainties of millions of years. The Grand Tack ' +
-      '(Jupiter’s early wandering) and the Nice model (the giant planets’ later shuffle) are leading ' +
-      'but debated explanations, drawn here as illustrations; so are the Late Heavy Bombardment and ' +
-      'the age of Saturn’s rings. Planets’ looks are impressions, not maps.';
+    $('caveats').textContent = t(
+      'Dates this old are estimates, most with uncertainties of millions of years. The Grand Tack (Jupiter’s early wandering) and the Nice model (the giant planets’ later shuffle) are leading but debated explanations, drawn here as illustrations; so are the Late Heavy Bombardment and the age of Saturn’s rings. Planets’ looks are impressions, not maps.'
+    );
 
     $('detail-close').addEventListener('click', () => select(null, 'close_button'));
     ctx.onEscape(() => select(null, 'escape'));
@@ -402,10 +407,12 @@ export const SOLAR: TimelineDef = {
           story: e.story,
           image: e.image ?? '',
           credit: e.credit ?? { artist: '', license: '', url: '' },
-          kind: `${BODY_KIND[e.body] ?? planet(e.body as PlanetId).name}${e.debated ? ' · debated' : ''}`,
+          kind: e.debated
+            ? t('{body} · debated', { body: BODY_KIND[e.body] ?? planet(e.body as PlanetId).name })
+            : BODY_KIND[e.body] ?? planet(e.body as PlanetId).name,
           // Deep time has no calendar: the clock keeps a fixed day (it is hidden here).
           moment: e.when ? momentIn(e.year, m, d, h) : momentIn(2000, 6, 21, 12),
-          dateLabel: e.dateLabel ?? (e.approx ? `c. ${formatYear(e.year)}` : formatYear(e.year)),
+          dateLabel: e.dateLabel ?? (e.approx ? t('c. {year}', { year: formatYear(e.year) }) : formatYear(e.year)),
           article: e.article,
         };
         bodyOf.set(stop, e.body);

@@ -1,0 +1,134 @@
+{
+ "events": [
+  {
+   "title": "La burbuja de los Mares del Sur",
+   "place": "Londres",
+   "story": "Las acciones de la Compañía de los Mares del Sur, que había asumido gran parte de la deuda de guerra británica, pasaron de unas 128 libras en enero de 1720 a más de 1000 en junio, y se hundieron en otoño. Se dice que Isaac Newton perdió 20 000 libras. La burbuja del Misisipi de París estalló ese mismo año."
+  },
+  {
+   "title": "La batalla de Plassey",
+   "place": "Bengala",
+   "story": "La fuerza de unos 3000 hombres de la Compañía de las Indias Orientales al mando de Robert Clive derrotó al ejército, mucho mayor, del nabab de Bengala, con la ayuda de la deserción de su comandante Mir Jafar. Bengala, una de las provincias más ricas del mundo mogol, pasó a control de la Compañía: el comienzo del dominio británico en la India."
+  },
+  {
+   "title": "La máquina de vapor de Watt",
+   "place": "Glasgow",
+   "story": "James Watt patentó el condensador separado, que hizo las máquinas de vapor varias veces más eficientes. Construidas con Matthew Boulton, sus máquinas llegaron a mover minas, molinos y fábricas, y la energía del carbón permitió a Gran Bretaña distanciarse de todas las economías agrarias."
+  },
+  {
+   "title": "La independencia de Estados Unidos",
+   "place": "Filadelfia",
+   "story": "Trece colonias británicas declararon la independencia el 4 de julio de 1776 y la conquistaron en 1783. La nueva república fue una potencia menor durante un siglo y, hacia la década de 1870, la mayor economía del mundo."
+  },
+  {
+   "title": "La Revolución francesa",
+   "place": "París",
+   "story": "La toma de la Bastilla el 14 de julio de 1789 inició una revolución que acabó con la monarquía. El reclutamiento masivo dio después a Francia ejércitos que ningún Estado dinástico podía igualar, y Napoleón los usó para dominar el continente."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo",
+   "story": "Wellington y Blücher derrotaron a Napoleón el 18 de junio de 1815. El Congreso de Viena rediseñó Europa en torno a un equilibrio de poder, y Gran Bretaña salió como la principal potencia marítima e industrial del siglo."
+  },
+  {
+   "title": "La primera guerra del Opio",
+   "place": "Río de las Perlas (Cantón)",
+   "story": "La China Qing, todavía la mayor economía del mundo, perdió frente a una fuerza británica armada con vapores como el Nemesis y artillería moderna. El Tratado de Nankín (1842) cedió Hong Kong y abrió puertos: el comienzo de lo que China llama su siglo de la humillación."
+  },
+  {
+   "title": "La Restauración Meiji",
+   "place": "Tokio",
+   "story": "El gobierno imperial sustituyó al shogunato Tokugawa, y el emperador se trasladó a Edo, rebautizada Tokio. Japón emprendió un programa acelerado de industria, escolarización y un ejército moderno, y derrotó a Rusia en 1905."
+  },
+  {
+   "title": "La unificación alemana",
+   "place": "Versalles",
+   "story": "Tras derrotar a Francia, Guillermo I de Prusia fue proclamado emperador alemán en la Galería de los Espejos. En una generación, el nuevo imperio se convirtió en la principal potencia industrial y científica de la Europa continental."
+  },
+  {
+   "title": "El pánico de 1873",
+   "place": "Viena",
+   "story": "El 9 de mayo de 1873, el Viernes Negro, la bolsa de Viena se hundió semanas después de la inauguración de la Exposición Universal. El pánico llegó a Nueva York en septiembre, con la quiebra del banco Jay Cooke & Co., y dio paso a años de depresión a ambos lados del Atlántico."
+  },
+  {
+   "title": "El primer vuelo propulsado",
+   "place": "Kitty Hawk",
+   "story": "El 17 de diciembre de 1903, el Wright Flyer realizó el primer vuelo propulsado, controlado y sostenido: 12 segundos y 37 metros. Quince años después, los aviones combatían sobre el frente occidental."
+  },
+  {
+   "title": "Sarajevo y la Primera Guerra Mundial",
+   "place": "Sarajevo",
+   "story": "Gavrilo Princip mató de un disparo al archiduque Francisco Fernando el 28 de junio de 1914. En seis semanas, las grandes potencias de Europa estaban en guerra, y cuatro imperios (el alemán, el austrohúngaro, el ruso y el otomano) no sobrevivieron a ella."
+  },
+  {
+   "title": "La Revolución rusa",
+   "place": "Petrogrado",
+   "story": "El zar cayó en marzo de 1917 y los bolcheviques tomaron el poder en noviembre. Tras una guerra civil, el Imperio ruso se reconstruyó como Unión Soviética en 1922. La foto muestra una manifestación en Petrogrado en junio de 1917."
+  },
+  {
+   "title": "El crac de Wall Street",
+   "place": "Nueva York",
+   "story": "Jueves Negro y Martes Negro, 24 y 29 de octubre de 1929. El Dow perdió alrededor del 89 % desde su máximo de 1929 hasta su mínimo de 1932, y la Gran Depresión que siguió ayudó a llevar a los extremistas al poder en toda Europa."
+  },
+  {
+   "title": "Hiroshima y el fin de la Segunda Guerra Mundial",
+   "place": "Hiroshima",
+   "story": "Una bomba atómica estadounidense destruyó Hiroshima el 6 de agosto de 1945; tres días después le siguió Nagasaki y Japón se rindió. EE. UU. terminó la guerra con cerca de la mitad de la producción industrial mundial y, durante cuatro años, con las únicas armas atómicas."
+  },
+  {
+   "title": "Independencia y partición de la India",
+   "place": "Nueva Delhi",
+   "story": "A medianoche del 15 de agosto de 1947, la India se independizó y Pakistán se separó de ella, lo que desplazó a unos 15 millones de personas. El fin del Raj inició el desmantelamiento de los imperios europeos; en veinte años, la mayor parte de Asia y África era independiente."
+  },
+  {
+   "title": "La República Popular China",
+   "place": "Pekín",
+   "story": "Mao Zedong proclamó la República Popular desde Tiananmén el 1 de octubre de 1949, poniendo fin a décadas de guerra civil e invasión extranjera. La parte de China en la producción mundial estaba cerca de su mínimo histórico; tendría que esperar a las reformas de los años ochenta para crecer."
+  },
+  {
+   "title": "El Sputnik",
+   "place": "Baikonur",
+   "story": "El 4 de octubre de 1957, la Unión Soviética lanzó el Sputnik 1, el primer satélite artificial. La conmoción en EE. UU. dio lugar a la NASA, la DARPA y un aumento de la financiación científica, y la carrera espacial se convirtió en la competición tecnológica de la Guerra Fría."
+  },
+  {
+   "title": "Apolo 11",
+   "place": "Cabo Cañaveral",
+   "story": "El Apolo 11 despegó del Centro Espacial Kennedy el 16 de julio de 1969, y el 20 de julio Neil Armstrong y Buzz Aldrin caminaron sobre la Luna, doce años después del Sputnik."
+  },
+  {
+   "title": "El Lunes Negro",
+   "place": "Nueva York",
+   "story": "El 19 de octubre de 1987, el Dow cayó un 22,6 % en un solo día, todavía su mayor caída porcentual en una jornada. La negociación informatizada extendió el pánico por todo el mundo, pero los mercados volvieron a su máximo en dos años."
+  },
+  {
+   "title": "La caída del Muro de Berlín",
+   "place": "Berlín",
+   "story": "El Muro de Berlín se abrió el 9 de noviembre de 1989. Los gobiernos comunistas de Europa del Este cayeron en pocas semanas, y Alemania se reunificó en octubre de 1990."
+  },
+  {
+   "title": "El fin de la Unión Soviética",
+   "place": "Moscú",
+   "story": "Un golpe de la línea dura fracasó en agosto de 1991, y el 26 de diciembre la Unión Soviética se disolvió en quince Estados. Rusia conservó el arsenal nuclear y el puesto en el Consejo de Seguridad de la ONU, pero su economía se contrajo bruscamente durante la década."
+  },
+  {
+   "title": "El estallido de las puntocom",
+   "place": "Nueva York",
+   "story": "El Nasdaq alcanzó su máximo el 10 de marzo de 2000 y perdió alrededor del 78 % hasta octubre de 2002 al hundirse las acciones de internet. La fibra y los centros de datos construidos durante el auge sostuvieron la siguiente ola de la economía digital."
+  },
+  {
+   "title": "La crisis financiera mundial",
+   "place": "Nueva York",
+   "story": "Lehman Brothers se declaró en quiebra el 15 de septiembre de 2008, la mayor de la historia de EE. UU. Fue la peor crisis desde 1929, y mientras Occidente se estancaba, los estímulos de China la mantuvieron en crecimiento."
+  },
+  {
+   "title": "China se convierte en la segunda economía",
+   "place": "Shanghái",
+   "story": "En 2010, China superó a Japón como segunda economía mundial a tipos de cambio de mercado; según las cifras de paridad de poder adquisitivo del FMI, superó a EE. UU. en 2014. También se convirtió en el mayor solicitante de patentes y el mayor productor de acero y de artículos científicos."
+  },
+  {
+   "title": "El desplome por la COVID-19",
+   "place": "Nueva York",
+   "story": "Al extenderse la pandemia, el S&P 500 cayó un 34 % en 23 sesiones en febrero y marzo de 2020, el desplome más rápido registrado. Los recortes de tipos de emergencia y los estímulos lo devolvieron a su máximo en cinco meses."
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+ "leaders": [
+  [
+   "Odoaker",
+   "König von Italien"
+  ],
+  [
+   "Theoderich der Große",
+   "König der Ostgoten"
+  ],
+  [
+   "Justinian I.",
+   "Byzantinischer Kaiser"
+  ],
+  [
+   "Alboin",
+   "König der Langobarden"
+  ],
+  [
+   "Liutprand",
+   "König der Langobarden"
+  ],
+  [
+   "Desiderius",
+   "König der Langobarden"
+  ],
+  [
+   "Karl der Große",
+   "König der Langobarden, dann Kaiser"
+  ],
+  [
+   "Roger II.",
+   "König von Sizilien"
+  ],
+  [
+   "Friedrich II.",
+   "König von Sizilien, Kaiser"
+  ],
+  [
+   "Enrico Dandolo",
+   "Doge von Venedig"
+  ],
+  [
+   "Cosimo de’ Medici",
+   "Herr von Florenz"
+  ],
+  [
+   "Lorenzo de’ Medici",
+   "Herr von Florenz"
+  ],
+  [
+   "Papst Julius II.",
+   "Papst"
+  ],
+  [
+   "Papst Leo X.",
+   "Papst"
+  ],
+  [
+   "Papst Clemens VII.",
+   "Papst"
+  ],
+  [
+   "Cosimo I. de’ Medici",
+   "Herzog, dann Großherzog der Toskana"
+  ],
+  [
+   "Napoleon",
+   "König von Italien"
+  ],
+  [
+   "Karl Albert",
+   "König von Sardinien"
+  ],
+  [
+   "Viktor Emanuel II.",
+   "König von Sardinien, dann von Italien"
+  ],
+  [
+   "Umberto I.",
+   "König"
+  ],
+  [
+   "Viktor Emanuel III.",
+   "König"
+  ],
+  [
+   "Umberto II.",
+   "König"
+  ],
+  [
+   "Camillo Benso di Cavour",
+   "Ministerpräsident"
+  ],
+  [
+   "Bettino Ricasoli",
+   "Ministerpräsident"
+  ],
+  [
+   "Agostino Depretis",
+   "Ministerpräsident"
+  ],
+  [
+   "Francesco Crispi",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Francesco Crispi",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Antonio Salandra",
+   "Ministerpräsident"
+  ],
+  [
+   "Paolo Boselli",
+   "Ministerpräsident"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Ministerpräsident"
+  ],
+  [
+   "Francesco Saverio Nitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Ministerpräsident"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Ministerpräsident"
+  ],
+  [
+   "Luigi Facta",
+   "Ministerpräsident"
+  ],
+  [
+   "Benito Mussolini",
+   "Ministerpräsident, dann Diktator"
+  ],
+  [
+   "Pietro Badoglio",
+   "Ministerpräsident"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Ministerpräsident"
+  ],
+  [
+   "Ferruccio Parri",
+   "Ministerpräsident"
+  ],
+  [
+   "Alcide De Gasperi",
+   "Ministerpräsident"
+  ],
+  [
+   "Giuseppe Pella",
+   "Ministerpräsident"
+  ],
+  [
+   "Amintore Fanfani",
+   "Ministerpräsident"
+  ],
+  [
+   "Mario Scelba",
+   "Ministerpräsident"
+  ],
+  [
+   "Antonio Segni",
+   "Ministerpräsident"
+  ],
+  [
+   "Adone Zoli",
+   "Ministerpräsident"
+  ],
+  [
+   "Amintore Fanfani",
+   "Ministerpräsident"
+  ],
+  [
+   "Antonio Segni",
+   "Ministerpräsident"
+  ],
+  [
+   "Fernando Tambroni",
+   "Ministerpräsident"
+  ],
+  [
+   "Amintore Fanfani",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Leone",
+   "Ministerpräsident"
+  ],
+  [
+   "Aldo Moro",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Leone",
+   "Ministerpräsident"
+  ],
+  [
+   "Mariano Rumor",
+   "Ministerpräsident"
+  ],
+  [
+   "Emilio Colombo",
+   "Ministerpräsident"
+  ],
+  [
+   "Giulio Andreotti",
+   "Ministerpräsident"
+  ],
+  [
+   "Mariano Rumor",
+   "Ministerpräsident"
+  ],
+  [
+   "Aldo Moro",
+   "Ministerpräsident"
+  ],
+  [
+   "Giulio Andreotti",
+   "Ministerpräsident"
+  ],
+  [
+   "Francesco Cossiga",
+   "Ministerpräsident"
+  ],
+  [
+   "Arnaldo Forlani",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Spadolini",
+   "Ministerpräsident"
+  ],
+  [
+   "Amintore Fanfani",
+   "Ministerpräsident"
+  ],
+  [
+   "Bettino Craxi",
+   "Ministerpräsident"
+  ],
+  [
+   "Amintore Fanfani",
+   "Ministerpräsident"
+  ],
+  [
+   "Giovanni Goria",
+   "Ministerpräsident"
+  ],
+  [
+   "Ciriaco De Mita",
+   "Ministerpräsident"
+  ],
+  [
+   "Giulio Andreotti",
+   "Ministerpräsident"
+  ],
+  [
+   "Giuliano Amato",
+   "Ministerpräsident"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Ministerpräsident"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Ministerpräsident"
+  ],
+  [
+   "Lamberto Dini",
+   "Ministerpräsident"
+  ],
+  [
+   "Romano Prodi",
+   "Ministerpräsident"
+  ],
+  [
+   "Massimo D’Alema",
+   "Ministerpräsident"
+  ],
+  [
+   "Giuliano Amato",
+   "Ministerpräsident"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Ministerpräsident"
+  ],
+  [
+   "Romano Prodi",
+   "Ministerpräsident"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Ministerpräsident"
+  ],
+  [
+   "Mario Monti",
+   "Ministerpräsident"
+  ],
+  [
+   "Enrico Letta",
+   "Ministerpräsident"
+  ],
+  [
+   "Matteo Renzi",
+   "Ministerpräsident"
+  ],
+  [
+   "Paolo Gentiloni",
+   "Ministerpräsident"
+  ],
+  [
+   "Giuseppe Conte",
+   "Ministerpräsident"
+  ],
+  [
+   "Mario Draghi",
+   "Ministerpräsident"
+  ],
+  [
+   "Giorgia Meloni",
+   "Ministerpräsidentin"
+  ],
+  [
+   "Enrico De Nicola",
+   "Staatspräsident"
+  ],
+  [
+   "Luigi Einaudi",
+   "Staatspräsident"
+  ],
+  [
+   "Giovanni Gronchi",
+   "Staatspräsident"
+  ],
+  [
+   "Antonio Segni",
+   "Staatspräsident"
+  ],
+  [
+   "Giuseppe Saragat",
+   "Staatspräsident"
+  ],
+  [
+   "Giovanni Leone",
+   "Staatspräsident"
+  ],
+  [
+   "Sandro Pertini",
+   "Staatspräsident"
+  ],
+  [
+   "Francesco Cossiga",
+   "Staatspräsident"
+  ],
+  [
+   "Oscar Luigi Scalfaro",
+   "Staatspräsident"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Staatspräsident"
+  ],
+  [
+   "Giorgio Napolitano",
+   "Staatspräsident"
+  ],
+  [
+   "Sergio Mattarella",
+   "Staatspräsident"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Der letzte Kaiser des Westens",
+   "place": "Ravenna",
+   "story": "Der germanische Heerführer Odoaker setzte den Kinderkaiser Romulus Augustulus ab, schickte die kaiserlichen Insignien nach Konstantinopel und regierte Italien als König – das traditionelle Ende des Weströmischen Reiches."
+  },
+  {
+   "title": "Theoderichs Ravenna",
+   "place": "Ravenna",
+   "story": "Der Ostgotenkönig Theoderich nahm Ravenna ein und regierte Italien 33 Jahre lang; er bewahrte das römische Recht und den Senat und baute die Kirchen, deren Mosaiken dort bis heute leuchten."
+  },
+  {
+   "title": "Die Langobarden kommen",
+   "place": "Cividale del Friuli",
+   "story": "Unter König Alboin überquerten die Langobarden die Julischen Alpen und nahmen den Byzantinern den größten Teil Italiens ab – die Halbinsel blieb für die nächsten zwölf Jahrhunderte geteilt."
+  },
+  {
+   "title": "Karl der Große wird in Rom gekrönt",
+   "place": "Petersdom, Rom",
+   "story": "Nachdem er 774 das Langobardenreich erobert hatte, wurde der Frankenkönig Karl der Große am Weihnachtstag im Petersdom von Papst Leo III. zum Kaiser gekrönt."
+  },
+  {
+   "title": "Das Königreich Sizilien",
+   "place": "Palermo",
+   "story": "Der Normanne Roger II. wurde in Palermo zum König gekrönt und vereinte Sizilien und den Süden zu einem reichen Königreich lateinischer, griechischer und arabischer Kultur."
+  },
+  {
+   "title": "Venedig und der Vierte Kreuzzug",
+   "place": "Konstantinopel",
+   "story": "Unter Führung des blinden Dogen Enrico Dandolo plünderte der von Venedig nach Osten verschiffte Kreuzzug Konstantinopel; Venedig erhielt drei Achtel des Reiches und wurde zur großen Seemacht des Mittelmeers."
+  },
+  {
+   "title": "Marco Polo bricht auf",
+   "place": "Venedig",
+   "story": "Der 17-jährige Marco Polo verließ Venedig mit Vater und Onkel zum Hof Kublai Khans; sein Bericht über 24 Jahre in Asien wurde zum Bestseller des Mittelalters."
+  },
+  {
+   "title": "Dantes Göttliche Komödie",
+   "place": "Ravenna",
+   "story": "Aus Florenz verbannt, vollendete Dante Alighieri seine Commedia kurz vor seinem Tod in Ravenna; auf Toskanisch statt Latein geschrieben, prägte sie die italienische Sprache."
+  },
+  {
+   "title": "Der Schwarze Tod",
+   "place": "Florenz",
+   "story": "Die Pest kam mit genuesischen Galeeren und tötete vielleicht die Hälfte der Menschen in Florenz, Siena und Venedig; Boccaccio ließ sein Decamerone unter Florentinern auf der Flucht vor ihr spielen."
+  },
+  {
+   "title": "Brunelleschis Kuppel",
+   "place": "Florenz",
+   "story": "Filippo Brunelleschis Kuppel über dem Florentiner Dom – die größte seit der Antike, ohne hölzernes Lehrgerüst errichtet – wurde vollendet und der Dom vom Papst geweiht."
+  },
+  {
+   "title": "Lorenzo der Prächtige",
+   "place": "Florenz",
+   "story": "Lorenzo de’ Medici übernahm die Führung der Bankiersfamilie, die Florenz lenkte, und gab ihr Geld für Botticelli, den jungen Michelangelo und die Platonische Akademie aus."
+  },
+  {
+   "title": "Das Abendmahl",
+   "place": "Mailand",
+   "story": "Leonardo da Vinci vollendete das Abendmahl an der Wand des Refektoriums von Santa Maria delle Grazie für Ludovico Sforza, den Herzog von Mailand."
+  },
+  {
+   "title": "Michelangelos David",
+   "place": "Piazza della Signoria, Florenz",
+   "story": "Michelangelos 5,2 Meter hoher Marmor-David, aus einem Block gehauen, den andere aufgegeben hatten, wurde vor dem Palazzo Vecchio als Symbol der Florentiner Republik aufgestellt."
+  },
+  {
+   "title": "Die Decke der Sixtinischen Kapelle",
+   "place": "Vatikanstadt",
+   "story": "Nach vier Jahren auf dem Gerüst enthüllte Michelangelo die Decke, die er für Papst Julius II. gemalt hatte: mehr als 300 Figuren, von der Erschaffung Adams bis zur Sintflut."
+  },
+  {
+   "title": "Der Sacco di Roma",
+   "place": "Rom",
+   "story": "Unbezahlte Truppen Kaiser Karls V. stürmten Rom und plünderten es monatelang, während Papst Clemens VII. sich in der Engelsburg verschanzte – Spanien beherrschte Italien danach 150 Jahre lang."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golf von Patras, Griechenland",
+   "story": "Die Galeeren Venedigs, Spaniens, Genuas und des Papstes vernichteten die osmanische Flotte in der letzten großen Schlacht der Ruderschiffe."
+  },
+  {
+   "title": "Galileis Fernrohr",
+   "place": "Padua",
+   "story": "Als Galilei sein Fernrohr auf Jupiter richtete, fand er vier Monde, die ihn umkreisen – ein Beleg gegen ein geozentrisches Weltbild. 1633 zwang ihn die Inquisition zum Widerruf."
+  },
+  {
+   "title": "Das Ende der Republik Venedig",
+   "place": "Venedig",
+   "story": "Vor Napoleons Armee beschloss der Große Rat das Ende der 1.100 Jahre alten Republik Venedig; Monate später übergab Napoleon die Stadt an Österreich."
+  },
+  {
+   "title": "Napoleons Königreich Italien",
+   "place": "Mailänder Dom",
+   "story": "Napoleon krönte sich in Mailand mit der Eisernen Krone der Langobarden zum König von Italien – der erste Staat namens Italien seit dem Mittelalter."
+  },
+  {
+   "title": "Garibaldi und der Zug der Tausend",
+   "place": "Marsala, Sizilien",
+   "story": "Giuseppe Garibaldi landete mit rund tausend Freiwilligen in roten Hemden in Marsala und nahm dem Bourbonenkönig in fünf Monaten Sizilien und Neapel ab."
+  },
+  {
+   "title": "Das Königreich Italien",
+   "place": "Turin",
+   "story": "Das erste italienische Parlament rief in Turin Viktor Emanuel II. zum König von Italien aus. „Wir haben Italien geschaffen“, sagte Massimo d’Azeglio, „jetzt müssen wir Italiener schaffen.“"
+  },
+  {
+   "title": "Rom wird Hauptstadt Italiens",
+   "place": "Porta Pia, Rom",
+   "story": "Nach dem Abzug der französischen Truppen durchbrachen italienische Soldaten an der Porta Pia die Mauern; der Kirchenstaat endete, und Rom wurde Hauptstadt."
+  },
+  {
+   "title": "Adua",
+   "place": "Adwa, Äthiopien",
+   "story": "Das Heer Kaiser Meneliks II. schlug eine italienische Invasionsarmee vernichtend und sicherte die Unabhängigkeit Äthiopiens; Italien behielt Eritrea."
+  },
+  {
+   "title": "Das Erdbeben von Messina",
+   "place": "Messina",
+   "story": "Ein Erdbeben und ein Tsunami zerstörten Messina und Reggio Calabria und töteten rund 80.000 Menschen – das verheerendste aufgezeichnete Erdbeben Europas."
+  },
+  {
+   "title": "Der Krieg um Libyen",
+   "place": "Tripolis",
+   "story": "Italien nahm dem Osmanischen Reich Libyen und den Dodekanes ab; seine Piloten flogen über der libyschen Wüste den ersten Luftangriff der Geschichte."
+  },
+  {
+   "title": "Die italienische Front",
+   "place": "Isonzo",
+   "story": "Im geheimen Londoner Vertrag mit österreichischen Gebieten geködert, zog Italien gegen Österreich-Ungarn in den Krieg und schlug elf Schlachten am Isonzo im Gebirge."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "Die italienische Offensive über die Piave ein Jahr nach der Niederlage von Caporetto zerschlug die österreichisch-ungarische Armee, die den Waffenstillstand von Villa Giusti unterzeichnete; rund 650.000 italienische Soldaten starben im Krieg."
+  },
+  {
+   "title": "Der Marsch auf Rom",
+   "place": "Rom",
+   "story": "Als faschistische Squadren auf Rom zogen, weigerte sich König Viktor Emanuel III., das Kriegsrecht zu verhängen, und ernannte Benito Mussolini zum Ministerpräsidenten; bis 1925 folgte die Diktatur."
+  },
+  {
+   "title": "Die Lateranverträge",
+   "place": "Vatikanstadt",
+   "story": "Italien und der Heilige Stuhl legten die „Römische Frage“ bei: Der Papst erkannte den italienischen Staat an, und die Vatikanstadt wurde ein unabhängiger Staat."
+  },
+  {
+   "title": "Der Überfall auf Äthiopien",
+   "place": "Äthiopien",
+   "story": "Mussolinis Armee fiel unter Einsatz von Giftgas in Äthiopien ein und nahm im Mai 1936 Addis Abeba ein; die Sanktionen des Völkerbunds scheiterten."
+  },
+  {
+   "title": "Italien tritt in den Krieg ein",
+   "place": "Piazza Venezia, Rom",
+   "story": "Von seinem Balkon erklärte Mussolini Frankreich und Großbritannien den Krieg, als Frankreich bereits fiel; die folgenden Niederlagen in Griechenland und Afrika machten Italien von Deutschland abhängig."
+  },
+  {
+   "title": "Der Sturz Mussolinis",
+   "place": "Rom",
+   "story": "Nach der alliierten Landung auf Sizilien stimmte der Große Faschistische Rat gegen Mussolini, und der König ließ ihn verhaften. Deutschland besetzte daraufhin den Norden, und Italiener kämpften auf beiden Seiten."
+  },
+  {
+   "title": "Der Tag der Befreiung",
+   "place": "Mailand",
+   "story": "Das Komitee der Partisanen rief beim Vorrücken der Alliierten im Norden zum Generalaufstand auf; Mailand und Turin wurden befreit, und Mussolini wurde Tage später gefasst und erschossen."
+  },
+  {
+   "title": "Italien wird Republik",
+   "place": "Rom",
+   "story": "Bei Italiens erster Abstimmung mit allgemeinem Wahlrecht entschieden sich 54 Prozent für die Republik und gegen die Monarchie; König Umberto II. ging ins Exil nach Portugal."
+  },
+  {
+   "title": "Das Wirtschaftswunder",
+   "place": "Turin",
+   "story": "Fiats winziger neuer 500 kam in den Handel, als Italien boomte – die Industrieproduktion verdoppelte sich in einem Jahrzehnt mehr als, und Millionen zogen aus dem Süden in die Fabriken des Nordens."
+  },
+  {
+   "title": "Die Olympischen Spiele in Rom",
+   "place": "Rom",
+   "story": "Rom richtete die Olympischen Spiele aus; der Äthiopier Abebe Bikila gewann barfuß den Marathon und lief im Fackelschein auf der Via Appia am Konstantinsbogen ins Ziel."
+  },
+  {
+   "title": "Die Flut von Florenz",
+   "place": "Florenz",
+   "story": "Der Arno trat über die Ufer und überflutete Florenz bis zu sechs Meter hoch; Millionen Bücher und Tausende Kunstwerke wurden beschädigt, und Freiwillige, die „Schlammengel“, kamen, um sie zu retten."
+  },
+  {
+   "title": "Die bleiernen Jahre",
+   "place": "Rom",
+   "story": "Die Roten Brigaden entführten den ehemaligen Ministerpräsidenten Aldo Moro und ermordeten ihn nach 55 Tagen – der dunkelste Moment eines Jahrzehnts linken und rechten Terrors."
+  },
+  {
+   "title": "Gegen die Mafia",
+   "place": "Palermo",
+   "story": "Die Cosa Nostra ermordete die Richter Giovanni Falcone und Paolo Borsellino, die Hunderte Mafiosi vor Gericht gebracht hatten; im selben Jahr fegten die Mani-pulite-Ermittlungen die alten Parteien hinweg."
+  },
+  {
+   "title": "Der Euro",
+   "place": "Rom",
+   "story": "Euro-Banknoten und -Münzen ersetzten nach 140 Jahren die Lira; Italien war 1999 Gründungsmitglied des Euro gewesen."
+  }
+ ]
+}

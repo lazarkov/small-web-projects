@@ -1,0 +1,312 @@
+{
+ "leaders": [
+  [
+   "Džordž Vašington",
+   "Predsednik"
+  ],
+  [
+   "Džon Adams",
+   "Predsednik"
+  ],
+  [
+   "Tomas Džeferson",
+   "Predsednik"
+  ],
+  [
+   "Džejms Medison",
+   "Predsednik"
+  ],
+  [
+   "Džejms Monro",
+   "Predsednik"
+  ],
+  [
+   "Džon Kvinsi Adams",
+   "Predsednik"
+  ],
+  [
+   "Endru Džekson",
+   "Predsednik"
+  ],
+  [
+   "Martin van Bjuren",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Henri Harison",
+   "Predsednik"
+  ],
+  [
+   "Džon Tajler",
+   "Predsednik"
+  ],
+  [
+   "Džejms K. Polk",
+   "Predsednik"
+  ],
+  [
+   "Zakari Tejlor",
+   "Predsednik"
+  ],
+  [
+   "Milard Filmor",
+   "Predsednik"
+  ],
+  [
+   "Frenklin Pirs",
+   "Predsednik"
+  ],
+  [
+   "Džejms Bjukenen",
+   "Predsednik"
+  ],
+  [
+   "Abraham Linkoln",
+   "Predsednik"
+  ],
+  [
+   "Endru Džonson",
+   "Predsednik"
+  ],
+  [
+   "Julisiz S. Grant",
+   "Predsednik"
+  ],
+  [
+   "Raterford B. Hejz",
+   "Predsednik"
+  ],
+  [
+   "Džejms A. Garfild",
+   "Predsednik"
+  ],
+  [
+   "Čester A. Artur",
+   "Predsednik"
+  ],
+  [
+   "Grover Klivlend",
+   "Predsednik"
+  ],
+  [
+   "Bendžamin Harison",
+   "Predsednik"
+  ],
+  [
+   "Grover Klivlend",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Mekinli",
+   "Predsednik"
+  ],
+  [
+   "Teodor Ruzvelt",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Hauard Taft",
+   "Predsednik"
+  ],
+  [
+   "Vudro Vilson",
+   "Predsednik"
+  ],
+  [
+   "Voren G. Harding",
+   "Predsednik"
+  ],
+  [
+   "Kalvin Kulidž",
+   "Predsednik"
+  ],
+  [
+   "Herbert Huver",
+   "Predsednik"
+  ],
+  [
+   "Frenklin D. Ruzvelt",
+   "Predsednik"
+  ],
+  [
+   "Hari S. Truman",
+   "Predsednik"
+  ],
+  [
+   "Dvajt D. Ajzenhauer",
+   "Predsednik"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Džejmstaun",
+   "place": "Virdžinija",
+   "story": "Virdžinijska kompanija osnovala je prvo stalno englesko naselje u Severnoj Americi, na zemlji Konfederacije Pouhatan - seme prve od trinaest kolonija."
+  },
+  {
+   "title": "Kolonija Plimut",
+   "place": "Plimut, Masačusets",
+   "story": "Hodočasnici s Mejflauera naselili su se u Plimutu. Za dve decenije puritanske kolonije proširile su se po Novoj Engleskoj."
+  },
+  {
+   "title": "Novi Amsterdam postaje Njujork",
+   "place": "Menhetn",
+   "story": "Engleski ratni brodovi zauzeli su holandsku koloniju Novu Nizozemsku bez borbe, spojivši engleske kolonije Nove Engleske i Čezapika u jednu obalu."
+  },
+  {
+   "title": "Džordžija, trinaesta kolonija",
+   "place": "Savana, Džordžija",
+   "story": "Džejms Ogltorp osnovao je Savanu kao tampon između Južne Karoline i španske Floride, dovršivši Trinaest kolonija."
+  },
+  {
+   "title": "Proglasna linija",
+   "place": "Apalačke planine",
+   "story": "Posle pobede u Francusko-indijanskom ratu, Britanija je zabranila kolonijalno naseljavanje zapadno od Apalača da bi očuvala mir sa starosedelačkim narodima - ograničenje koje su kolonisti zamerali."
+  },
+  {
+   "title": "Trinaest kolonija proglašava nezavisnost",
+   "place": "Filadelfija",
+   "story": "Kontinentalni kongres proglasio je trinaest kolonija, od Nju Hempšira do Džordžije, slobodnim i nezavisnim državama."
+  },
+  {
+   "title": "Pariski mir",
+   "place": "Pariz",
+   "story": "Britanija je priznala nezavisnost Amerike, s granicama koje su se protezale na zapad do Misisipija, na sever do Velikih jezera i na jug do španske Floride."
+  },
+  {
+   "title": "Severozapadna uredba",
+   "place": "Severozapadna teritorija",
+   "story": "Kongres je uredio zemlje severno od reke Ohajo, zabranio tamo ropstvo i postavio pravila po kojima teritorije postaju ravnopravne savezne države."
+  },
+  {
+   "title": "Delaver, prva savezna država",
+   "place": "Dover, Delaver",
+   "story": "Delaver je postao prva država koja je ratifikovala Ustav. Roud Ajlend, poslednja od trinaest, usledio je 1790."
+  },
+  {
+   "title": "Kupovina Luizijane",
+   "place": "Nju Orleans",
+   "story": "Sjedinjene Države kupile su francusko pravo na oko 2,1 milion km² između Misisipija i Stenovitih planina za 15 miliona dolara, otprilike udvostručivši svoju površinu. Sama zemlja ostala je uglavnom u rukama starosedelaca."
+  },
+  {
+   "title": "Luis i Klark",
+   "place": "Sent Luis",
+   "story": "Merivedar Luis i Vilijam Klark krenuli su da kartiraju novu teritoriju i stigli do Pacifika 1805, uz pomoć šošonske vodičice Sakagaveje."
+  },
+  {
+   "title": "49. paralela",
+   "place": "Severne Velike ravnice",
+   "story": "Sjedinjene Države i Britanija utvrdile su granicu duž 49. paralele od Jezera šuma do Stenovitih planina i dogovorile se da dele Oregonsku zemlju."
+  },
+  {
+   "title": "Florida",
+   "place": "Florida",
+   "story": "Španija je ustupila Floridu i pristala na granicu s Novom Španijom koja je išla od Meksičkog zaliva do Pacifika."
+  },
+  {
+   "title": "Misurijski kompromis",
+   "place": "Misuri",
+   "story": "Misuri je primljen kao robovlasnička, a Mejn kao slobodna država, a ropstvo je zabranjeno u ostatku kupljene Luizijane severno od 36°30′ - linija koja je važila do 1854."
+  },
+  {
+   "title": "Staza suza",
+   "place": "Nju Ečota, Džordžija",
+   "story": "Na osnovu Zakona o preseljenju Indijanaca, Čeroki, Moskogi, Seminoli, Čikaso i Čokto proterani su s Jugoistoka na Indijansku teritoriju. Hiljade su umrle; samo preseljenje Čerokija odnelo je oko 4.000 života."
+  },
+  {
+   "title": "Pripajanje Teksasa",
+   "place": "Ostin, Teksas",
+   "story": "Republika Teksas, nezavisna od Meksika od 1836, ušla je u Uniju kao 28. država. Meksiko nikada nije priznao njenu nezavisnost, i usledio je rat."
+  },
+  {
+   "title": "Oregonski ugovor",
+   "place": "Fort Vankuver",
+   "story": "Britanija i Sjedinjene Države podelile su Oregonsku zemlju duž 49. paralele, čime su SAD dobile buduće države Oregon, Vašington i Ajdaho."
+  },
+  {
+   "title": "Meksička cesija",
+   "place": "Gvadalupe Idalgo, Meksiko",
+   "story": "Okončavši Meksičko-američki rat, Meksiko je ustupio Kaliforniju, Nevadu, Jutu i veći deo Arizone i Novog Meksika - oko polovine svoje teritorije - za 15 miliona dolara."
+  },
+  {
+   "title": "Kalifornijska zlatna groznica",
+   "place": "Koloma, Kalifornija",
+   "story": "Zlato kod Saterove pilane privuklo je oko 300.000 ljudi na zapad. Kalifornija je postala savezna država 1850, a njeno starosedelačko stanovništvo se urušilo usred bolesti i nasilja."
+  },
+  {
+   "title": "Gadsdenova kupovina",
+   "place": "Tuson, Arizona",
+   "story": "Sjedinjene Države platile su Meksiku 10 miliona dolara za pojas južne Arizone i Novog Meksika, potreban za južnu železničku trasu. Njome je zaokružena kopnena granica."
+  },
+  {
+   "title": "Zakon o okućnicama",
+   "place": "Beatris, Nebraska",
+   "story": "Doseljenici su mogli dobiti 65 hektara javne zemlje ako je obrađuju pet godina. Dodeljeno je oko 1,6 miliona okućnica, velikim delom na zemlji oduzetoj starosedelačkim narodima."
+  },
+  {
+   "title": "Kupovina Aljaske",
+   "place": "Sitka, Aljaska",
+   "story": "Rusija je prodala Aljasku za 7,2 miliona dolara, oko pet centi po hektaru. Tada ismevana kao „Sjuardova ludost“, kasnije je dala zlato i naftu."
+  },
+  {
+   "title": "Veliki sijuški rat",
+   "place": "Litl Bighorn, Montana",
+   "story": "Pošto je zlato pronađeno u Crnim planinama, vojska je krenula protiv Lakota i Čejena. Uprkos njihovoj pobedi kod Litl Bighorna, SAD su 1877. zauzele Crne planine."
+  },
+  {
+   "title": "Oklahomska trka za zemlju",
+   "place": "Gatri, Oklahoma",
+   "story": "U podne je oko 50.000 doseljenika pojurilo da zauzme zemlju na Indijanskoj teritoriji otvorenoj za naseljavanje, osnovavši Gatri i Oklahoma Siti za jedan dan."
+  },
+  {
+   "title": "Ranjeno Koleno",
+   "place": "Ranjeno Koleno, Južna Dakota",
+   "story": "Američki vojnici ubili su oko 250 lakotskih muškaraca, žena i dece. Iste godine Biro za popis proglasio je granicu naseljavanja zatvorenom."
+  },
+  {
+   "title": "Pripajanje Havaja",
+   "place": "Honolulu",
+   "story": "Pet godina pošto je grupa uglavnom američkih poslovnih ljudi, uz podršku američkih marinaca, zbacila kraljicu Lilijuokalani, Kongres je zajedničkom rezolucijom pripojio Havaje, a havajska zastava spuštena je na palati Iolani."
+  },
+  {
+   "title": "Prekomorsko carstvo",
+   "place": "San Huan, Portoriko",
+   "story": "Posle Špansko-američkog rata, Španija je ustupila Portoriko, Guam i Filipine Sjedinjenim Državama. Portorikanci su postali državljani SAD 1917."
+  },
+  {
+   "title": "Američka Samoa",
+   "place": "Pago Pago",
+   "story": "Samoanski poglavice s Tutuile ustupili su ostrvo Sjedinjenim Državama pošto je ugovor podelio Samoanska ostrva između Nemačke i SAD."
+  },
+  {
+   "title": "Zona Panamskog kanala",
+   "place": "Zona Panamskog kanala",
+   "story": "Sjedinjene Države preuzele su kontrolu nad pojasom širokim 16 km preko Paname da bi izgradile kanal. Vraćen je Panami u fazama, okončanim 1999."
+  },
+  {
+   "title": "48 država",
+   "place": "Finiks, Arizona",
+   "story": "Arizona je postala 48. država, nekoliko nedelja posle Novog Meksika, popunivši poslednji deo kopnenih Sjedinjenih Država."
+  },
+  {
+   "title": "Američka Devičanska ostrva",
+   "place": "Šarlot Amali",
+   "story": "Danska je prodala svoja karipska ostrva Sent Tomas, Sent Džon i Sent Kroa Sjedinjenim Državama za 25 miliona dolara u zlatu."
+  },
+  {
+   "title": "Nezavisnost Filipina",
+   "place": "Manila",
+   "story": "Posle gotovo pola veka američke vlasti i japanske okupacije u Drugom svetskom ratu, Filipini su postali nezavisna republika."
+  },
+  {
+   "title": "Aljaska, 49. država",
+   "place": "Džuno, Aljaska",
+   "story": "Aljaska je postala 49. država i daleko najveća, više nego dvostruko veća od Teksasa."
+  },
+  {
+   "title": "Havaji, 50. država",
+   "place": "Honolulu",
+   "story": "Havaji su postali 50. i najnovija država pošto su ostrvljani ogromnom većinom glasali za to, čime su Sjedinjene Države dobile današnji oblik."
+  }
+ ]
+}

@@ -6,7 +6,7 @@
  *
  * Each row: [month, day, year, title, timeline id, event slug, image or ""].
  */
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { Plugin } from 'vite';
@@ -26,8 +26,21 @@ interface Raw {
   image?: string | null;
 }
 
-export function onThisDayRows(root: string): OnThisDayRow[] {
-  const pub = (p: string) => JSON.parse(readFileSync(join(root, 'public', p), 'utf8'));
+/** A data file in a language: its translated copy where there is one (titles in that language, `en` the English). */
+function reader(root: string, lang: string) {
+  return (p: string) => {
+    const tr = join(root, 'public', p.replace(/^data\//, `data/${lang}/`));
+    return JSON.parse(readFileSync(lang !== 'en' && existsSync(tr) ? tr : join(root, 'public', p), 'utf8'));
+  };
+}
+/** Languages with translated data (public/data/<lang>/ui.json). */
+function languages(root: string): string[] {
+  const dir = join(root, 'public', 'data');
+  return ['en', ...readdirSync(dir).filter((d) => existsSync(join(dir, d, 'ui.json')))];
+}
+
+export function onThisDayRows(root: string, lang = 'en'): OnThisDayRow[] {
+  const pub = reader(root, lang);
   const rows: OnThisDayRow[] = [];
   for (const m of ALL_META) {
     const events: Raw[] =
@@ -36,7 +49,8 @@ export function onThisDayRows(root: string): OnThisDayRow[] {
         : m.id === 'science'
           ? pub('data/science/discoveries.json')
           : pub(`data/history/${m.id}.json`).events; // the Solar System's file is there too
-    const slugs = eventSlugs(events);
+    // Event pages are named from the English titles in every language.
+    const slugs = eventSlugs(events.map((e) => ({ ...e, title: (e as Raw & { en?: string }).en ?? e.title })));
     events.forEach((e, i) => {
       let md: [number, number] | null = null;
       if (e.when?.length) md = [e.when[0], e.when[1]];
@@ -63,8 +77,8 @@ export interface TimelineCard {
  * largest file is taken - usually a photograph or a painting, not a flag or
  * a diagram, which compress small.
  */
-export function timelineCards(root: string): TimelineCard[] {
-  const pub = (p: string) => JSON.parse(readFileSync(join(root, 'public', p), 'utf8'));
+export function timelineCards(root: string, lang = 'en'): TimelineCard[] {
+  const pub = reader(root, lang);
   const cards: TimelineCard[] = [];
   // No two cards with one picture (Sarajevo is in two timelines; so is John Cabot) - nor the home page's own three.
   // Pictures are told apart by their Commons page: two timelines may keep copies of one file.
@@ -112,21 +126,22 @@ export function onThisDay(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0] ?? '';
-        if (path.endsWith('/data/on-this-day.json')) {
+        const m = path.match(/\/data\/(?:(\w\w)\/)?(on-this-day|timeline-cards)\.json$/);
+        if (m) {
           res.setHeader('Content-Type', 'application/json');
-          return res.end(JSON.stringify(onThisDayRows(root)));
-        }
-        if (path.endsWith('/data/timeline-cards.json')) {
-          res.setHeader('Content-Type', 'application/json');
-          return res.end(JSON.stringify(timelineCards(root)));
+          const lang = m[1] ?? 'en';
+          return res.end(JSON.stringify(m[2] === 'on-this-day' ? onThisDayRows(root, lang) : timelineCards(root, lang)));
         }
         next();
       });
     },
     closeBundle() {
-      mkdirSync(join(outDir, 'data'), { recursive: true });
-      writeFileSync(join(outDir, 'data', 'on-this-day.json'), JSON.stringify(onThisDayRows(root)));
-      writeFileSync(join(outDir, 'data', 'timeline-cards.json'), JSON.stringify(timelineCards(root)));
+      for (const lang of languages(root)) {
+        const dir = lang === 'en' ? join(outDir, 'data') : join(outDir, 'data', lang);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, 'on-this-day.json'), JSON.stringify(onThisDayRows(root, lang)));
+        writeFileSync(join(dir, 'timeline-cards.json'), JSON.stringify(timelineCards(root, lang)));
+      }
     },
   };
 }

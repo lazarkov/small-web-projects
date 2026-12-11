@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import type { SurfacePainter } from '../texture';
 import { A, fillWithin, frontLine, lineAt, spellSide, type Front, type Pt, type Side, type Spell, type WarDef, type YMD } from './war';
 
@@ -79,7 +80,7 @@ const ORIGIN: Record<string, Pt> = {
 
 const FRONTS: Front[] = [
   {
-    name: 'Korean War', allied: 'UN Command', axis: 'Communist',
+    name: t('Korean War'), allied: t('UN Command'), axis: t('Communist'),
     keys: [
       [[1950, 6, 25], A(127.0, 37.3, 98_000), A(127.0, 38.3, 135_000)],
       [[1950, 9, 15], A(128.7, 35.6, 140_000), A(128.3, 36.1, 98_000)],
@@ -90,7 +91,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Vietnam War', allied: 'US & South Vietnamese', axis: 'North Vietnamese & Viet Cong',
+    name: t('Vietnam War'), allied: t('US & South Vietnamese'), axis: t('North Vietnamese & Viet Cong'),
     keys: [
       [[1965, 3, 8], A(107.3, 15.6, 600_000), A(106.4, 16.9, 230_000)],
       [[1968, 1, 30], A(107.3, 15.6, 1_400_000), A(106.4, 16.9, 450_000)],
@@ -99,7 +100,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Soviet-Afghan War', allied: 'Mujahideen', axis: 'Soviet',
+    name: t('Soviet-Afghan War'), allied: t('Mujahideen'), axis: t('Soviet'),
     keys: [
       [[1979, 12, 27], A(70.4, 34.9, 100_000), A(69.0, 34.4, 80_000)],
       [[1985, 6, 1], A(70.4, 34.9, 200_000), A(69.0, 34.4, 115_000)],
@@ -167,10 +168,10 @@ export const COLD_WAR: WarDef = {
   fronts: FRONTS,
   drawLines,
   powerSide: POWER_SIDE,
-  key: { allied: 'NATO, from the day each member joined', axis: 'the Warsaw Pact (from 1955), and the Soviet bloc before it' },
+  key: { allied: t('NATO, from the day each member joined'), axis: t('the Warsaw Pact (from 1955), and the Soviet bloc before it') },
   sources: [
-    { label: 'NATO and the Warsaw Pact', cite: 'Dates of accession and withdrawal from the treaties; each country coloured whole' },
-    { label: 'Fronts and armies', cite: 'Korea, Vietnam and Afghanistan from the campaign maps and commonly cited troop strengths (Wikipedia); approximate' },
-    { label: 'Population and GDP', cite: 'Maddison Project, in 1990 international (Geary-Khamis) dollars; UN population estimates' },
+    { label: t('NATO and the Warsaw Pact'), cite: t('Dates of accession and withdrawal from the treaties; each country coloured whole') },
+    { label: t('Fronts and armies'), cite: t('Korea, Vietnam and Afghanistan from the campaign maps and commonly cited troop strengths (Wikipedia); approximate') },
+    { label: t('Population and GDP'), cite: t('Maddison Project, in 1990 international (Geary-Khamis) dollars; UN population estimates') },
   ],
 };

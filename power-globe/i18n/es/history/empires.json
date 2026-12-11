@@ -1,0 +1,272 @@
+{
+ "leaders": [
+  [
+   "Sargón de Acad",
+   "Rey de Acad"
+  ],
+  [
+   "Ciro el Grande",
+   "Rey de Persia"
+  ],
+  [
+   "Darío el Grande",
+   "Rey de Persia"
+  ],
+  [
+   "Alejandro Magno",
+   "Rey de Macedonia"
+  ],
+  [
+   "Ashoka",
+   "Emperador maurya"
+  ],
+  [
+   "Emperador Wu de Han",
+   "Emperador Han"
+  ],
+  [
+   "Augusto",
+   "Emperador romano"
+  ],
+  [
+   "Trajano",
+   "Emperador romano"
+  ],
+  [
+   "Emperador Taizong de Tang",
+   "Emperador Tang"
+  ],
+  [
+   "Al-Walid I",
+   "Califa omeya"
+  ],
+  [
+   "Harún al-Rashid",
+   "Califa abasí"
+  ],
+  [
+   "Gengis Kan",
+   "Gran kan de los mongoles"
+  ],
+  [
+   "Kublai Kan",
+   "Gran kan y emperador Yuan"
+  ],
+  [
+   "Emperador Yongle",
+   "Emperador Ming"
+  ],
+  [
+   "Solimán el Magnífico",
+   "Sultán otomano"
+  ],
+  [
+   "Akbar",
+   "Emperador mogol"
+  ],
+  [
+   "Felipe II de España",
+   "Rey de España"
+  ],
+  [
+   "Aurangzeb",
+   "Emperador mogol"
+  ],
+  [
+   "Emperador Kangxi",
+   "Emperador Qing"
+  ],
+  [
+   "Pedro el Grande",
+   "Zar y emperador de Rusia"
+  ],
+  [
+   "Emperador Qianlong",
+   "Emperador Qing"
+  ],
+  [
+   "Catalina la Grande",
+   "Emperatriz de Rusia"
+  ],
+  [
+   "Reina Victoria",
+   "Reina del Reino Unido, emperatriz de la India"
+  ],
+  [
+   "Jorge V",
+   "Rey-emperador del Imperio británico"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La Acad de Sargón",
+   "place": "Acad (Mesopotamia)",
+   "story": "Sargón de Acad conquistó las ciudades-estado sumerias y gobernó desde el golfo Pérsico hacia el Mediterráneo: a menudo se le llama el primer imperio del mundo. Nunca se ha encontrado el emplazamiento de su capital."
+  },
+  {
+   "title": "Ciro funda Persia",
+   "place": "Pasargada (Irán)",
+   "story": "Ciro el Grande derrocó a los medos, tomó Lidia y Babilonia, fundó el Imperio persa aqueménida y gobernó a sus muchos pueblos con una tolerancia poco común."
+  },
+  {
+   "title": "Persia en su apogeo",
+   "place": "Persépolis (Irán)",
+   "story": "Con Darío el Grande, Persia se extendía de los Balcanes y Egipto al Indo, unida por el Camino Real y administrada mediante una veintena de provincias llamadas satrapías."
+  },
+  {
+   "title": "Gaugamela",
+   "place": "Gaugamela (Irak)",
+   "story": "Alejandro de Macedonia derrotó a Darío III, y el Imperio persa cayó en sus manos; en un año había tomado Babilonia, Susa y Persépolis."
+  },
+  {
+   "title": "Muere Alejandro",
+   "place": "Babilonia",
+   "story": "Alejandro murió en Babilonia a los 32 años, soberano de un imperio de Grecia al Indo que había construido en poco más de una década. Sus generales pronto se lo repartieron."
+  },
+  {
+   "title": "El Imperio maurya",
+   "place": "Pataliputra (India)",
+   "story": "Chandragupta Maurya tomó el trono de Magadha y llegó a unificar la mayor parte del norte de la India: el primer imperio que abarcó gran parte del subcontinente."
+  },
+  {
+   "title": "Ashoka y Kalinga",
+   "place": "Dhauli (Odisha)",
+   "story": "Horrorizado por la matanza de su conquista de Kalinga, el emperador maurya Ashoka abrazó el budismo y grabó edictos en rocas y columnas por toda la India llamando a la paz."
+  },
+  {
+   "title": "La dinastía Han",
+   "place": "Chang’an",
+   "story": "Liu Bang, antiguo funcionario de aldea, ganó las guerras que siguieron al colapso de los Qin y fundó la dinastía Han, que gobernó China durante cuatro siglos."
+  },
+  {
+   "title": "Augusto, primer emperador",
+   "place": "Roma",
+   "story": "El Senado dio a Octavio el nombre de Augusto, y la República romana se convirtió en un imperio en todo salvo en el nombre: comenzaban dos siglos de Pax Romana."
+  },
+  {
+   "title": "Roma en su máxima extensión",
+   "place": "Roma",
+   "story": "Tras las conquistas de Dacia y Mesopotamia por Trajano, el Imperio romano alcanzó su mayor extensión, de la frontera de Escocia al golfo Pérsico."
+  },
+  {
+   "title": "El fin de los Han",
+   "place": "Xuchang (China)",
+   "story": "El último emperador Han cedió el trono al caudillo Cao Pi, y China se dividió en los Tres Reinos."
+  },
+  {
+   "title": "La caída de Roma en Occidente",
+   "place": "Rávena (Italia)",
+   "story": "El general germánico Odoacro depuso al niño emperador Rómulo Augústulo. El Imperio de Occidente había desaparecido; el de Oriente, gobernado desde Constantinopla, duró casi mil años más."
+  },
+  {
+   "title": "La dinastía Tang",
+   "place": "Chang’an",
+   "story": "Los Tang tomaron el poder en Chang’an, entonces la mayor ciudad del mundo. Con Taizong y sus herederos, China se adentró en Asia Central: una edad de oro de la poesía y el comercio."
+  },
+  {
+   "title": "Los omeyas llegan a Hispania",
+   "place": "Gibraltar",
+   "story": "Tariq ibn Ziyad cruzó a Hispania. En una década, el Califato omeya, gobernado desde Damasco, iba del Atlántico al Indo: el mayor imperio hasta entonces."
+  },
+  {
+   "title": "Bagdad",
+   "place": "Bagdad",
+   "story": "Los abasíes, que habían derrocado a los omeyas en 750, fundaron Bagdad como su capital circular. Con Harún al-Rashid se convirtió en un centro de la ciencia y el saber."
+  },
+  {
+   "title": "Gengis Kan",
+   "place": "Río Onón (Mongolia)",
+   "story": "Una asamblea de las tribus de la estepa proclamó a Temuyín Gengis Kan. Sus jinetes conquistaron después el norte de China, Asia Central y Persia."
+  },
+  {
+   "title": "El saqueo de Bagdad",
+   "place": "Bagdad",
+   "story": "Los ejércitos mongoles de Hulagu tomaron Bagdad y mataron al último califa abasí, poniendo fin a cinco siglos de califato en la ciudad."
+  },
+  {
+   "title": "Los mongoles en su máxima extensión",
+   "place": "Janbalic (Pekín)",
+   "story": "Kublai Kan completó la conquista de la China Song. Los dominios mongoles abarcaban ya unos 24 millones de km²: el mayor imperio terrestre continuo de la historia."
+  },
+  {
+   "title": "El beylicato de Osmán",
+   "place": "Söğüt (Turquía)",
+   "story": "Osmán, un jefe fronterizo turco de Anatolia, fundó la dinastía que dio origen al Imperio otomano, que duró más de seiscientos años."
+  },
+  {
+   "title": "La dinastía Ming",
+   "place": "Nankín",
+   "story": "Zhu Yuanzhang, antiguo campesino y monje, expulsó a los mongoles de China y proclamó la dinastía Ming, que construyó la mayor parte de la Gran Muralla que hoy se conserva."
+  },
+  {
+   "title": "La caída de Constantinopla",
+   "place": "Constantinopla",
+   "story": "Mehmed II abrió brecha en las murallas de Constantinopla con cañones gigantes, puso fin al Imperio romano de Oriente e hizo de la ciudad la capital otomana."
+  },
+  {
+   "title": "El Imperio mogol",
+   "place": "Panipat (India)",
+   "story": "Babur, descendiente de Tamerlán y de Gengis Kan, derrotó al sultán de Delhi con cañones y caballería y fundó el Imperio mogol."
+  },
+  {
+   "title": "Solimán ante Viena",
+   "place": "Viena",
+   "story": "Solimán el Magnífico sitió Viena. No logró tomarla, pero su imperio se extendía de Hungría y Argelia a Bagdad y el mar Rojo."
+  },
+  {
+   "title": "El imperio donde nunca se ponía el sol",
+   "place": "Lisboa",
+   "story": "Felipe II de España ocupó el trono de Portugal y unió dos imperios globales, de México y Perú a Filipinas, llamadas así en su honor."
+  },
+  {
+   "title": "Los Qing toman Pekín",
+   "place": "Pekín",
+   "story": "Después de que los rebeldes tomaran Pekín y el último emperador Ming se ahorcara, los ejércitos manchúes entraron en la ciudad y fundaron la dinastía Qing."
+  },
+  {
+   "title": "Los mogoles en su apogeo",
+   "place": "Ahmednagar (India)",
+   "story": "Aurangzeb murió tras extender el dominio mogol sobre casi todo el subcontinente, su mayor extensión. Las guerras y revueltas pronto desmembraron el imperio."
+  },
+  {
+   "title": "El Imperio ruso",
+   "place": "San Petersburgo",
+   "story": "Tras vencer a Suecia, Pedro el Grande tomó el título de emperador. Rusia llegaría a extenderse a través de Asia hasta Alaska, cerca de una sexta parte de las tierras de la Tierra."
+  },
+  {
+   "title": "Los Qing en su apogeo",
+   "place": "Kasgar (Xinjiang)",
+   "story": "Los ejércitos del emperador Qianlong completaron la conquista de los dzungares y la cuenca del Tarim, y llevaron a la China Qing a su mayor extensión, unos 13 millones de km²."
+  },
+  {
+   "title": "El Raj británico",
+   "place": "Allahabad (India)",
+   "story": "Tras la rebelión india de 1857, el último emperador mogol fue desterrado y la Corona británica asumió el gobierno de la India en lugar de la Compañía de las Indias Orientales."
+  },
+  {
+   "title": "El último emperador de China",
+   "place": "Pekín",
+   "story": "El niño emperador Puyi abdicó tras la Revolución de Xinhai, lo que puso fin a los Qing y a más de dos mil años de gobierno imperial en China."
+  },
+  {
+   "title": "La caída de los zares",
+   "place": "Pskov (Rusia)",
+   "story": "Con Petrogrado sublevado y la guerra yendo mal, Nicolás II abdicó a bordo de su tren en Pskov, poniendo fin a tres siglos de gobierno de los Románov."
+  },
+  {
+   "title": "El mayor imperio de la historia",
+   "place": "Londres",
+   "story": "Con los mandatos obtenidos tras la Primera Guerra Mundial, el Imperio británico abarcaba cerca de una cuarta parte de las tierras del mundo y gobernaba a aproximadamente una cuarta parte de su población."
+  },
+  {
+   "title": "El fin de los otomanos",
+   "place": "Ankara",
+   "story": "La Gran Asamblea Nacional de Ankara abolió el sultanato otomano; el último sultán huyó al exilio y Turquía se convirtió en república al año siguiente."
+  },
+  {
+   "title": "La devolución de Hong Kong",
+   "place": "Hong Kong",
+   "story": "Gran Bretaña devolvió Hong Kong a China, un acontecimiento que a menudo se considera el fin del Imperio británico. Cincuenta años antes, la India y Pakistán habían obtenido la independencia."
+  }
+ ]
+}

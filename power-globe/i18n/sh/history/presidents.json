@@ -1,0 +1,429 @@
+{
+ "leaders": [
+  [
+   "Džordž Vašington",
+   "Predsednik"
+  ],
+  [
+   "Džon Adams",
+   "Predsednik"
+  ],
+  [
+   "Tomas Džeferson",
+   "Predsednik"
+  ],
+  [
+   "Džejms Medison",
+   "Predsednik"
+  ],
+  [
+   "Džejms Monro",
+   "Predsednik"
+  ],
+  [
+   "Džon Kvinsi Adams",
+   "Predsednik"
+  ],
+  [
+   "Endru Džekson",
+   "Predsednik"
+  ],
+  [
+   "Martin van Bjuren",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Henri Harison",
+   "Predsednik"
+  ],
+  [
+   "Džon Tajler",
+   "Predsednik"
+  ],
+  [
+   "Džejms K. Polk",
+   "Predsednik"
+  ],
+  [
+   "Zakari Tejlor",
+   "Predsednik"
+  ],
+  [
+   "Milard Filmor",
+   "Predsednik"
+  ],
+  [
+   "Frenklin Pirs",
+   "Predsednik"
+  ],
+  [
+   "Džejms Bjukenen",
+   "Predsednik"
+  ],
+  [
+   "Abraham Linkoln",
+   "Predsednik"
+  ],
+  [
+   "Endru Džonson",
+   "Predsednik"
+  ],
+  [
+   "Julisiz S. Grant",
+   "Predsednik"
+  ],
+  [
+   "Raterford B. Hejz",
+   "Predsednik"
+  ],
+  [
+   "Džejms A. Garfild",
+   "Predsednik"
+  ],
+  [
+   "Čester A. Artur",
+   "Predsednik"
+  ],
+  [
+   "Grover Klivlend",
+   "Predsednik"
+  ],
+  [
+   "Bendžamin Harison",
+   "Predsednik"
+  ],
+  [
+   "Grover Klivlend",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Mekinli",
+   "Predsednik"
+  ],
+  [
+   "Teodor Ruzvelt",
+   "Predsednik"
+  ],
+  [
+   "Vilijam Hauard Taft",
+   "Predsednik"
+  ],
+  [
+   "Vudro Vilson",
+   "Predsednik"
+  ],
+  [
+   "Voren G. Harding",
+   "Predsednik"
+  ],
+  [
+   "Kalvin Kulidž",
+   "Predsednik"
+  ],
+  [
+   "Herbert Huver",
+   "Predsednik"
+  ],
+  [
+   "Frenklin D. Ruzvelt",
+   "Predsednik"
+  ],
+  [
+   "Hari S. Truman",
+   "Predsednik"
+  ],
+  [
+   "Dvajt D. Ajzenhauer",
+   "Predsednik"
+  ],
+  [
+   "Džon F. Kenedi",
+   "Predsednik"
+  ],
+  [
+   "Lindon B. Džonson",
+   "Predsednik"
+  ],
+  [
+   "Ričard Nikson",
+   "Predsednik"
+  ],
+  [
+   "Džerald Ford",
+   "Predsednik"
+  ],
+  [
+   "Džimi Karter",
+   "Predsednik"
+  ],
+  [
+   "Ronald Regan",
+   "Predsednik"
+  ],
+  [
+   "Džordž H. V. Buš",
+   "Predsednik"
+  ],
+  [
+   "Bil Klinton",
+   "Predsednik"
+  ],
+  [
+   "Džordž V. Buš",
+   "Predsednik"
+  ],
+  [
+   "Barak Obama",
+   "Predsednik"
+  ],
+  [
+   "Donald Tramp",
+   "Predsednik"
+  ],
+  [
+   "Džo Bajden",
+   "Predsednik"
+  ],
+  [
+   "Donald Tramp",
+   "Predsednik"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Vašington polaže zakletvu",
+   "place": "Federal Hol, Njujork",
+   "story": "Džordž Vašington položio je zakletvu kao prvi predsednik na balkonu Federal Hola. Povukavši se posle dva mandata, postavio je presedan koji je važio do 1940."
+  },
+  {
+   "title": "Zakoni o strancima i pobuni",
+   "place": "Filadelfija",
+   "story": "Tokom neobjavljenog pomorskog rata s Francuskom, Džon Adams potpisao je zakone protiv „buntovničke“ kritike vlade. Reakcija na njih pomogla je Džefersonu da pobedi na izborima 1800."
+  },
+  {
+   "title": "Kupovina Luizijane",
+   "place": "Nju Orleans",
+   "story": "Tomas Džeferson kupio je francusko pravo na oko 2,1 milion km² zapadno od Misisipija za 15 miliona dolara, otprilike udvostručivši površinu zemlje."
+  },
+  {
+   "title": "Rat 1812",
+   "place": "Vašington",
+   "story": "Na zahtev Džejmsa Medisona, Kongres je objavio rat Britaniji zbog trgovinskih ograničenja i prisilnog regrutovanja mornara. Britanske trupe spalile su Vašington 1814, pre nego što je mir vratio stare granice."
+  },
+  {
+   "title": "Monroova doktrina",
+   "place": "Vašington",
+   "story": "U godišnjoj poruci Džejms Monro upozorio je Evropu da ne osniva nove kolonije u Amerikama - načelo koje je vek vodilo spoljnu politiku SAD."
+  },
+  {
+   "title": "Carina gnusobe",
+   "place": "Vašington",
+   "story": "Džon Kvinsi Adams potpisao je visoku zaštitnu carinu kojoj su se južne države ogorčeno protivile, čime je pripremljena Kriza poništavanja nekoliko godina kasnije."
+  },
+  {
+   "title": "Zakon o preseljenju Indijanaca",
+   "place": "Vašington",
+   "story": "Endru Džekson potpisao je zakon o preseljenju starosedelačkih naroda zapadno od Misisipija. Desetine hiljada proterane su s rodne zemlje, a hiljade su umrle na putu."
+  },
+  {
+   "title": "Panika 1837",
+   "place": "Njujork",
+   "story": "Nekoliko nedelja pošto je Martin van Bjuren stupio na dužnost, njujorške banke prestale su da isplaćuju u zlatu i srebru, započevši depresiju koja je trajala veći deo njegovog mandata."
+  },
+  {
+   "title": "Trideset jedan dan",
+   "place": "Vašington",
+   "story": "Vilijam Henri Harison održao je najduži zabeleženi inauguracioni govor i umro mesec dana kasnije - prvi predsednik koji je umro na dužnosti i najkraći predsednički mandat."
+  },
+  {
+   "title": "Pripajanje Teksasa",
+   "place": "Vašington",
+   "story": "U poslednjim danima mandata Džon Tajler potpisao je zajedničku rezoluciju Kongresa kojom se nudi pripajanje Republike Teksas, koja je tog decembra ušla u Uniju."
+  },
+  {
+   "title": "Rat s Meksikom",
+   "place": "Vašington",
+   "story": "Džejms K. Polk uveo je zemlju u rat s Meksikom. Mirovnim ugovorom iz 1848. Sjedinjenim Državama pripali su Kalifornija i veći deo Jugozapada."
+  },
+  {
+   "title": "Tejlor umire na dužnosti",
+   "place": "Vašington",
+   "story": "Zakari Tejlor, ratni heroj koji se protivio širenju ropstva na nove teritorije, umro je posle 16 meseci na dužnosti dok je Kongres raspravljao o budućnosti Zapada."
+  },
+  {
+   "title": "Kompromis iz 1850",
+   "place": "Vašington",
+   "story": "Milard Filmor potpisao je paket zakona kojim je Kalifornija primljena kao slobodna država i donet strogi Zakon o odbeglim robovima, čime je kriza između Severa i Juga odložena za deceniju."
+  },
+  {
+   "title": "Zakon o Kanzasu i Nebraski",
+   "place": "Teritorija Kanzas",
+   "story": "Frenklin Pirs potpisao je zakon kojim doseljenici u Kanzasu i Nebraski sami odlučuju o ropstvu, poništivši Misurijski kompromis i dovevši do nasilja u „Krvavom Kanzasu“."
+  },
+  {
+   "title": "Presuda u slučaju Dred Skot",
+   "place": "Vašington",
+   "story": "Dva dana pošto je Džejms Bjukenen stupio na dužnost, Vrhovni sud presudio je da crni Amerikanci ne mogu biti građani. Do kraja njegovog mandata sedam država se otcepilo."
+  },
+  {
+   "title": "Proglas o emancipaciji",
+   "place": "Vašington",
+   "story": "Abraham Linkoln proglasio je porobljene ljude u pobunjenim državama slobodnim i otvorio vojsku Unije za crne vojnike. Ubijen je u aprilu 1865, nekoliko dana posle Lijeve predaje."
+  },
+  {
+   "title": "Prvi opoziv predsednika",
+   "place": "Kapitol",
+   "story": "U sukobu s Kongresom oko Rekonstrukcije, Endru Džonson postao je prvi predsednik protiv kojeg je Predstavnički dom pokrenuo opoziv. Senat ga je oslobodio jednim glasom."
+  },
+  {
+   "title": "Petnaesti amandman",
+   "place": "Vašington",
+   "story": "Pod Julisizom S. Grantom Ustav je zabranio uskraćivanje prava glasa zbog rase, a savezne trupe i tužioci krenuli su na Kju kluks klan."
+  },
+  {
+   "title": "Kraj Rekonstrukcije",
+   "place": "Nju Orleans",
+   "story": "Posle spornih izbora, Raterford B. Hejz povukao je poslednje savezne trupe iz južnih državnih skupština, okončavši Rekonstrukciju i ostavivši građanska prava crnaca decenijama nezaštićenim."
+  },
+  {
+   "title": "Atentat na Garfilda",
+   "place": "Vašington",
+   "story": "Četiri meseca posle stupanja na dužnost, Džejmsa A. Garfilda upucao je na vašingtonskoj železničkoj stanici razočarani tražilac položaja. Umro je jedanaest nedelja kasnije."
+  },
+  {
+   "title": "Reforma državne službe",
+   "place": "Vašington",
+   "story": "Čester A. Artur, nekada i sam proizvod sistema partijskog uhlebljivanja, potpisao je Pendltonov zakon po kojem se mnoga savezna radna mesta popunjavaju po zasluzi, na osnovu ispita."
+  },
+  {
+   "title": "Kip slobode",
+   "place": "Njujorška luka",
+   "story": "Grover Klivlend svečano je otkrio Kip slobode, poklon Francuske. Uložio je veto na više zakona nego bilo koji predsednik pre njega."
+  },
+  {
+   "title": "Šermanov antitrastovski zakon",
+   "place": "Vašington",
+   "story": "Bendžamin Harison potpisao je prvi savezni zakon protiv monopola. Tokom njegovog mandata šest država pristupilo je Uniji, više nego pod bilo kojim drugim predsednikom."
+  },
+  {
+   "title": "Štrajk u Pulmanu",
+   "place": "Čikago",
+   "story": "U svom drugom mandatu, koji nije bio uzastopan s prvim, usred duboke depresije, Grover Klivlend poslao je savezne trupe da slome nacionalni štrajk železničara koji je počeo u fabrici Pulman."
+  },
+  {
+   "title": "Špansko-američki rat",
+   "place": "Havana",
+   "story": "Pošto je USS Mejn eksplodirao u luci Havane, Vilijam Mekinli zaratio je sa Španijom. Pobeda je pod kontrolu SAD dovela Portoriko, Guam i Filipine."
+  },
+  {
+   "title": "Panamski kanal",
+   "place": "Kulebra, Panama",
+   "story": "Teodor Ruzvelt podržao je nezavisnost Paname i preuzeo projekat kanala. Kanal je otvoren 1914, povezavši Atlantik i Pacifik."
+  },
+  {
+   "title": "Porez na dohodak",
+   "place": "Vašington",
+   "story": "Šesnaesti amandman, koji je Vilijam Hauard Taft podržavao, ratifikovan je nekoliko nedelja pre kraja njegovog mandata i omogućio je savezni porez na dohodak."
+  },
+  {
+   "title": "Amerika ulazi u Prvi svetski rat",
+   "place": "Vašington",
+   "story": "Na zahtev Vudroa Vilsona, Kongres je objavio rat Nemačkoj. Posle rata zalagao se za Društvo naroda, kojem Senat nije hteo da pristupi."
+  },
+  {
+   "title": "Tipot Doum",
+   "place": "Tipot Doum, Vajoming",
+   "story": "Ministar unutrašnjih poslova Vorena G. Hardinga tajno je za mito izdao u zakup savezne naftne rezerve. Harding je umro na dužnosti 1923, dok je skandal izlazio na videlo."
+  },
+  {
+   "title": "Državljanstvo za starosedeoce",
+   "place": "Vašington",
+   "story": "Kalvin Kulidž potpisao je Zakon o državljanstvu Indijanaca, kojim je svim starosedeocima rođenim u zemlji dato državljanstvo SAD, u deceniji privrednog procvata."
+  },
+  {
+   "title": "Slom na Vol stritu",
+   "place": "Njujork",
+   "story": "Sedam meseci pošto je Herbert Huver stupio na dužnost, berza se srušila i počela je Velika depresija. Nezaposlenost je do 1933. dostigla oko četvrtine radne snage."
+  },
+  {
+   "title": "Nju dil",
+   "place": "Vašington",
+   "story": "Programi Frenklina D. Ruzvelta - socijalno osiguranje, javni radovi, regulacija banaka - preobrazili su vlast. Biran četiri puta, vodio je zemlju kroz Drugi svetski rat."
+  },
+  {
+   "title": "Atomska bomba",
+   "place": "Hirošima",
+   "story": "Nekoliko meseci posle stupanja na dužnost, Hari S. Truman naredio je bacanje atomskih bombi na Hirošimu i Nagasaki, i Japan je kapitulirao. Usledio je Hladni rat."
+  },
+  {
+   "title": "Litl Rok",
+   "place": "Litl Rok, Arkanzas",
+   "story": "Dvajt D. Ajzenhauer poslao je 101. vazdušno-desantnu diviziju da prati devetoro crnih učenika u srednju školu Central, sprovodeći presudu Vrhovnog suda o ukidanju segregacije u školama."
+  },
+  {
+   "title": "Kubanska raketna kriza",
+   "place": "Kuba",
+   "story": "Džon F. Kenedi uveo je pomorsku blokadu pošto su sovjetske rakete otkrivene na Kubi, a Sovjeti su ih povukli. Kenedi je ubijen u Dalasu sledeće godine."
+  },
+  {
+   "title": "Zakon o građanskim pravima",
+   "place": "Vašington",
+   "story": "Lindon B. Džonson potpisao je zakon kojim su zabranjene segregacija i diskriminacija pri zapošljavanju. Njegov mandat doneo je i Zakon o pravu glasa, Medikejr i rastući rat u Vijetnamu."
+  },
+  {
+   "title": "Nikson podnosi ostavku",
+   "place": "Vašington",
+   "story": "Suočen s verovatnim opozivom zbog zataškavanja afere Votergejt, Ričard Nikson postao je jedini predsednik koji je podneo ostavku. Njegov mandat doneo je i otvaranje prema Kini."
+  },
+  {
+   "title": "Pomilovanje Niksona",
+   "place": "Vašington",
+   "story": "Džerald Ford, jedini predsednik koji nikada nije biran ni za predsednika ni za potpredsednika, dao je Niksonu potpuno pomilovanje mesec dana posle stupanja na dužnost."
+  },
+  {
+   "title": "Sporazum iz Kemp Dejvida",
+   "place": "Kemp Dejvid, Merilend",
+   "story": "Džimi Karter posredovao je u trinaest dana pregovora između Egipta i Izraela, koji su sledeće godine doveli do mirovnog ugovora."
+  },
+  {
+   "title": "„Srušite ovaj zid!“",
+   "place": "Brandenburška kapija, Berlin",
+   "story": "Ronald Regan pozvao je Mihaila Gorbačova da otvori Berlinski zid. Nekoliko meseci kasnije njih dvojica potpisali su ugovor o uklanjanju nuklearnih raketa srednjeg dometa."
+  },
+  {
+   "title": "Zalivski rat",
+   "place": "Kuvajt",
+   "story": "Džordž H. V. Buš predvodio je koaliciju 35 zemalja koja je isterala iračku vojsku iz Kuvajta. Iste godine raspao se Sovjetski Savez, čime je okončan Hladni rat."
+  },
+  {
+   "title": "Opoziv Klintona",
+   "place": "Kapitol",
+   "story": "Tokom dugog privrednog procvata i prvih saveznih budžetskih suficita posle više decenija, Predstavnički dom pokrenuo je opoziv Bila Klintona. Senat ga je oslobodio 1999."
+  },
+  {
+   "title": "11. septembar",
+   "place": "Njujork",
+   "story": "Napadi Al Kaide ubili su skoro 3.000 ljudi. Džordž V. Buš odgovorio je ratovima u Avganistanu i, od 2003, u Iraku."
+  },
+  {
+   "title": "Zakon o pristupačnoj zdravstvenoj zaštiti",
+   "place": "Vašington",
+   "story": "Barak Obama, prvi afroamerički predsednik, potpisao je zakon o zdravstvu kojim je proširen obuhvat osiguranja, pošto je stupio na dužnost tokom finansijske krize 2008."
+  },
+  {
+   "title": "Pandemija kovida 19",
+   "place": "Vašington",
+   "story": "Donald Tramp proglasio je vanredno stanje u zemlji dok se kovid 19 širio. Njegov prvi mandat doneo je i veliku poresku reformu i tri imenovanja u Vrhovni sud."
+  },
+  {
+   "title": "Povlačenje iz Avganistana",
+   "place": "Kabul",
+   "story": "Džo Bajden okončao je 20-godišnje vojno prisustvo SAD u Avganistanu; poslednji let napustio je aerodrom u Kabulu dok su talibani preuzimali vlast. Potpisao je i veliki zakon o infrastrukturi."
+  },
+  {
+   "title": "Drugi mandat, ne uzastopni",
+   "place": "Kapitol",
+   "story": "Donald Tramp ponovo je položio zakletvu, prvi predsednik posle Grovera Klivlenda s mandatima koji nisu uzastopni. Zbog hladnoće ceremonija je premeštena u Rotondu Kapitola."
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "leaders": [
+  [
+   "James Buchanan",
+   "President of the United States"
+  ],
+  [
+   "Abraham Lincoln",
+   "President of the United States"
+  ],
+  [
+   "Andrew Johnson",
+   "President of the United States"
+  ],
+  [
+   "Ulysses S. Grant",
+   "President of the United States"
+  ],
+  [
+   "Jefferson Davis",
+   "President of the Confederacy"
+  ],
+  [
+   "Alexander H. Stephens",
+   "Vice President of the Confederacy"
+  ],
+  [
+   "Frederick Douglass",
+   "Abolitionist and orator"
+  ],
+  [
+   "Winfield Scott",
+   "Union general-in-chief"
+  ],
+  [
+   "George B. McClellan",
+   "Union general"
+  ],
+  [
+   "Ulysses S. Grant",
+   "Union general"
+  ],
+  [
+   "William Tecumseh Sherman",
+   "Union general"
+  ],
+  [
+   "George G. Meade",
+   "Union general"
+  ],
+  [
+   "Robert E. Lee",
+   "Confederate general"
+  ],
+  [
+   "Stonewall Jackson",
+   "Confederate general"
+  ],
+  [
+   "Joseph E. Johnston",
+   "Confederate general"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Missouri Compromise",
+   "place": "Washington, D.C.",
+   "story": "Congress admitted Missouri as a slave state and Maine as a free one, and banned slavery north of 36°30′ in the rest of the Louisiana Purchase - a truce that held for a generation."
+  },
+  {
+   "title": "The Fugitive Slave Act",
+   "place": "Washington, D.C.",
+   "story": "Part of the Compromise of 1850, the law forced free states to help return people who had escaped slavery, turning many Northerners against the South."
+  },
+  {
+   "title": "The Kansas-Nebraska Act",
+   "place": "Lawrence, Kansas",
+   "story": "Letting settlers vote on slavery voided the Missouri line. Pro- and anti-slavery settlers poured into Kansas and fought a small, bloody war - \"Bleeding Kansas\"."
+  },
+  {
+   "title": "The Dred Scott decision",
+   "place": "Washington, D.C.",
+   "story": "The Supreme Court ruled that Black Americans could not be citizens and that Congress could not ban slavery in the territories, deepening the national divide."
+  },
+  {
+   "title": "John Brown’s raid",
+   "place": "Harpers Ferry, Virginia",
+   "story": "The abolitionist John Brown seized the federal armory hoping to spark a slave uprising. He was captured by Marines under Robert E. Lee and hanged that December."
+  },
+  {
+   "title": "Lincoln is elected",
+   "place": "Springfield, Illinois",
+   "story": "Abraham Lincoln of the new Republican Party, pledged to stop slavery’s spread, won the presidency without carrying a single Southern state."
+  },
+  {
+   "title": "South Carolina secedes",
+   "place": "Charleston, South Carolina",
+   "story": "A state convention voted unanimously to leave the Union, citing the North’s hostility to slavery. Six more Deep South states followed within weeks."
+  },
+  {
+   "title": "The Confederacy is formed",
+   "place": "Montgomery, Alabama",
+   "story": "Delegates of the seceded states created the Confederate States of America and chose Jefferson Davis as president. Its constitution explicitly protected slavery."
+  },
+  {
+   "title": "Fort Sumter",
+   "place": "Charleston Harbor",
+   "story": "Confederate batteries opened fire on the federal fort before dawn. Its surrender a day and a half later brought Lincoln’s call for troops - and four more states into the Confederacy."
+  },
+  {
+   "title": "The First Battle of Bull Run",
+   "place": "Manassas, Virginia",
+   "story": "The first major battle ended in a Union rout, as spectators from Washington fled alongside the soldiers. Thomas Jackson earned the name \"Stonewall\"."
+  },
+  {
+   "title": "Fort Donelson",
+   "place": "Dover, Tennessee",
+   "story": "Ulysses S. Grant captured the Cumberland River fort and some 12,000 men, demanding \"unconditional surrender\" and opening Tennessee to the Union."
+  },
+  {
+   "title": "The Monitor and the Merrimack",
+   "place": "Hampton Roads, Virginia",
+   "story": "The ironclads USS Monitor and CSS Virginia fought to a draw - the first duel of armored warships, which made wooden navies obsolete overnight."
+  },
+  {
+   "title": "Shiloh",
+   "place": "Pittsburg Landing, Tennessee",
+   "story": "A surprise Confederate attack nearly broke Grant’s army before reinforcements turned the tide. Its 23,000 casualties showed both sides how long and costly the war would be."
+  },
+  {
+   "title": "The fall of New Orleans",
+   "place": "New Orleans",
+   "story": "Flag Officer David Farragut’s fleet ran past the forts below the city and captured the Confederacy’s largest city and port."
+  },
+  {
+   "title": "Antietam",
+   "place": "Sharpsburg, Maryland",
+   "story": "About 23,000 men fell on the bloodiest single day in American history. Lee’s retreat from Maryland let Lincoln issue the preliminary Emancipation Proclamation five days later."
+  },
+  {
+   "title": "Fredericksburg",
+   "place": "Fredericksburg, Virginia",
+   "story": "Union troops made wave after wave of doomed assaults on Confederates entrenched on Marye’s Heights, one of the most one-sided Union defeats of the war."
+  },
+  {
+   "title": "The Emancipation Proclamation",
+   "place": "Washington, D.C.",
+   "story": "Lincoln declared enslaved people in the rebelling states \"forever free\" and opened the Union army to Black soldiers - nearly 180,000 would serve."
+  },
+  {
+   "title": "Chancellorsville",
+   "place": "Spotsylvania County, Virginia",
+   "story": "Lee split his smaller army and routed the Union flank in his boldest victory, but Stonewall Jackson was shot by his own men and died eight days later."
+  },
+  {
+   "title": "Gettysburg",
+   "place": "Gettysburg, Pennsylvania",
+   "story": "Over three days some 50,000 men were killed, wounded or captured. Pickett’s Charge failed on the last day, ending Lee’s invasion of the North."
+  },
+  {
+   "title": "Vicksburg surrenders",
+   "place": "Vicksburg, Mississippi",
+   "story": "After a 47-day siege the city surrendered to Grant on Independence Day, giving the Union the Mississippi River and splitting the Confederacy in two."
+  },
+  {
+   "title": "Fort Wagner",
+   "place": "Morris Island, South Carolina",
+   "story": "The 54th Massachusetts, one of the first Black regiments, led a doomed assault on the fort. Its courage helped persuade the North to enlist Black soldiers in large numbers."
+  },
+  {
+   "title": "Chickamauga",
+   "place": "Chickamauga Creek, Georgia",
+   "story": "The largest Confederate victory in the West drove the Union army back into Chattanooga, saved from collapse by George Thomas, \"the Rock of Chickamauga\"."
+  },
+  {
+   "title": "The Gettysburg Address",
+   "place": "Gettysburg, Pennsylvania",
+   "story": "Dedicating the battlefield cemetery, Lincoln spoke for about two minutes, calling for \"a new birth of freedom\" and government \"of the people, by the people, for the people\"."
+  },
+  {
+   "title": "The Wilderness",
+   "place": "Orange County, Virginia",
+   "story": "Grant, now commanding all Union armies, met Lee in burning woods. Instead of retreating after heavy losses he pressed south, beginning a relentless campaign toward Richmond."
+  },
+  {
+   "title": "The Siege of Petersburg",
+   "place": "Petersburg, Virginia",
+   "story": "Grant’s armies dug in around the rail hub protecting Richmond, starting nine and a half months of trench warfare that slowly starved Lee’s army."
+  },
+  {
+   "title": "Atlanta falls",
+   "place": "Atlanta, Georgia",
+   "story": "Sherman took the South’s great rail and supply center. \"Atlanta is ours, and fairly won,\" he wired - news that helped reelect Lincoln two months later."
+  },
+  {
+   "title": "Sherman’s March to the Sea",
+   "place": "Savannah, Georgia",
+   "story": "Sherman’s 62,000 men cut a path of destruction across Georgia from Atlanta to the coast, reaching Savannah in December and offering it to Lincoln as a Christmas gift."
+  },
+  {
+   "title": "Congress passes the 13th Amendment",
+   "place": "U.S. Capitol, Washington",
+   "story": "The House approved the amendment abolishing slavery amid cheers from the galleries. Ratified that December, it freed some four million people for good."
+  },
+  {
+   "title": "Appomattox",
+   "place": "Appomattox Court House, Virginia",
+   "story": "Cut off after the fall of Richmond, Lee surrendered the Army of Northern Virginia to Grant in the parlor of the McLean House. Grant let his men go home on parole."
+  },
+  {
+   "title": "Lincoln is assassinated",
+   "place": "Ford’s Theatre, Washington",
+   "story": "The actor John Wilkes Booth shot Lincoln during a play at Ford’s Theatre. He died the next morning, the first American president to be assassinated."
+  },
+  {
+   "title": "Juneteenth",
+   "place": "Galveston, Texas",
+   "story": "Union troops arrived in Galveston and announced that all enslaved people in Texas were free - the day still celebrated as Juneteenth."
+  },
+  {
+   "title": "The 14th Amendment",
+   "place": "Washington, D.C.",
+   "story": "Ratified the same year the House impeached Andrew Johnson, the amendment made everyone born in the country a citizen and promised all \"equal protection of the laws\"."
+  },
+  {
+   "title": "The 15th Amendment",
+   "place": "Washington, D.C.",
+   "story": "The amendment barred denying the vote on account of race. That month Hiram Revels of Mississippi became the first Black member of Congress, in the Senate."
+  },
+  {
+   "title": "Reconstruction ends",
+   "place": "New Orleans",
+   "story": "To settle a disputed election, Rutherford B. Hayes became president and federal troops left the last Southern statehouses, opening the way for decades of Jim Crow."
+  }
+ ]
+}

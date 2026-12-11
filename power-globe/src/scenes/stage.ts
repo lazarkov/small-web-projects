@@ -1,6 +1,7 @@
 import { ACESFilmicToneMapping, PCFSoftShadowMap, SRGBColorSpace, WebGLRenderer } from 'three';
 
 import { track } from '../analytics';
+import { t } from '../i18n';
 import type { Globe } from '../globe';
 import { MOBILE_QUERY } from '../mobile';
 import { STOP_ZOOM, type Tour, type TourStop } from '../tour';
@@ -51,7 +52,7 @@ export function setupScenes(globe: Globe, tour: Tour): void {
   // Once a visit: how to play with a scene.
   const hint = document.createElement('p');
   hint.className = 'scene-hint';
-  hint.textContent = 'Drag to look around · click a figure';
+  hint.textContent = t('Drag to look around · click a figure');
   hint.hidden = true;
   stage.append(hint);
   let hintShown = false;
@@ -115,7 +116,7 @@ export function setupScenes(globe: Globe, tour: Tour): void {
       hint.hidden = false;
       window.setTimeout(() => (hint.hidden = true), 4200);
     }
-    caption.textContent = entry.caption;
+    caption.textContent = t(entry.caption);
     stage.hidden = false;
     stage.classList.remove('is-out');
     void stage.offsetWidth; // restart the fade-in
@@ -127,21 +128,21 @@ export function setupScenes(globe: Globe, tour: Tour): void {
     tour.holdAtLeast(event.duration * 1000 + 1500);
     const p = { stop, renderer, event, baseFov, env, frame: 0, ending: false };
     playing = p;
-    let t = 0;
+    let elapsed = 0;
     let last = performance.now();
     const loop = (now: number) => {
       if (playing !== p) return;
       // Paused: the scene holds its frame, and picks up from it on Play.
       const dt = tour.paused ? 0 : Math.min(0.05, (now - last) / 1000);
       last = now;
-      t += dt;
+      elapsed += dt;
       env.before();
-      if (dt > 0 || t === 0) event.update(Math.min(t, event.duration), dt);
-      env.after(t, dt);
-      if (import.meta.env.DEV) Object.assign(window, { __sceneT: t, __scene: event });
+      if (dt > 0 || elapsed === 0) event.update(Math.min(elapsed, event.duration), dt);
+      env.after(elapsed, dt);
+      if (import.meta.env.DEV) Object.assign(window, { __sceneT: elapsed, __scene: event });
       renderer.toneMappingExposure = event.exposure?.() ?? 1;
       renderer.render(event.scene, event.camera);
-      if (t >= event.duration && !p.ending) end('done');
+      if (elapsed >= event.duration && !p.ending) end('done');
       p.frame = requestAnimationFrame(loop);
     };
     p.frame = requestAnimationFrame(loop);

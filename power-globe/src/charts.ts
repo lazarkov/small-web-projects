@@ -1,3 +1,4 @@
+import { isEnglish, LANG, LANGUAGES, num, t } from './i18n';
 import { fmtShare, type IndexModel } from './index-model';
 import { INK, POWER_RED, sequential } from './palette';
 import type { ComponentKey } from './types';
@@ -11,34 +12,47 @@ const UNIT_FORMATTERS: Record<ComponentKey, (v: number) => string> = {
   // Stored in thousands of people.
   pop: (v) => count(v * 1e3),
   exports: (v) => money(v * 1e6),
-  nukes: (v) => `${Math.round(v).toLocaleString()} warheads`,
+  nukes: (v) => t('{n} warheads', { n: whole(v) }),
   // Stored in thousands of personnel.
-  milper: (v) => `${count(v * 1e3)} personnel`,
+  milper: (v) => t('{n} personnel', { n: count(v * 1e3) }),
   // Stored in thousands of the year's current currency.
-  milex: (v) => `${money(v * 1e3, '')} (current)`,
+  milex: (v) => t('{n} (current)', { n: money(v * 1e3, '') }),
 };
+
+const LOCALE = LANGUAGES.find((l) => l.code === LANG)!.tags[0];
+/** Fixed decimals (English exactly as toFixed writes them; other languages their own way). */
+const fixed = (v: number, d: number): string =>
+  isEnglish ? v.toFixed(d) : v.toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d });
+/** A whole number with grouping (English as the browser groups it, as before). */
+const whole = (v: number): string => (isEnglish ? Math.round(v).toLocaleString() : num(Math.round(v)));
 
 function money(v: number, prefix = '$'): string {
   const a = Math.abs(v);
-  if (a >= 1e12) return `${prefix}${(v / 1e12).toFixed(2)}T`;
-  if (a >= 1e9) return `${prefix}${(v / 1e9).toFixed(1)}B`;
-  if (a >= 1e6) return `${prefix}${(v / 1e6).toFixed(1)}M`;
-  return `${prefix}${Math.round(v).toLocaleString()}`;
+  const usd = prefix === '$';
+  if (a >= 1e12) return usd ? t('${n}T', { n: fixed(v / 1e12, 2) }) : t('{n}T', { n: fixed(v / 1e12, 2) });
+  if (a >= 1e9) return usd ? t('${n}B', { n: fixed(v / 1e9, 1) }) : t('{n}B', { n: fixed(v / 1e9, 1) });
+  if (a >= 1e6) return usd ? t('${n}M', { n: fixed(v / 1e6, 1) }) : t('{n}M', { n: fixed(v / 1e6, 1) });
+  return `${prefix}${whole(v)}`;
 }
 
 function count(v: number): string {
   const a = Math.abs(v);
-  if (a >= 1e9) return `${(v / 1e9).toFixed(2)}bn`;
-  if (a >= 1e6) return `${(v / 1e6).toFixed(1)}m`;
-  if (a >= 1e3) return `${(v / 1e3).toFixed(0)}k`;
-  return Math.round(v).toLocaleString();
+  if (a >= 1e9) return t('{n}bn', { n: fixed(v / 1e9, 2) });
+  if (a >= 1e6) return t('{n}m', { n: fixed(v / 1e6, 1) });
+  if (a >= 1e3) return t('{n}k', { n: fixed(v / 1e3, 0) });
+  return whole(v);
 }
 
 export const QUALITY_LABEL: Record<number, string> = {
-  0: 'no data',
-  1: 'observed',
-  2: 'interpolated between observations',
-  3: 'carried forward from the last observation',
+  0: t('no data'),
+  1: t('observed'),
+  2: t('interpolated between observations'),
+  3: t('carried forward from the last observation'),
+};
+/** The detail note's sentence for a value's quality. */
+const QUALITY_NOTE: Record<number, string> = {
+  2: t('Values interpolated between observations.'),
+  3: t('Values carried forward from the last observation.'),
 };
 
 /**
@@ -89,7 +103,7 @@ export function renderRanking(host: HTMLOListElement, opts: RankingOptions): voi
   if (rows.length === 0) {
     const li = document.createElement('li');
     li.className = 'rank-empire';
-    li.textContent = 'No country is measured in this year.';
+    li.textContent = t('No country is measured in this year.');
     host.append(li);
     return;
   }
@@ -126,7 +140,7 @@ export function renderRanking(host: HTMLOListElement, opts: RankingOptions): voi
     btn.addEventListener('click', () => opts.onSelect(row.id));
     btn.addEventListener('pointerenter', () => opts.onHover(row.id));
     btn.addEventListener('pointerleave', () => opts.onHover(null));
-    btn.title = `${model.name(row.id, yearIdx)} in ${year}: ${model.format(row.score)} ${model.scoreNoun}`;
+    btn.title = t('{name} in {year}: {score} {noun}', { name: model.name(row.id, yearIdx), year, score: model.format(row.score), noun: model.scoreNoun });
     li.append(btn);
     host.append(li);
   });
@@ -163,7 +177,7 @@ export function renderDetail(host: HTMLElement, opts: DetailOptions): void {
   if (opts.viaTerritory && opts.viaTerritory !== id) {
     const via = document.createElement('p');
     via.className = 'rank-empire';
-    via.textContent = `Ruling ${model.name(opts.viaTerritory, yearIdx)} in ${year}`;
+    via.textContent = t('Ruling {name} in {year}', { name: model.name(opts.viaTerritory, yearIdx), year });
     frag.append(via);
   }
 
@@ -175,8 +189,10 @@ export function renderDetail(host: HTMLElement, opts: DetailOptions): void {
   const sub = document.createElement('p');
   sub.className = 'detail-sub';
   sub.textContent = score > 0
-    ? `${model.scoreNoun} in ${year}` + (rank > 0 ? ` · rank ${rank} of ${ranking.length}` : '')
-    : `not measured in ${year}`;
+    ? rank > 0
+      ? t('{noun} in {year} · rank {rank} of {total}', { noun: model.scoreNoun, year, rank, total: ranking.length })
+      : t('{noun} in {year}', { noun: model.scoreNoun, year })
+    : t('not measured in {year}', { year });
   frag.append(sub);
 
   // Component breakdown. Rows the country is not measured on are kept visible
@@ -198,16 +214,16 @@ export function renderDetail(host: HTMLElement, opts: DetailOptions): void {
 
     const detail = document.createElement('td');
     if (!active) {
-      detail.textContent = 'not yet measured';
+      detail.textContent = t('not yet measured');
     } else if (comp.series.length === 1 && UNIT_FORMATTERS[comp.key]) {
       const v = model.seriesRaw(id, comp.series[0], yearIdx);
-      detail.textContent = v == null ? 'no data' : UNIT_FORMATTERS[comp.key](v);
+      detail.textContent = v == null ? t('no data') : UNIT_FORMATTERS[comp.key](v);
     } else if (comp.series.length === 0) {
-      detail.textContent = measured.has(comp.key) ? 'share of world technology' : 'no data';
+      detail.textContent = measured.has(comp.key) ? t('share of world technology') : t('no data');
       detail.className = 'bd-basis';
     } else {
       const parts = model.measuredSeries(id, comp, yearIdx);
-      detail.textContent = parts.length ? parts.join(', ') : 'no data';
+      detail.textContent = parts.length ? parts.join(', ') : t('no data');
       detail.className = 'bd-basis';
     }
 
@@ -235,8 +251,8 @@ export function renderDetail(host: HTMLElement, opts: DetailOptions): void {
         basis.className = 'bd-basis';
         const parts = inner.measuredSeries(id, sub, yearIdx);
         basis.textContent = inner.activeByYear[yearIdx].includes(sub.key)
-          ? parts.join(', ') || 'no data'
-          : 'not yet measured';
+          ? parts.join(', ') || t('no data')
+          : t('not yet measured');
         const v = document.createElement('td');
         v.className = 'bd-share';
         v.textContent = Number.isNaN(value) ? '—' : inner.format(value);
@@ -253,15 +269,13 @@ export function renderDetail(host: HTMLElement, opts: DetailOptions): void {
   const note = document.createElement('p');
   note.className = 'note';
   const parts = [
-    `Scored on ${measured.size} of ${model.components.length} components in ${year}.`,
+    t('Scored on {n} of {total} components in {year}.', { n: measured.size, total: model.components.length, year }),
   ];
   const subjects = model.subjects(id, yearIdx);
   if (subjects > 0) {
-    parts.push(
-      `Figures include ${subjects} ruled ${subjects === 1 ? 'territory' : 'territories'}.`
-    );
+    parts.push(subjects === 1 ? t('Figures include 1 ruled territory.') : t('Figures include {n} ruled territories.', { n: subjects }));
   }
-  if (quality > 1) parts.push(`Values ${QUALITY_LABEL[quality]}.`);
+  if (quality > 1) parts.push(QUALITY_NOTE[quality] ?? `Values ${QUALITY_LABEL[quality]}.`);
   note.textContent = parts.join(' ');
   frag.append(note);
 
@@ -284,13 +298,13 @@ function sparkline(model: IndexModel, id: string, year: number): HTMLElement {
   label.className = 'spark-label';
   const left = document.createElement('span');
   left.textContent = model.scale === 'total'
-    ? `Share of world ${model.label}`
-    : `${model.label[0].toUpperCase()}${model.label.slice(1)} per person`;
+    ? t('Share of world {label}', { label: model.label })
+    : t('{label} per person', { label: `${model.label[0].toUpperCase()}${model.label.slice(1)}` });
   const right = document.createElement('span');
   const history = model.history(id);
   const max = Math.max(...history);
   const peakIdx = history.indexOf(max);
-  right.textContent = `peak ${model.format(max)} in ${model.years[peakIdx]}`;
+  right.textContent = t('peak {value} in {year}', { value: model.format(max), year: model.years[peakIdx] });
   label.append(left, right);
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -300,7 +314,14 @@ function sparkline(model: IndexModel, id: string, year: number): HTMLElement {
   svg.setAttribute('role', 'img');
   svg.setAttribute(
     'aria-label',
-    `${model.name(id)}: ${left.textContent} from ${model.years[0]} to ${model.years.at(-1)}, peaking at ${model.format(max)} in ${model.years[peakIdx]}`
+    t('{name}: {measure} from {from} to {to}, peaking at {value} in {year}', {
+      name: model.name(id),
+      measure: left.textContent,
+      from: model.years[0],
+      to: model.years.at(-1) ?? '',
+      value: model.format(max),
+      year: model.years[peakIdx],
+    })
   );
 
   const top = max || 1;

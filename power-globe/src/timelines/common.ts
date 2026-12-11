@@ -1,4 +1,5 @@
 import type { Globe } from '../globe';
+import { t } from '../i18n';
 import { SurfacePainter } from '../texture';
 
 /** Helpers both timelines use for the "How it works" sheet and the tooltip. */
@@ -38,7 +39,7 @@ export function renderSources(rows: { label: string; cite: string }[]): void {
   for (const s of rows) {
     const li = document.createElement('li');
     const b = document.createElement('b');
-    b.textContent = `${s.label}: `;
+    b.textContent = t('{label}: ', { label: s.label });
     li.append(b, document.createTextNode(s.cite));
     host.append(li);
   }
@@ -46,12 +47,12 @@ export function renderSources(rows: { label: string; cite: string }[]): void {
 
 /** Shared by every timeline: the imagery, flags and tour pictures. */
 export const SHARED_SOURCES = [
-  { label: 'Earth, Moon and Mars imagery', cite: 'Solar System Scope textures, based on NASA imagery (CC BY 4.0)' },
-  { label: 'Moon position', cite: 'Low-precision lunar ephemeris (about a degree); drawn about 4 Earth radii out, not 60, to fit the view' },
-  { label: 'Historical borders', cite: 'historical-basemaps, A. Ourednik (GPL-3.0), 48 snapshots from 3000 BC to 2010' },
-  { label: 'Modern borders', cite: 'Natural Earth 1:50m Admin 0 Countries (public domain), shown until a snapshot loads and used to place people' },
-  { label: 'Site icon', cite: 'Twemoji mantel clock, © Twitter and contributors (CC BY 4.0)' },
-  { label: 'Tour images', cite: 'Wikimedia Commons; each image is credited on its card.' },
+  { label: t('Earth, Moon and Mars imagery'), cite: t('Solar System Scope textures, based on NASA imagery (CC BY 4.0)') },
+  { label: t('Moon position'), cite: t('Low-precision lunar ephemeris (about a degree); drawn about 4 Earth radii out, not 60, to fit the view') },
+  { label: t('Historical borders'), cite: t('historical-basemaps, A. Ourednik (GPL-3.0), 48 snapshots from 3000 BC to 2010') },
+  { label: t('Modern borders'), cite: t('Natural Earth 1:50m Admin 0 Countries (public domain), shown until a snapshot loads and used to place people') },
+  { label: t('Site icon'), cite: t('Twemoji mantel clock, © Twitter and contributors (CC BY 4.0)') },
+  { label: t('Tour images'), cite: t('Wikimedia Commons; each image is credited on its card.') },
 ];
 
 /** Place the tooltip beside the pointer, kept inside the window. */
@@ -124,7 +125,7 @@ export function bindStateTooltip(globe: Globe, painter: SurfacePainter, tooltip:
     name.className = 'tooltip-name';
     name.textContent = info.n;
     tooltip.append(name);
-    const under = info.r && info.r !== info.n ? `ruled by ${info.r}` : info.p && info.p !== info.n ? `part of ${info.p}` : '';
+    const under = info.r && info.r !== info.n ? t('ruled by {name}', { name: info.r }) : info.p && info.p !== info.n ? t('part of {name}', { name: info.p }) : '';
     if (under) {
       const sub = document.createElement('span');
       sub.className = 'tooltip-sub';

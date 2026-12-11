@@ -1,0 +1,394 @@
+{
+ "leaders": [
+  [
+   "Taira no Masakado",
+   "Pobunjeni vojskovođa Kantoa"
+  ],
+  [
+   "Minamoto no Jošiie",
+   "Poglavar Minamota, „sin boga rata Hačimana“"
+  ],
+  [
+   "Taira no Kijomori",
+   "Poglavar Taire, veliki ministar"
+  ],
+  [
+   "Minamoto no Jošicune",
+   "General Minamota"
+  ],
+  [
+   "Minamoto no Joritomo",
+   "Gospodar Kamakure, zatim šogun"
+  ],
+  [
+   "Minamoto no Joriie",
+   "Šogun"
+  ],
+  [
+   "Minamoto no Sanetomo",
+   "Šogun"
+  ],
+  [
+   "Hodžo Masako",
+   "Joritomova udovica, „šogun-monahinja“"
+  ],
+  [
+   "Hodžo Jošitoki",
+   "Šiken (regent šogunata)"
+  ],
+  [
+   "Hodžo Jasutoki",
+   "Šiken"
+  ],
+  [
+   "Hodžo Tokimune",
+   "Šiken"
+  ],
+  [
+   "Hodžo Takatoki",
+   "Šiken, zatim moć iza te funkcije"
+  ],
+  [
+   "Kusunoki Masašige",
+   "Odani zapovednik cara Go-Daiga"
+  ],
+  [
+   "Ašikaga Takaudži",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošiakira",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimicu",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimoči",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošinori",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošimasa",
+   "Šogun"
+  ],
+  [
+   "Hosokava Kacumoto",
+   "Zapovednik Istočne vojske u ratu Onin"
+  ],
+  [
+   "Jamana Sozen",
+   "Zapovednik Zapadne vojske u ratu Onin"
+  ],
+  [
+   "Hodžo Soun",
+   "Daimjo Sagamija, prvi gospodar doba Sengoku"
+  ],
+  [
+   "Mori Motonari",
+   "Daimjo Akija, gospodar zapadnog Honšua"
+  ],
+  [
+   "Imagava Jošimoto",
+   "Daimjo Suruge"
+  ],
+  [
+   "Takeda Šingen",
+   "Daimjo Kaija"
+  ],
+  [
+   "Uesugi Kenšin",
+   "Daimjo Ečiga"
+  ],
+  [
+   "Ašikaga Jošiteru",
+   "Šogun"
+  ],
+  [
+   "Ašikaga Jošiaki",
+   "Šogun"
+  ],
+  [
+   "Oda Nobunaga",
+   "Daimjo Ovarija, prvi od ujedinitelja"
+  ],
+  [
+   "Takeda Kacujori",
+   "Daimjo Kaija"
+  ],
+  [
+   "Šimazu Jošihisa",
+   "Daimjo Sacume"
+  ],
+  [
+   "Tojotomi Hidejoši",
+   "Carski regent, zatim taiko"
+  ],
+  [
+   "Date Masamune",
+   "Daimjo Sendaija, „jednooki zmaj“"
+  ],
+  [
+   "Išida Micunari",
+   "Vođa Zapadne vojske"
+  ],
+  [
+   "Tojotomi Hidejori",
+   "Hidejošijev naslednik, gospodar zamka Osaka"
+  ],
+  [
+   "Tokugava Iejasu",
+   "Pobednik kod Sekigahare, šogun 1603–1605"
+  ],
+  [
+   "Tokugava Hidetada",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iemicu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iecuna",
+   "Šogun"
+  ],
+  [
+   "Tokugava Cunajoši",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ienobu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iecugu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Jošimune",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iešige",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ieharu",
+   "Šogun"
+  ],
+  [
+   "Tokugava Ienari",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iejoši",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iesada",
+   "Šogun"
+  ],
+  [
+   "Tokugava Iemoči",
+   "Šogun"
+  ],
+  [
+   "Tokugava Jošinobu",
+   "Poslednji šogun"
+  ],
+  [
+   "Saigo Takamori",
+   "Zapovednik iz Sacume, zatim vođa pobune"
+  ],
+  [
+   "Meidži",
+   "Car"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Masakadova pobuna",
+   "place": "Šimosa, Kanto",
+   "story": "Taira no Masakado, provincijski ratnik s ravnice Kanto, zauzeo je osam provincija i nazvao se „novim carem“. Njegova pobuna pokazala je dvoru koliko sada zavisi od naoružanih ljudi u provincijama."
+  },
+  {
+   "title": "Pobuna Hogen",
+   "place": "Kjoto",
+   "story": "Spor oko nasleđa između cara u penziji i vladajućeg cara rešili su u jednoj noći borbe ratnici Taire i Minamota - prvi put da su samuraji odlučili o politici u prestonici."
+  },
+  {
+   "title": "Pobuna Heidži",
+   "place": "Palata Sandžo, Kjoto",
+   "story": "Minamoto su zarobili cara u penziji dok je Taira no Kijomori bio odsutan, ali se Kijomori vratio i slomio ih. Taira su vladali dvorom dvadeset godina; dečak Joritomo iz roda Minamoto pošteđen je i prognan."
+  },
+  {
+   "title": "Rat Genpei",
+   "place": "Udži, Kjoto",
+   "story": "Princ Močihito pozvao je Minamote da ustanu protiv Taire. Usledilo je pet godina rata između crvenih zastava Taire i belih zastava Minamota širom Japana."
+  },
+  {
+   "title": "Iči-no-Tani",
+   "place": "Kobe",
+   "story": "Minamoto no Jošicune poveo je malu grupu konjanika niz liticu za koju se mislilo da je prestrma za jahanje i udario na logor Taire s leđa, oteravši ih na brodove."
+  },
+  {
+   "title": "Dan-no-ura",
+   "place": "Moreuz Šimonoseki",
+   "story": "U poslednjoj bici rata Genpei flota Minamota porazila je Tairu u moreuzu s plimnim strujama kod Šimonosekija. Dečak-car Antoku i veliki deo roda Taira nestali su u moru."
+  },
+  {
+   "title": "Jabusame",
+   "place": "Curugaoka Hačimangu, Kamakura",
+   "story": "Joritomo je priredio streljaštvo s konja u svetilištu boga rata Hačimana u Kamakuri: jahači u punom galopu odapinju strele na tri drvene mete. Svetilište i danas svakog septembra priređuje jabusame."
+  },
+  {
+   "title": "Prvi šogunat",
+   "place": "Kamakura",
+   "story": "Minamoto no Joritomo imenovan je za šoguna, „velikog generala koji pokorava varvare“. Njegova ratnička vlada u Kamakuri postavljala je upravnike i zapovednike širom zemlje; car u Kjotu je vladao, ali nije upravljao."
+  },
+  {
+   "title": "Rat Džokju",
+   "place": "Kjoto",
+   "story": "Car u penziji Go-Toba pozvao je na rat protiv šogunata. Okupljeni od Joritomove udovice Hodžo Masako, istočni samuraji zauzeli su Kjoto za mesec dana, a Go-Toba je prognan."
+  },
+  {
+   "title": "Samurajski zakonik",
+   "place": "Kamakura",
+   "story": "Regent Hodžo Jasutoki izdao je Goseibai šikimoku, 51 član zakona za ratnike - o zemlji, nasleđu i odanosti. Vekovima je ostao uzor samurajskog prava."
+  },
+  {
+   "title": "Mongolske invazije",
+   "place": "Zaliv Hakata",
+   "story": "Flote Kublaj-kana došle su 1274. i 1281. Samuraji su branili kameni zid oko zaliva Hakata i noću napadali brodove, dok tajfun - kamikaze, „božanski vetar“ - nije uništio drugu armadu."
+  },
+  {
+   "title": "Masamune, kovač mačeva",
+   "place": "Kamakura",
+   "story": "Masamune iz Sagamija savijao je i kalio čelik u sečiva s tvrdom oštricom i gipkim hrptom, s linijama kaljenja poput vode koja se talasa. Pamti se kao najveći japanski kovač mačeva."
+  },
+  {
+   "title": "Pad Kamakure",
+   "place": "Kamakura",
+   "story": "Ratnici koji su se odazvali pozivu cara Go-Daiga, predvođeni Nitom Jošisadom, jurišali su na Kamakuru. Poslednji regent iz roda Hodžo i stotine njegovih sledbenika oduzeli su sebi život; prvi šogunat bio je okončan."
+  },
+  {
+   "title": "Šogunat Ašikaga",
+   "place": "Muromači, Kjoto",
+   "story": "Ašikaga Takaudži okrenuo se protiv Go-Daiga, porazio odanog Kusunokija Masašigea kod Minatogave i imenovan je za šoguna. Njegovi naslednici vladali su iz Kjota, uz suparničke carske dvorove do 1392."
+  },
+  {
+   "title": "Rat Onin",
+   "place": "Kjoto",
+   "story": "Vojske Hosokave i Jamane borile su se deset godina na ulicama Kjota oko šogunovog naslednika. Šogunat je izgubio kontrolu, i počelo je Sengoku - doba zaraćenih država."
+  },
+  {
+   "title": "Dolazak puške s fitiljem",
+   "place": "Tanegašima",
+   "story": "Gospodar Tanegašime kupio je dva portugalska arkebuza i dao svojim kovačima da ih kopiraju. Za nekoliko decenija Japan je imao više pušaka nego bilo koja zemlja u Evropi."
+  },
+  {
+   "title": "Okehazama",
+   "place": "Okehazama, Aiči",
+   "story": "Za vreme oluje Oda Nobunaga, s možda 3.000 ljudi, iznenadio je odmarajuću vojsku Imagave Jošimota, deset puta veću. Pobeda je mladog gospodara Ovarija učinila silom."
+  },
+  {
+   "title": "Kavanakadžima",
+   "place": "Kavanakadžima, Nagano",
+   "story": "Takeda Šingen i Uesugi Kenšin borili su se pet puta na ravnici Kavanakadžima. U četvrtoj i najžešćoj bici, kaže legenda, Kenšin je ujahao u Šingenov logor, a Šingen je odbio njegov mač ratnom lepezom."
+  },
+  {
+   "title": "Nagašino",
+   "place": "Šitarabara, Aiči",
+   "story": "Iza drvenih palisada, arkebuzi Ode Nobunage i Tokugave Iejasua pucali su naizmenično i slomili juriše čuvene konjice Takede - prekretnica u japanskom ratovanju."
+  },
+  {
+   "title": "Incident u Honno-džiju",
+   "place": "Honno-dži, Kjoto",
+   "story": "Nobunagin general Akeči Micuhide okrenuo je svoju vojsku protiv gospodara u hramu Honno-dži. Nobunaga je poginuo dok je hram goreo; za dve nedelje Hidejoši je porazio Micuhidea."
+  },
+  {
+   "title": "Lov na mačeve",
+   "place": "Osaka",
+   "story": "Hidejoši je naredio seljacima da predaju mačeve, koplja i puške, a metal da ode za velikog Budu. Samuraji i seljaci postali su odvojeni staleži: samo će ratnici nositi oružje."
+  },
+  {
+   "title": "Sekigahara",
+   "place": "Sekigahara, Gifu",
+   "story": "Oko 160.000 samuraja sukobilo se u maglovitom prolazu. Kada je vojska Kobajakave Hideakija promenila stranu, Zapadna vojska Išide Micunarija se raspala, a Tokugava Iejasu postao je gospodar Japana."
+  },
+  {
+   "title": "Šogunat Tokugava",
+   "place": "Edo (Tokio)",
+   "story": "Iejasu je imenovan za šoguna i vladao je iz svog grada-zamka Eda. Njegova porodica vladaće 265 godina, najduži mir u japanskoj istoriji."
+  },
+  {
+   "title": "Opsada Osake",
+   "place": "Zamak Osaka",
+   "story": "Iejasu je opsedao Hidejošijevog sina Hidejorija u velikom zamku Osaka, za vreme primirja zatrpao njegove jarke i zauzeo ga sledećeg leta. Nijedan gospodar više neće izazvati Tokugave."
+  },
+  {
+   "title": "Naizmenično prisustvo",
+   "place": "Edo (Tokio)",
+   "story": "Šogun Iemicu naložio je svakom daimjou da svaku drugu godinu živi u Edu i tamo ostavi porodicu. Velike povorke samuraja punile su drumove, a gospodari su bili previše zauzeti i zaduženi da bi se bunili."
+  },
+  {
+   "title": "Knjiga pet prstenova",
+   "place": "Pećina Reigando, Kumamoto",
+   "story": "Mijamoto Musaši, mačevalac koji je tvrdio da je pobedio u šezdesetak dvoboja, napisao je Knjigu pet prstenova u pećini kod Kumamota - o strategiji, borbi s dva mača i putu ratnika."
+  },
+  {
+   "title": "Četrdeset sedam ronina",
+   "place": "Sengaku-dži, Edo",
+   "story": "Samuraji bez gospodara iz Akoa osvetili su svog gospodara, koji je bio primoran da oduzme sebi život, jedne snežne zimske noći, a zatim su se predali i dobili naređenje da izvrše sepuku. Sahranjeni su u Sengaku-džiju, koji se i danas posećuje."
+  },
+  {
+   "title": "Hagakure",
+   "place": "Saga",
+   "story": "Jamamoto Cunetomo, vazal gospodara Nabešime, izdiktirao je svoja razmišljanja o službi i smrti: „put samuraja nalazi se u smrti.“ U doba mira većina samuraja bili su sada činovnici."
+  },
+  {
+   "title": "Šinsengumi",
+   "place": "Mibu, Kjoto",
+   "story": "Dok su samuraji iz Čošua i Sacume kovali zaveru protiv šogunata, osnovana je grupa mačevalaca da za šoguna održava red u Kjotu. Ime znači „novoizabrani korpus“."
+  },
+  {
+   "title": "Rat Bošin",
+   "place": "Toba-Fušimi, Kjoto",
+   "story": "Carske snage Sacume i Čošua, s modernim puškama, porazile su vojsku poslednjeg šoguna kod Toba–Fušimija. Rat je završen kod Hakodatea 1869, i car je ponovo vladao."
+  },
+  {
+   "title": "Regrutna vojska",
+   "place": "Tokio",
+   "story": "Vlada Meidži obavezala je muškarce iz svih staleža na tri godine službe. Ratovanje više nije bilo povlastica samuraja; njihove nasledne plate ubrzo su zamenjene obveznicama."
+  },
+  {
+   "title": "Zabrana mačeva",
+   "place": "Tokio",
+   "story": "Edikt Haitorei zabranio je svima osim vojnika i policije da javno nose mačeve. Dva mača koja su vekovima obeležavala samuraja nestala su s ulica."
+  },
+  {
+   "title": "Sacumska pobuna",
+   "place": "Zamak Kumamoto",
+   "story": "Nezadovoljni samuraji iz Sacume digli su se pod Saigom Takamorijem, junakom restauracije, i opseli zamak Kumamoto. Nova regrutna vojska seljačkih sinova odbranila ga je i odbacila ih."
+  },
+  {
+   "title": "Široijama",
+   "place": "Kagošima",
+   "story": "Saigo i njegovih poslednjih 500 ljudi pružili su poslednji otpor na brdu Široijama iznad Kagošime protiv 30.000 carskih vojnika. Poginuo je u zoru - kraj samuraja kao ratničkog staleža."
+  },
+  {
+   "title": "Bušido",
+   "place": "Filadelfija",
+   "story": "Knjiga Nitobea Inaza Bušido: duša Japana, napisana na engleskom, predstavila je svetu samurajski kodeks odanosti i časti - idealizovanu sliku koja je oblikovala sećanje na samuraje."
+  },
+  {
+   "title": "Sedam samuraja",
+   "place": "Tokio",
+   "story": "Film Akire Kurosave o samurajima bez gospodara koji brane seljačko selo postao je jedan od najcenjenijih filmova ikada snimljenih i uzor za bezbrojne vesterne i avanturističke filmove."
+  }
+ ]
+}

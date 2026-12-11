@@ -1,0 +1,454 @@
+{
+ "leaders": [
+  [
+   "Leovigildo",
+   "Re dei Visigoti"
+  ],
+  [
+   "Recaredo I",
+   "Re dei Visigoti"
+  ],
+  [
+   "Rodrigo",
+   "Re dei Visigoti"
+  ],
+  [
+   "Pelagio",
+   "Re delle Asturie"
+  ],
+  [
+   "Abd al-Rahman I",
+   "Emiro di Cordova"
+  ],
+  [
+   "Abd al-Rahman III",
+   "Emiro, poi califfo di Cordova"
+  ],
+  [
+   "Al-Hakam II",
+   "Califfo di Cordova"
+  ],
+  [
+   "Almanzor",
+   "Primo ministro (hajib) di Cordova"
+  ],
+  [
+   "Sancho III",
+   "Re di Pamplona (Navarra)"
+  ],
+  [
+   "Alfonso VI",
+   "Re di León e Castiglia"
+  ],
+  [
+   "Alfonso VIII",
+   "Re di Castiglia"
+  ],
+  [
+   "Giacomo I",
+   "Re d'Aragona"
+  ],
+  [
+   "Ferdinando III",
+   "Re di Castiglia e León"
+  ],
+  [
+   "Alfonso X",
+   "Re di Castiglia e León"
+  ],
+  [
+   "Maometto V",
+   "Sultano di Granada"
+  ],
+  [
+   "Isabella I",
+   "Regina di Castiglia"
+  ],
+  [
+   "Ferdinando II",
+   "Re d'Aragona"
+  ],
+  [
+   "Maometto XII (Boabdil)",
+   "Sultano di Granada"
+  ],
+  [
+   "Carlo I (imperatore Carlo V)",
+   "Re"
+  ],
+  [
+   "Filippo II",
+   "Re"
+  ],
+  [
+   "Filippo III",
+   "Re"
+  ],
+  [
+   "Filippo IV",
+   "Re"
+  ],
+  [
+   "Carlo II",
+   "Re"
+  ],
+  [
+   "Filippo V",
+   "Re"
+  ],
+  [
+   "Luigi I",
+   "Re"
+  ],
+  [
+   "Filippo V",
+   "Re"
+  ],
+  [
+   "Ferdinando VI",
+   "Re"
+  ],
+  [
+   "Carlo III",
+   "Re"
+  ],
+  [
+   "Carlo IV",
+   "Re"
+  ],
+  [
+   "Ferdinando VII",
+   "Re"
+  ],
+  [
+   "Giuseppe Bonaparte",
+   "Re (imposto da Napoleone)"
+  ],
+  [
+   "Ferdinando VII",
+   "Re"
+  ],
+  [
+   "Isabella II",
+   "Regina"
+  ],
+  [
+   "Amadeo I",
+   "Re"
+  ],
+  [
+   "Emilio Castelar",
+   "Presidente della Prima Repubblica"
+  ],
+  [
+   "Alfonso XII",
+   "Re"
+  ],
+  [
+   "Maria Cristina d'Austria",
+   "Reggente"
+  ],
+  [
+   "Alfonso XIII",
+   "Re"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del governo"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del governo"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del governo"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del governo"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Presidente del governo"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Presidente del governo"
+  ],
+  [
+   "Miguel Primo de Rivera",
+   "Dittatore (presidente del governo)"
+  ],
+  [
+   "Niceto Alcalá-Zamora",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Manuel Azaña",
+   "Presidente del governo"
+  ],
+  [
+   "Manuel Azaña",
+   "Presidente della Repubblica"
+  ],
+  [
+   "Francisco Largo Caballero",
+   "Presidente del governo"
+  ],
+  [
+   "Juan Negrín",
+   "Presidente del governo"
+  ],
+  [
+   "Francisco Franco",
+   "Capo dello stato (dittatore)"
+  ],
+  [
+   "Luis Carrero Blanco",
+   "Presidente del governo"
+  ],
+  [
+   "Carlos Arias Navarro",
+   "Presidente del governo"
+  ],
+  [
+   "Juan Carlos I",
+   "Re"
+  ],
+  [
+   "Filippo VI",
+   "Re"
+  ],
+  [
+   "Adolfo Suárez",
+   "Presidente del governo"
+  ],
+  [
+   "Leopoldo Calvo-Sotelo",
+   "Presidente del governo"
+  ],
+  [
+   "Felipe González",
+   "Presidente del governo"
+  ],
+  [
+   "José María Aznar",
+   "Presidente del governo"
+  ],
+  [
+   "José Luis Rodríguez Zapatero",
+   "Presidente del governo"
+  ],
+  [
+   "Mariano Rajoy",
+   "Presidente del governo"
+  ],
+  [
+   "Pedro Sánchez",
+   "Presidente del governo"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La Hispania romana",
+   "place": "Empúries",
+   "story": "Un esercito romano sbarcò nel porto greco di Emporion per combattere Cartagine. La conquista romana della penisola richiese due secoli e si concluse sotto Augusto nel 19 a.C."
+  },
+  {
+   "title": "L'acquedotto di Segovia",
+   "place": "Segovia",
+   "story": "Intorno al 100 d.C. i Romani costruirono un acquedotto di blocchi di granito posati senza malta; le sue 167 arcate si ergono ancora in mezzo a Segovia."
+  },
+  {
+   "title": "I Visigoti diventano cattolici",
+   "place": "Toledo",
+   "story": "Al terzo concilio di Toledo il re Recaredo condusse i Visigoti dal cristianesimo ariano a quello cattolico, unendo governanti e sudditi ispano-romani in un'unica Chiesa."
+  },
+  {
+   "title": "La conquista musulmana",
+   "place": "Guadalete",
+   "story": "Tariq ibn Ziyad attraversò lo stretto - Gibilterra prende il nome da lui, Jabal Tariq - e sconfisse il re Rodrigo. In un decennio gran parte della penisola era al-Andalus."
+  },
+  {
+   "title": "Covadonga",
+   "place": "Covadonga, Asturie",
+   "story": "Sulle montagne delle Asturie il nobile Pelagio sconfisse una forza musulmana - tradizionalmente l'inizio della Reconquista e del regno delle Asturie."
+  },
+  {
+   "title": "La Grande moschea di Cordova",
+   "place": "Cordova",
+   "story": "Abd al-Rahman I, un principe omayyade fuggito in Spagna, avviò la moschea dagli archi a strisce bianche e rosse; crebbe per due secoli e divenne cattedrale nel 1236."
+  },
+  {
+   "title": "Il Califfato di Cordova",
+   "place": "Cordova",
+   "story": "Abd al-Rahman III si proclamò califfo. Cordova, con le sue biblioteche e le strade lastricate e illuminate, divenne la più grande città dell'Europa occidentale."
+  },
+  {
+   "title": "Alfonso VI prende Toledo",
+   "place": "Toledo",
+   "story": "La Castiglia prese Toledo, l'antica capitale visigota, dopo che il califfato si era frantumato in regni di taifa rivali. I suoi traduttori portarono poi il sapere arabo in Europa."
+  },
+  {
+   "title": "Il Cid",
+   "place": "Valencia",
+   "story": "Rodrigo Díaz de Vivar, soldato castigliano che combatté sia per sovrani cristiani sia per sovrani musulmani, prese Valencia e la governò fino alla morte nel 1099."
+  },
+  {
+   "title": "Las Navas de Tolosa",
+   "place": "Santa Elena, Jaén",
+   "story": "Castiglia, Aragona e Navarra insieme schiacciarono il califfato almohade; in quarant'anni Cordova e Siviglia erano cristiane e solo Granada restava musulmana."
+  },
+  {
+   "title": "L'Alhambra",
+   "place": "Granada",
+   "story": "I sultani nasridi di Granada costruirono sul colle sopra la città palazzi di stucchi intagliati, piastrelle e acqua; Maometto V aggiunse il Cortile dei leoni."
+  },
+  {
+   "title": "Ferdinando e Isabella",
+   "place": "Valladolid",
+   "story": "Isabella di Castiglia sposò in segreto Ferdinando d'Aragona. Le loro due corone, unite nel 1479, formarono il nucleo dello stato spagnolo."
+  },
+  {
+   "title": "L'Inquisizione spagnola",
+   "place": "Siviglia",
+   "story": "Sotto il controllo della corona, l'Inquisizione perseguitò i convertiti dall'ebraismo e dall'islam sospettati di praticare in segreto; fu abolita solo nel 1834."
+  },
+  {
+   "title": "La caduta di Granada",
+   "place": "Granada",
+   "story": "Dopo una guerra di dieci anni, il sultano Maometto XII consegnò le chiavi dell'Alhambra a Ferdinando e Isabella, ponendo fine a quasi otto secoli di dominio musulmano nella penisola iberica."
+  },
+  {
+   "title": "L'espulsione degli ebrei",
+   "place": "Granada",
+   "story": "I Re Cattolici ordinarono agli ebrei di Spagna di convertirsi o partire entro la fine di luglio; decine di migliaia, i sefarditi, andarono in esilio attraverso il Mediterraneo."
+  },
+  {
+   "title": "Colombo salpa",
+   "place": "Palos de la Frontera",
+   "story": "Con l'appoggio di Isabella, Cristoforo Colombo lasciò Palos con la Santa María, la Pinta e la Niña, navigando verso ovest per l'Asia. Dieci settimane dopo raggiunse le Bahamas."
+  },
+  {
+   "title": "Carlo V",
+   "place": "Francoforte",
+   "story": "Carlo I di Spagna fu eletto imperatore del Sacro Romano Impero, governando Spagna, Paesi Bassi, gran parte dell'Italia, Austria e Americhe - un impero su cui non tramontava mai il sole."
+  },
+  {
+   "title": "La caduta di Tenochtitlan",
+   "place": "Città del Messico",
+   "story": "Hernán Cortés e decine di migliaia di alleati indigeni presero la capitale azteca dopo un assedio, mentre il vaiolo ne decimava gli abitanti. Il Perù cadde in mano a Pizarro un decennio dopo."
+  },
+  {
+   "title": "L'Escorial",
+   "place": "San Lorenzo de El Escorial",
+   "story": "Filippo II, che aveva fatto di Madrid la sua capitale, avviò un palazzo, monastero e mausoleo reale di granito sulle colline a nord-ovest della città."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golfo di Patrasso",
+   "story": "Una flotta della Lega santa guidata dal fratellastro di Filippo II, don Giovanni d'Austria, sconfisse la marina ottomana nell'ultima grande battaglia tra galee a remi. Cervantes fu ferito a bordo."
+  },
+  {
+   "title": "L'Invincibile Armata",
+   "place": "Canale della Manica",
+   "story": "Filippo II inviò circa 130 navi nella Manica a scortare un esercito d'invasione dalle Fiandre. I brulotti inglesi, lo scontro di Gravelines e le tempeste atlantiche distrussero la flotta."
+  },
+  {
+   "title": "Don Chisciotte",
+   "place": "La Mancia",
+   "story": "Miguel de Cervantes pubblicò la prima parte del suo romanzo su un vecchio gentiluomo della Mancia che parte a cavallo come cavaliere e combatte contro i mulini a vento."
+  },
+  {
+   "title": "L'espulsione dei moriscos",
+   "place": "Valencia",
+   "story": "Filippo III espulse i moriscos, discendenti dei musulmani convertiti di Spagna - circa 300.000 persone entro il 1614 - svuotando villaggi in tutta Valencia e l'Aragona."
+  },
+  {
+   "title": "Las Meninas",
+   "place": "Alcázar reale, Madrid",
+   "story": "Diego Velázquez dipinse l'infanta Margherita, le sue damigelle e se stesso al cavalletto - il culmine di un Siglo de Oro della pittura e delle lettere spagnole."
+  },
+  {
+   "title": "La guerra di successione spagnola",
+   "place": "Madrid",
+   "story": "L'ultimo re asburgico lasciò la Spagna a un Borbone francese, Filippo V. L'Europa entrò in guerra per questo; a Utrecht nel 1713 la Spagna conservò il trono ma rinunciò a Gibilterra e ai suoi domini in Europa."
+  },
+  {
+   "title": "Il Dos de Mayo",
+   "place": "Madrid",
+   "story": "Madrid insorse contro l'esercito di occupazione di Napoleone, dando inizio alla guerra d'indipendenza spagnola - la guerriglia che Goya documentò nei Disastri della guerra."
+  },
+  {
+   "title": "La Costituzione di Cadice",
+   "place": "Cadice",
+   "story": "Nella Cadice assediata, le Cortes proclamarono una delle costituzioni più liberali del suo tempo, con la sovranità nella nazione e non nel re."
+  },
+  {
+   "title": "Ayacucho",
+   "place": "Ayacucho, Perù",
+   "story": "La sconfitta dell'ultimo esercito realista in Perù pose fine al dominio spagnolo sul continente americano, dopo quindici anni di guerre d'indipendenza."
+  },
+  {
+   "title": "Il disastro del '98",
+   "place": "Santiago di Cuba",
+   "story": "Una breve guerra con gli Stati Uniti costò alla Spagna Cuba, Porto Rico, Guam e le Filippine - l'ultimo resto del suo impero nelle Americhe e in Asia."
+  },
+  {
+   "title": "La Seconda Repubblica",
+   "place": "Madrid",
+   "story": "Dopo che i repubblicani avevano trionfato nelle città alle elezioni amministrative, Alfonso XIII lasciò il paese e la folla proclamò la repubblica alla Puerta del Sol."
+  },
+  {
+   "title": "La guerra civile",
+   "place": "Madrid",
+   "story": "Una sollevazione militare guidata da Franco e da altri generali fallì in metà del paese, dando inizio a tre anni di guerra in cui morirono circa 500.000 persone."
+  },
+  {
+   "title": "Guernica",
+   "place": "Guernica",
+   "story": "Aerei tedeschi e italiani al fianco di Franco bombardarono la cittadina basca nel giorno di mercato; il dipinto di Picasso divenne un'immagine delle sofferenze della guerra."
+  },
+  {
+   "title": "La dittatura di Franco",
+   "place": "Madrid",
+   "story": "Franco dichiarò finita la guerra il 1º aprile e governò come dittatore per 36 anni; centinaia di migliaia di persone furono imprigionate o andarono in esilio."
+  },
+  {
+   "title": "Il miracolo spagnolo",
+   "place": "Benidorm",
+   "story": "Un piano di stabilizzazione aprì l'economia; turismo e industria conobbero un boom, e negli anni Sessanta la Spagna crebbe più di qualsiasi altro paese al mondo tranne il Giappone."
+  },
+  {
+   "title": "La transizione alla democrazia",
+   "place": "Madrid",
+   "story": "Franco morì il 20 novembre e Juan Carlos divenne re. Sostenne i riformatori; nel 1977 si tennero libere elezioni e nel 1978 fu approvata una costituzione democratica."
+  },
+  {
+   "title": "Il tentato golpe del 23-F",
+   "place": "Congresso dei Deputati, Madrid",
+   "story": "Guardie civili assaltarono il parlamento e tennero in ostaggio i deputati per una notte; il golpe fallì dopo che il re Juan Carlos apparve in televisione in difesa della costituzione."
+  },
+  {
+   "title": "L'ingresso in Europa",
+   "place": "Madrid",
+   "story": "Spagna e Portogallo entrarono insieme nella Comunità europea; i fondi europei pagarono nuove autostrade, l'alta velocità ferroviaria e aeroporti."
+  },
+  {
+   "title": "Le Olimpiadi di Barcellona",
+   "place": "Montjuïc, Barcellona",
+   "story": "Barcellona rifece il suo lungomare per i Giochi, inaugurati quando un arciere paralimpico accese il braciere con una freccia infuocata; Siviglia ospitò lo stesso anno un'Esposizione universale."
+  },
+  {
+   "title": "Gli attentati ai treni di Madrid",
+   "place": "Atocha, Madrid",
+   "story": "Bombe jihadiste su quattro treni di pendolari uccisero 193 persone, l'attentato terroristico più grave della storia spagnola, tre giorni prima delle elezioni politiche."
+  },
+  {
+   "title": "Il referendum catalano",
+   "place": "Barcellona",
+   "story": "Il governo catalano tenne un voto sull'indipendenza vietato dai tribunali; la sua dichiarazione d'indipendenza settimane dopo portò al governo diretto da Madrid."
+  }
+ ]
+}

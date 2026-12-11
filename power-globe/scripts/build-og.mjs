@@ -33,11 +33,14 @@ async function slugs() {
   const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname.split('/').filter(Boolean)[0])
     .filter(Boolean)
-    // Event pages sit under their timeline's: one image per timeline.
+    // Event pages sit under their timeline's: one image per timeline. Other languages'
+    // pages (/de/...) share the English images.
+    .filter((s) => !LANGS.has(s))
     .filter((s, i, all) => all.indexOf(s) === i);
   return [['home', 'power-of-nations/', -70], ...pages.map((s) => [s, `${s}/`, VIEW_LON[s] ?? 0])];
 }
 const BG = '#0d0d0d';
+const LANGS = new Set(['es', 'it', 'de', 'ru', 'uk', 'hi', 'zh', 'sh', 'ja']);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

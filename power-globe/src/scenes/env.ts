@@ -36,7 +36,7 @@ import type { EventScene } from './types';
 const OWN_SKY = [/^september 11$|\b9\/11\b/i, /^the atomic age$|\btrinity\b/i, /^el alamein$/i];
 
 /** Battles: no gulls - over a battle they read as more aircraft. */
-const NO_BIRDS = /korean war|cuban missile|fall of saigon|armistice|kosovo|kajmak|austerlitz|verdun|armada|granada|marne|somme|gallipoli|jutland|vimy|amiens|christmas truce|caporetto|dunkirk|britain|pearl harbor|midway|alamein|kursk|d-day|liberation of paris|bulge|iwo jima|japan surrenders|waterloo|bastille|civil war|fort sumter|actium|constantinople|hannibal|rubicon/i;
+const NO_BIRDS = /mongol|sekigahara|dan-no-ura|nagashino|siege of osaka|shiroyama|korean war|cuban missile|fall of saigon|armistice|kosovo|kajmak|austerlitz|verdun|armada|granada|marne|somme|gallipoli|jutland|vimy|amiens|christmas truce|caporetto|dunkirk|britain|pearl harbor|midway|alamein|kursk|d-day|liberation of paris|bulge|iwo jima|japan surrenders|waterloo|bastille|civil war|fort sumter|actium|constantinople|hannibal|rubicon/i;
 
 /** Day or night, read from the top of the scene's own sky gradient. */
 function skyKind(scene: Scene): 'day' | 'night' | null {

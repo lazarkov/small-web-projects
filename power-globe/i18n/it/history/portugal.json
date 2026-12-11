@@ -1,0 +1,505 @@
+{
+ "leaders": [
+  [
+   "Viriato",
+   "Capo dei Lusitani"
+  ],
+  [
+   "Alfonso I (Alfonso Henriques)",
+   "Conte, poi re del Portogallo"
+  ],
+  [
+   "Sancho I",
+   "Re"
+  ],
+  [
+   "Alfonso II",
+   "Re"
+  ],
+  [
+   "Sancho II",
+   "Re"
+  ],
+  [
+   "Alfonso III",
+   "Re"
+  ],
+  [
+   "Dionigi",
+   "Re"
+  ],
+  [
+   "Alfonso IV",
+   "Re"
+  ],
+  [
+   "Pietro I",
+   "Re"
+  ],
+  [
+   "Ferdinando I",
+   "Re"
+  ],
+  [
+   "Giovanni I",
+   "Re"
+  ],
+  [
+   "Edoardo (Duarte)",
+   "Re"
+  ],
+  [
+   "Enrico il Navigatore",
+   "Principe, promotore dei viaggi"
+  ],
+  [
+   "Alfonso V",
+   "Re"
+  ],
+  [
+   "Giovanni II",
+   "Re"
+  ],
+  [
+   "Manuele I",
+   "Re"
+  ],
+  [
+   "Giovanni III",
+   "Re"
+  ],
+  [
+   "Sebastiano",
+   "Re"
+  ],
+  [
+   "Enrico",
+   "Re"
+  ],
+  [
+   "Filippo I (Filippo II di Spagna)",
+   "Re"
+  ],
+  [
+   "Filippo II (Filippo III di Spagna)",
+   "Re"
+  ],
+  [
+   "Filippo III (Filippo IV di Spagna)",
+   "Re"
+  ],
+  [
+   "Giovanni IV",
+   "Re"
+  ],
+  [
+   "Alfonso VI",
+   "Re"
+  ],
+  [
+   "Pietro II",
+   "Reggente, poi re"
+  ],
+  [
+   "Giovanni V",
+   "Re"
+  ],
+  [
+   "Giuseppe I",
+   "Re"
+  ],
+  [
+   "Marchese di Pombal",
+   "Primo ministro del re"
+  ],
+  [
+   "Maria I",
+   "Regina"
+  ],
+  [
+   "Giovanni VI",
+   "Principe reggente, poi re"
+  ],
+  [
+   "Pietro IV",
+   "Re"
+  ],
+  [
+   "Maria II",
+   "Regina"
+  ],
+  [
+   "Michele",
+   "Re"
+  ],
+  [
+   "Maria II",
+   "Regina"
+  ],
+  [
+   "Pietro V",
+   "Re"
+  ],
+  [
+   "Luigi I",
+   "Re"
+  ],
+  [
+   "Carlo I",
+   "Re"
+  ],
+  [
+   "Manuele II",
+   "Re"
+  ],
+  [
+   "Teófilo Braga",
+   "Presidente del governo provvisorio"
+  ],
+  [
+   "Manuel de Arriaga",
+   "Presidente"
+  ],
+  [
+   "Bernardino Machado",
+   "Presidente"
+  ],
+  [
+   "Sidónio Pais",
+   "Presidente"
+  ],
+  [
+   "António José de Almeida",
+   "Presidente"
+  ],
+  [
+   "Manuel Teixeira Gomes",
+   "Presidente"
+  ],
+  [
+   "Bernardino Machado",
+   "Presidente"
+  ],
+  [
+   "Óscar Carmona",
+   "Presidente"
+  ],
+  [
+   "António de Oliveira Salazar",
+   "Primo ministro (dittatore)"
+  ],
+  [
+   "Francisco Craveiro Lopes",
+   "Presidente"
+  ],
+  [
+   "Américo Tomás",
+   "Presidente"
+  ],
+  [
+   "Marcelo Caetano",
+   "Primo ministro"
+  ],
+  [
+   "António de Spínola",
+   "Presidente"
+  ],
+  [
+   "Francisco da Costa Gomes",
+   "Presidente"
+  ],
+  [
+   "António Ramalho Eanes",
+   "Presidente"
+  ],
+  [
+   "Mário Soares",
+   "Presidente"
+  ],
+  [
+   "Jorge Sampaio",
+   "Presidente"
+  ],
+  [
+   "Aníbal Cavaco Silva",
+   "Presidente"
+  ],
+  [
+   "Marcelo Rebelo de Sousa",
+   "Presidente"
+  ],
+  [
+   "António José Seguro",
+   "Presidente"
+  ],
+  [
+   "Adelino da Palma Carlos",
+   "Primo ministro"
+  ],
+  [
+   "Vasco Gonçalves",
+   "Primo ministro"
+  ],
+  [
+   "José Pinheiro de Azevedo",
+   "Primo ministro"
+  ],
+  [
+   "Mário Soares",
+   "Primo ministro"
+  ],
+  [
+   "Alfredo Nobre da Costa",
+   "Primo ministro"
+  ],
+  [
+   "Carlos Mota Pinto",
+   "Primo ministro"
+  ],
+  [
+   "Maria de Lourdes Pintasilgo",
+   "Primo ministro"
+  ],
+  [
+   "Francisco Sá Carneiro",
+   "Primo ministro"
+  ],
+  [
+   "Francisco Pinto Balsemão",
+   "Primo ministro"
+  ],
+  [
+   "Mário Soares",
+   "Primo ministro"
+  ],
+  [
+   "Aníbal Cavaco Silva",
+   "Primo ministro"
+  ],
+  [
+   "António Guterres",
+   "Primo ministro"
+  ],
+  [
+   "José Manuel Durão Barroso",
+   "Primo ministro"
+  ],
+  [
+   "Pedro Santana Lopes",
+   "Primo ministro"
+  ],
+  [
+   "José Sócrates",
+   "Primo ministro"
+  ],
+  [
+   "Pedro Passos Coelho",
+   "Primo ministro"
+  ],
+  [
+   "António Costa",
+   "Primo ministro"
+  ],
+  [
+   "Luís Montenegro",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Viriato",
+   "place": "Lusitania",
+   "story": "Il pastore lusitano divenuto comandante Viriato sconfisse gli eserciti romani per otto anni, finché Roma pagò i suoi stessi inviati perché lo assassinassero. La Lusitania divenne una provincia romana."
+  },
+  {
+   "title": "São Mamede",
+   "place": "Guimarães",
+   "story": "Il giovane Alfonso Henriques sconfisse le forze di sua madre presso Guimarães e prese il controllo della Contea di Portogallo - la battaglia che i portoghesi chiamano il primo pomeriggio del loro paese."
+  },
+  {
+   "title": "Alfonso Henriques, primo re",
+   "place": "Ourique",
+   "story": "Dopo una vittoria sugli Almoravidi a Ourique, Alfonso Henriques si proclamò re del Portogallo; il León riconobbe il regno a Zamora nel 1143, il papa nel 1179."
+  },
+  {
+   "title": "L'assedio di Lisbona",
+   "place": "Lisbona",
+   "story": "Con crociati inglesi, fiamminghi e tedeschi diretti in Terrasanta, Alfonso strappò Lisbona ai Mori dopo un assedio di quattro mesi."
+  },
+  {
+   "title": "L'Algarve",
+   "place": "Faro",
+   "story": "Alfonso III prese Faro, completando la Reconquista portoghese. I confini del Portogallo, fissati con la Castiglia nel 1297, sono tra i più antichi d'Europa."
+  },
+  {
+   "title": "L'Università di Coimbra",
+   "place": "Coimbra",
+   "story": "Il re Dionigi - il re poeta che fece piantare la pineta di Leiria - fondò un'università a Lisbona; si stabilì definitivamente a Coimbra nel 1537."
+  },
+  {
+   "title": "Aljubarrota",
+   "place": "Aljubarrota",
+   "story": "Giovanni d'Avis e Nuno Álvares Pereira, con arcieri inglesi, sconfissero un esercito castigliano molto più numeroso e mantennero l'indipendenza del Portogallo. Il monastero di Batalha ricorda la vittoria."
+  },
+  {
+   "title": "Il trattato di Windsor",
+   "place": "Windsor",
+   "story": "Portogallo e Inghilterra suggellarono un'«amicizia perpetua», rinsaldata dal matrimonio di Giovanni I con Filippa di Lancaster - la più antica alleanza ancora in vigore."
+  },
+  {
+   "title": "Ceuta",
+   "place": "Ceuta",
+   "story": "Giovanni I e i suoi figli, tra cui il principe Enrico, presero il porto marocchino - il primo possedimento d'oltremare del Portogallo, e l'inizio del suo impero."
+  },
+  {
+   "title": "Madeira e le Azzorre",
+   "place": "Madeira",
+   "story": "Capitani portoghesi raggiunsero le isole disabitate di Madeira; seguirono i coloni, e dagli anni 1430 le Azzorre. Lo zucchero di Madeira finanziò altri viaggi."
+  },
+  {
+   "title": "Enrico il Navigatore",
+   "place": "Sagres",
+   "story": "Il principe Enrico inviò dall'Algarve una nave dopo l'altra lungo la costa africana. Nel 1434 Gil Eanes superò capo Bojador, oltre il quale i marinai avevano timore di spingersi."
+  },
+  {
+   "title": "Dias doppia il Capo",
+   "place": "Capo di Buona Speranza",
+   "story": "Bartolomeu Dias fu spinto oltre la punta meridionale dell'Africa ed entrò nell'Oceano Indiano, dimostrando che esisteva una rotta marittima verso est."
+  },
+  {
+   "title": "Il trattato di Tordesillas",
+   "place": "Tordesillas",
+   "story": "Portogallo e Spagna si divisero le terre appena scoperte lungo un meridiano a ovest di Capo Verde - una linea che in seguito diede al Portogallo il Brasile."
+  },
+  {
+   "title": "Vasco da Gama raggiunge l'India",
+   "place": "Calicut",
+   "story": "Le quattro navi di Vasco da Gama doppiarono l'Africa e attraversarono l'Oceano Indiano fino a Calicut, aprendo la rotta marittima dall'Europa all'Asia."
+  },
+  {
+   "title": "Cabral sbarca in Brasile",
+   "place": "Porto Seguro, Brasile",
+   "story": "Navigando verso l'India, la flotta di Pedro Álvares Cabral piegò molto a ovest e avvistò il Brasile, che egli rivendicò per il Portogallo."
+  },
+  {
+   "title": "Goa",
+   "place": "Goa",
+   "story": "Afonso de Albuquerque prese Goa, che divenne la capitale dell'Estado da Índia; seguirono Malacca nel 1511 e Hormuz nel 1515."
+  },
+  {
+   "title": "I portoghesi in Giappone",
+   "place": "Tanegashima",
+   "story": "Mercanti portoghesi spinti a riva a Tanegashima furono i primi europei in Giappone; Macao, presa in affitto dalla Cina nel 1557, divenne la loro base per i commerci."
+  },
+  {
+   "title": "I Lusiadi",
+   "place": "Lisbona",
+   "story": "Luís de Camões pubblicò il suo poema epico sul viaggio di da Gama, scritto in parte durante i suoi stessi anni in Asia - il poema nazionale del Portogallo."
+  },
+  {
+   "title": "Alcácer Quibir",
+   "place": "Ksar el-Kebir, Marocco",
+   "story": "Il giovane re Sebastiano guidò una crociata in Marocco e scomparve in una disastrosa sconfitta, senza lasciare eredi."
+  },
+  {
+   "title": "L'Unione iberica",
+   "place": "Lisbona",
+   "story": "Filippo II di Spagna rivendicò il trono vacante e prese il Portogallo con la forza. Per sessant'anni un solo re governò entrambi gli imperi, e i nemici del Portogallo divennero quelli della Spagna."
+  },
+  {
+   "title": "La Restaurazione",
+   "place": "Lisbona",
+   "story": "Congiurati occuparono il palazzo di Lisbona e proclamarono re il duca di Braganza come Giovanni IV; la Spagna riconobbe di nuovo l'indipendenza del Portogallo nel 1668."
+  },
+  {
+   "title": "L'oro del Brasile",
+   "place": "Ouro Preto, Brasile",
+   "story": "L'oro scoperto nel Minas Gerais attirò centinaia di migliaia di coloni e di africani schiavizzati; la sua ricchezza costruì le chiese barocche di Lisbona e di Mafra."
+  },
+  {
+   "title": "Il terremoto di Lisbona",
+   "place": "Lisbona",
+   "story": "La mattina di Ognissanti un terremoto, uno tsunami e gli incendi distrussero gran parte di Lisbona e uccisero decine di migliaia di persone. I pensatori di tutta Europa discussero del suo significato."
+  },
+  {
+   "title": "La Baixa pombalina",
+   "place": "Baixa, Lisbona",
+   "story": "Il marchese di Pombal ricostruì il centro di Lisbona su una griglia di strade rettilinee, con edifici standard dalla struttura in gabbia di legno progettata per oscillare durante i terremoti."
+  },
+  {
+   "title": "La corte salpa per il Brasile",
+   "place": "Lisbona",
+   "story": "Con l'esercito di Napoleone a pochi giorni di distanza, il principe reggente Giovanni e la corte - circa 10.000 persone - salparono per Rio de Janeiro sotto scorta britannica."
+  },
+  {
+   "title": "La rivoluzione liberale",
+   "place": "Porto",
+   "story": "Una sollevazione a Porto chiese una costituzione e il ritorno del re dal Brasile; Giovanni VI rientrò l'anno seguente."
+  },
+  {
+   "title": "L'indipendenza del Brasile",
+   "place": "San Paolo",
+   "story": "Pietro, figlio di Giovanni VI rimasto in Brasile come reggente, dichiarò l'indipendenza del Brasile e ne divenne imperatore."
+  },
+  {
+   "title": "Il regicidio di Lisbona",
+   "place": "Praça do Comércio, Lisbona",
+   "story": "Sicari repubblicani uccisero il re Carlo e il suo erede mentre la loro carrozza attraversava la Praça do Comércio; il giovane Manuele II regnò meno di tre anni."
+  },
+  {
+   "title": "La Repubblica",
+   "place": "Lisbona",
+   "story": "Una rivolta di soldati, marinai e repubblicani rovesciò la monarchia; la repubblica fu proclamata dal balcone del municipio di Lisbona."
+  },
+  {
+   "title": "L'Estado Novo di Salazar",
+   "place": "Lisbona",
+   "story": "António de Oliveira Salazar, professore di finanza, rese permanente la sua dittatura con una nuova costituzione. Censura e polizia segreta durarono 41 anni."
+  },
+  {
+   "title": "Tra i fondatori della NATO",
+   "place": "Washington",
+   "story": "Neutrale nella Seconda guerra mondiale, il Portogallo fu tra i fondatori della NATO - la sua base aerea nelle Azzorre era troppo utile per lasciarlo fuori, dittatura o no."
+  },
+  {
+   "title": "La guerra coloniale",
+   "place": "Luanda, Angola",
+   "story": "Le rivolte in Angola diedero inizio a tredici anni di guerra contro i movimenti indipendentisti in Angola, Guinea e Mozambico; a dicembre l'India prese Goa."
+  },
+  {
+   "title": "La Rivoluzione dei garofani",
+   "place": "Largo do Carmo, Lisbona",
+   "story": "Giovani ufficiali stanchi delle guerre coloniali rovesciarono la dittatura con un colpo di stato quasi incruento. La folla offrì ai soldati garofani rossi, che essi infilarono nelle canne dei fucili."
+  },
+  {
+   "title": "La fine dell'impero",
+   "place": "Luanda, Angola",
+   "story": "Dopo la Guinea-Bissau nel 1974, divennero indipendenti Mozambico, Capo Verde, São Tomé e Príncipe e Angola; circa mezzo milione di coloni tornò in Portogallo."
+  },
+  {
+   "title": "La costituzione democratica",
+   "place": "Lisbona",
+   "story": "Dopo un turbolento periodo rivoluzionario, entrò in vigore una nuova costituzione e il Portogallo tenne la sua prima libera elezione presidenziale."
+  },
+  {
+   "title": "L'ingresso in Europa",
+   "place": "Lisbona",
+   "story": "Il Portogallo entrò nella Comunità europea insieme alla Spagna; adottò l'euro con il primo gruppo di paesi nel 1999."
+  },
+  {
+   "title": "Expo 98",
+   "place": "Parque das Nações, Lisbona",
+   "story": "L'Esposizione universale di Lisbona, dedicata agli oceani, celebrò i 500 anni dal viaggio di da Gama; per l'occasione fu inaugurato il ponte Vasco da Gama, allora il più lungo d'Europa."
+  },
+  {
+   "title": "La restituzione di Macao",
+   "place": "Macao",
+   "story": "Il Portogallo restituì Macao alla Cina, l'ultima colonia europea in Asia, dopo 442 anni."
+  },
+  {
+   "title": "Campioni d'Europa",
+   "place": "Saint-Denis, Francia",
+   "story": "Il Portogallo batté i padroni di casa francesi 1-0 ai tempi supplementari, vincendo il suo primo grande trofeo calcistico."
+  }
+ ]
+}

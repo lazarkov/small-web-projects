@@ -1,0 +1,236 @@
+{
+ "leaders": [
+  [
+   "James Buchanan",
+   "Presidente de Estados Unidos"
+  ],
+  [
+   "Abraham Lincoln",
+   "Presidente de Estados Unidos"
+  ],
+  [
+   "Andrew Johnson",
+   "Presidente de Estados Unidos"
+  ],
+  [
+   "Ulysses S. Grant",
+   "Presidente de Estados Unidos"
+  ],
+  [
+   "Jefferson Davis",
+   "Presidente de la Confederación"
+  ],
+  [
+   "Alexander H. Stephens",
+   "Vicepresidente de la Confederación"
+  ],
+  [
+   "Frederick Douglass",
+   "Abolicionista y orador"
+  ],
+  [
+   "Winfield Scott",
+   "General en jefe de la Unión"
+  ],
+  [
+   "George B. McClellan",
+   "General de la Unión"
+  ],
+  [
+   "Ulysses S. Grant",
+   "General de la Unión"
+  ],
+  [
+   "William Tecumseh Sherman",
+   "General de la Unión"
+  ],
+  [
+   "George G. Meade",
+   "General de la Unión"
+  ],
+  [
+   "Robert E. Lee",
+   "General confederado"
+  ],
+  [
+   "Stonewall Jackson",
+   "General confederado"
+  ],
+  [
+   "Joseph E. Johnston",
+   "General confederado"
+  ]
+ ],
+ "events": [
+  {
+   "title": "El Compromiso de Misuri",
+   "place": "Washington D. C.",
+   "story": "El Congreso admitió a Misuri como estado esclavista y a Maine como estado libre, y prohibió la esclavitud al norte de los 36°30′ en el resto de la compra de Luisiana: una tregua que duró una generación."
+  },
+  {
+   "title": "La Ley de Esclavos Fugitivos",
+   "place": "Washington D. C.",
+   "story": "Parte del Compromiso de 1850, la ley obligaba a los estados libres a ayudar a devolver a las personas que habían escapado de la esclavitud, y puso a muchos norteños en contra del Sur."
+  },
+  {
+   "title": "La Ley Kansas-Nebraska",
+   "place": "Lawrence (Kansas)",
+   "story": "Permitir que los colonos votaran sobre la esclavitud anuló la línea de Misuri. Colonos esclavistas y antiesclavistas llegaron en masa a Kansas y libraron una pequeña y sangrienta guerra: el \"Kansas sangrante\"."
+  },
+  {
+   "title": "La sentencia Dred Scott",
+   "place": "Washington D. C.",
+   "story": "El Tribunal Supremo dictaminó que los afroamericanos no podían ser ciudadanos y que el Congreso no podía prohibir la esclavitud en los territorios, lo que ahondó la división nacional."
+  },
+  {
+   "title": "La incursión de John Brown",
+   "place": "Harpers Ferry (Virginia)",
+   "story": "El abolicionista John Brown tomó el arsenal federal con la esperanza de desencadenar una rebelión de esclavos. Fue capturado por marines al mando de Robert E. Lee y ahorcado en diciembre."
+  },
+  {
+   "title": "Lincoln es elegido",
+   "place": "Springfield (Illinois)",
+   "story": "Abraham Lincoln, del nuevo Partido Republicano y comprometido a frenar la expansión de la esclavitud, ganó la presidencia sin vencer en un solo estado del Sur."
+  },
+  {
+   "title": "Carolina del Sur se separa",
+   "place": "Charleston (Carolina del Sur)",
+   "story": "Una convención estatal votó por unanimidad abandonar la Unión, alegando la hostilidad del Norte hacia la esclavitud. Otros seis estados del Sur Profundo la siguieron en pocas semanas."
+  },
+  {
+   "title": "Nace la Confederación",
+   "place": "Montgomery (Alabama)",
+   "story": "Los delegados de los estados separados crearon los Estados Confederados de América y eligieron presidente a Jefferson Davis. Su constitución protegía expresamente la esclavitud."
+  },
+  {
+   "title": "Fort Sumter",
+   "place": "Puerto de Charleston",
+   "story": "Las baterías confederadas abrieron fuego contra el fuerte federal antes del amanecer. Su rendición, un día y medio después, provocó el llamamiento de Lincoln a filas y la entrada de otros cuatro estados en la Confederación."
+  },
+  {
+   "title": "La primera batalla de Bull Run",
+   "place": "Manassas (Virginia)",
+   "story": "La primera gran batalla terminó en una desbandada de la Unión, con espectadores llegados de Washington huyendo junto a los soldados. Thomas Jackson se ganó el apodo de \"Stonewall\" (muro de piedra)."
+  },
+  {
+   "title": "Fort Donelson",
+   "place": "Dover (Tennessee)",
+   "story": "Ulysses S. Grant capturó el fuerte del río Cumberland y a unos 12 000 hombres, exigiendo una \"rendición incondicional\", y abrió Tennessee a la Unión."
+  },
+  {
+   "title": "El Monitor y el Merrimack",
+   "place": "Hampton Roads (Virginia)",
+   "story": "Los acorazados USS Monitor y CSS Virginia combatieron hasta un empate: el primer duelo entre buques blindados, que dejó obsoletas de golpe las armadas de madera."
+  },
+  {
+   "title": "Shiloh",
+   "place": "Pittsburg Landing (Tennessee)",
+   "story": "Un ataque confederado por sorpresa estuvo a punto de romper el ejército de Grant antes de que los refuerzos cambiaran el curso de la batalla. Sus 23 000 bajas mostraron a ambos bandos lo larga y costosa que sería la guerra."
+  },
+  {
+   "title": "La caída de Nueva Orleans",
+   "place": "Nueva Orleans",
+   "story": "La flota del comodoro David Farragut forzó el paso ante los fuertes situados río abajo y capturó la mayor ciudad y puerto de la Confederación."
+  },
+  {
+   "title": "Antietam",
+   "place": "Sharpsburg (Maryland)",
+   "story": "Unos 23 000 hombres cayeron en el día más sangriento de la historia de Estados Unidos. La retirada de Lee de Maryland permitió a Lincoln publicar cinco días después la Proclamación de Emancipación preliminar."
+  },
+  {
+   "title": "Fredericksburg",
+   "place": "Fredericksburg (Virginia)",
+   "story": "Las tropas de la Unión lanzaron oleada tras oleada de asaltos condenados al fracaso contra los confederados atrincherados en Marye’s Heights: una de las derrotas más claras de la Unión en la guerra."
+  },
+  {
+   "title": "La Proclamación de Emancipación",
+   "place": "Washington D. C.",
+   "story": "Lincoln declaró \"libres para siempre\" a los esclavizados de los estados rebeldes y abrió el ejército de la Unión a los soldados negros: casi 180 000 servirían en él."
+  },
+  {
+   "title": "Chancellorsville",
+   "place": "Condado de Spotsylvania (Virginia)",
+   "story": "Lee dividió su ejército, más pequeño, y desbarató el flanco de la Unión en su victoria más audaz, pero Stonewall Jackson fue herido por sus propios hombres y murió ocho días después."
+  },
+  {
+   "title": "Gettysburg",
+   "place": "Gettysburg (Pensilvania)",
+   "story": "En tres días, unos 50 000 hombres murieron, resultaron heridos o fueron capturados. La carga de Pickett fracasó el último día y puso fin a la invasión del Norte por Lee."
+  },
+  {
+   "title": "Vicksburg se rinde",
+   "place": "Vicksburg (Misisipi)",
+   "story": "Tras un asedio de 47 días, la ciudad se rindió a Grant el Día de la Independencia, lo que dio a la Unión el río Misisipi y partió en dos la Confederación."
+  },
+  {
+   "title": "Fort Wagner",
+   "place": "Isla Morris (Carolina del Sur)",
+   "story": "El 54.º de Massachusetts, uno de los primeros regimientos negros, encabezó un asalto condenado al fracaso contra el fuerte. Su valor ayudó a convencer al Norte de alistar soldados negros en gran número."
+  },
+  {
+   "title": "Chickamauga",
+   "place": "Arroyo Chickamauga (Georgia)",
+   "story": "La mayor victoria confederada en el Oeste hizo retroceder al ejército de la Unión hasta Chattanooga, salvado del desastre por George Thomas, \"la Roca de Chickamauga\"."
+  },
+  {
+   "title": "El discurso de Gettysburg",
+   "place": "Gettysburg (Pensilvania)",
+   "story": "En la inauguración del cementerio del campo de batalla, Lincoln habló unos dos minutos y pidió \"un nuevo nacimiento de la libertad\" y un gobierno \"del pueblo, por el pueblo y para el pueblo\"."
+  },
+  {
+   "title": "La batalla de Wilderness",
+   "place": "Condado de Orange (Virginia)",
+   "story": "Grant, ya al mando de todos los ejércitos de la Unión, se enfrentó a Lee en bosques en llamas. En lugar de retirarse tras grandes pérdidas, siguió hacia el sur e inició una implacable campaña hacia Richmond."
+  },
+  {
+   "title": "El sitio de Petersburg",
+   "place": "Petersburg (Virginia)",
+   "story": "Los ejércitos de Grant se atrincheraron en torno al nudo ferroviario que protegía Richmond, dando inicio a nueve meses y medio de guerra de trincheras que fueron dejando sin recursos al ejército de Lee."
+  },
+  {
+   "title": "Cae Atlanta",
+   "place": "Atlanta (Georgia)",
+   "story": "Sherman tomó el gran centro ferroviario y de suministros del Sur. \"Atlanta es nuestra, y ganada limpiamente\", telegrafió: una noticia que ayudó a reelegir a Lincoln dos meses después."
+  },
+  {
+   "title": "La marcha de Sherman hacia el mar",
+   "place": "Savannah (Georgia)",
+   "story": "Los 62 000 hombres de Sherman abrieron un rastro de destrucción a través de Georgia, de Atlanta a la costa; llegaron a Savannah en diciembre y la ofrecieron a Lincoln como regalo de Navidad."
+  },
+  {
+   "title": "El Congreso aprueba la 13.ª Enmienda",
+   "place": "Capitolio (Washington)",
+   "story": "La Cámara de Representantes aprobó la enmienda que abolía la esclavitud entre los vítores de las tribunas. Ratificada en diciembre, liberó definitivamente a unos cuatro millones de personas."
+  },
+  {
+   "title": "Appomattox",
+   "place": "Appomattox Court House (Virginia)",
+   "story": "Aislado tras la caída de Richmond, Lee rindió el Ejército de Virginia del Norte a Grant en el salón de la casa McLean. Grant permitió a sus hombres volver a casa bajo palabra."
+  },
+  {
+   "title": "Asesinato de Lincoln",
+   "place": "Teatro Ford (Washington)",
+   "story": "El actor John Wilkes Booth disparó a Lincoln durante una obra en el Teatro Ford. Murió a la mañana siguiente, el primer presidente estadounidense asesinado."
+  },
+  {
+   "title": "Juneteenth",
+   "place": "Galveston (Texas)",
+   "story": "Las tropas de la Unión llegaron a Galveston y anunciaron que todos los esclavizados de Texas eran libres: el día que aún se celebra como Juneteenth."
+  },
+  {
+   "title": "La 14.ª Enmienda",
+   "place": "Washington D. C.",
+   "story": "Ratificada el mismo año en que la Cámara sometió a juicio político a Andrew Johnson, la enmienda hizo ciudadanos a todos los nacidos en el país y prometió a todos \"igual protección de las leyes\"."
+  },
+  {
+   "title": "La 15.ª Enmienda",
+   "place": "Washington D. C.",
+   "story": "La enmienda prohibió negar el voto por motivos de raza. Ese mes, Hiram Revels, de Misisipi, se convirtió en el primer miembro negro del Congreso, en el Senado."
+  },
+  {
+   "title": "Fin de la Reconstrucción",
+   "place": "Nueva Orleans",
+   "story": "Para resolver unas elecciones disputadas, Rutherford B. Hayes llegó a la presidencia y las tropas federales abandonaron los últimos capitolios del Sur, lo que abrió el camino a décadas de Jim Crow."
+  }
+ ]
+}

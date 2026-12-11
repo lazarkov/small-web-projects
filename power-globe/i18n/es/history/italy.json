@@ -1,0 +1,602 @@
+{
+ "leaders": [
+  [
+   "Odoacro",
+   "Rey de Italia"
+  ],
+  [
+   "Teodorico el Grande",
+   "Rey de los ostrogodos"
+  ],
+  [
+   "Justiniano I",
+   "Emperador bizantino"
+  ],
+  [
+   "Alboino",
+   "Rey de los lombardos"
+  ],
+  [
+   "Liutprando",
+   "Rey de los lombardos"
+  ],
+  [
+   "Desiderio",
+   "Rey de los lombardos"
+  ],
+  [
+   "Carlomagno",
+   "Rey de los lombardos, después emperador"
+  ],
+  [
+   "Rogelio II",
+   "Rey de Sicilia"
+  ],
+  [
+   "Federico II",
+   "Rey de Sicilia, emperador"
+  ],
+  [
+   "Enrico Dandolo",
+   "Dux de Venecia"
+  ],
+  [
+   "Cosme de Médici",
+   "Señor de Florencia"
+  ],
+  [
+   "Lorenzo de Médici",
+   "Señor de Florencia"
+  ],
+  [
+   "Papa Julio II",
+   "Papa"
+  ],
+  [
+   "Papa León X",
+   "Papa"
+  ],
+  [
+   "Papa Clemente VII",
+   "Papa"
+  ],
+  [
+   "Cosme I de Médici",
+   "Duque, después gran duque de Toscana"
+  ],
+  [
+   "Napoleón",
+   "Rey de Italia"
+  ],
+  [
+   "Carlos Alberto",
+   "Rey de Cerdeña"
+  ],
+  [
+   "Víctor Manuel II",
+   "Rey de Cerdeña, después de Italia"
+  ],
+  [
+   "Humberto I",
+   "Rey"
+  ],
+  [
+   "Víctor Manuel III",
+   "Rey"
+  ],
+  [
+   "Humberto II",
+   "Rey"
+  ],
+  [
+   "Camillo Benso di Cavour",
+   "Presidente del Consejo"
+  ],
+  [
+   "Bettino Ricasoli",
+   "Presidente del Consejo"
+  ],
+  [
+   "Agostino Depretis",
+   "Presidente del Consejo"
+  ],
+  [
+   "Francesco Crispi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Francesco Crispi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Antonio Salandra",
+   "Presidente del Consejo"
+  ],
+  [
+   "Paolo Boselli",
+   "Presidente del Consejo"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Presidente del Consejo"
+  ],
+  [
+   "Francesco Saverio Nitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Luigi Facta",
+   "Presidente del Consejo"
+  ],
+  [
+   "Benito Mussolini",
+   "Presidente del Consejo, después dictador"
+  ],
+  [
+   "Pietro Badoglio",
+   "Presidente del Consejo"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Ferruccio Parri",
+   "Presidente del Consejo"
+  ],
+  [
+   "Alcide De Gasperi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giuseppe Pella",
+   "Presidente del Consejo"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Mario Scelba",
+   "Presidente del Consejo"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente del Consejo"
+  ],
+  [
+   "Adone Zoli",
+   "Presidente del Consejo"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente del Consejo"
+  ],
+  [
+   "Fernando Tambroni",
+   "Presidente del Consejo"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente del Consejo"
+  ],
+  [
+   "Aldo Moro",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente del Consejo"
+  ],
+  [
+   "Mariano Rumor",
+   "Presidente del Consejo"
+  ],
+  [
+   "Emilio Colombo",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Mariano Rumor",
+   "Presidente del Consejo"
+  ],
+  [
+   "Aldo Moro",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Francesco Cossiga",
+   "Presidente del Consejo"
+  ],
+  [
+   "Arnaldo Forlani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Spadolini",
+   "Presidente del Consejo"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Bettino Craxi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Amintore Fanfani",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giovanni Goria",
+   "Presidente del Consejo"
+  ],
+  [
+   "Ciriaco De Mita",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giulio Andreotti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giuliano Amato",
+   "Presidente del Consejo"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Lamberto Dini",
+   "Presidente del Consejo"
+  ],
+  [
+   "Romano Prodi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Massimo D’Alema",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giuliano Amato",
+   "Presidente del Consejo"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Romano Prodi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Mario Monti",
+   "Presidente del Consejo"
+  ],
+  [
+   "Enrico Letta",
+   "Presidente del Consejo"
+  ],
+  [
+   "Matteo Renzi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Paolo Gentiloni",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giuseppe Conte",
+   "Presidente del Consejo"
+  ],
+  [
+   "Mario Draghi",
+   "Presidente del Consejo"
+  ],
+  [
+   "Giorgia Meloni",
+   "Presidente del Consejo"
+  ],
+  [
+   "Enrico De Nicola",
+   "Presidente"
+  ],
+  [
+   "Luigi Einaudi",
+   "Presidente"
+  ],
+  [
+   "Giovanni Gronchi",
+   "Presidente"
+  ],
+  [
+   "Antonio Segni",
+   "Presidente"
+  ],
+  [
+   "Giuseppe Saragat",
+   "Presidente"
+  ],
+  [
+   "Giovanni Leone",
+   "Presidente"
+  ],
+  [
+   "Sandro Pertini",
+   "Presidente"
+  ],
+  [
+   "Francesco Cossiga",
+   "Presidente"
+  ],
+  [
+   "Oscar Luigi Scalfaro",
+   "Presidente"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Presidente"
+  ],
+  [
+   "Giorgio Napolitano",
+   "Presidente"
+  ],
+  [
+   "Sergio Mattarella",
+   "Presidente"
+  ]
+ ],
+ "events": [
+  {
+   "title": "El último emperador de Occidente",
+   "place": "Rávena",
+   "story": "El general germánico Odoacro depuso al niño emperador Rómulo Augústulo, envió las insignias imperiales a Constantinopla y gobernó Italia como rey: el fin tradicional del Imperio romano de Occidente."
+  },
+  {
+   "title": "La Rávena de Teodorico",
+   "place": "Rávena",
+   "story": "El rey ostrogodo Teodorico tomó Rávena y gobernó Italia durante 33 años, conservando el derecho romano y el Senado y construyendo las iglesias cuyos mosaicos aún brillan allí."
+  },
+  {
+   "title": "Llegan los lombardos",
+   "place": "Cividale del Friuli",
+   "story": "Bajo el rey Alboino, los lombardos cruzaron los Alpes Julianos y arrebataron a los bizantinos la mayor parte de Italia, dividiendo la península durante los doce siglos siguientes."
+  },
+  {
+   "title": "Carlomagno, coronado en Roma",
+   "place": "San Pedro (Roma)",
+   "story": "Tras conquistar el reino lombardo en 774, el rey franco Carlomagno fue coronado emperador por el papa León III en San Pedro el día de Navidad."
+  },
+  {
+   "title": "El Reino de Sicilia",
+   "place": "Palermo",
+   "story": "El normando Rogelio II fue coronado rey en Palermo y unió Sicilia y el sur en un rico reino de cultura latina, griega y árabe."
+  },
+  {
+   "title": "Venecia y la cuarta cruzada",
+   "place": "Constantinopla",
+   "story": "Encabezada por el dux ciego Enrico Dandolo, la cruzada que Venecia transportó a Oriente saqueó Constantinopla; Venecia se quedó con tres octavas partes del imperio y se convirtió en la gran potencia marítima del Mediterráneo."
+  },
+  {
+   "title": "Marco Polo parte",
+   "place": "Venecia",
+   "story": "Con 17 años, Marco Polo partió de Venecia con su padre y su tío hacia la corte de Kublai Kan; su relato de 24 años en Asia fue un éxito medieval."
+  },
+  {
+   "title": "La Divina comedia de Dante",
+   "place": "Rávena",
+   "story": "Exiliado de Florencia, Dante Alighieri terminó su Commedia poco antes de morir en Rávena; escrita en toscano y no en latín, dio forma a la lengua italiana."
+  },
+  {
+   "title": "La peste negra",
+   "place": "Florencia",
+   "story": "La peste llegó en galeras genovesas y mató quizá a la mitad de los habitantes de Florencia, Siena y Venecia; Boccaccio situó su Decamerón entre florentinos que huían de ella."
+  },
+  {
+   "title": "La cúpula de Brunelleschi",
+   "place": "Florencia",
+   "story": "La cúpula de Filippo Brunelleschi sobre la catedral de Florencia (la mayor construida desde la Antigüedad, levantada sin cimbra de madera) se terminó, y el papa consagró la catedral."
+  },
+  {
+   "title": "Lorenzo el Magnífico",
+   "place": "Florencia",
+   "story": "Lorenzo de Médici se puso al frente de la familia de banqueros que gobernaba Florencia y gastó su dinero en Botticelli, el joven Miguel Ángel y la Academia platónica."
+  },
+  {
+   "title": "La Última Cena",
+   "place": "Milán",
+   "story": "Leonardo da Vinci terminó La Última Cena en el muro del refectorio de Santa Maria delle Grazie para Ludovico Sforza, duque de Milán."
+  },
+  {
+   "title": "El David de Miguel Ángel",
+   "place": "Piazza della Signoria (Florencia)",
+   "story": "El David de mármol de 5,2 metros de Miguel Ángel, tallado en un bloque que otros habían abandonado, se colocó ante el Palazzo Vecchio como símbolo de la república florentina."
+  },
+  {
+   "title": "El techo de la Capilla Sixtina",
+   "place": "Ciudad del Vaticano",
+   "story": "Tras cuatro años en un andamio, Miguel Ángel descubrió el techo que había pintado para el papa Julio II: más de 300 figuras, de la Creación de Adán al Diluvio."
+  },
+  {
+   "title": "El saco de Roma",
+   "place": "Roma",
+   "story": "Tropas impagadas del emperador Carlos V asaltaron Roma y la saquearon durante meses mientras el papa Clemente VII resistía en el castillo de Sant’Angelo; España dominaría Italia durante 150 años."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golfo de Patras (Grecia)",
+   "story": "Las galeras de Venecia, España, Génova y el papa destruyeron la flota otomana en la última gran batalla de barcos de remo."
+  },
+  {
+   "title": "El telescopio de Galileo",
+   "place": "Padua",
+   "story": "Al apuntar su telescopio a Júpiter, Galileo descubrió cuatro lunas que lo rodeaban: pruebas contra un universo centrado en la Tierra. En 1633 la Inquisición lo obligó a retractarse."
+  },
+  {
+   "title": "El fin de la República de Venecia",
+   "place": "Venecia",
+   "story": "Ante el ejército de Napoleón, el Gran Consejo votó la disolución de la República de Venecia, de 1100 años de antigüedad; Napoleón entregó la ciudad a Austria meses después."
+  },
+  {
+   "title": "El Reino de Italia de Napoleón",
+   "place": "Catedral de Milán",
+   "story": "Napoleón se coronó rey de Italia en Milán con la Corona de Hierro de los lombardos: el primer Estado llamado Italia desde la Edad Media."
+  },
+  {
+   "title": "Garibaldi y los Mil",
+   "place": "Marsala (Sicilia)",
+   "story": "Giuseppe Garibaldi desembarcó en Marsala con unos mil voluntarios de camisa roja y en cinco meses arrebató Sicilia y Nápoles al rey borbónico."
+  },
+  {
+   "title": "El Reino de Italia",
+   "place": "Turín",
+   "story": "El primer parlamento italiano proclamó en Turín a Víctor Manuel II rey de Italia. \"Hemos hecho Italia\", dijo Massimo d’Azeglio; \"ahora debemos hacer a los italianos\"."
+  },
+  {
+   "title": "Roma, capital de Italia",
+   "place": "Porta Pia (Roma)",
+   "story": "Las tropas italianas abrieron brecha en las murallas por la Porta Pia tras la marcha de las tropas francesas; terminaron los Estados Pontificios y Roma se convirtió en la capital."
+  },
+  {
+   "title": "Adua",
+   "place": "Adua (Etiopía)",
+   "story": "El ejército del emperador Menelik II derrotó a una fuerza invasora italiana y aseguró la independencia de Etiopía; Italia conservó Eritrea."
+  },
+  {
+   "title": "El terremoto de Mesina",
+   "place": "Mesina",
+   "story": "Un terremoto y un tsunami destruyeron Mesina y Reggio Calabria y mataron a unas 80 000 personas: el terremoto más mortífero registrado en Europa."
+  },
+  {
+   "title": "La guerra de Libia",
+   "place": "Trípoli",
+   "story": "Italia arrebató Libia y el Dodecaneso al Imperio otomano; sus pilotos realizaron sobre el desierto libio el primer bombardeo aéreo de la historia."
+  },
+  {
+   "title": "El frente italiano",
+   "place": "Río Isonzo",
+   "story": "Con la promesa de territorios austriacos en el Tratado secreto de Londres, Italia entró en guerra contra Austria-Hungría y libró once batallas a lo largo del Isonzo, en las montañas."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "La ofensiva italiana a través del Piave, un año después de la derrota de Caporetto, quebró al ejército austrohúngaro, que firmó el armisticio de Villa Giusti; unos 650 000 soldados italianos murieron en la guerra."
+  },
+  {
+   "title": "La Marcha sobre Roma",
+   "place": "Roma",
+   "story": "Mientras las escuadras fascistas convergían sobre Roma, el rey Víctor Manuel III se negó a declarar la ley marcial y nombró a Benito Mussolini presidente del Consejo; en 1925 ya había una dictadura."
+  },
+  {
+   "title": "Los Pactos de Letrán",
+   "place": "Ciudad del Vaticano",
+   "story": "Italia y la Santa Sede resolvieron la \"cuestión romana\": el papa reconoció al Estado italiano, y la Ciudad del Vaticano se convirtió en un Estado independiente."
+  },
+  {
+   "title": "La invasión de Etiopía",
+   "place": "Etiopía",
+   "story": "El ejército de Mussolini invadió Etiopía, usando gas venenoso, y tomó Adís Abeba en mayo de 1936; las sanciones de la Sociedad de Naciones fracasaron."
+  },
+  {
+   "title": "Italia entra en la guerra",
+   "place": "Piazza Venezia (Roma)",
+   "story": "Desde su balcón, Mussolini declaró la guerra a Francia y Gran Bretaña cuando Francia ya caía; las derrotas que siguieron en Grecia y África dejaron a Italia dependiente de Alemania."
+  },
+  {
+   "title": "La caída de Mussolini",
+   "place": "Roma",
+   "story": "Tras los desembarcos aliados en Sicilia, el Gran Consejo votó contra Mussolini y el rey lo hizo arrestar. Alemania ocupó entonces el norte, y hubo italianos combatiendo en ambos bandos."
+  },
+  {
+   "title": "El Día de la Liberación",
+   "place": "Milán",
+   "story": "El comité de los partisanos convocó una insurrección general en el norte mientras avanzaban los Aliados; Milán y Turín fueron liberadas y Mussolini fue capturado y fusilado días después."
+  },
+  {
+   "title": "Italia se convierte en república",
+   "place": "Roma",
+   "story": "En la primera votación de Italia con sufragio universal, el 54 % eligió la república frente a la monarquía; el rey Humberto II partió al exilio en Portugal."
+  },
+  {
+   "title": "El milagro económico",
+   "place": "Turín",
+   "story": "El nuevo y diminuto Fiat 500 salió a la venta en pleno auge de Italia: la producción industrial se duplicó con creces en una década, y millones de personas emigraron del sur a las fábricas del norte."
+  },
+  {
+   "title": "Los Juegos Olímpicos de Roma",
+   "place": "Roma",
+   "story": "Roma acogió los Juegos Olímpicos; el etíope Abebe Bikila ganó el maratón descalzo y llegó a la meta, iluminada con antorchas, en la Vía Apia junto al Arco de Constantino."
+  },
+  {
+   "title": "La inundación de Florencia",
+   "place": "Florencia",
+   "story": "El Arno se desbordó e inundó Florencia hasta seis metros de profundidad, dañando millones de libros y miles de obras de arte; voluntarios llamados \"ángeles del barro\" acudieron a salvarlos."
+  },
+  {
+   "title": "Los años de plomo",
+   "place": "Roma",
+   "story": "Las Brigadas Rojas secuestraron al ex presidente del Consejo Aldo Moro y lo asesinaron tras 55 días: el momento más oscuro de una década de terrorismo de izquierda y de derecha."
+  },
+  {
+   "title": "Contra la mafia",
+   "place": "Palermo",
+   "story": "La Cosa Nostra asesinó a los jueces Giovanni Falcone y Paolo Borsellino, que habían sentado en el banquillo a cientos de mafiosos; ese año, la investigación Manos Limpias barrió también a los viejos partidos."
+  },
+  {
+   "title": "El euro",
+   "place": "Roma",
+   "story": "Los billetes y monedas en euros sustituyeron a la lira, tras 140 años; Italia había sido miembro fundador del euro en 1999."
+  }
+ ]
+}

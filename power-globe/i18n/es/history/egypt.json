@@ -1,0 +1,290 @@
+{
+ "leaders": [
+  [
+   "Narmer",
+   "Faraón"
+  ],
+  [
+   "Zoser",
+   "Faraón"
+  ],
+  [
+   "Seneferu",
+   "Faraón"
+  ],
+  [
+   "Keops",
+   "Faraón"
+  ],
+  [
+   "Kefrén",
+   "Faraón"
+  ],
+  [
+   "Micerinos",
+   "Faraón"
+  ],
+  [
+   "Unas",
+   "Faraón"
+  ],
+  [
+   "Pepi II",
+   "Faraón"
+  ],
+  [
+   "Mentuhotep II",
+   "Faraón"
+  ],
+  [
+   "Amenemhat I",
+   "Faraón"
+  ],
+  [
+   "Sesostris III",
+   "Faraón"
+  ],
+  [
+   "Amenemhat III",
+   "Faraón"
+  ],
+  [
+   "Amosis I",
+   "Faraón"
+  ],
+  [
+   "Tutmosis I",
+   "Faraón"
+  ],
+  [
+   "Tutmosis III",
+   "Faraón"
+  ],
+  [
+   "Hatshepsut",
+   "Faraón"
+  ],
+  [
+   "Amenhotep III",
+   "Faraón"
+  ],
+  [
+   "Akenatón",
+   "Faraón"
+  ],
+  [
+   "Tutankamón",
+   "Faraón"
+  ],
+  [
+   "Seti I",
+   "Faraón"
+  ],
+  [
+   "Ramsés II",
+   "Faraón"
+  ],
+  [
+   "Ramsés III",
+   "Faraón"
+  ],
+  [
+   "Smendes",
+   "Faraón"
+  ],
+  [
+   "Pianjy",
+   "Faraón"
+  ],
+  [
+   "Taharqa",
+   "Faraón"
+  ],
+  [
+   "Psamético I",
+   "Faraón"
+  ],
+  [
+   "Nectanebo II",
+   "Faraón"
+  ],
+  [
+   "Alejandro Magno",
+   "Rey"
+  ],
+  [
+   "Ptolomeo I Sóter",
+   "Faraón"
+  ],
+  [
+   "Ptolomeo II Filadelfo",
+   "Faraón"
+  ],
+  [
+   "Cleopatra",
+   "Faraón"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Las Dos Tierras unidas",
+   "place": "Hieracómpolis",
+   "story": "Hacia el 3100 a. C., el rey Narmer del Alto Egipto reunió el valle y el delta del Nilo bajo una sola corona. Su paleta tallada lo muestra golpeando a un enemigo del norte."
+  },
+  {
+   "title": "La pirámide escalonada",
+   "place": "Saqqara",
+   "story": "El arquitecto Imhotep apiló seis plataformas de piedra sobre la tumba del rey Zoser y creó la primera pirámide, uno de los edificios grandes de piedra tallada más antiguos del mundo."
+  },
+  {
+   "title": "La pirámide acodada",
+   "place": "Dahshur",
+   "story": "Los constructores del rey Seneferu cambiaron el ángulo a media altura cuando la estructura empezó a fallar. Después construyó la pirámide roja, la primera pirámide auténtica de caras lisas."
+  },
+  {
+   "title": "La Gran Pirámide",
+   "place": "Guiza",
+   "story": "Construida para el rey Keops con unos 2,3 millones de bloques de piedra, la Gran Pirámide medía 146 metros de altura y fue la estructura más alta de la Tierra durante más de 3800 años."
+  },
+  {
+   "title": "La Gran Esfinge",
+   "place": "Guiza",
+   "story": "Tallada en la roca madre junto a la calzada del rey Kefrén, la Esfinge (un león con cabeza de rey) es la mayor estatua monolítica del mundo."
+  },
+  {
+   "title": "Los Textos de las Pirámides",
+   "place": "Saqqara",
+   "story": "La cámara funeraria del rey Unas estaba cubierta de fórmulas para guiar al rey al más allá: uno de los textos religiosos más antiguos que se conocen."
+  },
+  {
+   "title": "El colapso del Imperio Antiguo",
+   "place": "Heracleópolis",
+   "story": "Tras el larguísimo reinado de Pepi II, el poder real se desmoronó entre crecidas bajas del Nilo y hambrunas. Dinastías rivales en Heracleópolis y Tebas dividieron el país."
+  },
+  {
+   "title": "El Imperio Medio",
+   "place": "Deir el-Bahari (Tebas)",
+   "story": "Mentuhotep II de Tebas reunificó Egipto mediante la guerra e inauguró el Imperio Medio, una época clásica de la literatura y el arte. Su templo funerario en terrazas se alzó en Deir el-Bahari."
+  },
+  {
+   "title": "Fortalezas en Nubia",
+   "place": "Semna (Nubia)",
+   "story": "Sesostris III hizo campañas Nilo arriba y fijó la frontera sur de Egipto en Semna con una cadena de fortalezas de adobe que protegían el comercio del oro nubio."
+  },
+  {
+   "title": "Los hicsos",
+   "place": "Avaris",
+   "story": "Gobernantes de origen próximo oriental, los hicsos, tomaron el poder en el delta desde su capital, Avaris, y trajeron el carro tirado por caballos y el arco compuesto."
+  },
+  {
+   "title": "El Imperio Nuevo",
+   "place": "Tebas",
+   "story": "Amosis I expulsó a los hicsos y reunificó Egipto. El Imperio Nuevo que siguió fue la época imperial de Egipto, con ejércitos que llegaron a Siria y a la cuarta catarata."
+  },
+  {
+   "title": "Hatshepsut",
+   "place": "Deir el-Bahari",
+   "story": "Hatshepsut, regente del joven Tutmosis III, adoptó todos los títulos de un rey. Envió una expedición comercial a Punt y construyó un gran templo con columnatas en Deir el-Bahari."
+  },
+  {
+   "title": "Megido",
+   "place": "Megido (Canaán)",
+   "story": "Tutmosis III llevó a su ejército por un estrecho desfiladero para sorprender a una coalición de reyes cananeos: la primera batalla registrada con detalle fiable."
+  },
+  {
+   "title": "La ciudad de Akenatón",
+   "place": "Amarna",
+   "story": "Akenatón llevó a Egipto al culto de un solo dios, el disco solar Atón, y construyó una nueva capital en Amarna. Él y la reina Nefertiti fueron representados en un estilo nuevo y naturalista sorprendente."
+  },
+  {
+   "title": "Tutankamón",
+   "place": "El Valle de los Reyes",
+   "story": "El rey niño que restauró a los antiguos dioses murió a los 19 años aproximadamente. Su pequeña tumba, hallada casi intacta por Howard Carter en 1922, guardaba su máscara de oro y más de 5000 objetos."
+  },
+  {
+   "title": "Qadesh",
+   "place": "Qadesh (Siria)",
+   "story": "Ramsés II combatió a los hititas en Qadesh, quizá la mayor batalla de carros de la historia. Ningún bando ganó, aunque Ramsés grabó su victoria en templos de todo Egipto."
+  },
+  {
+   "title": "Abu Simbel",
+   "place": "Abu Simbel (Nubia)",
+   "story": "Ramsés II excavó dos templos en un acantilado de Nubia, con cuatro estatuas suyas de 20 metros en la fachada. En los años sesenta fueron trasladados bloque a bloque por encima del creciente lago Nasser."
+  },
+  {
+   "title": "El primer tratado de paz",
+   "place": "Pi-Ramsés",
+   "story": "Ramsés II y el rey hitita Hattusili III acordaron la paz y la defensa mutua: uno de los tratados de paz más antiguos que se conocen, con copias conservadas de ambas partes."
+  },
+  {
+   "title": "Los Pueblos del Mar",
+   "place": "Medinet Habu",
+   "story": "Ramsés III rechazó a invasores llegados por mar en el delta, mientras se derrumbaba el mundo de la Edad del Bronce alrededor de Egipto. Su templo de Medinet Habu muestra la batalla."
+  },
+  {
+   "title": "La primera huelga registrada",
+   "place": "Deir el-Medina",
+   "story": "Hacia el 1155 a. C., los constructores de las tumbas reales de Deir el-Medina dejaron sus herramientas cuando se retrasaron sus raciones de grano: la primera huelga laboral registrada."
+  },
+  {
+   "title": "El Tercer Período Intermedio",
+   "place": "Tanis",
+   "story": "El Imperio Nuevo terminó con el país dividido entre los reyes que gobernaban desde Tanis, en el delta, y los sumos sacerdotes de Amón en Tebas."
+  },
+  {
+   "title": "Los faraones kushitas",
+   "place": "Menfis",
+   "story": "Pianjy, rey de Kush en el actual Sudán, navegó hacia el norte y tomó Menfis. Sus sucesores gobernaron Egipto como la dinastía XXV, los \"faraones negros\"."
+  },
+  {
+   "title": "Los asirios invaden",
+   "place": "Menfis",
+   "story": "El rey asirio Asarhaddón tomó Menfis por asalto y obligó al faraón kushita Taharqa a huir al sur. Los ejércitos asirios saquearon Tebas en el 663 a. C."
+  },
+  {
+   "title": "El renacimiento saíta",
+   "place": "Sais",
+   "story": "Psamético I de Sais se libró del control asirio y reunificó Egipto, contrató mercenarios griegos y revivió el arte y el estilo del Imperio Antiguo."
+  },
+  {
+   "title": "Persia conquista Egipto",
+   "place": "Pelusio",
+   "story": "El rey persa Cambises II derrotó a Psamético III en Pelusio, la puerta del delta. Egipto se convirtió en una provincia del Imperio aqueménida."
+  },
+  {
+   "title": "El último faraón nativo",
+   "place": "Menfis",
+   "story": "Persia reconquistó Egipto y Nectanebo II huyó al sur. Ningún gobernante nacido en Egipto volvería a gobernar el país durante más de 2000 años."
+  },
+  {
+   "title": "Alejandría",
+   "place": "Alejandría",
+   "story": "Alejandro Magno arrebató Egipto a Persia sin combatir, visitó el oráculo de Siwa y fundó en la costa una nueva ciudad que llevaría su nombre."
+  },
+  {
+   "title": "Los Ptolomeos",
+   "place": "Alejandría",
+   "story": "Ptolomeo, general de Alejandro que se había apoderado de Egipto tras su muerte, se coronó rey. Su dinastía de lengua griega gobernó 275 años como faraones."
+  },
+  {
+   "title": "La Biblioteca de Alejandría",
+   "place": "Alejandría",
+   "story": "Los Ptolomeos fundaron una gran biblioteca y centro de investigación, el Museion, con el objetivo de reunir todos los libros del mundo. Cerca, en el puerto, se alzaba el faro de Alejandría."
+  },
+  {
+   "title": "La piedra de Rosetta",
+   "place": "Menfis",
+   "story": "Los sacerdotes de Menfis promulgaron un decreto en honor de Ptolomeo V en jeroglíficos, demótico y griego. Una copia hallada en Rosetta en 1799 permitió a los estudiosos descifrar los jeroglíficos."
+  },
+  {
+   "title": "César y Cleopatra",
+   "place": "Alejandría",
+   "story": "Julio César, en persecución de Pompeyo, se vio envuelto en la guerra entre Cleopatra y su hermano. Sitiado en Alejandría, venció y sentó a Cleopatra en el trono."
+  },
+  {
+   "title": "La muerte de Cleopatra",
+   "place": "Alejandría",
+   "story": "Tras la derrota de Accio, Antonio y después Cleopatra se quitaron la vida cuando Octavio entraba en Alejandría. Egipto se convirtió en provincia romana, y terminaron 3000 años de faraones."
+  }
+ ]
+}

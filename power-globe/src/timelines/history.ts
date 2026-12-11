@@ -1,10 +1,11 @@
 import { track } from '../analytics';
 import { cachedJson } from '../cache';
+import { isEnglish, LANG, LANGUAGES, t } from '../i18n';
 import { Lifelines } from '../lifelines';
 import { sequential } from '../palette';
 import { formatYear, momentIn, piecewiseScale } from '../timescale';
 import INDEX from './history-index.json';
-import { FrontLayer, SIDE_COLOR, WarMap, type WarDef } from './war';
+import { FrontLayer, oneDecimal, SIDE_COLOR, WarMap, type WarDef } from './war';
 import { WW1 } from './ww1';
 import { WW2 } from './ww2-sides';
 import { COLD_WAR } from './coldwar';
@@ -86,10 +87,24 @@ interface HistoryMeta {
   };
 }
 
+const LOCALE = LANGUAGES.find((l) => l.code === LANG)!.tags[0];
 /** "13.0M", "766k". */
-const bigNumber = (n: number): string => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n));
+const bigNumber = (n: number): string =>
+  n >= 1e6 ? t('{n}M', { n: oneDecimal(n / 1e6) }) : n >= 1e3 ? t('{n}k', { n: Math.round(n / 1e3) }) : String(n);
+/** A month's name, as the language writes it on its own ("January"). */
+const monthName = (m: number): string =>
+  new Date(Date.UTC(2000, m, 1)).toLocaleDateString(isEnglish ? 'en-US' : LOCALE, { month: 'long', timeZone: 'UTC' });
 
-const RULERS = { heading: 'In power in', prefix: 'In power:', active: 'in power' };
+/** The panels' units and end labels (the data's English), in the page's language. */
+const UNITS: Record<string, string> = { 'sq mi': t('sq mi'), people: t('people'), deaths: t('deaths'), men: t('men'), dollars: t('dollars') };
+const END_LABELS: Record<string, string> = {
+  'out of the war': t('out of the war'),
+  occupied: t('occupied'),
+  armistice: t('armistice'),
+  surrendered: t('surrendered'),
+};
+
+const RULERS = { heading: t('In power in'), prefix: t('In power:'), active: t('in power') };
 
 type Leader = [name: string, role: string, from: number, to: number | null];
 
@@ -129,23 +144,25 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       // keeps who held power, with its territory and population beside it.
       const isWar = !!meta.casualties;
       const country = !isWar && !!(meta.territory || meta.population || meta.gdp);
-      // World War II's strip holds the war's states, not its leaders.
-      const statesStrip = meta.people?.heading === 'States in';
+      // World War II's strip holds the war's states, not its leaders (its people's
+      // words are translated with its metadata, so it is known by being a war with them).
+      const statesStrip = isWar && !!meta.people;
       const { globe, painter, labels, tour } = ctx;
       if (import.meta.env.DEV) Object.assign(window, { __painter: painter, __setYear: ctx.setYear });
-      ctx.progress(`Loading ${meta.title.replace('History of ', '')}`, 0.35);
+      ctx.progress(t('Loading {name}', { name: meta.title.replace('History of ', '') }), 0.35);
       let cached = false;
       const data = await cachedJson<{ leaders: Leader[]; events: HistoryEvent[] }>(
         `history-${meta.id}`, `data/history/${meta.id}.json`, (hit) => (cached = hit)
       );
-      ctx.progress(cached ? 'Restored from this browser' : 'Drawing who held power', 0.8);
+      ctx.progress(cached ? t('Restored from this browser') : t('Drawing who held power'), 0.8);
       const scale = piecewiseScale(meta.scale);
       const leaders = data.leaders.map(([name, role, from, to], i) => ({ id: String(i), name, role, from, to }));
       type L = (typeof leaders)[number];
       const events = data.events;
       const end = (l: L) => l.to ?? NOW;
       // Years may be fractional (a state from March 1939 is 1939.2): shown as whole years.
-      const term = (l: L) => `${formatYear(Math.floor(l.from))} – ${l.to == null ? 'present' : formatYear(Math.floor(l.to))}`;
+      const term = (l: L) =>
+        l.to == null ? t('{from} – present', { from: formatYear(Math.floor(l.from)) }) : `${formatYear(Math.floor(l.from))} – ${formatYear(Math.floor(l.to))}`;
       const inPower = (year: number) => leaders.filter((l) => l.from <= year && end(l) >= year);
       const during = (l: L) => events.map((e, i) => ({ e, i })).filter(({ e }) => e.year >= l.from && e.year <= end(l));
       let selected: L | null = null;
@@ -217,12 +234,11 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           placeTooltip,
           onSelect: (id) => select(leaders[Number(id)] ?? null, 'lifelines'),
           label: statesStrip
-            ? 'States of the war: each state as a bar over the years it existed, with a dot for each event'
-            : 'Who held power: each ruler or leader as a bar over their years in power',
+            ? t('States of the war: each state as a bar over the years it existed, with a dot for each event')
+            : t('Who held power: each ruler or leader as a bar over their years in power'),
         }
       );
 
-      const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const fracYear = (y: number, m: number, d: number) => y + ((m - 1) * 30.44 + d - 1) / 365.25;
       /** The moment the panel and the globe show: the open card's date, or mid-year when browsing. */
       function momentOf(year: number): number {
@@ -275,20 +291,20 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       type View = 'rulers' | 'territory' | 'casualties' | 'soldiers' | 'population' | 'gdp';
       let view: View = country ? 'rulers' : 'territory';
       const views: [View, string][] = isWar
-        ? [['territory', 'Territory'], ['casualties', 'Casualties'], ...(meta.soldiers ? [['soldiers', 'Soldiers'] as [View, string]] : [])]
+        ? [['territory', t('Territory')], ['casualties', t('Casualties')], ...(meta.soldiers ? [['soldiers', t('Soldiers')] as [View, string]] : [])]
         : country
           ? ([
-              ['rulers', WARS[meta.id] ? 'Leaders' : 'Rulers'],
-              ...(meta.territory ? [['territory', 'Territory']] : []),
-              ...(meta.population ? [['population', 'Population']] : []),
-              ...(meta.gdp ? [['gdp', 'GDP']] : []),
+              ['rulers', WARS[meta.id] ? t('Leaders') : t('Rulers')],
+              ...(meta.territory ? [['territory', t('Territory')]] : []),
+              ...(meta.population ? [['population', t('Population')]] : []),
+              ...(meta.gdp ? [['gdp', t('GDP')]] : []),
             ] as [View, string][])
           : [];
       if (views.length > 1) {
         const sw = document.createElement('div');
         sw.className = 'panel-switch';
         sw.setAttribute('role', 'group');
-        sw.setAttribute('aria-label', 'Show');
+        sw.setAttribute('aria-label', t('Show'));
         for (const [v, label] of views) {
           const b = document.createElement('button');
           b.type = 'button';
@@ -323,10 +339,12 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         const onCard = card && card.year === Math.floor(year) ? card : null;
         const at = onCard ? fracYear(onCard.moment.getUTCFullYear(), onCard.moment.getUTCMonth() + 1, onCard.moment.getUTCDate()) : Math.floor(year) + 0.5;
         const y = Math.floor(at);
-        const label = deaths ? 'Deaths so far' : troops ? 'Men under arms' : people ? 'Population' : money ? 'GDP' : 'Territory held';
+        const label = deaths ? t('Deaths so far') : troops ? t('Men under arms') : people ? t('Population') : money ? t('GDP') : t('Territory held');
         $('ranking-title').textContent = country
-          ? `${label}, ${formatYear(y)}`
-          : onCard ? `${label}, ${MONTHS[onCard.moment.getUTCMonth()]} ${y}` : `${label}, mid-${y}`;
+          ? t('{label}, {year}', { label, year: formatYear(y) })
+          : onCard
+            ? t('{label}, {month} {year}', { label, month: monthName(onCard.moment.getUTCMonth()), year: y })
+            : t('{label}, mid-{year}', { label, year: y });
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
         const rows = T.powers
@@ -335,7 +353,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             const joined = (p as { joined?: [number, number, number] }).joined;
             return !joined || at >= fracYear(...joined);
           })
-          .map((p, i) => ({ name: p.name, home: country && !warDef && i === 0, end: (p as { endLabel?: string }).endLabel, v: deaths ? dead(p, at) : held(p, at, T) }))
+          .map((p, i) => ({ name: p.name, shown: (p as { label?: string }).label ?? p.name, home: country && !warDef && i === 0, end: (p as { endLabel?: string }).endLabel, v: deaths ? dead(p, at) : held(p, at, T) }))
           // A country's rivals that did not exist yet (or any more) are left out.
           .filter((r) => !country || r.v > 0)
           .sort((a, b) => b.v - a.v);
@@ -351,7 +369,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           main.className = 'rank-main';
           const name = document.createElement('span');
           name.className = 'rank-name';
-          name.textContent = r.name;
+          name.textContent = r.shown;
           const bar = document.createElement('span');
           bar.className = 'rank-bar';
           bar.style.width = `${Math.max(r.v ? 2 : 0, (r.v / max) * 100)}%`;
@@ -369,8 +387,9 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           const value = document.createElement('span');
           value.className = 'rank-value';
           value.textContent = r.v
-            ? money ? (r.v >= 1e12 ? `$${(r.v / 1e12).toFixed(1)}T` : `$${Math.round(r.v / 1e9)}B`)
-            : `${bigNumber(r.v)}${deaths || troops || people ? '' : ` ${T.unit}`}` : deaths ? '-' : r.end ?? 'surrendered';
+            ? money ? (r.v >= 1e12 ? t('${n}T', { n: oneDecimal(r.v / 1e12) }) : t('${n}B', { n: Math.round(r.v / 1e9) }))
+            : deaths || troops || people ? bigNumber(r.v) : t('{n} {unit}', { n: bigNumber(r.v), unit: UNITS[T.unit] ?? T.unit })
+            : deaths ? '-' : r.end ? END_LABELS[r.end] ?? r.end : END_LABELS.surrendered;
           row.append(ord, document.createElement('span'), main, value);
           li.append(row);
           host.append(li);
@@ -384,7 +403,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
       function renderList(year: number): void {
         if (isWar || (country && view !== 'rulers')) return renderTerritory(year);
         const now = inPower(year);
-        $('ranking-title').textContent = `${words.heading} ${formatYear(year)}`;
+        $('ranking-title').textContent = t('{heading} {year}', { heading: words.heading, year: formatYear(year) });
         const host = $<HTMLOListElement>('ranking');
         host.replaceChildren();
         if (now.length === 0) {
@@ -392,8 +411,8 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           const li = document.createElement('li');
           li.className = 'rank-empire';
           li.textContent = next
-            ? `No leader recorded here. Next: ${next.name}, ${next.role.toLowerCase()} from ${formatYear(next.from)}.`
-            : 'No leader recorded for this year.';
+            ? t('No leader recorded here. Next: {name}, {role} from {year}.', { name: next.name, role: next.role.toLowerCase(), year: formatYear(next.from) })
+            : t('No leader recorded for this year.');
           host.append(li);
           return;
         }
@@ -411,13 +430,13 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
           const meta2 = document.createElement('span');
           meta2.className = 'rank-meta';
           const yearIn = year - l.from + 1;
-          meta2.textContent = `${l.role} · year ${yearIn} ${words.active}`;
+          meta2.textContent = t('{role} · year {n} {active}', { role: l.role, n: yearIn, active: words.active });
           // How far through their time in power.
           const bar = document.createElement('span');
           bar.className = 'rank-bar';
-          const t = Math.min(1, (year - l.from) / Math.max(1, end(l) - l.from));
-          bar.style.width = `${Math.max(3, t * 100)}%`;
-          bar.style.background = sequential(t);
+          const done = Math.min(1, (year - l.from) / Math.max(1, end(l) - l.from));
+          bar.style.width = `${Math.max(3, done * 100)}%`;
+          bar.style.background = sequential(done);
           main.append(name, meta2, bar);
           const value = document.createElement('span');
           value.className = 'rank-value';
@@ -443,19 +462,24 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         const name = document.createElement('p');
         name.className = 'detail-name';
         name.textContent = l.name;
-        const t = document.createElement('p');
-        t.className = 'detail-score detail-life';
-        t.textContent = term(l);
+        const life = document.createElement('p');
+        life.className = 'detail-score detail-life';
+        life.textContent = term(l);
         const sub = document.createElement('p');
         sub.className = 'detail-sub';
         const years = Math.round(end(l) - l.from); // whole years, even for month-dated states
-        sub.textContent = years < 1 ? `less than a year ${words.active}` : `${years} year${years === 1 ? '' : 's'} ${words.active}`;
-        body.append(name, t, sub);
+        sub.textContent =
+          years < 1
+            ? t('less than a year {active}', { active: words.active })
+            : years === 1
+              ? t('1 year {active}', { active: words.active })
+              : t('{n} years {active}', { n: years, active: words.active });
+        body.append(name, life, sub);
         const list = during(l);
         if (list.length) {
           const h = document.createElement('p');
           h.className = 'detail-section';
-          h.textContent = 'In their time';
+          h.textContent = t('In their time');
           const ul = document.createElement('ul');
           ul.className = 'detail-discoveries';
           for (const { e, i } of list) {
@@ -495,45 +519,38 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
         );
         labels.set([...made].reverse().slice(0, 8).map((e) => ({ lon: e.lon, lat: e.lat, name: e.title, sub: formatYear(e.year) })));
         const now = inPower(year);
-        $('year-note').textContent =
-          `${now.length ? now.map((l) => l.name).join(', ') : 'No leader recorded'} · ${made.length} of ${events.length} events.`;
+        $('year-note').textContent = now.length
+          ? t('{names} · {n} of {total} events.', { names: now.map((l) => l.name).join(', '), n: made.length, total: events.length })
+          : t('No leader recorded · {n} of {total} events.', { n: made.length, total: events.length });
         renderList(year);
         renderDetail();
         strip.draw();
       }
 
       // ------------------------------------------------ "How it works" sheet
-      $('how').innerHTML = `
-        <h3>How this timeline works</h3>
-        <p class="hint">Above the slider, each ruler or leader is a bar over their years in power,
-        with a red dot for each event in that time - hover for who, click to open. The list shows
-        who held power in the chosen year. The marks under the timeline are events: Play flies to
-        each in turn, sets the clock to its moment where the day is known, and tells its story.</p>`;
-      renderLegend('start of their time', 'end of their time');
+      $('how').innerHTML = ['', t('<h3>How this timeline works</h3>'), t(`<p class="hint">Above the slider, each ruler or leader is a bar over their years in power, with a red dot for each event in that time - hover for who, click to open. The list shows who held power in the chosen year. The marks under the timeline are events: Play flies to each in turn, sets the clock to its moment where the day is known, and tells its story.</p>`)].join('\n        ');
+      renderLegend(t('start of their time'), t('end of their time'));
       renderKey([
         ...(sides
           ? ([
               ['key-swatch key-allied', warDef!.key.allied],
               ['key-swatch key-axis', warDef!.key.axis],
-              ['key-army', 'an army on a main front, with its strength (approximate)'],
+              ['key-army', t('an army on a main front, with its strength (approximate)')],
             ] as [string, string][])
           : []),
-        ['key-life', statesStrip ? 'a state of the war, over the years it existed' : 'a reign or term in office'],
-        ['key-dot key-work', 'an event in that time'],
-        ['key-dot', 'event mark - click, or press Play'],
+        ['key-life', statesStrip ? t('a state of the war, over the years it existed') : t('a reign or term in office')],
+        ['key-dot key-work', t('an event in that time')],
+        ['key-dot', t('event mark - click, or press Play')],
       ]);
       renderSources([
-        { label: 'Events and leaders', cite: 'Written for this timeline; early dates are the conventional estimates' },
+        { label: t('Events and leaders'), cite: t('Written for this timeline; early dates are the conventional estimates') },
         ...(warDef ? warDef.sources : []),
-        { label: 'Event images', cite: 'The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons' },
+        { label: t('Event images'), cite: t('The lead image of each event’s Wikipedia article, used only where it is freely licensed on Wikimedia Commons') },
         ...SHARED_SOURCES,
       ]);
-      $('caveats').textContent =
-        'A selection of events and the leading figures of the time - not a complete ' +
-        'history. Borders are the historical-basemaps snapshot at or before the year, so they jump at ' +
-        'each snapshot (about every century in antiquity, every few decades lately), and the ' +
-        'states at the heart of this timeline are tinted. Where two leaders share a year ' +
-        '(one leaves office, one arrives), both are listed.';
+      $('caveats').textContent = t(
+        'A selection of events and the leading figures of the time - not a complete history. Borders are the historical-basemaps snapshot at or before the year, so they jump at each snapshot (about every century in antiquity, every few decades lately), and the states at the heart of this timeline are tinted. Where two leaders share a year (one leaves office, one arrives), both are listed.'
+      );
 
       $('detail-close').addEventListener('click', () => select(null, 'close_button'));
       ctx.onEscape(() => select(null, 'escape'));
@@ -558,9 +575,9 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
             credit: e.credit ?? { artist: '', license: '', url: '' },
             // Events fought or signed abroad (Vimy Ridge, Juno Beach) keep
             // their true place; the card says why the tour has left home.
-            kind: e.abroad ? `${countryName} abroad` : countryName,
+            kind: e.abroad ? t('{country} abroad', { country: countryName }) : countryName,
             moment: momentIn(e.year, m, day, h),
-            dateLabel: e.when ? undefined : e.year < 1500 ? `c. ${formatYear(e.year)}` : formatYear(e.year),
+            dateLabel: e.when ? undefined : e.year < 1500 ? t('c. {year}', { year: formatYear(e.year) }) : formatYear(e.year),
             // With a territory panel, the strip holds states, not people: no list on the card.
             people: statesStrip ? undefined : inPower(e.year).map((l) => ({
               id: l.id, name: l.name, life: `${l.role}, ${term(l)}`, from: l.from, to: l.to ?? NOW,

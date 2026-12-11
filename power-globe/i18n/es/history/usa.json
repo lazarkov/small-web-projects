@@ -1,0 +1,348 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "Comandante en jefe del Ejército Continental"
+  ],
+  [
+   "George Washington",
+   "Presidente"
+  ],
+  [
+   "John Adams",
+   "Presidente"
+  ],
+  [
+   "Thomas Jefferson",
+   "Presidente"
+  ],
+  [
+   "James Madison",
+   "Presidente"
+  ],
+  [
+   "James Monroe",
+   "Presidente"
+  ],
+  [
+   "John Quincy Adams",
+   "Presidente"
+  ],
+  [
+   "Andrew Jackson",
+   "Presidente"
+  ],
+  [
+   "Martin Van Buren",
+   "Presidente"
+  ],
+  [
+   "William Henry Harrison",
+   "Presidente"
+  ],
+  [
+   "John Tyler",
+   "Presidente"
+  ],
+  [
+   "James K. Polk",
+   "Presidente"
+  ],
+  [
+   "Zachary Taylor",
+   "Presidente"
+  ],
+  [
+   "Millard Fillmore",
+   "Presidente"
+  ],
+  [
+   "Franklin Pierce",
+   "Presidente"
+  ],
+  [
+   "James Buchanan",
+   "Presidente"
+  ],
+  [
+   "Abraham Lincoln",
+   "Presidente"
+  ],
+  [
+   "Andrew Johnson",
+   "Presidente"
+  ],
+  [
+   "Ulysses S. Grant",
+   "Presidente"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "Presidente"
+  ],
+  [
+   "James A. Garfield",
+   "Presidente"
+  ],
+  [
+   "Chester A. Arthur",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "Benjamin Harrison",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "William McKinley",
+   "Presidente"
+  ],
+  [
+   "Theodore Roosevelt",
+   "Presidente"
+  ],
+  [
+   "William Howard Taft",
+   "Presidente"
+  ],
+  [
+   "Woodrow Wilson",
+   "Presidente"
+  ],
+  [
+   "Warren G. Harding",
+   "Presidente"
+  ],
+  [
+   "Calvin Coolidge",
+   "Presidente"
+  ],
+  [
+   "Herbert Hoover",
+   "Presidente"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "Presidente"
+  ],
+  [
+   "Harry S. Truman",
+   "Presidente"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "Presidente"
+  ],
+  [
+   "John F. Kennedy",
+   "Presidente"
+  ],
+  [
+   "Lyndon B. Johnson",
+   "Presidente"
+  ],
+  [
+   "Richard Nixon",
+   "Presidente"
+  ],
+  [
+   "Gerald Ford",
+   "Presidente"
+  ],
+  [
+   "Jimmy Carter",
+   "Presidente"
+  ],
+  [
+   "Ronald Reagan",
+   "Presidente"
+  ],
+  [
+   "George H. W. Bush",
+   "Presidente"
+  ],
+  [
+   "Bill Clinton",
+   "Presidente"
+  ],
+  [
+   "George W. Bush",
+   "Presidente"
+  ],
+  [
+   "Barack Obama",
+   "Presidente"
+  ],
+  [
+   "Donald Trump",
+   "Presidente"
+  ],
+  [
+   "Joe Biden",
+   "Presidente"
+  ],
+  [
+   "Donald Trump",
+   "Presidente"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Cahokia",
+   "place": "Cahokia (Illinois)",
+   "story": "Hacia 1050, Cahokia se convirtió en la mayor ciudad al norte de México, un centro misisipiano planificado de montículos de tierra y plazas donde vivían quizá 15 000 personas."
+  },
+  {
+   "title": "La Confederación haudenosaunee",
+   "place": "Onondaga",
+   "story": "Cinco naciones (mohawk, oneida, onondaga, cayuga y seneca) se unieron bajo la Gran Ley de la Paz, uno de los gobiernos participativos más antiguos del mundo."
+  },
+  {
+   "title": "San Agustín",
+   "place": "Florida",
+   "story": "España fundó San Agustín, hoy el asentamiento de fundación europea habitado de forma continua más antiguo de Estados Unidos."
+  },
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "La Compañía de Virginia fundó el primer asentamiento inglés permanente en Norteamérica. La mayoría de sus primeros colonos murieron en menos de un año."
+  },
+  {
+   "title": "Llegan africanos esclavizados a Virginia",
+   "place": "Point Comfort",
+   "story": "Unos veinte africanos cautivos fueron desembarcados en Point Comfort: el comienzo de más de dos siglos de esclavitud en las colonias inglesas y en Estados Unidos."
+  },
+  {
+   "title": "El Mayflower",
+   "place": "Plymouth (Massachusetts)",
+   "story": "Los Peregrinos desembarcaron en Plymouth tras firmar el Pacto del Mayflower, un acuerdo temprano para gobernarse por mayoría."
+  },
+  {
+   "title": "La guerra franco-india",
+   "place": "Confluencia del Ohio",
+   "story": "Gran Bretaña y Francia lucharon por el continente. Ganó Gran Bretaña, pero las deudas de la guerra la llevaron a gravar a las colonias, y los colonos se resistieron."
+  },
+  {
+   "title": "El Motín del Té",
+   "place": "Boston",
+   "story": "Colonos que protestaban contra los impuestos sin representación arrojaron 342 cajas de té de la Compañía de las Indias Orientales al puerto de Boston."
+  },
+  {
+   "title": "Lexington y Concord",
+   "place": "Massachusetts",
+   "story": "Las tropas británicas y la milicia colonial intercambiaron los primeros disparos de la guerra de Independencia de Estados Unidos: \"el disparo que se oyó en todo el mundo\"."
+  },
+  {
+   "title": "La Declaración de Independencia",
+   "place": "Filadelfia",
+   "story": "El Congreso Continental declaró a trece colonias libres de Gran Bretaña, afirmando que \"todos los hombres son creados iguales\", un ideal que la nueva nación tardaría mucho en cumplir."
+  },
+  {
+   "title": "La Constitución",
+   "place": "Filadelfia",
+   "story": "Los delegados reunidos en Filadelfia redactaron la Constitución, que creó un gobierno federal de tres poderes. Es la constitución nacional escrita más antigua aún en vigor."
+  },
+  {
+   "title": "La compra de Luisiana",
+   "place": "Nueva Orleans",
+   "story": "Estados Unidos compró unos 2,1 millones de km² de tierras reclamadas por Francia, duplicando su tamaño por 15 millones de dólares."
+  },
+  {
+   "title": "Lewis y Clark",
+   "place": "San Luis",
+   "story": "Meriwether Lewis y William Clark partieron para cartografiar el nuevo territorio y llegaron al Pacífico en 1805 con la ayuda de la guía shoshone Sacagawea."
+  },
+  {
+   "title": "El Sendero de Lágrimas",
+   "place": "Nación cheroqui",
+   "story": "En virtud de la Ley de Traslado Forzoso de los Indios, los cheroquis fueron obligados a punta de fusil a marchar hacia el oeste; miles murieron camino del Territorio Indio."
+  },
+  {
+   "title": "La fiebre del oro de California",
+   "place": "Coloma (California)",
+   "story": "El oro hallado en el aserradero de Sutter atrajo a unas 300 000 personas al oeste y convirtió a California en estado en dos años."
+  },
+  {
+   "title": "Comienza la guerra de Secesión",
+   "place": "Fort Sumter",
+   "story": "Los cañones confederados abrieron fuego contra Fort Sumter después de que once estados esclavistas se separaran. Siguieron cuatro años de guerra, con más de 600 000 muertos."
+  },
+  {
+   "title": "Gettysburg",
+   "place": "Pensilvania",
+   "story": "La batalla más sangrienta de la guerra frenó la invasión del Norte por Lee. Meses después, el discurso de Gettysburg de Lincoln redefinió la guerra como un nuevo nacimiento de la libertad."
+  },
+  {
+   "title": "Abolición de la esclavitud",
+   "place": "Washington D. C.",
+   "story": "La Decimotercera Enmienda abolió la esclavitud en todo Estados Unidos, meses después del asesinato de Lincoln."
+  },
+  {
+   "title": "El ferrocarril transcontinental",
+   "place": "Promontory Summit (Utah)",
+   "story": "Un clavo de oro unió las líneas de la Union Pacific y la Central Pacific, y el viaje de costa a costa pasó de meses a una semana aproximadamente."
+  },
+  {
+   "title": "El primer vuelo propulsado",
+   "place": "Kitty Hawk",
+   "story": "Orville y Wilbur Wright volaron durante 12 segundos el primer aeroplano propulsado y controlado sobre las dunas de Carolina del Norte."
+  },
+  {
+   "title": "Estados Unidos entra en la Primera Guerra Mundial",
+   "place": "Washington D. C.",
+   "story": "Estados Unidos declaró la guerra a Alemania, y dos millones de soldados estadounidenses habían llegado a Francia para el armisticio."
+  },
+  {
+   "title": "Las mujeres conquistan el voto",
+   "place": "Nashville",
+   "story": "La ratificación de Tennessee, por un solo voto, convirtió en ley la Decimonovena Enmienda: no se podía negar el voto a ningún ciudadano por razón de sexo."
+  },
+  {
+   "title": "La Gran Depresión",
+   "place": "Nueva York",
+   "story": "El crac de Wall Street inició una depresión que en 1933 había dejado sin empleo a una cuarta parte de la población activa."
+  },
+  {
+   "title": "El New Deal",
+   "place": "Washington D. C.",
+   "story": "Los programas de Franklin Roosevelt (Seguridad Social, obras públicas, regulación bancaria) transformaron el papel del gobierno federal en la vida estadounidense."
+  },
+  {
+   "title": "Pearl Harbor",
+   "place": "Hawái",
+   "story": "El ataque sorpresa de Japón contra la Flota del Pacífico mató a más de 2400 estadounidenses y metió a Estados Unidos en la Segunda Guerra Mundial."
+  },
+  {
+   "title": "La era atómica",
+   "place": "Sitio Trinity (Nuevo México)",
+   "story": "El primer arma nuclear se detonó en el desierto de Nuevo México; en menos de un mes, las bombas atómicas habían destruido Hiroshima y Nagasaki."
+  },
+  {
+   "title": "La Marcha sobre Washington",
+   "place": "Washington D. C.",
+   "story": "Un cuarto de millón de personas marcharon por los derechos civiles, y Martin Luther King Jr. habló de su sueño. En 1964 llegó la Ley de Derechos Civiles."
+  },
+  {
+   "title": "Apolo 11",
+   "place": "Centro Espacial Kennedy",
+   "story": "Neil Armstrong y Buzz Aldrin caminaron sobre la Luna, ocho años después de que Kennedy fijara el objetivo."
+  },
+  {
+   "title": "El 11 de septiembre",
+   "place": "Nueva York",
+   "story": "Secuestradores de Al Qaeda estrellaron aviones de pasajeros contra el World Trade Center y el Pentágono, mataron a casi 3000 personas y desencadenaron las guerras de Afganistán e Irak."
+  },
+  {
+   "title": "Elección de Obama",
+   "place": "Chicago",
+   "story": "Barack Obama fue elegido primer presidente afroamericano, en plena peor crisis financiera desde 1929."
+  }
+ ]
+}

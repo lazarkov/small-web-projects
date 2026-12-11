@@ -1,0 +1,264 @@
+{
+ "leaders": [
+  [
+   "Zheng He",
+   "Almirante de la flota Ming"
+  ],
+  [
+   "Enrique el Navegante",
+   "Patrocinador de los viajes portugueses"
+  ],
+  [
+   "Bartolomeu Dias",
+   "Navegante al servicio de Portugal"
+  ],
+  [
+   "Cristóbal Colón",
+   "Navegante al servicio de España"
+  ],
+  [
+   "Juan Caboto",
+   "Navegante al servicio de Inglaterra"
+  ],
+  [
+   "Vasco da Gama",
+   "Navegante al servicio de Portugal"
+  ],
+  [
+   "Vasco Núñez de Balboa",
+   "Conquistador"
+  ],
+  [
+   "Fernando de Magallanes",
+   "Navegante al servicio de España"
+  ],
+  [
+   "Juan Sebastián Elcano",
+   "Navegante al servicio de España"
+  ],
+  [
+   "Hernán Cortés",
+   "Conquistador"
+  ],
+  [
+   "Francisco Pizarro",
+   "Conquistador"
+  ],
+  [
+   "Jacques Cartier",
+   "Navegante al servicio de Francia"
+  ],
+  [
+   "Francis Drake",
+   "Corsario inglés"
+  ],
+  [
+   "Henry Hudson",
+   "Navegante al servicio de Inglaterra y de los neerlandeses"
+  ],
+  [
+   "Abel Tasman",
+   "Navegante de la Compañía Neerlandesa de las Indias Orientales"
+  ],
+  [
+   "James Cook",
+   "Capitán de la Marina Real británica"
+  ],
+  [
+   "Meriwether Lewis",
+   "Jefe del Cuerpo de Descubrimiento"
+  ],
+  [
+   "William Clark",
+   "Jefe del Cuerpo de Descubrimiento"
+  ],
+  [
+   "Charles Darwin",
+   "Naturalista a bordo del HMS Beagle"
+  ],
+  [
+   "Robert Peary",
+   "Explorador del Ártico"
+  ],
+  [
+   "Matthew Henson",
+   "Explorador del Ártico"
+  ],
+  [
+   "Roald Amundsen",
+   "Explorador polar"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La flota del tesoro de Zheng He",
+   "place": "Liujiagang (China)",
+   "story": "El almirante Ming Zheng He zarpó con más de 200 barcos y unos 27 000 hombres: el primero de siete viajes que llegaron a la India, Arabia y África oriental hasta 1433."
+  },
+  {
+   "title": "Enrique el Navegante",
+   "place": "Ceuta",
+   "story": "El príncipe Enrique ayudó a Portugal a conquistar Ceuta, en el norte de África, y después patrocinó décadas de viajes a lo largo de la costa de África occidental en busca de oro y de una ruta marítima hacia el este."
+  },
+  {
+   "title": "Más allá del cabo Bojador",
+   "place": "Cabo Bojador",
+   "story": "Gil Eanes dobló el cabo Bojador, un promontorio que los marinos europeos temían que fuera el límite del mundo navegable, y abrió la costa africana a los barcos portugueses."
+  },
+  {
+   "title": "Dias dobla el Cabo",
+   "place": "Mossel Bay (Sudáfrica)",
+   "story": "Empujado hacia el sur por las tormentas, Bartolomeu Dias dobló el extremo de África y desembarcó en Mossel Bay, demostrando que los océanos Atlántico e Índico estaban unidos."
+  },
+  {
+   "title": "Colón llega a América",
+   "place": "San Salvador (Bahamas)",
+   "story": "Navegando hacia el oeste al servicio de España para llegar a Asia, Cristóbal Colón desembarcó en una isla que los lucayos llamaban Guanahaní: el comienzo del contacto duradero entre Europa y América."
+  },
+  {
+   "title": "El intercambio colombino",
+   "place": "La Isabela (La Española)",
+   "story": "Colón regresó con 17 barcos, colonos, caballos, ganado y caña de azúcar. Cultivos, animales y enfermedades cruzaban ya el Atlántico, y la viruela y el sarampión matarían a millones de nativos americanos."
+  },
+  {
+   "title": "El Tratado de Tordesillas",
+   "place": "Tordesillas (España)",
+   "story": "España y Portugal se repartieron las tierras recién descubiertas a lo largo de una línea al oeste de las islas de Cabo Verde, lo que más tarde dio a Portugal su derecho sobre Brasil."
+  },
+  {
+   "title": "Juan Caboto",
+   "place": "Terranova",
+   "story": "El navegante veneciano Giovanni Caboto, al servicio de Inglaterra, llegó a la costa de Norteamérica, muy probablemente Terranova, y la reclamó para Enrique VII."
+  },
+  {
+   "title": "Vasco da Gama llega a la India",
+   "place": "Calicut (India)",
+   "story": "Vasco da Gama rodeó África hasta Calicut y abrió la primera ruta marítima de Europa a Asia y el comercio de especias que enriqueció a Lisboa."
+  },
+  {
+   "title": "Cabral desembarca en Brasil",
+   "place": "Porto Seguro (Brasil)",
+   "story": "Al adentrarse en el Atlántico rumbo a la India, la flota de Pedro Álvares Cabral avistó la costa de Brasil y la reclamó para Portugal."
+  },
+  {
+   "title": "Un mapa da nombre a América",
+   "place": "Saint-Dié (Francia)",
+   "story": "El mapamundi de Martin Waldseemüller mostró las nuevas tierras como un continente aparte y lo llamó \"America\" por el navegante Américo Vespucio."
+  },
+  {
+   "title": "Balboa ve el Pacífico",
+   "place": "Darién (Panamá)",
+   "story": "Al cruzar el istmo de Panamá con guías indígenas, Vasco Núñez de Balboa se convirtió en el primer europeo en ver el Pacífico desde América, y reclamó todo el océano para España."
+  },
+  {
+   "title": "Magallanes zarpa",
+   "place": "Sanlúcar de Barrameda (España)",
+   "story": "Fernando de Magallanes, capitán portugués al servicio de España, partió con cinco barcos y unos 270 hombres para llegar a las islas de las Especias navegando hacia el oeste."
+  },
+  {
+   "title": "Cortés entra en Tenochtitlan",
+   "place": "Tenochtitlan",
+   "story": "Hernán Cortés y sus aliados tlaxcaltecas fueron recibidos por el soberano mexica Moctezuma II en Tenochtitlan, una ciudad insular de quizá 200 000 habitantes."
+  },
+  {
+   "title": "El estrecho de Magallanes",
+   "place": "Estrecho de Magallanes (Chile)",
+   "story": "Tras cinco semanas atravesando los canales del extremo de Sudamérica, los tres barcos que le quedaban a Magallanes entraron en el océano que él llamó Pacífico."
+  },
+  {
+   "title": "Magallanes muere en Mactán",
+   "place": "Mactán (Filipinas)",
+   "story": "Magallanes murió combatiendo contra los guerreros del jefe Lapulapu en Mactán, en Filipinas; los supervivientes siguieron rumbo a las Molucas."
+  },
+  {
+   "title": "La caída de Tenochtitlan",
+   "place": "Tenochtitlan",
+   "story": "Tras un asedio de casi tres meses, debilitada por una epidemia de viruela, la capital mexica cayó ante los españoles y sus aliados indígenas; la Ciudad de México se construyó sobre sus ruinas."
+  },
+  {
+   "title": "La primera vuelta al mundo",
+   "place": "Sanlúcar de Barrameda (España)",
+   "story": "Juan Sebastián Elcano llevó la Victoria de vuelta con 18 supervivientes y completó el primer viaje alrededor del mundo, tres años después de la partida de la flota."
+  },
+  {
+   "title": "Pizarro y los incas",
+   "place": "Cajamarca (Perú)",
+   "story": "Los 168 hombres de Francisco Pizarro tendieron una emboscada al emperador inca Atahualpa en Cajamarca. Pagó como rescate una habitación llena de oro y aun así fue ejecutado, y el Imperio inca cayó."
+  },
+  {
+   "title": "Jacques Cartier",
+   "place": "Gaspé (Quebec)",
+   "story": "Jacques Cartier reclamó Gaspé para Francia y, en viajes posteriores, remontó el río San Lorenzo hasta el actual Montreal."
+  },
+  {
+   "title": "Por el Amazonas",
+   "place": "Desembocadura del Amazonas",
+   "story": "Francisco de Orellana y sus hombres recorrieron el Amazonas de los Andes al Atlántico: los primeros europeos en navegar el río."
+  },
+  {
+   "title": "Drake da la vuelta al mundo",
+   "place": "Plymouth (Inglaterra)",
+   "story": "Francis Drake regresó a Plymouth en el Golden Hind, cargado de tesoros españoles, tras la segunda circunnavegación y la primera dirigida de principio a fin por su propio capitán."
+  },
+  {
+   "title": "Los europeos llegan a Australia",
+   "place": "Península del Cabo York",
+   "story": "El navegante neerlandés Willem Janszoon cartografió parte del cabo York a bordo del Duyfken: el primer desembarco europeo registrado en Australia, hogar de los pueblos aborígenes desde hace más de 50 000 años."
+  },
+  {
+   "title": "Jamestown",
+   "place": "Virginia",
+   "story": "La Compañía de Virginia fundó el primer asentamiento inglés permanente en Norteamérica, en tierras de la Confederación powhatan. La mayoría de los primeros colonos murieron en menos de un año."
+  },
+  {
+   "title": "Henry Hudson",
+   "place": "Puerto de Nueva York",
+   "story": "Al mando del Half Moon para la Compañía Neerlandesa de las Indias Orientales, Henry Hudson exploró el río que hoy lleva su nombre y abrió el camino a Nueva Ámsterdam."
+  },
+  {
+   "title": "El Mayflower",
+   "place": "Plymouth (Massachusetts)",
+   "story": "Los Peregrinos cruzaron el Atlántico en el Mayflower y se establecieron en Plymouth tras firmar el Pacto del Mayflower, un acuerdo temprano para gobernarse a sí mismos."
+  },
+  {
+   "title": "Abel Tasman",
+   "place": "Tasmania",
+   "story": "Abel Tasman avistó la isla hoy llamada Tasmania y, semanas después, Nueva Zelanda: el primer europeo conocido en llegar a ambas."
+  },
+  {
+   "title": "Cook en Botany Bay",
+   "place": "Botany Bay (Australia)",
+   "story": "En su primer viaje al Pacífico, James Cook cartografió Nueva Zelanda, desembarcó en Botany Bay y después trazó el mapa de la costa este de Australia y la reclamó para Gran Bretaña."
+  },
+  {
+   "title": "Más allá del círculo polar antártico",
+   "place": "Océano Antártico",
+   "story": "El Resolution y el Adventure de Cook fueron los primeros barcos conocidos en cruzar el círculo polar antártico. El hielo los hizo retroceder antes de que pudieran ver la Antártida."
+  },
+  {
+   "title": "Cook en Hawái",
+   "place": "Waimea (Kauai)",
+   "story": "En busca de un paso del Noroeste, Cook se convirtió en el primer europeo conocido en llegar a Hawái. Murió en la bahía de Kealakekua al año siguiente."
+  },
+  {
+   "title": "Lewis y Clark llegan al Pacífico",
+   "place": "Fuerte Clatsop (Oregón)",
+   "story": "Tras 18 meses cruzando el continente con la ayuda de la guía shoshone Sacagawea, el Cuerpo de Descubrimiento llegó al Pacífico e invernó en el fuerte Clatsop."
+  },
+  {
+   "title": "Darwin en las Galápagos",
+   "place": "San Cristóbal (Galápagos)",
+   "story": "El HMS Beagle llegó a las Galápagos durante su viaje de reconocimiento alrededor del mundo. Los pinzones, tortugas y sinsontes que recogió Charles Darwin le ayudaron a llegar a la teoría de la evolución."
+  },
+  {
+   "title": "El polo norte",
+   "place": "Polo norte",
+   "story": "Robert Peary y Matthew Henson, con cuatro compañeros inuit, afirmaron haber llegado al polo norte. Los historiadores aún discuten si llegaron hasta el final."
+  },
+  {
+   "title": "El polo sur",
+   "place": "Polo sur",
+   "story": "La expedición noruega de Roald Amundsen llegó al polo sur en trineos de perros, cinco semanas antes que Robert Falcon Scott, cuyo equipo murió en el viaje de regreso."
+  }
+ ]
+}

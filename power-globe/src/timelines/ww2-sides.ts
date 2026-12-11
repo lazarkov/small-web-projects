@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { A, spellSide, type Front, type Pt, type Side, type Spell, type WarDef, type YMD } from './war';
 import { drawLines } from './ww2-lines';
 
@@ -154,7 +155,7 @@ const ORIGIN: Record<string, Pt> = {
  */
 const FRONTS: Front[] = [
   {
-    name: 'China', allied: 'Chinese', axis: 'Japanese',
+    name: t('China'), allied: t('Chinese'), axis: t('Japanese'),
     keys: [
       [[1937, 7, 7], A(116.4, 38.2, 1_700_000), A(117.6, 39.6, 600_000)],
       [[1938, 10, 25], A(112.0, 29.4, 2_000_000), A(114.3, 30.9, 800_000)],
@@ -164,14 +165,14 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Poland', allied: 'Polish', axis: 'German',
+    name: t('Poland'), allied: t('Polish'), axis: t('German'),
     keys: [
       [[1939, 9, 1], A(19.5, 52.0, 950_000), A(17.2, 52.4, 1_500_000)],
       [[1939, 10, 6], A(21.5, 52.2, 300_000), A(20.4, 52.2, 1_500_000)],
     ],
   },
   {
-    name: 'Western Front', allied: 'Allied', axis: 'German',
+    name: t('Western Front'), allied: t('Allied'), axis: t('German'),
     keys: [
       [[1939, 9, 7], A(5.6, 49.2, 2_800_000), A(7.4, 49.6, 2_000_000)],
       [[1940, 5, 10], A(4.4, 50.1, 3_300_000), A(6.4, 50.3, 3_350_000)],
@@ -179,7 +180,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'North Africa', allied: 'British', axis: 'Axis',
+    name: t('North Africa'), allied: t('British'), axis: t('Axis'),
     keys: [
       [[1940, 9, 13], A(27.2, 31.3, 36_000), A(25.6, 31.5, 150_000)],
       [[1941, 11, 18], A(23.8, 32.1, 118_000), A(22.6, 32.3, 119_000)],
@@ -189,7 +190,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Eastern Front', allied: 'Soviet', axis: 'Axis',
+    name: t('Eastern Front'), allied: t('Soviet'), axis: t('Axis'),
     keys: [
       [[1941, 6, 22], A(25.5, 52.5, 2_700_000), A(22.0, 52.0, 3_800_000)],
       [[1941, 12, 5], A(37.8, 55.7, 4_200_000), A(35.8, 55.3, 3_400_000)],
@@ -202,14 +203,14 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Philippines', allied: 'American', axis: 'Japanese',
+    name: t('Philippines'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1941, 12, 8], A(120.6, 14.6, 151_000), A(120.9, 15.4, 130_000)],
       [[1942, 5, 6], A(120.6, 14.4, 15_000), A(120.7, 14.7, 130_000)],
     ],
   },
   {
-    name: 'Guadalcanal', allied: 'American', axis: 'Japanese',
+    name: t('Guadalcanal'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1942, 8, 7], A(160.2, -9.4, 11_000), A(159.8, -9.4, 2_800)],
       [[1942, 11, 15], A(160.1, -9.4, 40_000), A(159.9, -9.35, 30_000)],
@@ -217,35 +218,35 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Saipan', allied: 'American', axis: 'Japanese',
+    name: t('Saipan'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1944, 6, 15], A(145.72, 15.12, 71_000), A(145.78, 15.22, 31_000)],
       [[1944, 7, 9], A(145.75, 15.2, 71_000), A(145.82, 15.26, 3_000)],
     ],
   },
   {
-    name: 'Leyte', allied: 'American', axis: 'Japanese',
+    name: t('Leyte'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1944, 10, 20], A(125.1, 11.2, 200_000), A(124.7, 11.0, 55_000)],
       [[1944, 12, 26], A(124.9, 11.1, 250_000), A(124.5, 10.9, 60_000)],
     ],
   },
   {
-    name: 'Iwo Jima', allied: 'American', axis: 'Japanese',
+    name: t('Iwo Jima'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1945, 2, 19], A(141.33, 24.75, 110_000), A(141.29, 24.79, 21_000)],
       [[1945, 3, 26], A(141.3, 24.78, 110_000), A(141.27, 24.8, 200)],
     ],
   },
   {
-    name: 'Okinawa', allied: 'American', axis: 'Japanese',
+    name: t('Okinawa'), allied: t('American'), axis: t('Japanese'),
     keys: [
       [[1945, 4, 1], A(127.78, 26.35, 183_000), A(127.72, 26.2, 116_000)],
       [[1945, 6, 22], A(127.72, 26.15, 250_000), A(127.7, 26.1, 10_000)],
     ],
   },
   {
-    name: 'Burma', allied: 'Allied', axis: 'Japanese',
+    name: t('Burma'), allied: t('Allied'), axis: t('Japanese'),
     keys: [
       [[1944, 3, 8], A(93.9, 24.8, 150_000), A(94.6, 24.4, 85_000)],
       [[1944, 7, 3], A(94.2, 24.5, 150_000), A(95.0, 24.0, 30_000)],
@@ -253,7 +254,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Italy', allied: 'Allied', axis: 'German',
+    name: t('Italy'), allied: t('Allied'), axis: t('German'),
     keys: [
       [[1943, 7, 10], A(14.4, 37.3, 160_000), A(14.8, 37.6, 230_000)],
       [[1943, 9, 9], A(14.8, 40.5, 190_000), A(14.9, 40.8, 100_000)],
@@ -264,7 +265,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Western Front', allied: 'Allied', axis: 'German',
+    name: t('Western Front'), allied: t('Allied'), axis: t('German'),
     keys: [
       [[1944, 6, 6], A(-0.6, 49.3, 156_000), A(-0.4, 49.1, 380_000)],
       [[1944, 8, 25], A(2.3, 48.9, 2_000_000), A(3.5, 49.5, 300_000)],
@@ -282,10 +283,10 @@ export const WW2: WarDef = {
   fronts: FRONTS,
   drawLines,
   powerSide: POWER_SIDE,
-  key: { allied: 'the Allies, and lands they held', axis: 'the Axis, and lands it occupied' },
+  key: { allied: t('the Allies, and lands they held'), axis: t('the Axis, and lands it occupied') },
   sources: [
-    { label: 'Sides and occupations', cite: 'Dates of entry, occupation, liberation and surrender from the campaigns’ standard histories; front lines approximate, from the campaign maps' },
-    { label: 'Armies on the fronts', cite: 'Commonly cited strengths of the forces engaged (Wikipedia campaign articles, after Glantz and others); approximate' },
-    { label: 'Men under arms', cite: 'Mark Harrison (ed.), The Economics of World War II (1998); China and pre-war years estimated' },
+    { label: t('Sides and occupations'), cite: t('Dates of entry, occupation, liberation and surrender from the campaigns’ standard histories; front lines approximate, from the campaign maps') },
+    { label: t('Armies on the fronts'), cite: t('Commonly cited strengths of the forces engaged (Wikipedia campaign articles, after Glantz and others); approximate') },
+    { label: t('Men under arms'), cite: t('Mark Harrison (ed.), The Economics of World War II (1998); China and pre-war years estimated') },
   ],
 };

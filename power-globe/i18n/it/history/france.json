@@ -1,0 +1,647 @@
+{
+ "leaders": [
+  [
+   "Vercingetorige",
+   "Capo degli Arverni"
+  ],
+  [
+   "Clodoveo I",
+   "Re dei Franchi"
+  ],
+  [
+   "Carlo Martello",
+   "Maestro di palazzo"
+  ],
+  [
+   "Pipino il Breve",
+   "Re dei Franchi"
+  ],
+  [
+   "Carlo Magno",
+   "Re dei Franchi, imperatore dall'800"
+  ],
+  [
+   "Ludovico il Pio",
+   "Imperatore"
+  ],
+  [
+   "Carlo il Calvo",
+   "Re della Francia occidentale"
+  ],
+  [
+   "Ugo Capeto",
+   "Re di Francia"
+  ],
+  [
+   "Roberto II",
+   "Re di Francia"
+  ],
+  [
+   "Enrico I",
+   "Re di Francia"
+  ],
+  [
+   "Filippo I",
+   "Re di Francia"
+  ],
+  [
+   "Luigi VI",
+   "Re di Francia"
+  ],
+  [
+   "Luigi VII",
+   "Re di Francia"
+  ],
+  [
+   "Filippo II Augusto",
+   "Re di Francia"
+  ],
+  [
+   "Luigi VIII",
+   "Re di Francia"
+  ],
+  [
+   "Luigi IX",
+   "Re di Francia"
+  ],
+  [
+   "Filippo III",
+   "Re di Francia"
+  ],
+  [
+   "Filippo IV",
+   "Re di Francia"
+  ],
+  [
+   "Luigi X",
+   "Re di Francia"
+  ],
+  [
+   "Filippo V",
+   "Re di Francia"
+  ],
+  [
+   "Carlo IV",
+   "Re di Francia"
+  ],
+  [
+   "Filippo VI",
+   "Re di Francia"
+  ],
+  [
+   "Giovanni II",
+   "Re di Francia"
+  ],
+  [
+   "Carlo V",
+   "Re di Francia"
+  ],
+  [
+   "Carlo VI",
+   "Re di Francia"
+  ],
+  [
+   "Carlo VII",
+   "Re di Francia"
+  ],
+  [
+   "Luigi XI",
+   "Re di Francia"
+  ],
+  [
+   "Carlo VIII",
+   "Re di Francia"
+  ],
+  [
+   "Luigi XII",
+   "Re di Francia"
+  ],
+  [
+   "Francesco I",
+   "Re di Francia"
+  ],
+  [
+   "Enrico II",
+   "Re di Francia"
+  ],
+  [
+   "Francesco II",
+   "Re di Francia"
+  ],
+  [
+   "Carlo IX",
+   "Re di Francia"
+  ],
+  [
+   "Enrico III",
+   "Re di Francia"
+  ],
+  [
+   "Enrico IV",
+   "Re di Francia"
+  ],
+  [
+   "Luigi XIII",
+   "Re di Francia"
+  ],
+  [
+   "Cardinale Richelieu",
+   "Primo ministro del re"
+  ],
+  [
+   "Cardinale Mazzarino",
+   "Primo ministro del re"
+  ],
+  [
+   "Luigi XIV",
+   "Re di Francia"
+  ],
+  [
+   "Luigi XV",
+   "Re di Francia"
+  ],
+  [
+   "Luigi XVI",
+   "Re di Francia"
+  ],
+  [
+   "Maximilien Robespierre",
+   "Comitato di salute pubblica"
+  ],
+  [
+   "Napoleone Bonaparte",
+   "Primo console"
+  ],
+  [
+   "Napoleone I",
+   "Imperatore dei francesi"
+  ],
+  [
+   "Luigi XVIII",
+   "Re di Francia"
+  ],
+  [
+   "Napoleone I",
+   "Imperatore dei francesi (i Cento giorni)"
+  ],
+  [
+   "Luigi XVIII",
+   "Re di Francia"
+  ],
+  [
+   "Carlo X",
+   "Re di Francia"
+  ],
+  [
+   "Luigi Filippo I",
+   "Re dei francesi"
+  ],
+  [
+   "Luigi Napoleone Bonaparte",
+   "Presidente"
+  ],
+  [
+   "Napoleone III",
+   "Imperatore dei francesi"
+  ],
+  [
+   "Adolphe Thiers",
+   "Presidente"
+  ],
+  [
+   "Patrice de MacMahon",
+   "Presidente"
+  ],
+  [
+   "Jules Grévy",
+   "Presidente"
+  ],
+  [
+   "Sadi Carnot",
+   "Presidente"
+  ],
+  [
+   "Jean Casimir-Perier",
+   "Presidente"
+  ],
+  [
+   "Félix Faure",
+   "Presidente"
+  ],
+  [
+   "Émile Loubet",
+   "Presidente"
+  ],
+  [
+   "Armand Fallières",
+   "Presidente"
+  ],
+  [
+   "Raymond Poincaré",
+   "Presidente"
+  ],
+  [
+   "Paul Deschanel",
+   "Presidente"
+  ],
+  [
+   "Alexandre Millerand",
+   "Presidente"
+  ],
+  [
+   "Gaston Doumergue",
+   "Presidente"
+  ],
+  [
+   "Paul Doumer",
+   "Presidente"
+  ],
+  [
+   "Albert Lebrun",
+   "Presidente"
+  ],
+  [
+   "Georges Clemenceau",
+   "Primo ministro"
+  ],
+  [
+   "Georges Clemenceau",
+   "Primo ministro"
+  ],
+  [
+   "Léon Blum",
+   "Primo ministro"
+  ],
+  [
+   "Philippe Pétain",
+   "Capo dello Stato francese (Vichy)"
+  ],
+  [
+   "Charles de Gaulle",
+   "Capo della Francia libera, poi del governo provvisorio"
+  ],
+  [
+   "Vincent Auriol",
+   "Presidente"
+  ],
+  [
+   "René Coty",
+   "Presidente"
+  ],
+  [
+   "Charles de Gaulle",
+   "Presidente"
+  ],
+  [
+   "Georges Pompidou",
+   "Presidente"
+  ],
+  [
+   "Valéry Giscard d’Estaing",
+   "Presidente"
+  ],
+  [
+   "François Mitterrand",
+   "Presidente"
+  ],
+  [
+   "Jacques Chirac",
+   "Presidente"
+  ],
+  [
+   "Nicolas Sarkozy",
+   "Presidente"
+  ],
+  [
+   "François Hollande",
+   "Presidente"
+  ],
+  [
+   "Emmanuel Macron",
+   "Presidente"
+  ],
+  [
+   "Michel Debré",
+   "Primo ministro"
+  ],
+  [
+   "Georges Pompidou",
+   "Primo ministro"
+  ],
+  [
+   "Maurice Couve de Murville",
+   "Primo ministro"
+  ],
+  [
+   "Jacques Chaban-Delmas",
+   "Primo ministro"
+  ],
+  [
+   "Pierre Messmer",
+   "Primo ministro"
+  ],
+  [
+   "Jacques Chirac",
+   "Primo ministro"
+  ],
+  [
+   "Raymond Barre",
+   "Primo ministro"
+  ],
+  [
+   "Pierre Mauroy",
+   "Primo ministro"
+  ],
+  [
+   "Laurent Fabius",
+   "Primo ministro"
+  ],
+  [
+   "Jacques Chirac",
+   "Primo ministro"
+  ],
+  [
+   "Michel Rocard",
+   "Primo ministro"
+  ],
+  [
+   "Édith Cresson",
+   "Primo ministro"
+  ],
+  [
+   "Pierre Bérégovoy",
+   "Primo ministro"
+  ],
+  [
+   "Édouard Balladur",
+   "Primo ministro"
+  ],
+  [
+   "Alain Juppé",
+   "Primo ministro"
+  ],
+  [
+   "Lionel Jospin",
+   "Primo ministro"
+  ],
+  [
+   "Jean-Pierre Raffarin",
+   "Primo ministro"
+  ],
+  [
+   "Dominique de Villepin",
+   "Primo ministro"
+  ],
+  [
+   "François Fillon",
+   "Primo ministro"
+  ],
+  [
+   "Jean-Marc Ayrault",
+   "Primo ministro"
+  ],
+  [
+   "Manuel Valls",
+   "Primo ministro"
+  ],
+  [
+   "Bernard Cazeneuve",
+   "Primo ministro"
+  ],
+  [
+   "Édouard Philippe",
+   "Primo ministro"
+  ],
+  [
+   "Jean Castex",
+   "Primo ministro"
+  ],
+  [
+   "Élisabeth Borne",
+   "Primo ministro"
+  ],
+  [
+   "Gabriel Attal",
+   "Primo ministro"
+  ],
+  [
+   "Michel Barnier",
+   "Primo ministro"
+  ],
+  [
+   "François Bayrou",
+   "Primo ministro"
+  ],
+  [
+   "Sébastien Lecornu",
+   "Primo ministro"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La Massalia greca",
+   "place": "Marsiglia",
+   "story": "Coloni greci di Focea, in Asia Minore, fondarono Massalia, l'odierna Marsiglia - la città più antica di Francia e un porto commerciale tra il Mediterraneo e l'entroterra celtico."
+  },
+  {
+   "title": "Alesia",
+   "place": "Alise-Sainte-Reine",
+   "story": "Giulio Cesare assediò il capo gallico Vercingetorige dentro Alesia e respinse un esercito di soccorso; la sua resa pose fine alla resistenza della Gallia a Roma."
+  },
+  {
+   "title": "Clodoveo, re dei Franchi",
+   "place": "Reims",
+   "story": "Clodoveo unificò i Franchi, sconfisse l'ultimo governante romano in Gallia e fu battezzato cattolico a Reims, dove i re di Francia sarebbero stati incoronati per mille anni."
+  },
+  {
+   "title": "La battaglia di Poitiers",
+   "place": "Presso Poitiers",
+   "story": "L'esercito franco di Carlo Martello fermò tra Tours e Poitiers una forza omayyade venuta da al-Andalus, ponendo fine alle incursioni verso nord oltre i Pirenei."
+  },
+  {
+   "title": "Carlo Magno incoronato imperatore",
+   "place": "Antica basilica di San Pietro, Roma",
+   "story": "Il giorno di Natale papa Leone III incoronò il re dei Franchi imperatore dei Romani. Il suo regno si estendeva dai Pirenei all'Elba."
+  },
+  {
+   "title": "Ugo Capeto",
+   "place": "Noyon",
+   "story": "I nobili elessero re Ugo Capeto. I suoi discendenti - Capetingi, Valois e Borbone - governarono la Francia per più di 800 anni."
+  },
+  {
+   "title": "Notre-Dame de Paris",
+   "place": "Parigi",
+   "story": "Il vescovo Maurice de Sully avviò la cattedrale gotica sull'Île de la Cité; i lavori proseguirono per quasi due secoli."
+  },
+  {
+   "title": "La guerra dei cent'anni",
+   "place": "Crécy",
+   "story": "Edoardo III d'Inghilterra rivendicò la corona di Francia, scatenando una guerra che durò, a fasi alterne, fino al 1453 - con le sconfitte di Crécy, Poitiers e Azincourt."
+  },
+  {
+   "title": "Giovanna d'Arco",
+   "place": "Orléans",
+   "story": "Una contadina diciassettenne di Domrémy entrò a cavallo nella Orléans assediata con un esercito di soccorso; in dieci giorni l'assedio inglese fu tolto, e Carlo VII fu incoronato a Reims."
+  },
+  {
+   "title": "La fine della guerra dei cent'anni",
+   "place": "Castillon",
+   "story": "I cannoni francesi spezzarono l'ultimo esercito inglese a Castillon. All'Inghilterra rimase solo Calais, perduta nel 1558."
+  },
+  {
+   "title": "La notte di San Bartolomeo",
+   "place": "Parigi",
+   "story": "Durante le guerre di religione, folle cattoliche uccisero per diverse settimane migliaia di ugonotti protestanti a Parigi e in altre città."
+  },
+  {
+   "title": "L'editto di Nantes",
+   "place": "Nantes",
+   "story": "Enrico IV, protestante convertito al cattolicesimo, concesse agli ugonotti la libertà di culto, ponendo fine a 36 anni di guerre di religione."
+  },
+  {
+   "title": "Québec",
+   "place": "Québec",
+   "story": "Samuel de Champlain fondò Québec sul San Lorenzo, il cuore della Nuova Francia - una colonia che arrivò a rivendicare gran parte del Nord America."
+  },
+  {
+   "title": "Versailles",
+   "place": "Versailles",
+   "story": "Luigi XIV trasferì la corte e il governo nella sua immensa reggia fuori Parigi, dove migliaia di nobili vivevano sotto gli occhi del Re Sole."
+  },
+  {
+   "title": "L'Encyclopédie",
+   "place": "Parigi",
+   "story": "Diderot e d'Alembert iniziarono a pubblicare la loro Encyclopédie, 28 volumi che esponevano la fiducia dell'Illuminismo nella ragione, nella scienza e nella libertà."
+  },
+  {
+   "title": "La Rivoluzione francese",
+   "place": "Parigi",
+   "story": "Il 14 luglio la folla prese d'assalto la fortezza della Bastiglia; settimane dopo l'Assemblea nazionale abolì i privilegi feudali e proclamò la Dichiarazione dei diritti dell'uomo e del cittadino."
+  },
+  {
+   "title": "Il Terrore",
+   "place": "Parigi",
+   "story": "Luigi XVI fu giustiziato a gennaio. Di fronte a guerre e rivolte, il Comitato di salute pubblica fece giustiziare ufficialmente circa 17.000 persone prima della caduta di Robespierre nel 1794."
+  },
+  {
+   "title": "Napoleone incoronato imperatore",
+   "place": "Notre-Dame, Parigi",
+   "story": "Napoleone Bonaparte si incoronò imperatore dei francesi a Notre-Dame. Il suo Codice civile, promulgato quell'anno, influenza ancora il diritto in tutta Europa."
+  },
+  {
+   "title": "Austerlitz",
+   "place": "Austerlitz, Moravia",
+   "story": "Napoleone sconfisse gli imperatori di Russia e d'Austria nella sua più grande vittoria, assaltando l'altopiano di Pratzen mentre si diradava la nebbia del mattino."
+  },
+  {
+   "title": "La marcia su Mosca",
+   "place": "Mosca",
+   "story": "Napoleone invase la Russia con circa 600.000 uomini e raggiunse una Mosca in fiamme. Meno di uno su cinque tornò dalla ritirata invernale."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo, Belgio",
+   "story": "Tornato dall'esilio all'Elba, Napoleone fu sconfitto da Wellington e Blücher vicino a Bruxelles e mandato a morire a Sant'Elena."
+  },
+  {
+   "title": "La Rivoluzione di luglio",
+   "place": "Parigi",
+   "story": "Tre giorni di barricate rovesciarono Carlo X. Quell'estate la Francia invase anche l'Algeria, l'inizio di un nuovo impero coloniale."
+  },
+  {
+   "title": "La rivoluzione del 1848",
+   "place": "Parigi",
+   "story": "Parigi insorse di nuovo; la Seconda Repubblica diede il voto a tutti gli uomini e abolì per sempre la schiavitù nelle colonie."
+  },
+  {
+   "title": "La Parigi di Haussmann",
+   "place": "Parigi",
+   "story": "Sotto Napoleone III, il barone Haussmann squarciò la Parigi medievale con ampi boulevard, parchi e fognature, costruendo la città che la maggior parte dei visitatori conosce oggi."
+  },
+  {
+   "title": "La guerra franco-prussiana",
+   "place": "Sedan",
+   "story": "Napoleone III fu catturato con il suo esercito a Sedan. La Terza Repubblica continuò a combattere, ma perse l'Alsazia e la Lorena a favore del nuovo Impero tedesco."
+  },
+  {
+   "title": "La Comune di Parigi",
+   "place": "Parigi",
+   "story": "La Parigi radicale si autogovernò per due mesi, finché l'esercito riprese la città nella «settimana di sangue» di fine maggio."
+  },
+  {
+   "title": "La Torre Eiffel",
+   "place": "Champ de Mars, Parigi",
+   "story": "La torre di ferro di 300 metri di Gustave Eiffel, costruita in poco più di due anni per l'Esposizione universale del centenario, fu la struttura più alta della Terra per quattro decenni."
+  },
+  {
+   "title": "L'affare Dreyfus",
+   "place": "Parigi",
+   "story": "Il «J'accuse…!» di Émile Zola prese le difese di Alfred Dreyfus, ufficiale ebreo falsamente condannato per tradimento; il caso divise la Francia finché non fu riabilitato nel 1906."
+  },
+  {
+   "title": "La prima battaglia della Marna",
+   "place": "La Marna",
+   "story": "Gli eserciti francese e britannico, con alcuni rinforzi portati al fronte, come è noto, dai taxi di Parigi, fermarono l'avanzata tedesca prima di Parigi."
+  },
+  {
+   "title": "Verdun",
+   "place": "Verdun",
+   "story": "Per dieci mesi i francesi tennero Verdun - «Non passeranno» - riforniti da camion lungo un'unica strada, la Voie Sacrée. Circa 700.000 uomini furono uccisi, feriti o dispersi."
+  },
+  {
+   "title": "Il trattato di Versailles",
+   "place": "Versailles",
+   "story": "Nella Galleria degli specchi, dove nel 1871 era stato proclamato l'impero tedesco, la Germania firmò la pace che restituiva l'Alsazia-Lorena alla Francia."
+  },
+  {
+   "title": "La caduta della Francia",
+   "place": "Compiègne",
+   "story": "La Germania travolse la Francia in sei settimane. Pétain firmò l'armistizio e guidò il regime collaborazionista di Vichy; da Londra, de Gaulle chiamò i francesi a continuare a combattere."
+  },
+  {
+   "title": "Il D-Day",
+   "place": "Normandia",
+   "story": "Gli eserciti alleati sbarcarono su cinque spiagge della Normandia - la più grande invasione dal mare della storia - e iniziarono la liberazione della Francia."
+  },
+  {
+   "title": "La liberazione di Parigi",
+   "place": "Parigi",
+   "story": "La Resistenza insorse e la 2ª divisione corazzata francese del generale Leclerc entrò in città; la guarnigione tedesca si arrese e de Gaulle sfilò lungo gli Champs-Élysées."
+  },
+  {
+   "title": "Il voto alle donne",
+   "place": "Parigi",
+   "story": "Le francesi votarono per la prima volta alle elezioni comunali dell'aprile 1945, in base a un'ordinanza emanata un anno prima dal governo provvisorio di de Gaulle."
+  },
+  {
+   "title": "La Quinta Repubblica",
+   "place": "Parigi",
+   "story": "Con la guerra d'Algeria che minacciava la guerra civile, de Gaulle tornò al potere e gli elettori approvarono una costituzione con un presidente forte."
+  },
+  {
+   "title": "L'indipendenza dell'Algeria",
+   "place": "Algeri",
+   "story": "Otto anni di guerra si conclusero con gli accordi di Évian; l'Algeria divenne indipendente e circa 800.000 coloni europei partirono per la Francia."
+  },
+  {
+   "title": "Il Maggio 1968",
+   "place": "Quartiere Latino, Parigi",
+   "story": "Le proteste studentesche e uno sciopero generale di circa dieci milioni di lavoratori paralizzarono la Francia e scossero il governo di de Gaulle."
+  },
+  {
+   "title": "L'euro",
+   "place": "Parigi",
+   "story": "Monete e banconote in euro sostituirono il franco, una moneta coniata per la prima volta nel 1360."
+  },
+  {
+   "title": "Notre-Dame brucia",
+   "place": "Parigi",
+   "story": "Un incendio distrusse il tetto e la guglia della cattedrale. Ricostruita in cinque anni, è stata riaperta nel dicembre 2024."
+  },
+  {
+   "title": "Le Olimpiadi di Parigi",
+   "place": "Parigi",
+   "story": "Parigi ospitò i Giochi un secolo dopo l'ultima volta, aprendoli con una parata di imbarcazioni sulla Senna."
+  }
+ ]
+}

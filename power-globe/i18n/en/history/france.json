@@ -1,0 +1,647 @@
+{
+ "leaders": [
+  [
+   "Vercingetorix",
+   "Chief of the Arverni"
+  ],
+  [
+   "Clovis I",
+   "King of the Franks"
+  ],
+  [
+   "Charles Martel",
+   "Mayor of the Palace"
+  ],
+  [
+   "Pepin the Short",
+   "King of the Franks"
+  ],
+  [
+   "Charlemagne",
+   "King of the Franks, Emperor from 800"
+  ],
+  [
+   "Louis the Pious",
+   "Emperor"
+  ],
+  [
+   "Charles the Bald",
+   "King of West Francia"
+  ],
+  [
+   "Hugh Capet",
+   "King of France"
+  ],
+  [
+   "Robert II",
+   "King of France"
+  ],
+  [
+   "Henry I",
+   "King of France"
+  ],
+  [
+   "Philip I",
+   "King of France"
+  ],
+  [
+   "Louis VI",
+   "King of France"
+  ],
+  [
+   "Louis VII",
+   "King of France"
+  ],
+  [
+   "Philip II Augustus",
+   "King of France"
+  ],
+  [
+   "Louis VIII",
+   "King of France"
+  ],
+  [
+   "Louis IX",
+   "King of France"
+  ],
+  [
+   "Philip III",
+   "King of France"
+  ],
+  [
+   "Philip IV",
+   "King of France"
+  ],
+  [
+   "Louis X",
+   "King of France"
+  ],
+  [
+   "Philip V",
+   "King of France"
+  ],
+  [
+   "Charles IV",
+   "King of France"
+  ],
+  [
+   "Philip VI",
+   "King of France"
+  ],
+  [
+   "John II",
+   "King of France"
+  ],
+  [
+   "Charles V",
+   "King of France"
+  ],
+  [
+   "Charles VI",
+   "King of France"
+  ],
+  [
+   "Charles VII",
+   "King of France"
+  ],
+  [
+   "Louis XI",
+   "King of France"
+  ],
+  [
+   "Charles VIII",
+   "King of France"
+  ],
+  [
+   "Louis XII",
+   "King of France"
+  ],
+  [
+   "Francis I",
+   "King of France"
+  ],
+  [
+   "Henry II",
+   "King of France"
+  ],
+  [
+   "Francis II",
+   "King of France"
+  ],
+  [
+   "Charles IX",
+   "King of France"
+  ],
+  [
+   "Henry III",
+   "King of France"
+  ],
+  [
+   "Henry IV",
+   "King of France"
+  ],
+  [
+   "Louis XIII",
+   "King of France"
+  ],
+  [
+   "Cardinal Richelieu",
+   "Chief Minister"
+  ],
+  [
+   "Cardinal Mazarin",
+   "Chief Minister"
+  ],
+  [
+   "Louis XIV",
+   "King of France"
+  ],
+  [
+   "Louis XV",
+   "King of France"
+  ],
+  [
+   "Louis XVI",
+   "King of France"
+  ],
+  [
+   "Maximilien Robespierre",
+   "Committee of Public Safety"
+  ],
+  [
+   "Napoleon Bonaparte",
+   "First Consul"
+  ],
+  [
+   "Napoleon I",
+   "Emperor of the French"
+  ],
+  [
+   "Louis XVIII",
+   "King of France"
+  ],
+  [
+   "Napoleon I",
+   "Emperor of the French (the Hundred Days)"
+  ],
+  [
+   "Louis XVIII",
+   "King of France"
+  ],
+  [
+   "Charles X",
+   "King of France"
+  ],
+  [
+   "Louis Philippe I",
+   "King of the French"
+  ],
+  [
+   "Louis-Napoléon Bonaparte",
+   "President"
+  ],
+  [
+   "Napoleon III",
+   "Emperor of the French"
+  ],
+  [
+   "Adolphe Thiers",
+   "President"
+  ],
+  [
+   "Patrice de MacMahon",
+   "President"
+  ],
+  [
+   "Jules Grévy",
+   "President"
+  ],
+  [
+   "Sadi Carnot",
+   "President"
+  ],
+  [
+   "Jean Casimir-Perier",
+   "President"
+  ],
+  [
+   "Félix Faure",
+   "President"
+  ],
+  [
+   "Émile Loubet",
+   "President"
+  ],
+  [
+   "Armand Fallières",
+   "President"
+  ],
+  [
+   "Raymond Poincaré",
+   "President"
+  ],
+  [
+   "Paul Deschanel",
+   "President"
+  ],
+  [
+   "Alexandre Millerand",
+   "President"
+  ],
+  [
+   "Gaston Doumergue",
+   "President"
+  ],
+  [
+   "Paul Doumer",
+   "President"
+  ],
+  [
+   "Albert Lebrun",
+   "President"
+  ],
+  [
+   "Georges Clemenceau",
+   "Prime Minister"
+  ],
+  [
+   "Georges Clemenceau",
+   "Prime Minister"
+  ],
+  [
+   "Léon Blum",
+   "Prime Minister"
+  ],
+  [
+   "Philippe Pétain",
+   "Chief of the French State (Vichy)"
+  ],
+  [
+   "Charles de Gaulle",
+   "Leader of Free France, then of the Provisional Government"
+  ],
+  [
+   "Vincent Auriol",
+   "President"
+  ],
+  [
+   "René Coty",
+   "President"
+  ],
+  [
+   "Charles de Gaulle",
+   "President"
+  ],
+  [
+   "Georges Pompidou",
+   "President"
+  ],
+  [
+   "Valéry Giscard d’Estaing",
+   "President"
+  ],
+  [
+   "François Mitterrand",
+   "President"
+  ],
+  [
+   "Jacques Chirac",
+   "President"
+  ],
+  [
+   "Nicolas Sarkozy",
+   "President"
+  ],
+  [
+   "François Hollande",
+   "President"
+  ],
+  [
+   "Emmanuel Macron",
+   "President"
+  ],
+  [
+   "Michel Debré",
+   "Prime Minister"
+  ],
+  [
+   "Georges Pompidou",
+   "Prime Minister"
+  ],
+  [
+   "Maurice Couve de Murville",
+   "Prime Minister"
+  ],
+  [
+   "Jacques Chaban-Delmas",
+   "Prime Minister"
+  ],
+  [
+   "Pierre Messmer",
+   "Prime Minister"
+  ],
+  [
+   "Jacques Chirac",
+   "Prime Minister"
+  ],
+  [
+   "Raymond Barre",
+   "Prime Minister"
+  ],
+  [
+   "Pierre Mauroy",
+   "Prime Minister"
+  ],
+  [
+   "Laurent Fabius",
+   "Prime Minister"
+  ],
+  [
+   "Jacques Chirac",
+   "Prime Minister"
+  ],
+  [
+   "Michel Rocard",
+   "Prime Minister"
+  ],
+  [
+   "Édith Cresson",
+   "Prime Minister"
+  ],
+  [
+   "Pierre Bérégovoy",
+   "Prime Minister"
+  ],
+  [
+   "Édouard Balladur",
+   "Prime Minister"
+  ],
+  [
+   "Alain Juppé",
+   "Prime Minister"
+  ],
+  [
+   "Lionel Jospin",
+   "Prime Minister"
+  ],
+  [
+   "Jean-Pierre Raffarin",
+   "Prime Minister"
+  ],
+  [
+   "Dominique de Villepin",
+   "Prime Minister"
+  ],
+  [
+   "François Fillon",
+   "Prime Minister"
+  ],
+  [
+   "Jean-Marc Ayrault",
+   "Prime Minister"
+  ],
+  [
+   "Manuel Valls",
+   "Prime Minister"
+  ],
+  [
+   "Bernard Cazeneuve",
+   "Prime Minister"
+  ],
+  [
+   "Édouard Philippe",
+   "Prime Minister"
+  ],
+  [
+   "Jean Castex",
+   "Prime Minister"
+  ],
+  [
+   "Élisabeth Borne",
+   "Prime Minister"
+  ],
+  [
+   "Gabriel Attal",
+   "Prime Minister"
+  ],
+  [
+   "Michel Barnier",
+   "Prime Minister"
+  ],
+  [
+   "François Bayrou",
+   "Prime Minister"
+  ],
+  [
+   "Sébastien Lecornu",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Greek Massalia",
+   "place": "Marseille",
+   "story": "Greek settlers from Phocaea in Asia Minor founded Massalia, today’s Marseille - France’s oldest city and a trading port between the Mediterranean and the Celtic interior."
+  },
+  {
+   "title": "Alesia",
+   "place": "Alise-Sainte-Reine",
+   "story": "Julius Caesar besieged the Gaulish leader Vercingetorix inside Alesia and beat off a relief army; his surrender ended Gaul’s resistance to Rome."
+  },
+  {
+   "title": "Clovis, King of the Franks",
+   "place": "Reims",
+   "story": "Clovis united the Franks, defeated the last Roman ruler in Gaul and was baptised a Catholic at Reims, where French kings would be crowned for a thousand years."
+  },
+  {
+   "title": "The Battle of Tours",
+   "place": "near Poitiers",
+   "story": "Charles Martel’s Frankish army stopped an Umayyad force from al-Andalus between Tours and Poitiers, ending the northward raids across the Pyrenees."
+  },
+  {
+   "title": "Charlemagne crowned emperor",
+   "place": "Old St. Peter’s, Rome",
+   "story": "On Christmas Day Pope Leo III crowned the King of the Franks emperor of the Romans. His realm stretched from the Pyrenees to the Elbe."
+  },
+  {
+   "title": "Hugh Capet",
+   "place": "Noyon",
+   "story": "The nobles elected Hugh Capet king. His descendants - Capetians, Valois and Bourbons - ruled France for more than 800 years."
+  },
+  {
+   "title": "Notre-Dame de Paris",
+   "place": "Paris",
+   "story": "Bishop Maurice de Sully began the Gothic cathedral on the Île de la Cité; building went on for nearly two centuries."
+  },
+  {
+   "title": "The Hundred Years’ War",
+   "place": "Crécy",
+   "story": "Edward III of England claimed the French crown, starting a war that lasted, on and off, until 1453 - lost battles at Crécy, Poitiers and Agincourt among it."
+  },
+  {
+   "title": "Joan of Arc",
+   "place": "Orléans",
+   "story": "A seventeen-year-old peasant from Domrémy rode into besieged Orléans with a relief army; within ten days the English siege was lifted, and Charles VII was crowned at Reims."
+  },
+  {
+   "title": "The end of the Hundred Years’ War",
+   "place": "Castillon",
+   "story": "French cannon broke the last English army at Castillon. England kept only Calais, lost in 1558."
+  },
+  {
+   "title": "The St. Bartholomew’s Day massacre",
+   "place": "Paris",
+   "story": "In the Wars of Religion, Catholic mobs killed thousands of Protestant Huguenots in Paris and other cities over several weeks."
+  },
+  {
+   "title": "The Edict of Nantes",
+   "place": "Nantes",
+   "story": "Henry IV, a Protestant turned Catholic, granted the Huguenots freedom of worship, ending 36 years of religious war."
+  },
+  {
+   "title": "Quebec",
+   "place": "Quebec",
+   "story": "Samuel de Champlain founded Quebec on the St. Lawrence, the heart of New France - a colony that came to claim much of North America."
+  },
+  {
+   "title": "Versailles",
+   "place": "Versailles",
+   "story": "Louis XIV moved his court and government into his vast palace outside Paris, where thousands of nobles lived under the eye of the Sun King."
+  },
+  {
+   "title": "The Encyclopédie",
+   "place": "Paris",
+   "story": "Diderot and d’Alembert began publishing their Encyclopédie, 28 volumes that set out the Enlightenment’s faith in reason, science and liberty."
+  },
+  {
+   "title": "French Revolution",
+   "place": "Paris",
+   "story": "Crowds stormed the Bastille fortress on 14 July; weeks later the National Assembly abolished feudal privileges and proclaimed the Declaration of the Rights of Man and of the Citizen."
+  },
+  {
+   "title": "The Terror",
+   "place": "Paris",
+   "story": "Louis XVI was executed in January. Facing war and revolt, the Committee of Public Safety had some 17,000 people officially executed before Robespierre’s fall in 1794."
+  },
+  {
+   "title": "Napoleon crowned emperor",
+   "place": "Notre-Dame, Paris",
+   "story": "Napoleon Bonaparte crowned himself Emperor of the French at Notre-Dame. His Civil Code, issued that year, still shapes law across Europe."
+  },
+  {
+   "title": "Austerlitz",
+   "place": "Austerlitz, Moravia",
+   "story": "Napoleon beat the Russian and Austrian emperors in his greatest victory, storming the Pratzen Heights as the morning fog lifted."
+  },
+  {
+   "title": "The march on Moscow",
+   "place": "Moscow",
+   "story": "Napoleon invaded Russia with some 600,000 men and reached a burning Moscow. Fewer than one in five came back through the winter retreat."
+  },
+  {
+   "title": "Waterloo",
+   "place": "Waterloo, Belgium",
+   "story": "Back from exile on Elba, Napoleon was beaten by Wellington and Blücher near Brussels and sent to die on St Helena."
+  },
+  {
+   "title": "The July Revolution",
+   "place": "Paris",
+   "story": "Three days of barricades overthrew Charles X. That summer France also invaded Algeria, the start of a new colonial empire."
+  },
+  {
+   "title": "The Revolution of 1848",
+   "place": "Paris",
+   "story": "Paris rose again; the Second Republic gave every man the vote and abolished slavery in the colonies for good."
+  },
+  {
+   "title": "Haussmann’s Paris",
+   "place": "Paris",
+   "story": "Under Napoleon III, Baron Haussmann tore through medieval Paris with broad boulevards, parks and sewers, building the city most visitors know today."
+  },
+  {
+   "title": "The Franco-Prussian War",
+   "place": "Sedan",
+   "story": "Napoleon III was captured with his army at Sedan. The Third Republic fought on, but lost Alsace and Lorraine to the new German Empire."
+  },
+  {
+   "title": "The Paris Commune",
+   "place": "Paris",
+   "story": "Radical Paris governed itself for two months, until the army retook the city in the \"Bloody Week\" of late May."
+  },
+  {
+   "title": "The Eiffel Tower",
+   "place": "Champ de Mars, Paris",
+   "story": "Gustave Eiffel’s 300-metre iron tower, built in just over two years for the centenary World’s Fair, was the tallest structure on Earth for four decades."
+  },
+  {
+   "title": "The Dreyfus affair",
+   "place": "Paris",
+   "story": "Émile Zola’s \"J’accuse…!\" took up the case of Alfred Dreyfus, a Jewish officer falsely convicted of treason; the affair split France until he was cleared in 1906."
+  },
+  {
+   "title": "The First Marne",
+   "place": "the Marne",
+   "story": "French and British armies, some reinforcements famously rushed up in Paris taxis, stopped the German advance short of Paris."
+  },
+  {
+   "title": "Verdun",
+   "place": "Verdun",
+   "story": "For ten months the French held Verdun - \"They shall not pass\" - supplied by lorries along a single road, the Voie Sacrée. Some 700,000 men were killed, wounded or missing."
+  },
+  {
+   "title": "The Treaty of Versailles",
+   "place": "Versailles",
+   "story": "In the Hall of Mirrors, where Germany’s empire had been proclaimed in 1871, Germany signed the peace that returned Alsace-Lorraine to France."
+  },
+  {
+   "title": "The fall of France",
+   "place": "Compiègne",
+   "story": "Germany overran France in six weeks. Pétain signed an armistice and led the collaborating Vichy regime; from London, de Gaulle called on the French to fight on."
+  },
+  {
+   "title": "D-Day",
+   "place": "Normandy",
+   "story": "Allied armies landed on five Normandy beaches - the largest seaborne invasion in history - and began the liberation of France."
+  },
+  {
+   "title": "The Liberation of Paris",
+   "place": "Paris",
+   "story": "The Resistance rose and General Leclerc’s French 2nd Armoured Division entered the city; the German garrison surrendered and de Gaulle walked down the Champs-Élysées."
+  },
+  {
+   "title": "Women vote",
+   "place": "Paris",
+   "story": "French women voted for the first time, in the municipal elections of April 1945, after an ordinance of de Gaulle’s provisional government a year before."
+  },
+  {
+   "title": "The Fifth Republic",
+   "place": "Paris",
+   "story": "With the Algerian War threatening civil war, de Gaulle returned to power and voters approved a constitution with a strong president."
+  },
+  {
+   "title": "Algerian independence",
+   "place": "Algiers",
+   "story": "Eight years of war ended with the Évian Accords; Algeria became independent and about 800,000 European settlers left for France."
+  },
+  {
+   "title": "May 1968",
+   "place": "Latin Quarter, Paris",
+   "story": "Student protests and a general strike of some ten million workers paralysed France and shook de Gaulle’s government."
+  },
+  {
+   "title": "The euro",
+   "place": "Paris",
+   "story": "Euro coins and notes replaced the franc, a currency first struck in 1360."
+  },
+  {
+   "title": "Notre-Dame burns",
+   "place": "Paris",
+   "story": "Fire destroyed the cathedral’s roof and spire. Rebuilt in five years, it reopened in December 2024."
+  },
+  {
+   "title": "The Paris Olympics",
+   "place": "Paris",
+   "story": "Paris hosted the Games a century after its last, opening them with a parade of boats down the Seine."
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "leaders": [
+  [
+   "Rurik",
+   "Prince of Novgorod"
+  ],
+  [
+   "Oleg",
+   "Prince of Kiev"
+  ],
+  [
+   "Igor",
+   "Prince of Kiev"
+  ],
+  [
+   "Sviatoslav I",
+   "Prince of Kiev"
+  ],
+  [
+   "Vladimir the Great",
+   "Prince of Kiev"
+  ],
+  [
+   "Yaroslav the Wise",
+   "Prince of Kiev"
+  ],
+  [
+   "Vladimir Monomakh",
+   "Prince of Kiev"
+  ],
+  [
+   "Alexander Nevsky",
+   "Grand Prince of Vladimir"
+  ],
+  [
+   "Ivan I",
+   "Grand Prince of Moscow"
+  ],
+  [
+   "Dmitry Donskoy",
+   "Grand Prince of Moscow"
+  ],
+  [
+   "Ivan III",
+   "Grand Prince of Moscow"
+  ],
+  [
+   "Vasili III",
+   "Grand Prince of Moscow"
+  ],
+  [
+   "Ivan IV",
+   "Tsar"
+  ],
+  [
+   "Feodor I",
+   "Tsar"
+  ],
+  [
+   "Boris Godunov",
+   "Tsar"
+  ],
+  [
+   "Michael I",
+   "Tsar"
+  ],
+  [
+   "Alexis",
+   "Tsar"
+  ],
+  [
+   "Feodor III",
+   "Tsar"
+  ],
+  [
+   "Peter the Great",
+   "Tsar, then Emperor"
+  ],
+  [
+   "Catherine I",
+   "Empress"
+  ],
+  [
+   "Peter II",
+   "Emperor"
+  ],
+  [
+   "Anna",
+   "Empress"
+  ],
+  [
+   "Elizabeth",
+   "Empress"
+  ],
+  [
+   "Peter III",
+   "Emperor"
+  ],
+  [
+   "Catherine the Great",
+   "Empress"
+  ],
+  [
+   "Paul I",
+   "Emperor"
+  ],
+  [
+   "Alexander I",
+   "Emperor"
+  ],
+  [
+   "Nicholas I",
+   "Emperor"
+  ],
+  [
+   "Alexander II",
+   "Emperor"
+  ],
+  [
+   "Alexander III",
+   "Emperor"
+  ],
+  [
+   "Nicholas II",
+   "Emperor"
+  ],
+  [
+   "Vladimir Lenin",
+   "Soviet leader"
+  ],
+  [
+   "Joseph Stalin",
+   "Soviet leader"
+  ],
+  [
+   "Nikita Khrushchev",
+   "Soviet leader"
+  ],
+  [
+   "Leonid Brezhnev",
+   "Soviet leader"
+  ],
+  [
+   "Yuri Andropov",
+   "Soviet leader"
+  ],
+  [
+   "Konstantin Chernenko",
+   "Soviet leader"
+  ],
+  [
+   "Mikhail Gorbachev",
+   "Soviet leader"
+  ],
+  [
+   "Boris Yeltsin",
+   "President"
+  ],
+  [
+   "Vladimir Putin",
+   "President"
+  ],
+  [
+   "Dmitry Medvedev",
+   "President"
+  ],
+  [
+   "Vladimir Putin",
+   "President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Rurik",
+   "place": "Novgorod",
+   "story": "According to the chronicles, the Varangian Rurik was invited to rule Novgorod; his dynasty ruled the Rus’ lands for over 700 years."
+  },
+  {
+   "title": "The baptism of Rus’",
+   "place": "Kyiv",
+   "story": "Vladimir the Great adopted Orthodox Christianity from Byzantium, binding Rus’ to the Greek church and its alphabet."
+  },
+  {
+   "title": "Moscow first mentioned",
+   "place": "Moscow",
+   "story": "A chronicle records Prince Yuri Dolgoruky inviting an ally to a feast at Moskva - the first mention of the town."
+  },
+  {
+   "title": "The Mongols",
+   "place": "Kyiv",
+   "story": "Batu Khan’s Mongols destroyed Kyiv; the Rus’ principalities paid tribute to the Golden Horde for some 240 years."
+  },
+  {
+   "title": "The Battle on the Ice",
+   "place": "Lake Peipus",
+   "story": "Alexander Nevsky of Novgorod defeated the Teutonic Knights on the frozen lake."
+  },
+  {
+   "title": "Kulikovo",
+   "place": "Kulikovo Field",
+   "story": "Dmitry Donskoy of Moscow beat a Mongol-Tatar army - the first great victory over the Horde."
+  },
+  {
+   "title": "Free of the Horde",
+   "place": "Ugra River",
+   "story": "Ivan III’s army faced the Horde across the Ugra until it withdrew without battle - the end of Mongol overlordship."
+  },
+  {
+   "title": "The first tsar",
+   "place": "Moscow Kremlin",
+   "story": "Ivan IV was crowned the first Tsar of All Russia. He conquered Kazan and Astrakhan - and became known as Ivan the Terrible."
+  },
+  {
+   "title": "Into Siberia",
+   "place": "Isker",
+   "story": "The Cossack Yermak took the Siberian Khanate’s capital; within 60 years Russians had reached the Pacific."
+  },
+  {
+   "title": "The Romanovs",
+   "place": "Moscow",
+   "story": "After the Time of Troubles, an assembly chose 16-year-old Michael Romanov as tsar. His dynasty ruled for 304 years."
+  },
+  {
+   "title": "Saint Petersburg",
+   "place": "Saint Petersburg",
+   "story": "Peter the Great founded a new capital on the Baltic - his \"window on Europe\"."
+  },
+  {
+   "title": "Poltava",
+   "place": "Poltava",
+   "story": "Peter crushed the army of Charles XII of Sweden, and Russia replaced Sweden as the great power of northern Europe."
+  },
+  {
+   "title": "Catherine the Great",
+   "place": "Saint Petersburg",
+   "story": "Catherine seized the throne from her husband. In her 34-year reign Russia took Crimea and much of Poland."
+  },
+  {
+   "title": "Napoleon in Russia",
+   "place": "Borodino",
+   "story": "After the bloodiest day of the Napoleonic Wars, Napoleon took a burning Moscow - and lost most of his army retreating through the winter."
+  },
+  {
+   "title": "The Decembrists",
+   "place": "Saint Petersburg",
+   "story": "Officers calling for a constitution rose against Nicholas I and were crushed in Senate Square."
+  },
+  {
+   "title": "The serfs freed",
+   "place": "Saint Petersburg",
+   "story": "Alexander II freed some 23 million privately owned serfs, though they had to pay for their land for decades."
+  },
+  {
+   "title": "Alaska sold",
+   "place": "Sitka",
+   "story": "Russia sold Alaska to the United States for $7.2 million - about two cents an acre."
+  },
+  {
+   "title": "The Trans-Siberian Railway",
+   "place": "Vladivostok",
+   "story": "Work began on a railway 9,289 km long from Moscow to the Pacific, the longest in the world."
+  },
+  {
+   "title": "Bloody Sunday",
+   "place": "Saint Petersburg",
+   "story": "Troops fired on workers marching to petition the tsar, sparking a revolution that forced Nicholas II to grant a parliament."
+  },
+  {
+   "title": "The October Revolution",
+   "place": "Petrograd",
+   "story": "The tsar had fallen in March; in November the Bolsheviks under Lenin seized power, and civil war followed."
+  },
+  {
+   "title": "The Soviet Union",
+   "place": "Moscow",
+   "story": "Russia, Ukraine, Belarus and the Transcaucasian republic formed the Union of Soviet Socialist Republics."
+  },
+  {
+   "title": "The Great Terror",
+   "place": "Moscow",
+   "story": "Stalin’s secret police arrested well over a million people in two years and shot about 680,000."
+  },
+  {
+   "title": "Stalingrad",
+   "place": "Stalingrad",
+   "story": "The Red Army encircled and destroyed the German 6th Army in the turning point of the war; the Soviet Union lost some 27 million people in all."
+  },
+  {
+   "title": "Victory",
+   "place": "Moscow",
+   "story": "Germany surrendered and Moscow celebrated on 9 May, still Russia’s most important holiday."
+  },
+  {
+   "title": "The Soviet bomb",
+   "place": "Semipalatinsk",
+   "story": "The first Soviet atomic test ended the American monopoly and began the nuclear arms race."
+  },
+  {
+   "title": "Gagarin",
+   "place": "Baikonur",
+   "story": "Yuri Gagarin became the first person in space, orbiting the Earth once in 108 minutes."
+  },
+  {
+   "title": "Chernobyl",
+   "place": "Chernobyl",
+   "story": "A reactor exploded in Soviet Ukraine, the worst nuclear disaster in history - and a blow to faith in the Soviet system."
+  },
+  {
+   "title": "The end of the Soviet Union",
+   "place": "Moscow",
+   "story": "After a failed coup, the Soviet Union dissolved into fifteen states; Russia inherited its seat at the UN."
+  },
+  {
+   "title": "Crimea",
+   "place": "Simferopol",
+   "story": "Russia seized and annexed Ukraine’s Crimean peninsula, and backed separatists in eastern Ukraine."
+  },
+  {
+   "title": "The invasion of Ukraine",
+   "place": "Kyiv",
+   "story": "Russia launched a full-scale invasion of Ukraine, the largest war in Europe since 1945."
+  }
+ ]
+}

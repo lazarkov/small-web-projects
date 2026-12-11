@@ -1,0 +1,454 @@
+{
+ "leaders": [
+  [
+   "Leovigild",
+   "König der Westgoten"
+  ],
+  [
+   "Rekkared I.",
+   "König der Westgoten"
+  ],
+  [
+   "Roderich",
+   "König der Westgoten"
+  ],
+  [
+   "Pelayo",
+   "König von Asturien"
+  ],
+  [
+   "Abd ar-Rahman I.",
+   "Emir von Córdoba"
+  ],
+  [
+   "Abd ar-Rahman III.",
+   "Emir, dann Kalif von Córdoba"
+  ],
+  [
+   "Al-Hakam II.",
+   "Kalif von Córdoba"
+  ],
+  [
+   "Almanzor",
+   "Erster Minister (Hadschib) von Córdoba"
+  ],
+  [
+   "Sancho III.",
+   "König von Pamplona (Navarra)"
+  ],
+  [
+   "Alfons VI.",
+   "König von León und Kastilien"
+  ],
+  [
+   "Alfons VIII.",
+   "König von Kastilien"
+  ],
+  [
+   "Jakob I.",
+   "König von Aragón"
+  ],
+  [
+   "Ferdinand III.",
+   "König von Kastilien und León"
+  ],
+  [
+   "Alfons X.",
+   "König von Kastilien und León"
+  ],
+  [
+   "Muhammad V.",
+   "Sultan von Granada"
+  ],
+  [
+   "Isabella I.",
+   "Königin von Kastilien"
+  ],
+  [
+   "Ferdinand II.",
+   "König von Aragón"
+  ],
+  [
+   "Muhammad XII. (Boabdil)",
+   "Sultan von Granada"
+  ],
+  [
+   "Karl I. (Kaiser Karl V.)",
+   "König"
+  ],
+  [
+   "Philipp II.",
+   "König"
+  ],
+  [
+   "Philipp III.",
+   "König"
+  ],
+  [
+   "Philipp IV.",
+   "König"
+  ],
+  [
+   "Karl II.",
+   "König"
+  ],
+  [
+   "Philipp V.",
+   "König"
+  ],
+  [
+   "Ludwig I.",
+   "König"
+  ],
+  [
+   "Philipp V.",
+   "König"
+  ],
+  [
+   "Ferdinand VI.",
+   "König"
+  ],
+  [
+   "Karl III.",
+   "König"
+  ],
+  [
+   "Karl IV.",
+   "König"
+  ],
+  [
+   "Ferdinand VII.",
+   "König"
+  ],
+  [
+   "Joseph Bonaparte",
+   "König (von Napoleon eingesetzt)"
+  ],
+  [
+   "Ferdinand VII.",
+   "König"
+  ],
+  [
+   "Isabella II.",
+   "Königin"
+  ],
+  [
+   "Amadeus I.",
+   "König"
+  ],
+  [
+   "Emilio Castelar",
+   "Präsident der Ersten Republik"
+  ],
+  [
+   "Alfons XII.",
+   "König"
+  ],
+  [
+   "Maria Christina von Österreich",
+   "Regentin"
+  ],
+  [
+   "Alfons XIII.",
+   "König"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Ministerpräsident"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Ministerpräsident"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Ministerpräsident"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Ministerpräsident"
+  ],
+  [
+   "Antonio Cánovas del Castillo",
+   "Ministerpräsident"
+  ],
+  [
+   "Práxedes Mateo Sagasta",
+   "Ministerpräsident"
+  ],
+  [
+   "Miguel Primo de Rivera",
+   "Diktator (Ministerpräsident)"
+  ],
+  [
+   "Niceto Alcalá-Zamora",
+   "Präsident der Republik"
+  ],
+  [
+   "Manuel Azaña",
+   "Ministerpräsident"
+  ],
+  [
+   "Manuel Azaña",
+   "Präsident der Republik"
+  ],
+  [
+   "Francisco Largo Caballero",
+   "Ministerpräsident"
+  ],
+  [
+   "Juan Negrín",
+   "Ministerpräsident"
+  ],
+  [
+   "Francisco Franco",
+   "Staatschef (Diktator)"
+  ],
+  [
+   "Luis Carrero Blanco",
+   "Ministerpräsident"
+  ],
+  [
+   "Carlos Arias Navarro",
+   "Ministerpräsident"
+  ],
+  [
+   "Juan Carlos I.",
+   "König"
+  ],
+  [
+   "Felipe VI.",
+   "König"
+  ],
+  [
+   "Adolfo Suárez",
+   "Ministerpräsident"
+  ],
+  [
+   "Leopoldo Calvo-Sotelo",
+   "Ministerpräsident"
+  ],
+  [
+   "Felipe González",
+   "Ministerpräsident"
+  ],
+  [
+   "José María Aznar",
+   "Ministerpräsident"
+  ],
+  [
+   "José Luis Rodríguez Zapatero",
+   "Ministerpräsident"
+  ],
+  [
+   "Mariano Rajoy",
+   "Ministerpräsident"
+  ],
+  [
+   "Pedro Sánchez",
+   "Ministerpräsident"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Das römische Hispanien",
+   "place": "Empúries",
+   "story": "Ein römisches Heer landete im griechischen Hafen Emporion, um gegen Karthago zu kämpfen. Die Eroberung der Halbinsel durch Rom dauerte zwei Jahrhunderte und endete 19 v. Chr. unter Augustus."
+  },
+  {
+   "title": "Das Aquädukt von Segovia",
+   "place": "Segovia",
+   "story": "Um 100 n. Chr. bauten die Römer ein Aquädukt aus ohne Mörtel gesetzten Granitblöcken; seine 167 Bögen stehen bis heute mitten in Segovia."
+  },
+  {
+   "title": "Die Westgoten werden katholisch",
+   "place": "Toledo",
+   "story": "Auf dem Dritten Konzil von Toledo führte König Rekkared die Westgoten vom arianischen zum katholischen Christentum und vereinte Herrscher und hispano-römische Untertanen in einer Kirche."
+  },
+  {
+   "title": "Die muslimische Eroberung",
+   "place": "Guadalete",
+   "story": "Tariq ibn Ziyad überquerte die Meerenge – Gibraltar ist nach ihm benannt, Dschabal Tariq – und besiegte König Roderich. Binnen eines Jahrzehnts war der größte Teil der Halbinsel al-Andalus."
+  },
+  {
+   "title": "Covadonga",
+   "place": "Covadonga, Asturien",
+   "story": "In den asturischen Bergen schlug der Adlige Pelayo eine muslimische Streitmacht – traditionell der Beginn der Reconquista und des Königreichs Asturien."
+  },
+  {
+   "title": "Die Mezquita von Córdoba",
+   "place": "Córdoba",
+   "story": "Abd ar-Rahman I., ein nach Spanien entkommener Umayyadenprinz, begann die Moschee mit ihren rot-weiß gestreiften Bögen; sie wuchs zwei Jahrhunderte lang und wurde 1236 zur Kathedrale."
+  },
+  {
+   "title": "Das Kalifat von Córdoba",
+   "place": "Córdoba",
+   "story": "Abd ar-Rahman III. rief sich zum Kalifen aus. Córdoba mit seinen Bibliotheken und gepflasterten, beleuchteten Straßen wurde zur größten Stadt Westeuropas."
+  },
+  {
+   "title": "Alfons VI. nimmt Toledo ein",
+   "place": "Toledo",
+   "story": "Kastilien nahm Toledo ein, die alte Westgotenhauptstadt, nachdem das Kalifat in rivalisierende Taifa-Königreiche zerfallen war. Seine Übersetzer brachten später arabisches Wissen nach Europa."
+  },
+  {
+   "title": "El Cid",
+   "place": "Valencia",
+   "story": "Rodrigo Díaz de Vivar, ein kastilischer Krieger, der christlichen wie muslimischen Herrschern diente, nahm Valencia ein und regierte es bis zu seinem Tod 1099."
+  },
+  {
+   "title": "Las Navas de Tolosa",
+   "place": "Santa Elena, Jaén",
+   "story": "Kastilien, Aragón und Navarra zerschlugen gemeinsam das Kalifat der Almohaden; binnen vierzig Jahren waren Córdoba und Sevilla christlich, und nur Granada blieb muslimisch."
+  },
+  {
+   "title": "Die Alhambra",
+   "place": "Granada",
+   "story": "Die nasridischen Sultane von Granada bauten auf dem Hügel über der Stadt Paläste aus geschnitztem Stuck, Fliesen und Wasser; Muhammad V. fügte den Löwenhof hinzu."
+  },
+  {
+   "title": "Ferdinand und Isabella",
+   "place": "Valladolid",
+   "story": "Isabella von Kastilien heiratete heimlich Ferdinand von Aragón. Ihre beiden Kronen, 1479 vereint, bildeten den Kern des spanischen Staates."
+  },
+  {
+   "title": "Die Spanische Inquisition",
+   "place": "Sevilla",
+   "story": "Unter der Kontrolle der Krone verfolgte die Inquisition Konvertiten aus Judentum und Islam, die im Verdacht standen, ihren alten Glauben heimlich zu praktizieren; sie wurde erst 1834 abgeschafft."
+  },
+  {
+   "title": "Der Fall Granadas",
+   "place": "Granada",
+   "story": "Nach zehnjährigem Krieg übergab Sultan Muhammad XII. Ferdinand und Isabella die Schlüssel der Alhambra und beendete fast acht Jahrhunderte muslimischer Herrschaft auf der Iberischen Halbinsel."
+  },
+  {
+   "title": "Die Vertreibung der Juden",
+   "place": "Granada",
+   "story": "Die Katholischen Könige befahlen den Juden Spaniens, bis Ende Juli zu konvertieren oder das Land zu verlassen; Zehntausende gingen als Sepharden ins Exil rund um das Mittelmeer."
+  },
+  {
+   "title": "Kolumbus sticht in See",
+   "place": "Palos de la Frontera",
+   "story": "Von Isabella unterstützt, verließ Christoph Kolumbus Palos mit der Santa María, der Pinta und der Niña, um nach Westen Richtung Asien zu segeln. Zehn Wochen später erreichte er die Bahamas."
+  },
+  {
+   "title": "Karl V.",
+   "place": "Frankfurt",
+   "story": "Karl I. von Spanien wurde zum römisch-deutschen Kaiser gewählt und herrschte über Spanien, die Niederlande, große Teile Italiens, Österreich und Amerika – ein Reich, in dem die Sonne nie unterging."
+  },
+  {
+   "title": "Der Fall Tenochtitlans",
+   "place": "Mexiko-Stadt",
+   "story": "Hernán Cortés und Zehntausende indigene Verbündete nahmen die Aztekenhauptstadt nach einer Belagerung ein, während die Pocken ihre Bewohner dahinrafften. Ein Jahrzehnt später fiel Peru an Pizarro."
+  },
+  {
+   "title": "El Escorial",
+   "place": "San Lorenzo de El Escorial",
+   "story": "Philipp II., der Madrid zur Hauptstadt gemacht hatte, begann in den Bergen nordwestlich der Stadt einen Palast, ein Kloster und eine Königsgruft aus Granit."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Golf von Patras",
+   "story": "Eine Flotte der Heiligen Liga unter Philipps II. Halbbruder Don Juan de Austria schlug die osmanische Marine in der letzten großen Schlacht der Rudergaleeren. Cervantes wurde an Bord verwundet."
+  },
+  {
+   "title": "Die Spanische Armada",
+   "place": "Ärmelkanal",
+   "story": "Philipp II. schickte rund 130 Schiffe den Kanal hinauf, um ein Invasionsheer aus Flandern zu geleiten. Englische Brander, die Schlacht vor Gravelines und Atlantikstürme zerschlugen die Flotte."
+  },
+  {
+   "title": "Don Quijote",
+   "place": "La Mancha",
+   "story": "Miguel de Cervantes veröffentlichte den ersten Teil seines Romans über einen alten Edelmann aus der Mancha, der als Ritter auszieht und gegen Windmühlen kämpft."
+  },
+  {
+   "title": "Die Vertreibung der Morisken",
+   "place": "Valencia",
+   "story": "Philipp III. vertrieb die Morisken, Nachkommen der zum Christentum bekehrten Muslime Spaniens – bis 1614 rund 300.000 Menschen – und entvölkerte Dörfer in ganz Valencia und Aragón."
+  },
+  {
+   "title": "Las Meninas",
+   "place": "Königlicher Alcázar, Madrid",
+   "story": "Diego Velázquez malte die Infantin Margarita, ihre Hofdamen und sich selbst an der Staffelei – der Höhepunkt eines Goldenen Zeitalters der spanischen Malerei und Literatur."
+  },
+  {
+   "title": "Der Spanische Erbfolgekrieg",
+   "place": "Madrid",
+   "story": "Der letzte habsburgische König hinterließ Spanien einem französischen Bourbonen, Philipp V. Europa zog darüber in den Krieg; in Utrecht behielt Spanien 1713 seinen Thron, gab aber Gibraltar und seine europäischen Besitzungen auf."
+  },
+  {
+   "title": "Der Zweite Mai",
+   "place": "Madrid",
+   "story": "Madrid erhob sich gegen Napoleons Besatzungsarmee und begann den Spanischen Unabhängigkeitskrieg – den Guerillakrieg, den Goya in den Schrecken des Krieges festhielt."
+  },
+  {
+   "title": "Die Verfassung von Cádiz",
+   "place": "Cádiz",
+   "story": "Im belagerten Cádiz verkündeten die Cortes eine der liberalsten Verfassungen ihrer Zeit, mit der Souveränität bei der Nation, nicht beim König."
+  },
+  {
+   "title": "Ayacucho",
+   "place": "Ayacucho, Peru",
+   "story": "Die Niederlage des letzten königstreuen Heeres in Peru beendete nach fünfzehn Jahren Unabhängigkeitskriegen die spanische Herrschaft auf dem amerikanischen Festland."
+  },
+  {
+   "title": "Das Desaster von 1898",
+   "place": "Santiago de Cuba",
+   "story": "Ein kurzer Krieg mit den Vereinigten Staaten kostete Spanien Kuba, Puerto Rico, Guam und die Philippinen – den Rest seines Reiches in Amerika und Asien."
+  },
+  {
+   "title": "Die Zweite Republik",
+   "place": "Madrid",
+   "story": "Nachdem die Republikaner bei Kommunalwahlen die Städte gewonnen hatten, verließ Alfons XIII. das Land, und die Menge rief an der Puerta del Sol die Republik aus."
+  },
+  {
+   "title": "Der Bürgerkrieg",
+   "place": "Madrid",
+   "story": "Ein Militäraufstand unter Franco und anderen Generälen scheiterte in der Hälfte des Landes und eröffnete drei Jahre Krieg, in dem rund 500.000 Menschen starben."
+  },
+  {
+   "title": "Guernica",
+   "place": "Guernica",
+   "story": "Deutsche und italienische Flugzeuge, die für Franco kämpften, bombardierten die baskische Stadt an einem Markttag; Picassos Gemälde davon wurde zum Sinnbild des Kriegsleids."
+  },
+  {
+   "title": "Francos Diktatur",
+   "place": "Madrid",
+   "story": "Franco erklärte den Krieg am 1. April für beendet und herrschte 36 Jahre als Diktator; Hunderttausende wurden inhaftiert oder gingen ins Exil."
+  },
+  {
+   "title": "Das spanische Wirtschaftswunder",
+   "place": "Benidorm",
+   "story": "Ein Stabilisierungsplan öffnete die Wirtschaft; Tourismus und Industrie boomten, und Spanien wuchs in den 1960er-Jahren schneller als jedes andere Land der Welt außer Japan."
+  },
+  {
+   "title": "Der Übergang zur Demokratie",
+   "place": "Madrid",
+   "story": "Franco starb am 20. November, und Juan Carlos wurde König. Er unterstützte die Reformer; 1977 fanden freie Wahlen statt, 1978 wurde eine demokratische Verfassung angenommen."
+  },
+  {
+   "title": "Der Putschversuch vom 23. Februar",
+   "place": "Abgeordnetenhaus, Madrid",
+   "story": "Guardia-Civil-Beamte stürmten das Parlament und hielten die Abgeordneten über Nacht fest; der Putsch brach zusammen, nachdem König Juan Carlos im Fernsehen für die Verfassung eingetreten war."
+  },
+  {
+   "title": "Der Weg nach Europa",
+   "place": "Madrid",
+   "story": "Spanien und Portugal traten gemeinsam der Europäischen Gemeinschaft bei; EU-Mittel finanzierten neue Autobahnen, Hochgeschwindigkeitsstrecken und Flughäfen."
+  },
+  {
+   "title": "Die Olympischen Spiele in Barcelona",
+   "place": "Montjuïc, Barcelona",
+   "story": "Barcelona gestaltete für die Spiele seine Küste neu; ein paralympischer Bogenschütze entzündete das Feuer mit einem brennenden Pfeil. Im selben Jahr richtete Sevilla eine Weltausstellung aus."
+  },
+  {
+   "title": "Die Anschläge auf Madrider Züge",
+   "place": "Atocha, Madrid",
+   "story": "Dschihadistische Bomben in vier Pendlerzügen töteten 193 Menschen – der schwerste Terroranschlag der spanischen Geschichte, drei Tage vor einer Parlamentswahl."
+  },
+  {
+   "title": "Das katalanische Referendum",
+   "place": "Barcelona",
+   "story": "Kataloniens Regierung hielt eine von den Gerichten verbotene Unabhängigkeitsabstimmung ab; ihre Unabhängigkeitserklärung Wochen später führte zur Zwangsverwaltung durch Madrid."
+  }
+ ]
+}

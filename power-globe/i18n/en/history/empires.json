@@ -1,0 +1,272 @@
+{
+ "leaders": [
+  [
+   "Sargon of Akkad",
+   "King of Akkad"
+  ],
+  [
+   "Cyrus the Great",
+   "King of Persia"
+  ],
+  [
+   "Darius the Great",
+   "King of Persia"
+  ],
+  [
+   "Alexander the Great",
+   "King of Macedon"
+  ],
+  [
+   "Ashoka",
+   "Mauryan emperor"
+  ],
+  [
+   "Emperor Wu of Han",
+   "Han emperor"
+  ],
+  [
+   "Augustus",
+   "Roman emperor"
+  ],
+  [
+   "Trajan",
+   "Roman emperor"
+  ],
+  [
+   "Emperor Taizong of Tang",
+   "Tang emperor"
+  ],
+  [
+   "Al-Walid I",
+   "Umayyad caliph"
+  ],
+  [
+   "Harun al-Rashid",
+   "Abbasid caliph"
+  ],
+  [
+   "Genghis Khan",
+   "Great Khan of the Mongols"
+  ],
+  [
+   "Kublai Khan",
+   "Great Khan and Yuan emperor"
+  ],
+  [
+   "Yongle Emperor",
+   "Ming emperor"
+  ],
+  [
+   "Suleiman the Magnificent",
+   "Ottoman sultan"
+  ],
+  [
+   "Akbar",
+   "Mughal emperor"
+  ],
+  [
+   "Philip II of Spain",
+   "King of Spain"
+  ],
+  [
+   "Aurangzeb",
+   "Mughal emperor"
+  ],
+  [
+   "Kangxi Emperor",
+   "Qing emperor"
+  ],
+  [
+   "Peter the Great",
+   "Tsar and Emperor of Russia"
+  ],
+  [
+   "Qianlong Emperor",
+   "Qing emperor"
+  ],
+  [
+   "Catherine the Great",
+   "Empress of Russia"
+  ],
+  [
+   "Queen Victoria",
+   "Queen of the United Kingdom, Empress of India"
+  ],
+  [
+   "George V",
+   "King-Emperor of the British Empire"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Sargon’s Akkad",
+   "place": "Akkad, Mesopotamia",
+   "story": "Sargon of Akkad conquered the Sumerian city-states and ruled from the Persian Gulf toward the Mediterranean - often called the world’s first empire. The site of his capital has never been found."
+  },
+  {
+   "title": "Cyrus founds Persia",
+   "place": "Pasargadae, Iran",
+   "story": "Cyrus the Great overthrew the Medes, then took Lydia and Babylon, founding the Achaemenid Persian Empire and ruling its many peoples with unusual tolerance."
+  },
+  {
+   "title": "Persia at its height",
+   "place": "Persepolis, Iran",
+   "story": "Under Darius the Great, Persia stretched from the Balkans and Egypt to the Indus, linked by the Royal Road and run through some twenty provinces called satrapies."
+  },
+  {
+   "title": "Gaugamela",
+   "place": "Gaugamela, Iraq",
+   "story": "Alexander of Macedon routed Darius III, and the Persian Empire fell to him; within a year he had taken Babylon, Susa and Persepolis."
+  },
+  {
+   "title": "Alexander dies",
+   "place": "Babylon",
+   "story": "Alexander died in Babylon at 32, ruler of an empire from Greece to the Indus that he had built in just over a decade. His generals soon carved it up."
+  },
+  {
+   "title": "The Maurya Empire",
+   "place": "Pataliputra, India",
+   "story": "Chandragupta Maurya seized the throne of Magadha and went on to unite most of northern India - the first empire to span much of the subcontinent."
+  },
+  {
+   "title": "Ashoka and Kalinga",
+   "place": "Dhauli, Odisha",
+   "story": "Shocked by the slaughter of his conquest of Kalinga, the Mauryan emperor Ashoka embraced Buddhism and carved edicts on rock and pillars across India urging peace."
+  },
+  {
+   "title": "The Han dynasty",
+   "place": "Chang’an",
+   "story": "Liu Bang, a former village official, won the wars after the Qin collapse and founded the Han dynasty, which ruled China for four centuries."
+  },
+  {
+   "title": "Augustus, first emperor",
+   "place": "Rome",
+   "story": "The Senate gave Octavian the name Augustus, and the Roman Republic became an empire in all but name - beginning two centuries of the Pax Romana."
+  },
+  {
+   "title": "Rome at its largest",
+   "place": "Rome",
+   "story": "After Trajan’s conquests of Dacia and Mesopotamia, the Roman Empire reached its greatest extent, from Scotland’s border to the Persian Gulf."
+  },
+  {
+   "title": "The end of the Han",
+   "place": "Xuchang, China",
+   "story": "The last Han emperor gave up his throne to the warlord Cao Pi, and China split into the Three Kingdoms."
+  },
+  {
+   "title": "The fall of Rome in the West",
+   "place": "Ravenna, Italy",
+   "story": "The Germanic general Odoacer deposed the boy emperor Romulus Augustulus. The Western Empire was gone; the Eastern, ruled from Constantinople, lasted almost a thousand years more."
+  },
+  {
+   "title": "The Tang dynasty",
+   "place": "Chang’an",
+   "story": "The Tang took power in Chang’an, then the largest city in the world. Under Taizong and his heirs China reached deep into Central Asia, a golden age of poetry and trade."
+  },
+  {
+   "title": "The Umayyads reach Spain",
+   "place": "Gibraltar",
+   "story": "Tariq ibn Ziyad crossed into Spain. Within a decade the Umayyad Caliphate, ruled from Damascus, ran from the Atlantic to the Indus - the largest empire yet."
+  },
+  {
+   "title": "Baghdad",
+   "place": "Baghdad",
+   "story": "The Abbasids, who had overthrown the Umayyads in 750, founded Baghdad as their round capital. Under Harun al-Rashid it became a center of science and learning."
+  },
+  {
+   "title": "Genghis Khan",
+   "place": "Onon River, Mongolia",
+   "story": "An assembly of the steppe tribes proclaimed Temüjin Genghis Khan. His horsemen went on to conquer northern China, Central Asia and Persia."
+  },
+  {
+   "title": "The sack of Baghdad",
+   "place": "Baghdad",
+   "story": "Mongol armies under Hulagu took Baghdad and killed the last Abbasid caliph, ending five centuries of the caliphate there."
+  },
+  {
+   "title": "The Mongols at their largest",
+   "place": "Khanbaliq (Beijing)",
+   "story": "Kublai Khan completed the conquest of Song China. The Mongol realms now covered some 24 million km² - the largest contiguous land empire in history."
+  },
+  {
+   "title": "Osman’s beylik",
+   "place": "Söğüt, Turkey",
+   "story": "Osman, a Turkish frontier chief in Anatolia, founded the dynasty that became the Ottoman Empire, which lasted more than six hundred years."
+  },
+  {
+   "title": "The Ming dynasty",
+   "place": "Nanjing",
+   "story": "Zhu Yuanzhang, a former peasant and monk, drove the Mongols out of China and proclaimed the Ming dynasty, which built most of the Great Wall that stands today."
+  },
+  {
+   "title": "The fall of Constantinople",
+   "place": "Constantinople",
+   "story": "Mehmed II breached the walls of Constantinople with giant cannon, ending the Eastern Roman Empire and making the city the Ottoman capital."
+  },
+  {
+   "title": "The Mughal Empire",
+   "place": "Panipat, India",
+   "story": "Babur, a descendant of Timur and Genghis Khan, defeated the Sultan of Delhi with cannon and cavalry and founded the Mughal Empire."
+  },
+  {
+   "title": "Suleiman at Vienna",
+   "place": "Vienna",
+   "story": "Suleiman the Magnificent besieged Vienna. He failed to take it, but his empire stretched from Hungary and Algeria to Baghdad and the Red Sea."
+  },
+  {
+   "title": "The empire on which the sun never set",
+   "place": "Lisbon",
+   "story": "Philip II of Spain took the throne of Portugal, joining two global empires - from Mexico and Peru to the Philippines, named for him."
+  },
+  {
+   "title": "The Qing take Beijing",
+   "place": "Beijing",
+   "story": "After rebels captured Beijing and the last Ming emperor hanged himself, Manchu armies entered the city and founded the Qing dynasty."
+  },
+  {
+   "title": "The Mughals at their peak",
+   "place": "Ahmednagar, India",
+   "story": "Aurangzeb died having pushed Mughal rule over almost the whole subcontinent, its largest extent. Wars and revolts soon broke the empire apart."
+  },
+  {
+   "title": "The Russian Empire",
+   "place": "St. Petersburg",
+   "story": "Having beaten Sweden, Peter the Great took the title of emperor. Russia would grow to stretch across Asia to Alaska, about a sixth of Earth’s land."
+  },
+  {
+   "title": "The Qing at their height",
+   "place": "Kashgar, Xinjiang",
+   "story": "The Qianlong Emperor’s armies completed the conquest of the Dzungars and the Tarim Basin, bringing Qing China to its greatest extent, some 13 million km²."
+  },
+  {
+   "title": "The British Raj",
+   "place": "Allahabad, India",
+   "story": "After the Indian Rebellion of 1857, the last Mughal emperor was exiled and the British Crown took over rule of India from the East India Company."
+  },
+  {
+   "title": "The last emperor of China",
+   "place": "Beijing",
+   "story": "The child emperor Puyi abdicated after the Xinhai Revolution, ending the Qing and more than two thousand years of imperial rule in China."
+  },
+  {
+   "title": "The fall of the tsars",
+   "place": "Pskov, Russia",
+   "story": "With Petrograd in revolt and the war going badly, Nicholas II abdicated aboard his train at Pskov, ending three centuries of Romanov rule."
+  },
+  {
+   "title": "The largest empire ever",
+   "place": "London",
+   "story": "With mandates won after the First World War, the British Empire covered about a quarter of the world’s land and ruled roughly a quarter of its people."
+  },
+  {
+   "title": "The end of the Ottomans",
+   "place": "Ankara",
+   "story": "The Grand National Assembly in Ankara abolished the Ottoman sultanate; the last sultan fled into exile and Turkey became a republic the next year."
+  },
+  {
+   "title": "The Hong Kong handover",
+   "place": "Hong Kong",
+   "story": "Britain returned Hong Kong to China, an event often seen as the end of the British Empire. Fifty years earlier India and Pakistan had won independence."
+  }
+ ]
+}

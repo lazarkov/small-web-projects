@@ -1,3 +1,4 @@
+import { isEnglish, LANG, LANGUAGES, localUrl, num, t } from './i18n';
 import { track, trackBeforeLeaving } from './analytics';
 import { leaveTo, plainClick } from './leave';
 import { formatYear } from './timescale';
@@ -17,19 +18,19 @@ import type { TimelineDef } from './timelines/types';
  */
 const CHOICES: { id: string; blurb: string; image: string; alt: string; credit: string }[] = [
   {
-    id: 'usa', blurb: 'From Jamestown to the Moon',
-    image: 'history/usa/1773-the-boston-tea-party.jpg', alt: 'The Boston Tea Party, a historical lithograph',
-    credit: 'Historical lithograph via Wikimedia Commons · Public domain',
+    id: 'usa', blurb: t('From Jamestown to the Moon'),
+    image: 'history/usa/1773-the-boston-tea-party.jpg', alt: t('The Boston Tea Party, a historical lithograph'),
+    credit: t('Historical lithograph via Wikimedia Commons · Public domain'),
   },
   {
-    id: 'ww2', blurb: 'Six years that remade the world',
-    image: 'history/ww2/1944-d-day.jpg', alt: 'US troops wading ashore on Omaha Beach, D-Day, 6 June 1944',
+    id: 'ww2', blurb: t('Six years that remade the world'),
+    image: 'history/ww2/1944-d-day.jpg', alt: t('US troops wading ashore on Omaha Beach, D-Day, 6 June 1944'),
     credit: 'Into the Jaws of Death · Robert F. Sargent, US Coast Guard · Public domain',
   },
   {
-    id: 'rome', blurb: 'A city that became an empire',
-    image: 'history/rome/80-the-colosseum.jpg', alt: 'The Colosseum in Rome',
-    credit: 'Photo via Wikimedia Commons (FeaturedPics) · CC BY-SA 4.0',
+    id: 'rome', blurb: t('A city that became an empire'),
+    image: 'history/rome/80-the-colosseum.jpg', alt: t('The Colosseum in Rome'),
+    credit: t('Photo via Wikimedia Commons (FeaturedPics) · CC BY-SA 4.0'),
   },
 ];
 
@@ -37,6 +38,12 @@ const CHOICES: { id: string; blurb: string; image: string; alt: string; credit: 
 type Row = [number, number, number, string, string, string, string];
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const LOCALE = LANGUAGES.find((l) => l.code === LANG)!.tags[0];
+/** "4 July" (or "4 Jul"), in the page's language. */
+function dayMonth(m: number, d: number, short = false): string {
+  if (isEnglish) return `${d} ${short ? MONTHS[m - 1].slice(0, 3) : MONTHS[m - 1]}`;
+  return new Date(Date.UTC(2001, m - 1, d)).toLocaleDateString(LOCALE, { day: 'numeric', month: short ? 'short' : 'long', timeZone: 'UTC' });
+}
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -55,19 +62,19 @@ export function setupHome(opts: {
   const byId = new Map(timelines.map((t) => [t.id, t]));
   const home = el('section', 'home');
   home.id = 'home';
-  home.setAttribute('aria-label', 'Choose a timeline');
+  home.setAttribute('aria-label', t('Choose a timeline'));
 
   const head = el('div', 'home-head');
-  head.append(el('h2', 'home-title', 'Travel through history'), el('p', 'home-lede', 'Pick a story. Watch it unfold on a 3D globe, or test yourself.'));
+  head.append(el('h2', 'home-title', t('Travel through history')), el('p', 'home-lede', t('Pick a story. Watch it unfold on a 3D globe, or test yourself.')));
 
   const grid = el('ul', 'home-choices');
 
   /** A card: the picture with a play mark, the name and a line - all one link to the timeline. */
-  const card = (t: TimelineDef, pic: { image: string; alt: string; credit: string }, line: string, how: string): HTMLLIElement => {
+  const card = (tl: TimelineDef, pic: { image: string; alt: string; credit: string }, line: string, how: string): HTMLLIElement => {
     const li = el('li', 'home-choice');
     const a = el('a', 'home-card');
-    a.href = timelineHref(t);
-    a.setAttribute('aria-label', `Watch ${t.title}`);
+    a.href = timelineHref(tl);
+    a.setAttribute('aria-label', t('Watch {title}', { title: tl.title }));
     const picture = el('span', 'home-pic');
     const img = el('img');
     img.src = pic.image;
@@ -79,13 +86,13 @@ export function setupHome(opts: {
     picture.append(img, play);
     if (pic.credit) picture.append(el('span', 'home-credit', pic.credit));
     const text = el('span', 'home-text');
-    text.append(el('strong', 'home-name', t.title), el('span', 'home-span', line));
+    text.append(el('strong', 'home-name', tl.title), el('span', 'home-span', line));
     a.append(picture, text);
     a.addEventListener('click', (e) => {
-      trackBeforeLeaving('home_choice', { selected_timeline: t.id, action: how });
+      trackBeforeLeaving('home_choice', { selected_timeline: tl.id, action: how });
       if (!plainClick(e)) return;
       e.preventDefault();
-      leaveTo(a.href, t.title);
+      leaveTo(a.href, tl.title);
     });
     li.append(a);
     return li;
@@ -105,13 +112,13 @@ export function setupHome(opts: {
   const rest = timelines.filter((t) => !CHOICES.some((c) => c.id === t.id));
   let shown = 0;
   let pictures: Map<string, { image: string; alt: string; credit: string }> | null = null;
-  const all = el('button', 'home-all', 'Load more');
+  const all = el('button', 'home-all', t('Load more'));
   all.type = 'button';
   all.addEventListener('click', async () => {
     all.disabled = true;
     if (!pictures) {
       try {
-        const res = await fetch(new URL('data/timeline-cards.json', document.baseURI));
+        const res = await fetch(new URL(localUrl('data/timeline-cards.json'), document.baseURI));
         const list: { id: string; image: string; alt: string; credit: string }[] = res.ok ? await res.json() : [];
         pictures = new Map(list.map((x) => [x.id, x]));
       } catch {
@@ -130,9 +137,9 @@ export function setupHome(opts: {
     track('home_load_more', { shown: CHOICES.length + shown, total: timelines.length });
     all.disabled = false;
     all.hidden = shown >= rest.length;
-    all.textContent = `Load more (${rest.length - shown} left)`;
+    all.textContent = t('Load more ({n} left)', { n: num(rest.length - shown) });
   });
-  all.textContent = `Load more (${rest.length} more timelines)`;
+  all.textContent = t('Load more ({n} more timelines)', { n: num(rest.length) });
 
   // The three, on this day, then the rest as they are loaded, with Load more below them.
   home.append(head, grid, today, more, all);
@@ -147,7 +154,7 @@ export function setupHome(opts: {
 async function fillToday(box: HTMLElement, byId: Map<string, TimelineDef>, eventHref: (id: string, slug: string) => string): Promise<void> {
   let rows: Row[];
   try {
-    const res = await fetch(new URL('data/on-this-day.json', document.baseURI));
+    const res = await fetch(new URL(localUrl('data/on-this-day.json'), document.baseURI));
     if (!res.ok) return;
     rows = await res.json();
   } catch {
@@ -186,11 +193,11 @@ async function fillToday(box: HTMLElement, byId: Map<string, TimelineDef>, event
     .slice(0, 3);
 
   const title = el('h2', 'home-today-title');
-  title.append(el('span', 'home-kicker', exact ? 'On this day' : 'This week in history'), document.createTextNode(` ${d} ${MONTHS[m - 1]}`));
+  title.append(el('span', 'home-kicker', exact ? t('On this day') : t('This week in history')), document.createTextNode(` ${dayMonth(m, d)}`));
   const list = el('ul', 'home-today-list');
   for (const r of picked) {
     const [rm, rd, year, name, tid, slug, image] = r;
-    const t = byId.get(tid)!;
+    const tl = byId.get(tid)!;
     const a = el('a', 'home-event');
     a.href = eventHref(tid, slug);
     if (image) {
@@ -202,14 +209,14 @@ async function fillToday(box: HTMLElement, byId: Map<string, TimelineDef>, event
       a.append(img);
     } else a.append(el('span', 'home-event-dot'));
     const text = el('span', 'home-event-text');
-    const when = exact ? formatYear(year) : `${rd} ${MONTHS[rm - 1].slice(0, 3)} ${formatYear(year)}`;
-    text.append(el('strong', '', name), el('span', 'home-event-meta', `${when} · ${t.title}`));
+    const when = exact ? formatYear(year) : `${dayMonth(rm, rd, true)} ${formatYear(year)}`;
+    text.append(el('strong', '', name), el('span', 'home-event-meta', `${when} · ${tl.title}`));
     a.append(text, el('span', 'home-event-go', '›'));
     a.addEventListener('click', (e) => {
       trackBeforeLeaving('on_this_day_click', { selected_timeline: tid, stop_title: name, stop_year: year, exact });
       if (!plainClick(e)) return;
       e.preventDefault();
-      leaveTo(a.href, t.title);
+      leaveTo(a.href, tl.title);
     });
     list.append(el('li', '', undefined));
     list.lastElementChild!.append(a);

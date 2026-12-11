@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import type { SurfacePainter } from '../texture';
 import { A, fillWithin, frontLine, lineAt, shapeAt, spellSide, type Front, type Pt, type Side, type Spell, type WarDef, type YMD } from './war';
 
@@ -139,7 +140,7 @@ const ORIGIN: Record<string, Pt> = {
  */
 const FRONTS: Front[] = [
   {
-    name: 'Western Front', allied: 'Allied', axis: 'German',
+    name: t('Western Front'), allied: t('Allied'), axis: t('German'),
     keys: [
       [[1914, 8, 20], A(3.6, 50.0, 1_300_000), A(5.6, 50.4, 1_600_000)],
       [[1914, 9, 6], A(2.9, 48.85, 1_071_000), A(3.6, 49.25, 1_485_000)],
@@ -155,7 +156,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Eastern Front', allied: 'Russian', axis: 'Central Powers',
+    name: t('Eastern Front'), allied: t('Russian'), axis: t('Central Powers'),
     keys: [
       [[1914, 8, 20], A(23.2, 52.2, 2_700_000), A(19.6, 51.6, 1_600_000)],
       [[1915, 5, 2], A(22.0, 50.0, 2_000_000), A(20.8, 49.8, 2_200_000)],
@@ -166,7 +167,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Italian Front', allied: 'Italian', axis: 'Austro-Hungarian',
+    name: t('Italian Front'), allied: t('Italian'), axis: t('Austro-Hungarian'),
     keys: [
       [[1915, 6, 23], A(13.4, 45.95, 225_000), A(13.8, 46.0, 115_000)],
       [[1917, 10, 24], A(13.45, 46.15, 874_000), A(13.75, 46.25, 353_000)],
@@ -177,7 +178,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Gallipoli', allied: 'Allied', axis: 'Ottoman',
+    name: t('Gallipoli'), allied: t('Allied'), axis: t('Ottoman'),
     keys: [
       [[1915, 4, 25], A(26.2, 40.1, 75_000), A(26.45, 40.3, 84_000)],
       [[1915, 8, 6], A(26.25, 40.25, 150_000), A(26.5, 40.35, 135_000)],
@@ -185,7 +186,7 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Palestine', allied: 'British', axis: 'Ottoman',
+    name: t('Palestine'), allied: t('British'), axis: t('Ottoman'),
     keys: [
       [[1917, 10, 31], A(34.4, 31.25, 88_000), A(34.75, 31.5, 40_000)],
       [[1917, 12, 9], A(35.0, 31.7, 90_000), A(35.35, 31.85, 30_000)],
@@ -194,14 +195,14 @@ const FRONTS: Front[] = [
     ],
   },
   {
-    name: 'Mesopotamia', allied: 'British', axis: 'Ottoman',
+    name: t('Mesopotamia'), allied: t('British'), axis: t('Ottoman'),
     keys: [
       [[1915, 11, 22], A(44.65, 32.95, 14_000), A(44.65, 33.2, 18_000)],
       [[1915, 12, 3], A(45.75, 32.45, 13_000), A(45.6, 32.75, 25_000)],
     ],
   },
   {
-    name: 'Macedonian Front', allied: 'Allied', axis: 'Bulgarian',
+    name: t('Macedonian Front'), allied: t('Allied'), axis: t('Bulgarian'),
     keys: [
       [[1918, 9, 15], A(21.9, 40.85, 650_000), A(21.9, 41.25, 450_000)],
       [[1918, 9, 29], A(22.3, 41.6, 650_000), A(22.6, 42.0, 300_000)],
@@ -319,10 +320,10 @@ export const WW1: WarDef = {
   fronts: FRONTS,
   drawLines,
   powerSide: POWER_SIDE,
-  key: { allied: 'the Allies, and lands they held', axis: 'the Central Powers, and lands they occupied' },
+  key: { allied: t('the Allies, and lands they held'), axis: t('the Central Powers, and lands they occupied') },
   sources: [
-    { label: 'Sides and occupations', cite: 'Dates of entry, occupation and armistice from the war’s standard histories; front lines approximate, from the campaign maps' },
-    { label: 'Armies on the fronts', cite: 'Commonly cited strengths of the forces engaged (Wikipedia campaign and battle articles); approximate' },
-    { label: 'Men under arms, deaths and territory', cite: 'Mid-range estimates after Wikipedia’s World War I casualties and mobilisation tables; approximate' },
+    { label: t('Sides and occupations'), cite: t('Dates of entry, occupation and armistice from the war’s standard histories; front lines approximate, from the campaign maps') },
+    { label: t('Armies on the fronts'), cite: t('Commonly cited strengths of the forces engaged (Wikipedia campaign and battle articles); approximate') },
+    { label: t('Men under arms, deaths and territory'), cite: t('Mid-range estimates after Wikipedia’s World War I casualties and mobilisation tables; approximate') },
   ],
 };

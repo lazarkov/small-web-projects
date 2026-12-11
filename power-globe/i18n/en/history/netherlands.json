@@ -1,0 +1,422 @@
+{
+ "leaders": [
+  [
+   "Gaius Julius Civilis",
+   "Leader of the Batavian revolt"
+  ],
+  [
+   "Redbad",
+   "King of the Frisians"
+  ],
+  [
+   "Philip the Good",
+   "Duke of Burgundy, Count of Holland"
+  ],
+  [
+   "Charles the Bold",
+   "Duke of Burgundy"
+  ],
+  [
+   "Mary of Burgundy",
+   "Duchess"
+  ],
+  [
+   "Philip the Handsome",
+   "Lord of the Netherlands"
+  ],
+  [
+   "Charles V",
+   "Lord of the Netherlands, Emperor"
+  ],
+  [
+   "Philip II",
+   "King of Spain, Lord of the Netherlands"
+  ],
+  [
+   "William the Silent",
+   "Stadtholder"
+  ],
+  [
+   "Johan van Oldenbarnevelt",
+   "Land’s Advocate of Holland"
+  ],
+  [
+   "Maurice of Orange",
+   "Stadtholder"
+  ],
+  [
+   "Frederick Henry",
+   "Stadtholder"
+  ],
+  [
+   "William II of Orange",
+   "Stadtholder"
+  ],
+  [
+   "Johan de Witt",
+   "Grand Pensionary"
+  ],
+  [
+   "William III",
+   "Stadtholder (King of England from 1689)"
+  ],
+  [
+   "William IV",
+   "Stadtholder"
+  ],
+  [
+   "William V",
+   "Stadtholder"
+  ],
+  [
+   "Rutger Jan Schimmelpenninck",
+   "Grand Pensionary"
+  ],
+  [
+   "Louis Bonaparte",
+   "King of Holland"
+  ],
+  [
+   "William I",
+   "Sovereign Prince, King from 1815"
+  ],
+  [
+   "William II",
+   "King"
+  ],
+  [
+   "William III",
+   "King"
+  ],
+  [
+   "Wilhelmina",
+   "Queen"
+  ],
+  [
+   "Juliana",
+   "Queen"
+  ],
+  [
+   "Beatrix",
+   "Queen"
+  ],
+  [
+   "Willem-Alexander",
+   "King"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Head of government"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Head of government"
+  ],
+  [
+   "Johan Rudolph Thorbecke",
+   "Head of government"
+  ],
+  [
+   "Abraham Kuyper",
+   "Prime Minister"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Prime Minister"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Prime Minister"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Prime Minister"
+  ],
+  [
+   "Charles Ruijs de Beerenbrouck",
+   "Prime Minister"
+  ],
+  [
+   "Hendrikus Colijn",
+   "Prime Minister"
+  ],
+  [
+   "Dirk Jan de Geer",
+   "Prime Minister"
+  ],
+  [
+   "Pieter Gerbrandy",
+   "Prime Minister (in exile)"
+  ],
+  [
+   "Willem Schermerhorn",
+   "Prime Minister"
+  ],
+  [
+   "Louis Beel",
+   "Prime Minister"
+  ],
+  [
+   "Willem Drees",
+   "Prime Minister"
+  ],
+  [
+   "Louis Beel",
+   "Prime Minister"
+  ],
+  [
+   "Jan de Quay",
+   "Prime Minister"
+  ],
+  [
+   "Victor Marijnen",
+   "Prime Minister"
+  ],
+  [
+   "Jo Cals",
+   "Prime Minister"
+  ],
+  [
+   "Jelle Zijlstra",
+   "Prime Minister"
+  ],
+  [
+   "Piet de Jong",
+   "Prime Minister"
+  ],
+  [
+   "Barend Biesheuvel",
+   "Prime Minister"
+  ],
+  [
+   "Joop den Uyl",
+   "Prime Minister"
+  ],
+  [
+   "Dries van Agt",
+   "Prime Minister"
+  ],
+  [
+   "Ruud Lubbers",
+   "Prime Minister"
+  ],
+  [
+   "Wim Kok",
+   "Prime Minister"
+  ],
+  [
+   "Jan Peter Balkenende",
+   "Prime Minister"
+  ],
+  [
+   "Mark Rutte",
+   "Prime Minister"
+  ],
+  [
+   "Dick Schoof",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Batavian revolt",
+   "place": "Nijmegen",
+   "story": "The Batavians of the Rhine delta, led by Julius Civilis, rose against Rome and destroyed its forts along the river before making peace in 70."
+  },
+  {
+   "title": "Boniface at Dokkum",
+   "place": "Dokkum",
+   "story": "The English missionary Boniface was killed by Frisians at Dokkum while trying to convert them; Frisia was brought into the Frankish, Christian world within a generation."
+  },
+  {
+   "title": "Amsterdam",
+   "place": "Amsterdam",
+   "story": "Count Floris V freed the people living by the dam in the Amstel from tolls - the first record of Amsterdam, then a fishing village."
+  },
+  {
+   "title": "St. Lucia’s flood",
+   "place": "Zuiderzee",
+   "story": "A North Sea storm surge broke through the dunes, killing perhaps 50,000 people and turning a lake into the Zuiderzee, an arm of the sea."
+  },
+  {
+   "title": "St. Elizabeth’s flood",
+   "place": "Dordrecht",
+   "story": "Dykes failed in a November storm and the Grote Waard polder near Dordrecht drowned; dozens of villages were lost, and the Biesbosch marshes formed."
+  },
+  {
+   "title": "The Burgundian Netherlands",
+   "place": "The Hague",
+   "story": "Philip the Good, Duke of Burgundy, took Holland, Zeeland and Hainaut, gathering most of the Low Countries under one ruler and one States General."
+  },
+  {
+   "title": "Erasmus",
+   "place": "Rotterdam",
+   "story": "Desiderius Erasmus of Rotterdam published The Praise of Folly, and in 1516 his Greek New Testament - the leading scholar of the northern Renaissance."
+  },
+  {
+   "title": "The Iconoclastic Fury",
+   "place": "Antwerp",
+   "story": "Calvinist crowds stripped and smashed images in hundreds of churches across the Low Countries; Philip II sent the Duke of Alba with an army to punish them."
+  },
+  {
+   "title": "The Dutch Revolt",
+   "place": "Heiligerlee",
+   "story": "William of Orange’s forces won a first battle against Spain at Heiligerlee - the start of the Eighty Years’ War for the northern provinces’ independence."
+  },
+  {
+   "title": "The Sea Beggars take Brielle",
+   "place": "Brielle",
+   "story": "Rebel privateers seized the port of Brielle; town after town in Holland and Zeeland went over to the revolt."
+  },
+  {
+   "title": "The relief of Leiden",
+   "place": "Leiden",
+   "story": "The rebels cut the dykes and sailed flat-bottomed boats over the flooded fields to the starving city; the Spanish fled, and the Leideners were fed herring and white bread."
+  },
+  {
+   "title": "The Union of Utrecht",
+   "place": "Utrecht",
+   "story": "The northern provinces bound themselves in a union for common defence - in effect the founding charter of the Dutch Republic."
+  },
+  {
+   "title": "The Act of Abjuration",
+   "place": "The Hague",
+   "story": "The States General declared that Philip II, as a tyrant, had forfeited his rule over them - a declaration of independence."
+  },
+  {
+   "title": "William the Silent",
+   "place": "Delft",
+   "story": "William of Orange, leader of the revolt and \"Father of the Fatherland\", was shot dead at his house in Delft by a Catholic who sought Philip II’s reward."
+  },
+  {
+   "title": "The Dutch East India Company",
+   "place": "Amsterdam",
+   "story": "The States General chartered the VOC with a monopoly of Asian trade; the first company to sell shares to the public, it fought wars and ran colonies for two centuries."
+  },
+  {
+   "title": "Batavia",
+   "place": "Jakarta",
+   "story": "Jan Pieterszoon Coen razed Jayakarta and built Batavia, the VOC’s capital in Asia; two years later he had most of the people of the Banda Islands killed or enslaved to control nutmeg."
+  },
+  {
+   "title": "New Amsterdam",
+   "place": "Manhattan",
+   "story": "Peter Minuit bought Manhattan from the Lenape for goods worth 60 guilders; New Amsterdam grew there until the English took it in 1664 and renamed it New York."
+  },
+  {
+   "title": "Tulip mania",
+   "place": "Haarlem",
+   "story": "Prices of rare tulip bulbs, traded in tavern auctions, rose to more than a craftsman’s yearly wage - then collapsed in Haarlem in February 1637."
+  },
+  {
+   "title": "The Night Watch",
+   "place": "Amsterdam",
+   "story": "Rembrandt finished his huge group portrait of Amsterdam’s civic guard, at the height of a Golden Age of painters from Vermeer to Frans Hals."
+  },
+  {
+   "title": "The Peace of Münster",
+   "place": "Münster",
+   "story": "Spain recognised the independence of the Dutch Republic, ending the Eighty Years’ War."
+  },
+  {
+   "title": "The Cape Colony",
+   "place": "Cape Town",
+   "story": "Jan van Riebeeck set up a VOC supply station at the Cape of Good Hope; its settlers became the Afrikaners, and the Khoikhoi lost their land."
+  },
+  {
+   "title": "The Raid on the Medway",
+   "place": "Chatham, England",
+   "story": "Michiel de Ruyter’s fleet broke the chain across the Medway, burned English warships at anchor and towed away the flagship Royal Charles."
+  },
+  {
+   "title": "The Disaster Year",
+   "place": "The Hague",
+   "story": "France, England and two German bishoprics attacked at once; the Dutch flooded the Water Line to save Holland, a mob lynched Johan de Witt, and William III took power."
+  },
+  {
+   "title": "The Glorious Revolution",
+   "place": "Torbay, England",
+   "story": "William III sailed with about 450 ships and landed in England; James II fled, and William and Mary took the English throne."
+  },
+  {
+   "title": "The Batavian Republic",
+   "place": "Amsterdam",
+   "story": "French revolutionary armies crossed the frozen rivers, the stadtholder fled to England and Dutch Patriots proclaimed the Batavian Republic; Napoleon later annexed the country to France."
+  },
+  {
+   "title": "The Kingdom of the Netherlands",
+   "place": "The Hague",
+   "story": "After Napoleon’s fall, William I of Orange was proclaimed king of a United Kingdom of the Netherlands that included today’s Belgium and Luxembourg."
+  },
+  {
+   "title": "Belgium breaks away",
+   "place": "Brussels",
+   "story": "After a riot at an opera in Brussels, the southern provinces rose and declared Belgium independent; William I accepted it only in 1839."
+  },
+  {
+   "title": "Thorbecke’s constitution",
+   "place": "The Hague",
+   "story": "Frightened by the revolutions of 1848, William II accepted Johan Thorbecke’s constitution, which made ministers answerable to parliament - the basis of Dutch democracy."
+  },
+  {
+   "title": "Slavery abolished",
+   "place": "Paramaribo, Suriname",
+   "story": "The Netherlands abolished slavery in Suriname and the Antilles on 1 July, among the last European states to do so; the freed had to work ten more years on the plantations."
+  },
+  {
+   "title": "The Afsluitdijk",
+   "place": "Den Oever",
+   "story": "The 32-km Enclosure Dam closed off the Zuiderzee, turning it into the freshwater IJsselmeer; new polders, among them Flevoland, were drained from it."
+  },
+  {
+   "title": "The Rotterdam Blitz",
+   "place": "Rotterdam",
+   "story": "Germany invaded the neutral Netherlands; when the Luftwaffe bombed the heart of Rotterdam, killing some 850 people, the country surrendered. The queen ruled from London."
+  },
+  {
+   "title": "The February strike",
+   "place": "Amsterdam",
+   "story": "Amsterdammers struck against the first round-ups of Jews - the only mass protest against the persecution in occupied Europe. 102,000 of the country’s 140,000 Jews were murdered."
+  },
+  {
+   "title": "Anne Frank",
+   "place": "Prinsengracht, Amsterdam",
+   "story": "After two years hidden in a secret annexe, the Frank family was betrayed and arrested; Anne died in Bergen-Belsen months later. Her diary is read the world over."
+  },
+  {
+   "title": "The Hunger Winter",
+   "place": "Amsterdam",
+   "story": "After the Allies were stopped at Arnhem and a rail strike, the Germans cut food to the western cities; some 20,000 people died of hunger and cold, many eating tulip bulbs."
+  },
+  {
+   "title": "The Liberation of the Netherlands",
+   "place": "Wageningen",
+   "story": "Canadian, British and Polish troops freed the last occupied provinces; the Germans signed their surrender at Wageningen, and Allied planes dropped food over Holland."
+  },
+  {
+   "title": "Indonesia’s independence",
+   "place": "Amsterdam",
+   "story": "After four years of war, including two large Dutch offensives, the Netherlands transferred sovereignty to Indonesia at the Royal Palace in Amsterdam."
+  },
+  {
+   "title": "The North Sea flood",
+   "place": "Zeeland",
+   "story": "A storm surge on a spring tide broke the dykes of Zeeland and South Holland in the night; 1,836 people drowned, and the Delta Plan was drawn up to make it never happen again."
+  },
+  {
+   "title": "The Delta Works",
+   "place": "Oosterschelde",
+   "story": "Queen Beatrix opened the Oosterschelde storm surge barrier, 9 km long, its 62 steel gates left open for the tides and closed only in storms."
+  },
+  {
+   "title": "The Maastricht Treaty",
+   "place": "Maastricht",
+   "story": "Twelve countries signed the treaty founding the European Union and its single currency in Maastricht; euro notes and coins replaced the guilder in 2002."
+  },
+  {
+   "title": "The first same-sex marriages",
+   "place": "Amsterdam",
+   "story": "Just after midnight, the mayor of Amsterdam married four couples - the world’s first legal same-sex marriages."
+  }
+ ]
+}

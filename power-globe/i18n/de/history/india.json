@@ -1,0 +1,518 @@
+{
+ "leaders": [
+  [
+   "Chandragupta Maurya",
+   "Maurya-Kaiser"
+  ],
+  [
+   "Bindusara",
+   "Maurya-Kaiser"
+  ],
+  [
+   "Ashoka",
+   "Maurya-Kaiser"
+  ],
+  [
+   "Kanishka",
+   "Kushana-Kaiser"
+  ],
+  [
+   "Chandragupta I.",
+   "Gupta-Kaiser"
+  ],
+  [
+   "Samudragupta",
+   "Gupta-Kaiser"
+  ],
+  [
+   "Chandragupta II.",
+   "Gupta-Kaiser"
+  ],
+  [
+   "Kumaragupta I.",
+   "Gupta-Kaiser"
+  ],
+  [
+   "Skandagupta",
+   "Gupta-Kaiser"
+  ],
+  [
+   "Harsha",
+   "Kaiser Nordindiens"
+  ],
+  [
+   "Rajaraja I.",
+   "Chola-Kaiser"
+  ],
+  [
+   "Rajendra I.",
+   "Chola-Kaiser"
+  ],
+  [
+   "Qutb ud-Din Aibak",
+   "Sultan von Delhi"
+  ],
+  [
+   "Iltutmish",
+   "Sultan von Delhi"
+  ],
+  [
+   "Razia Sultana",
+   "Sultanin von Delhi"
+  ],
+  [
+   "Alauddin Khalji",
+   "Sultan von Delhi"
+  ],
+  [
+   "Muhammad bin Tughluq",
+   "Sultan von Delhi"
+  ],
+  [
+   "Firuz Shah Tughlaq",
+   "Sultan von Delhi"
+  ],
+  [
+   "Krishnadevaraya",
+   "Kaiser von Vijayanagara"
+  ],
+  [
+   "Babur",
+   "Mogulkaiser"
+  ],
+  [
+   "Humayun",
+   "Mogulkaiser"
+  ],
+  [
+   "Sher Shah Suri",
+   "Sultan von Hindustan"
+  ],
+  [
+   "Humayun",
+   "Mogulkaiser"
+  ],
+  [
+   "Akbar",
+   "Mogulkaiser"
+  ],
+  [
+   "Jahangir",
+   "Mogulkaiser"
+  ],
+  [
+   "Shah Jahan",
+   "Mogulkaiser"
+  ],
+  [
+   "Aurangzeb",
+   "Mogulkaiser"
+  ],
+  [
+   "Shivaji",
+   "Chhatrapati der Marathen"
+  ],
+  [
+   "Bahadur Shah I.",
+   "Mogulkaiser"
+  ],
+  [
+   "Muhammad Shah",
+   "Mogulkaiser"
+  ],
+  [
+   "Bahadur Shah II.",
+   "Letzter Mogulkaiser"
+  ],
+  [
+   "Warren Hastings",
+   "Generalgouverneur von Bengalen"
+  ],
+  [
+   "Lord Cornwallis",
+   "Generalgouverneur"
+  ],
+  [
+   "Lord Wellesley",
+   "Generalgouverneur"
+  ],
+  [
+   "Lord Dalhousie",
+   "Generalgouverneur"
+  ],
+  [
+   "Lord Canning",
+   "Generalgouverneur und Vizekönig"
+  ],
+  [
+   "Victoria",
+   "Kaiserin von Indien"
+  ],
+  [
+   "Eduard VII.",
+   "Kaiser von Indien"
+  ],
+  [
+   "Georg V.",
+   "Kaiser von Indien"
+  ],
+  [
+   "Eduard VIII.",
+   "Kaiser von Indien"
+  ],
+  [
+   "Georg VI.",
+   "Kaiser von Indien"
+  ],
+  [
+   "Lord Curzon",
+   "Vizekönig"
+  ],
+  [
+   "Lord Irwin",
+   "Vizekönig"
+  ],
+  [
+   "Lord Linlithgow",
+   "Vizekönig"
+  ],
+  [
+   "Lord Wavell",
+   "Vizekönig"
+  ],
+  [
+   "Lord Mountbatten",
+   "Vizekönig, dann Generalgouverneur"
+  ],
+  [
+   "C. Rajagopalachari",
+   "Generalgouverneur"
+  ],
+  [
+   "Rajendra Prasad",
+   "Präsident"
+  ],
+  [
+   "Sarvepalli Radhakrishnan",
+   "Präsident"
+  ],
+  [
+   "Zakir Husain",
+   "Präsident"
+  ],
+  [
+   "V. V. Giri",
+   "Präsident"
+  ],
+  [
+   "Fakhruddin Ali Ahmed",
+   "Präsident"
+  ],
+  [
+   "Neelam Sanjiva Reddy",
+   "Präsident"
+  ],
+  [
+   "Zail Singh",
+   "Präsident"
+  ],
+  [
+   "R. Venkataraman",
+   "Präsident"
+  ],
+  [
+   "Shankar Dayal Sharma",
+   "Präsident"
+  ],
+  [
+   "K. R. Narayanan",
+   "Präsident"
+  ],
+  [
+   "A. P. J. Abdul Kalam",
+   "Präsident"
+  ],
+  [
+   "Pratibha Patil",
+   "Präsidentin"
+  ],
+  [
+   "Pranab Mukherjee",
+   "Präsident"
+  ],
+  [
+   "Ram Nath Kovind",
+   "Präsident"
+  ],
+  [
+   "Droupadi Murmu",
+   "Präsidentin"
+  ],
+  [
+   "Jawaharlal Nehru",
+   "Premierminister"
+  ],
+  [
+   "Lal Bahadur Shastri",
+   "Premierminister"
+  ],
+  [
+   "Indira Gandhi",
+   "Premierministerin"
+  ],
+  [
+   "Morarji Desai",
+   "Premierminister"
+  ],
+  [
+   "Charan Singh",
+   "Premierminister"
+  ],
+  [
+   "Indira Gandhi",
+   "Premierministerin"
+  ],
+  [
+   "Rajiv Gandhi",
+   "Premierminister"
+  ],
+  [
+   "V. P. Singh",
+   "Premierminister"
+  ],
+  [
+   "Chandra Shekhar",
+   "Premierminister"
+  ],
+  [
+   "P. V. Narasimha Rao",
+   "Premierminister"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Premierminister"
+  ],
+  [
+   "H. D. Deve Gowda",
+   "Premierminister"
+  ],
+  [
+   "I. K. Gujral",
+   "Premierminister"
+  ],
+  [
+   "Atal Bihari Vajpayee",
+   "Premierminister"
+  ],
+  [
+   "Manmohan Singh",
+   "Premierminister"
+  ],
+  [
+   "Narendra Modi",
+   "Premierminister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Mohenjo-Daro",
+   "place": "Sindh, heute in Pakistan",
+   "story": "Die Induskultur baute planmäßig angelegte Städte aus gebrannten Ziegeln, mit rechtwinkligen Straßen, abgedeckten Abwasserkanälen und dem Großen Bad. Ihre Schrift ist bis heute nicht entziffert."
+  },
+  {
+   "title": "Die vedische Zeit",
+   "place": "Kurukshetra",
+   "story": "Die Hymnen des Rigveda, der ältesten heiligen Schrift des Hinduismus, entstanden um 1500–1200 v. Chr. im Punjab und wurden jahrhundertelang mündlich überliefert, bevor man sie aufschrieb."
+  },
+  {
+   "title": "Buddha",
+   "place": "Bodh Gaya",
+   "story": "Siddhartha Gautama, ein Prinz aus dem Geschlecht der Shakya, soll im 5. Jahrhundert v. Chr. unter einer Feige in Bodh Gaya die Erleuchtung erlangt haben und lehrte sein Leben lang in der Gangesebene."
+  },
+  {
+   "title": "Alexander am Hydaspes",
+   "place": "Jhelum, heute in Pakistan",
+   "story": "Alexander der Große besiegte am Jhelum König Poros und seine Kriegselefanten, doch sein erschöpftes Heer weigerte sich, weiter nach Osten zu ziehen, und er kehrte um."
+  },
+  {
+   "title": "Das Maurya-Reich",
+   "place": "Pataliputra",
+   "story": "Chandragupta Maurya stürzte die Nanda-Könige von Magadha und schuf von seiner Hauptstadt Pataliputra, dem heutigen Patna, aus das erste Reich, das den größten Teil des Subkontinents beherrschte."
+  },
+  {
+   "title": "Ashokas Säulen",
+   "place": "Sarnath",
+   "story": "Angewidert vom Blutvergießen seiner Eroberung Kalingas wandte sich Kaiser Ashoka dem Buddhismus zu und ließ Edikte der Toleranz in Felsen und Säulen meißeln. Sein Löwenkapitell ist heute Indiens Staatswappen."
+  },
+  {
+   "title": "Das Gupta-Reich",
+   "place": "Pataliputra",
+   "story": "Unter den Gupta erlebte Nordindien eine klassische Epoche der Sanskrit-Dichtung, des Tempelbaus und der Gelehrsamkeit, die als goldenes Zeitalter in Erinnerung blieb; in dieser Zeit schrieb der Dramatiker Kalidasa."
+  },
+  {
+   "title": "Aryabhata",
+   "place": "Kusumapura (Patna)",
+   "story": "Mit 23 Jahren schrieb Aryabhata das Aryabhatiya, verwendete ein Stellenwertsystem, gab Pi mit etwa 3,1416 an und erklärte, dass sich die Erde um ihre Achse dreht."
+  },
+  {
+   "title": "Die Null",
+   "place": "Bhinmal",
+   "story": "Der Astronom Brahmagupta stellte Regeln für die Null als eigenständige Zahl auf – wie man mit ihr addiert, subtrahiert und multipliziert. Die indischen Ziffern gelangten über die arabische Welt nach Westen."
+  },
+  {
+   "title": "Der große Tempel von Thanjavur",
+   "place": "Thanjavur",
+   "story": "Der Chola-König Rajaraja I. vollendete den Brihadisvara-Tempel mit seinem rund 66 m hohen Granitturm – einer der größten Tempel seiner Zeit, in dem bis heute Gottesdienst gehalten wird."
+  },
+  {
+   "title": "Die Flotte der Chola",
+   "place": "Nagapattinam",
+   "story": "Rajendra I. schickte eine Flotte über den Golf von Bengalen, um die Häfen Srivijayas auf Sumatra und der Malaiischen Halbinsel zu überfallen – eine seltene Überseeexpedition eines indischen Staates."
+  },
+  {
+   "title": "Das Sultanat von Delhi",
+   "place": "Delhi",
+   "story": "Nach den Eroberungen Muhammads von Ghur wurde sein General Qutb ud-Din Aibak der erste Sultan von Delhi und begann den Qutb Minar. Fünf Sultansdynastien herrschten 320 Jahre lang von Delhi aus."
+  },
+  {
+   "title": "Vijayanagara",
+   "place": "Hampi",
+   "story": "Die Brüder Harihara und Bukka gründeten Vijayanagara, ein hinduistisches Reich, dessen Hauptstadt Hampi zu den größten Städten der Welt gehörte, bevor sie 1565 geplündert wurde."
+  },
+  {
+   "title": "Vasco da Gama erreicht Indien",
+   "place": "Calicut",
+   "story": "Der portugiesische Kapitän erreichte Calicut auf dem Seeweg um Afrika und eröffnete eine Seeroute von Europa nach Indien; Portugal nahm 1510 Goa ein und hielt es bis 1961."
+  },
+  {
+   "title": "Babur und die Moguln",
+   "place": "Panipat",
+   "story": "Babur, ein Nachkomme Timurs und Dschingis Khans, besiegte mit Feldgeschützen und Luntenschlossgewehren den letzten Sultan von Delhi, Ibrahim Lodi, und gründete das Mogulreich."
+  },
+  {
+   "title": "Akbar der Große",
+   "place": "Fatehpur Sikri",
+   "story": "Mit 13 gekrönt, dehnte Akbar das Mogulreich über den Norden aus, schaffte die Steuer für Nichtmuslime ab und ließ in seiner neuen Stadt Fatehpur Sikri Religionsgespräche führen."
+  },
+  {
+   "title": "Die Ostindien-Kompanie",
+   "place": "London",
+   "story": "Elisabeth I. erteilte einer Gesellschaft Londoner Kaufleute eine Charta für den Handel im Osten. In zwei Jahrhunderten wuchs sie zu einer Macht mit eigener Armee, die große Teile Indiens beherrschte."
+  },
+  {
+   "title": "Das Taj Mahal",
+   "place": "Agra",
+   "story": "Kaiser Shah Jahan begann an der Yamuna ein Grabmal aus weißem Marmor für seine Frau Mumtaz Mahal, die im Kindbett gestorben war. Rund 20.000 Arbeiter vollendeten es um 1653."
+  },
+  {
+   "title": "Shivaji und die Marathen",
+   "place": "Raigad",
+   "story": "Shivaji, der sich in den Bergen des Dekkan gegen die Moguln ein Königreich erkämpft hatte, wurde in Raigad zum Chhatrapati gekrönt. Die von ihm begründete Marathenmacht beherrschte Indien um 1750."
+  },
+  {
+   "title": "Aurangzebs Tod",
+   "place": "Ahmednagar",
+   "story": "Aurangzeb brachte das Mogulreich zu seiner größten Ausdehnung, verbrachte aber seine letzten 26 Jahre im Krieg im Dekkan. Nach seinem Tod zerfiel das Reich in von Nawabs regierte Provinzen."
+  },
+  {
+   "title": "Plassey",
+   "place": "Palashi, Bengalen",
+   "story": "Robert Clives kleine Armee der Kompanie besiegte den Nawab von Bengalen, dessen Befehlshaber Mir Jafar bestochen worden war, sich zurückzuhalten – der Beginn der britischen Herrschaft in Indien."
+  },
+  {
+   "title": "Die erste Eisenbahn",
+   "place": "Bombay",
+   "story": "Ein Zug mit vierzehn Wagen fuhr 34 km von Bori Bunder in Bombay nach Thane. Bis 1900 hatte Indien eines der größten Eisenbahnnetze der Welt."
+  },
+  {
+   "title": "Der Aufstand von 1857",
+   "place": "Meerut",
+   "story": "Indische Soldaten der Armee der Kompanie meuterten in Meerut und marschierten auf Delhi; der Aufstand breitete sich über ein Jahr lang im Norden aus, bevor er niedergeschlagen wurde."
+  },
+  {
+   "title": "Der Britische Raj",
+   "place": "Allahabad",
+   "story": "Die britische Krone übernahm die Herrschaft von der Ostindien-Kompanie; der letzte Mogulkaiser wurde nach Rangun verbannt. 1877 wurde Königin Victoria zur Kaiserin von Indien proklamiert."
+  },
+  {
+   "title": "Der Indische Nationalkongress",
+   "place": "Bombay",
+   "story": "Zweiundsiebzig Delegierte gründeten in Bombay den Indischen Nationalkongress. Er wurde zur wichtigsten Stimme der Unabhängigkeitsbewegung und danach für Jahrzehnte Indiens Regierungspartei."
+  },
+  {
+   "title": "Amritsar",
+   "place": "Jallianwala Bagh, Amritsar",
+   "story": "Britische Truppen schossen in einem ummauerten Garten auf eine unbewaffnete Menge und töteten nach offizieller Zählung mindestens 379 Menschen, nach indischen Schätzungen weit mehr. Das Massaker brachte viele Gemäßigte gegen die britische Herrschaft auf."
+  },
+  {
+   "title": "Der Salzmarsch",
+   "place": "Dandi",
+   "story": "Gandhi ging 385 km von seinem Ashram bis zum Meer bei Dandi und hob einen Klumpen natürliches Salz auf – ein Akt gegen die britische Salzsteuer; in den folgenden Protesten wurden rund 60.000 Menschen inhaftiert."
+  },
+  {
+   "title": "Quit India",
+   "place": "Bombay",
+   "story": "Gandhi forderte die Briten auf, Indien zu verlassen („Quit India“), und rief die Inder auf, zu „handeln oder zu sterben“. Die Führer des Kongresses wurden binnen Stunden verhaftet und die Proteste niedergeschlagen."
+  },
+  {
+   "title": "Die indische Unabhängigkeit",
+   "place": "Delhi",
+   "story": "Um Mitternacht sprach Nehru, der erste Premierminister, von Indiens „Verabredung mit dem Schicksal“, als das Land unabhängig wurde; er hisste die Trikolore über dem Lahori-Tor des Roten Forts."
+  },
+  {
+   "title": "Die Teilung",
+   "place": "Punjab",
+   "story": "Britisch-Indien wurde in Indien und Pakistan geteilt. Rund 12 bis 20 Millionen Menschen flohen über die neuen Grenzen, und mehrere Hunderttausend bis zwei Millionen wurden bei religiös motivierter Gewalt getötet."
+  },
+  {
+   "title": "Die Ermordung Gandhis",
+   "place": "Neu-Delhi",
+   "story": "Gandhi wurde auf dem Weg zum Abendgebet von einem Hindu-Nationalisten erschossen. „Das Licht ist aus unserem Leben gegangen“, sagte Nehru der Nation."
+  },
+  {
+   "title": "Die Republik",
+   "place": "Neu-Delhi",
+   "story": "Indiens unter B. R. Ambedkar ausgearbeitete Verfassung trat am 26. Januar in Kraft: eine Republik mit Wahlrecht für alle Erwachsenen und die längste geschriebene Verfassung der Welt."
+  },
+  {
+   "title": "Der Krieg mit China",
+   "place": "Tawang",
+   "story": "China griff über die umstrittene Himalaya-Grenze in Ladakh und im Nordosten an, besiegte Indiens Truppen binnen eines Monats, erklärte dann einen Waffenstillstand und zog sich im Osten zurück."
+  },
+  {
+   "title": "Die Grüne Revolution",
+   "place": "Punjab",
+   "story": "Ertragreiche Weizen- und Reissorten, Dünger und Bewässerung veränderten die Landwirtschaft im Punjab und darüber hinaus; binnen eines Jahrzehnts war Indien, einst auf Nahrungsmittelhilfe angewiesen, bei Getreide autark."
+  },
+  {
+   "title": "Der Krieg von 1971",
+   "place": "Dhaka",
+   "story": "Indien griff in den Unabhängigkeitskrieg Ostpakistans ein; nach dreizehn Tagen kapitulierte Pakistans Armee im Osten in Dhaka, und Bangladesch entstand."
+  },
+  {
+   "title": "Der Ausnahmezustand",
+   "place": "Neu-Delhi",
+   "story": "Indira Gandhi ließ den Ausnahmezustand ausrufen, setzte Wahlen und Bürgerrechte aus und ließ Gegner inhaftieren. 1977 wählten die Wähler sie ab."
+  },
+  {
+   "title": "Wirtschaftliche Liberalisierung",
+   "place": "Neu-Delhi",
+   "story": "Kurz vor der Zahlungsunfähigkeit wertete Indien die Rupie ab und begann unter Finanzminister Manmohan Singh, den „Lizenz-Raj“ abzubauen und die Wirtschaft für Handel und Investitionen zu öffnen."
+  },
+  {
+   "title": "Mangalyaan",
+   "place": "Bengaluru",
+   "story": "Indiens Mars Orbiter Mission schwenkte beim ersten Versuch in eine Umlaufbahn um den Mars ein, für rund 74 Millionen Dollar – weniger als viele Hollywoodfilme."
+  },
+  {
+   "title": "Chandrayaan-3",
+   "place": "Bengaluru",
+   "story": "Die Landefähre Vikram setzte nahe dem Südpol des Mondes auf und machte Indien zum vierten Land mit einer weichen Mondlandung; der Rover Pragyan rollte heraus, um die Umgebung zu erkunden."
+  },
+  {
+   "title": "Das bevölkerungsreichste Land",
+   "place": "Neu-Delhi",
+   "story": "Nach Schätzungen der Vereinten Nationen überholte Indien 2023 China als bevölkerungsreichstes Land, mit über 1,42 Milliarden Menschen, die Hälfte davon unter 30."
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "leaders": [
+  [
+   "John A. Macdonald",
+   "Prime Minister"
+  ],
+  [
+   "Alexander Mackenzie",
+   "Prime Minister"
+  ],
+  [
+   "John A. Macdonald",
+   "Prime Minister"
+  ],
+  [
+   "John Abbott",
+   "Prime Minister"
+  ],
+  [
+   "John Thompson",
+   "Prime Minister"
+  ],
+  [
+   "Mackenzie Bowell",
+   "Prime Minister"
+  ],
+  [
+   "Charles Tupper",
+   "Prime Minister"
+  ],
+  [
+   "Wilfrid Laurier",
+   "Prime Minister"
+  ],
+  [
+   "Robert Borden",
+   "Prime Minister"
+  ],
+  [
+   "Arthur Meighen",
+   "Prime Minister"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Prime Minister"
+  ],
+  [
+   "Arthur Meighen",
+   "Prime Minister"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Prime Minister"
+  ],
+  [
+   "R. B. Bennett",
+   "Prime Minister"
+  ],
+  [
+   "William Lyon Mackenzie King",
+   "Prime Minister"
+  ],
+  [
+   "Louis St. Laurent",
+   "Prime Minister"
+  ],
+  [
+   "John Diefenbaker",
+   "Prime Minister"
+  ],
+  [
+   "Lester B. Pearson",
+   "Prime Minister"
+  ],
+  [
+   "Pierre Trudeau",
+   "Prime Minister"
+  ],
+  [
+   "Joe Clark",
+   "Prime Minister"
+  ],
+  [
+   "Pierre Trudeau",
+   "Prime Minister"
+  ],
+  [
+   "John Turner",
+   "Prime Minister"
+  ],
+  [
+   "Brian Mulroney",
+   "Prime Minister"
+  ],
+  [
+   "Kim Campbell",
+   "Prime Minister"
+  ],
+  [
+   "Jean Chrétien",
+   "Prime Minister"
+  ],
+  [
+   "Paul Martin",
+   "Prime Minister"
+  ],
+  [
+   "Stephen Harper",
+   "Prime Minister"
+  ],
+  [
+   "Justin Trudeau",
+   "Prime Minister"
+  ],
+  [
+   "Mark Carney",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Norse in Vinland",
+   "place": "L’Anse aux Meadows",
+   "story": "Norse sailors from Greenland built a camp on Newfoundland’s northern tip - the only confirmed Viking site in the Americas."
+  },
+  {
+   "title": "The Thule people",
+   "place": "Arctic Canada",
+   "story": "The ancestors of today’s Inuit spread east across the Arctic from Alaska, with dog sleds, kayaks and skin boats for hunting whales."
+  },
+  {
+   "title": "John Cabot",
+   "place": "Newfoundland",
+   "story": "The Venetian navigator, sailing for England, reached Newfoundland and reported seas so full of cod they could be scooped up in baskets."
+  },
+  {
+   "title": "Jacques Cartier",
+   "place": "Gaspé",
+   "story": "Cartier claimed the Gaspé for France. On a later voyage he took the Iroquoian word kanata, \"village\", as the name for the land."
+  },
+  {
+   "title": "Quebec founded",
+   "place": "Quebec City",
+   "story": "Samuel de Champlain founded Quebec on the St. Lawrence, the heart of New France for the next 150 years."
+  },
+  {
+   "title": "The Hudson’s Bay Company",
+   "place": "York Factory",
+   "story": "England chartered the Hudson’s Bay Company, granting it a fur-trading monopoly over a third of what is now Canada."
+  },
+  {
+   "title": "The Plains of Abraham",
+   "place": "Quebec City",
+   "story": "British troops under Wolfe defeated Montcalm’s French in a battle of under an hour; both generals died, and New France fell."
+  },
+  {
+   "title": "The Royal Proclamation",
+   "place": "Quebec",
+   "story": "After the war, Britain recognised Indigenous title to lands not ceded by treaty - a document still cited in land claims today."
+  },
+  {
+   "title": "The War of 1812",
+   "place": "Queenston Heights",
+   "story": "American invasions of Upper Canada were repelled by British troops, Canadian militia and First Nations allies led by Tecumseh."
+  },
+  {
+   "title": "The Rebellions",
+   "place": "Montreal",
+   "story": "Rebels in Lower and Upper Canada rose against colonial oligarchies. They were crushed, but the reforms that followed led toward responsible government."
+  },
+  {
+   "title": "Confederation",
+   "place": "Ottawa",
+   "story": "Ontario, Quebec, Nova Scotia and New Brunswick united as the Dominion of Canada on 1 July, now Canada Day."
+  },
+  {
+   "title": "Manitoba and Louis Riel",
+   "place": "Red River",
+   "story": "Louis Riel led the Métis in a resistance that brought Manitoba into Confederation as a province. He was hanged after a second rising in 1885."
+  },
+  {
+   "title": "The last spike",
+   "place": "Craigellachie",
+   "story": "The Canadian Pacific Railway was completed, binding British Columbia to the east - the promise that had brought it into Confederation."
+  },
+  {
+   "title": "The Klondike Gold Rush",
+   "place": "Dawson City",
+   "story": "Gold on Bonanza Creek drew some 100,000 prospectors toward the Yukon; perhaps a third made it."
+  },
+  {
+   "title": "Vimy Ridge",
+   "place": "Vimy, France",
+   "story": "All four Canadian divisions attacked together for the first time and took the ridge - a victory many see as the birth of a national identity."
+  },
+  {
+   "title": "The Halifax Explosion",
+   "place": "Halifax",
+   "story": "A munitions ship blew up in the harbour, killing about 2,000 people in the largest human-made explosion before the atomic bomb."
+  },
+  {
+   "title": "The Statute of Westminster",
+   "place": "Ottawa",
+   "story": "Britain gave up legislating for Canada, making it a fully self-governing country within the Commonwealth."
+  },
+  {
+   "title": "Juno Beach",
+   "place": "Normandy",
+   "story": "On D-Day 14,000 Canadians landed on Juno Beach and pushed further inland than any other Allied force that day."
+  },
+  {
+   "title": "Newfoundland joins",
+   "place": "St. John’s",
+   "story": "After two referendums, Newfoundland and Labrador became Canada’s tenth province."
+  },
+  {
+   "title": "The Quiet Revolution",
+   "place": "Quebec City",
+   "story": "Quebec took schools, hospitals and hydro power out of church and private hands, and a modern Québécois nationalism was born."
+  },
+  {
+   "title": "The Maple Leaf",
+   "place": "Ottawa",
+   "story": "The red-and-white Maple Leaf flag was raised on Parliament Hill, replacing the Red Ensign after a fierce national debate."
+  },
+  {
+   "title": "Expo 67",
+   "place": "Montreal",
+   "story": "For Canada’s centennial, Montreal hosted a world’s fair that drew more than 50 million visits."
+  },
+  {
+   "title": "The October Crisis",
+   "place": "Montreal",
+   "story": "After the FLQ kidnapped a British diplomat and killed a Quebec minister, Ottawa invoked the War Measures Act in peacetime for the only time."
+  },
+  {
+   "title": "The Charter of Rights",
+   "place": "Ottawa",
+   "story": "Canada brought its constitution home from Britain, with a Charter of Rights and Freedoms - though Quebec never signed."
+  },
+  {
+   "title": "The Quebec referendum",
+   "place": "Quebec",
+   "story": "Quebecers voted on sovereignty and stayed in Canada by 50.6 to 49.4 per cent."
+  },
+  {
+   "title": "Nunavut",
+   "place": "Iqaluit",
+   "story": "Nunavut was split from the Northwest Territories - a territory of about two million km² with an Inuit majority and Inuktitut among its official languages."
+  },
+  {
+   "title": "The residential schools apology",
+   "place": "Ottawa",
+   "story": "The prime minister apologised for the residential schools, which had taken some 150,000 Indigenous children from their families."
+  }
+ ]
+}

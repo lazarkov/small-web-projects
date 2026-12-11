@@ -1,0 +1,602 @@
+{
+ "leaders": [
+  [
+   "Odoacer",
+   "King of Italy"
+  ],
+  [
+   "Theodoric the Great",
+   "King of the Ostrogoths"
+  ],
+  [
+   "Justinian I",
+   "Byzantine Emperor"
+  ],
+  [
+   "Alboin",
+   "King of the Lombards"
+  ],
+  [
+   "Liutprand",
+   "King of the Lombards"
+  ],
+  [
+   "Desiderius",
+   "King of the Lombards"
+  ],
+  [
+   "Charlemagne",
+   "King of the Lombards, then Emperor"
+  ],
+  [
+   "Roger II",
+   "King of Sicily"
+  ],
+  [
+   "Frederick II",
+   "King of Sicily, Emperor"
+  ],
+  [
+   "Enrico Dandolo",
+   "Doge of Venice"
+  ],
+  [
+   "Cosimo de’ Medici",
+   "Ruler of Florence"
+  ],
+  [
+   "Lorenzo de’ Medici",
+   "Ruler of Florence"
+  ],
+  [
+   "Pope Julius II",
+   "Pope"
+  ],
+  [
+   "Pope Leo X",
+   "Pope"
+  ],
+  [
+   "Pope Clement VII",
+   "Pope"
+  ],
+  [
+   "Cosimo I de’ Medici",
+   "Duke, then Grand Duke of Tuscany"
+  ],
+  [
+   "Napoleon",
+   "King of Italy"
+  ],
+  [
+   "Charles Albert",
+   "King of Sardinia"
+  ],
+  [
+   "Victor Emmanuel II",
+   "King of Sardinia, then of Italy"
+  ],
+  [
+   "Umberto I",
+   "King"
+  ],
+  [
+   "Victor Emmanuel III",
+   "King"
+  ],
+  [
+   "Umberto II",
+   "King"
+  ],
+  [
+   "Camillo Benso di Cavour",
+   "Prime Minister"
+  ],
+  [
+   "Bettino Ricasoli",
+   "Prime Minister"
+  ],
+  [
+   "Agostino Depretis",
+   "Prime Minister"
+  ],
+  [
+   "Francesco Crispi",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Prime Minister"
+  ],
+  [
+   "Francesco Crispi",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Prime Minister"
+  ],
+  [
+   "Antonio Salandra",
+   "Prime Minister"
+  ],
+  [
+   "Paolo Boselli",
+   "Prime Minister"
+  ],
+  [
+   "Vittorio Emanuele Orlando",
+   "Prime Minister"
+  ],
+  [
+   "Francesco Saverio Nitti",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Giolitti",
+   "Prime Minister"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Prime Minister"
+  ],
+  [
+   "Luigi Facta",
+   "Prime Minister"
+  ],
+  [
+   "Benito Mussolini",
+   "Prime Minister, then dictator"
+  ],
+  [
+   "Pietro Badoglio",
+   "Prime Minister"
+  ],
+  [
+   "Ivanoe Bonomi",
+   "Prime Minister"
+  ],
+  [
+   "Ferruccio Parri",
+   "Prime Minister"
+  ],
+  [
+   "Alcide De Gasperi",
+   "Prime Minister"
+  ],
+  [
+   "Giuseppe Pella",
+   "Prime Minister"
+  ],
+  [
+   "Amintore Fanfani",
+   "Prime Minister"
+  ],
+  [
+   "Mario Scelba",
+   "Prime Minister"
+  ],
+  [
+   "Antonio Segni",
+   "Prime Minister"
+  ],
+  [
+   "Adone Zoli",
+   "Prime Minister"
+  ],
+  [
+   "Amintore Fanfani",
+   "Prime Minister"
+  ],
+  [
+   "Antonio Segni",
+   "Prime Minister"
+  ],
+  [
+   "Fernando Tambroni",
+   "Prime Minister"
+  ],
+  [
+   "Amintore Fanfani",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Leone",
+   "Prime Minister"
+  ],
+  [
+   "Aldo Moro",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Leone",
+   "Prime Minister"
+  ],
+  [
+   "Mariano Rumor",
+   "Prime Minister"
+  ],
+  [
+   "Emilio Colombo",
+   "Prime Minister"
+  ],
+  [
+   "Giulio Andreotti",
+   "Prime Minister"
+  ],
+  [
+   "Mariano Rumor",
+   "Prime Minister"
+  ],
+  [
+   "Aldo Moro",
+   "Prime Minister"
+  ],
+  [
+   "Giulio Andreotti",
+   "Prime Minister"
+  ],
+  [
+   "Francesco Cossiga",
+   "Prime Minister"
+  ],
+  [
+   "Arnaldo Forlani",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Spadolini",
+   "Prime Minister"
+  ],
+  [
+   "Amintore Fanfani",
+   "Prime Minister"
+  ],
+  [
+   "Bettino Craxi",
+   "Prime Minister"
+  ],
+  [
+   "Amintore Fanfani",
+   "Prime Minister"
+  ],
+  [
+   "Giovanni Goria",
+   "Prime Minister"
+  ],
+  [
+   "Ciriaco De Mita",
+   "Prime Minister"
+  ],
+  [
+   "Giulio Andreotti",
+   "Prime Minister"
+  ],
+  [
+   "Giuliano Amato",
+   "Prime Minister"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "Prime Minister"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Prime Minister"
+  ],
+  [
+   "Lamberto Dini",
+   "Prime Minister"
+  ],
+  [
+   "Romano Prodi",
+   "Prime Minister"
+  ],
+  [
+   "Massimo D’Alema",
+   "Prime Minister"
+  ],
+  [
+   "Giuliano Amato",
+   "Prime Minister"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Prime Minister"
+  ],
+  [
+   "Romano Prodi",
+   "Prime Minister"
+  ],
+  [
+   "Silvio Berlusconi",
+   "Prime Minister"
+  ],
+  [
+   "Mario Monti",
+   "Prime Minister"
+  ],
+  [
+   "Enrico Letta",
+   "Prime Minister"
+  ],
+  [
+   "Matteo Renzi",
+   "Prime Minister"
+  ],
+  [
+   "Paolo Gentiloni",
+   "Prime Minister"
+  ],
+  [
+   "Giuseppe Conte",
+   "Prime Minister"
+  ],
+  [
+   "Mario Draghi",
+   "Prime Minister"
+  ],
+  [
+   "Giorgia Meloni",
+   "Prime Minister"
+  ],
+  [
+   "Enrico De Nicola",
+   "President"
+  ],
+  [
+   "Luigi Einaudi",
+   "President"
+  ],
+  [
+   "Giovanni Gronchi",
+   "President"
+  ],
+  [
+   "Antonio Segni",
+   "President"
+  ],
+  [
+   "Giuseppe Saragat",
+   "President"
+  ],
+  [
+   "Giovanni Leone",
+   "President"
+  ],
+  [
+   "Sandro Pertini",
+   "President"
+  ],
+  [
+   "Francesco Cossiga",
+   "President"
+  ],
+  [
+   "Oscar Luigi Scalfaro",
+   "President"
+  ],
+  [
+   "Carlo Azeglio Ciampi",
+   "President"
+  ],
+  [
+   "Giorgio Napolitano",
+   "President"
+  ],
+  [
+   "Sergio Mattarella",
+   "President"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The last emperor of the West",
+   "place": "Ravenna",
+   "story": "The Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople, ruling Italy as its king - the traditional end of the Western Roman Empire."
+  },
+  {
+   "title": "Theodoric’s Ravenna",
+   "place": "Ravenna",
+   "story": "The Ostrogoth king Theodoric took Ravenna and ruled Italy for 33 years, keeping Roman law and the Senate and building the churches whose mosaics still shine there."
+  },
+  {
+   "title": "The Lombards arrive",
+   "place": "Cividale del Friuli",
+   "story": "Under King Alboin the Lombards crossed the Julian Alps and took most of Italy from the Byzantines, splitting the peninsula for the next twelve centuries."
+  },
+  {
+   "title": "Charlemagne crowned in Rome",
+   "place": "St Peter’s, Rome",
+   "story": "Having conquered the Lombard kingdom in 774, the Frankish king Charlemagne was crowned emperor by Pope Leo III in St Peter’s on Christmas Day."
+  },
+  {
+   "title": "The Kingdom of Sicily",
+   "place": "Palermo",
+   "story": "The Norman Roger II was crowned king in Palermo, uniting Sicily and the south in a rich kingdom of Latin, Greek and Arab culture."
+  },
+  {
+   "title": "Venice and the Fourth Crusade",
+   "place": "Constantinople",
+   "story": "Led by the blind Doge Enrico Dandolo, the crusade Venice shipped east sacked Constantinople; Venice took three-eighths of the empire and became the great sea power of the Mediterranean."
+  },
+  {
+   "title": "Marco Polo sets out",
+   "place": "Venice",
+   "story": "The 17-year-old Marco Polo left Venice with his father and uncle for the court of Kublai Khan; his account of 24 years in Asia became a medieval best-seller."
+  },
+  {
+   "title": "Dante’s Divine Comedy",
+   "place": "Ravenna",
+   "story": "Exiled from Florence, Dante Alighieri finished his Commedia shortly before he died in Ravenna; written in Tuscan, not Latin, it shaped the Italian language."
+  },
+  {
+   "title": "The Black Death",
+   "place": "Florence",
+   "story": "Plague arrived on Genoese galleys and killed perhaps half the people of Florence, Siena and Venice; Boccaccio set his Decameron among Florentines fleeing it."
+  },
+  {
+   "title": "Brunelleschi’s dome",
+   "place": "Florence",
+   "story": "Filippo Brunelleschi’s dome over Florence Cathedral - the largest built since antiquity, raised without a wooden centring - was finished and the cathedral consecrated by the pope."
+  },
+  {
+   "title": "Lorenzo the Magnificent",
+   "place": "Florence",
+   "story": "Lorenzo de’ Medici took charge of the banking family that ran Florence, and spent its money on Botticelli, the young Michelangelo and the Platonic Academy."
+  },
+  {
+   "title": "The Last Supper",
+   "place": "Milan",
+   "story": "Leonardo da Vinci finished The Last Supper on the refectory wall of Santa Maria delle Grazie for Ludovico Sforza, Duke of Milan."
+  },
+  {
+   "title": "Michelangelo’s David",
+   "place": "Piazza della Signoria, Florence",
+   "story": "Michelangelo’s 5.2-metre marble David, carved from a block others had given up on, was set up outside the Palazzo Vecchio as a symbol of the Florentine republic."
+  },
+  {
+   "title": "The Sistine Chapel ceiling",
+   "place": "Vatican City",
+   "story": "After four years on a scaffold, Michelangelo unveiled the ceiling he had painted for Pope Julius II: more than 300 figures, from the Creation of Adam to the Flood."
+  },
+  {
+   "title": "The Sack of Rome",
+   "place": "Rome",
+   "story": "Unpaid troops of Emperor Charles V stormed Rome and pillaged it for months while Pope Clement VII held out in Castel Sant’Angelo - Spain went on to dominate Italy for 150 years."
+  },
+  {
+   "title": "Lepanto",
+   "place": "Gulf of Patras, Greece",
+   "story": "The galleys of Venice, Spain, Genoa and the pope destroyed the Ottoman fleet in the last great battle of oared ships."
+  },
+  {
+   "title": "Galileo’s telescope",
+   "place": "Padua",
+   "story": "Turning his telescope on Jupiter, Galileo found four moons circling it - evidence against an Earth-centred universe. In 1633 the Inquisition forced him to recant."
+  },
+  {
+   "title": "The end of the Venetian Republic",
+   "place": "Venice",
+   "story": "Facing Napoleon’s army, the Great Council voted the 1,100-year-old Republic of Venice out of existence; Napoleon handed the city to Austria months later."
+  },
+  {
+   "title": "Napoleon’s Kingdom of Italy",
+   "place": "Milan Cathedral",
+   "story": "Napoleon crowned himself King of Italy in Milan with the Iron Crown of the Lombards - the first state called Italy since the Middle Ages."
+  },
+  {
+   "title": "Garibaldi and the Thousand",
+   "place": "Marsala, Sicily",
+   "story": "Giuseppe Garibaldi landed at Marsala with about a thousand volunteers in red shirts and in five months took Sicily and Naples from the Bourbon king."
+  },
+  {
+   "title": "The Kingdom of Italy",
+   "place": "Turin",
+   "story": "The first Italian parliament proclaimed Victor Emmanuel II King of Italy in Turin. \"We have made Italy,\" said Massimo d’Azeglio; \"now we must make Italians.\""
+  },
+  {
+   "title": "Rome, capital of Italy",
+   "place": "Porta Pia, Rome",
+   "story": "Italian troops broke through the walls at Porta Pia after French troops had left; the Papal States ended and Rome became the capital."
+  },
+  {
+   "title": "Adwa",
+   "place": "Adwa, Ethiopia",
+   "story": "Emperor Menelik II’s army routed an Italian invasion force, securing Ethiopia’s independence; Italy kept Eritrea."
+  },
+  {
+   "title": "The Messina earthquake",
+   "place": "Messina",
+   "story": "An earthquake and tsunami destroyed Messina and Reggio Calabria, killing about 80,000 people - Europe’s deadliest earthquake on record."
+  },
+  {
+   "title": "The war for Libya",
+   "place": "Tripoli",
+   "story": "Italy seized Libya and the Dodecanese from the Ottoman Empire; its pilots flew the first air raid in history over the Libyan desert."
+  },
+  {
+   "title": "The Italian front",
+   "place": "Isonzo river",
+   "story": "Promised Austrian lands in the secret Treaty of London, Italy went to war against Austria-Hungary and fought eleven battles along the Isonzo in the mountains."
+  },
+  {
+   "title": "Vittorio Veneto",
+   "place": "Vittorio Veneto",
+   "story": "The Italian offensive across the Piave a year after the rout at Caporetto broke the Austro-Hungarian army, which signed the armistice of Villa Giusti; about 650,000 Italian soldiers died in the war."
+  },
+  {
+   "title": "The March on Rome",
+   "place": "Rome",
+   "story": "As Fascist squads converged on Rome, King Victor Emmanuel III refused to declare martial law and appointed Benito Mussolini prime minister; dictatorship followed by 1925."
+  },
+  {
+   "title": "The Lateran Treaty",
+   "place": "Vatican City",
+   "story": "Italy and the Holy See settled the \"Roman Question\": the pope recognised the Italian state, and the Vatican City became an independent state."
+  },
+  {
+   "title": "The invasion of Ethiopia",
+   "place": "Ethiopia",
+   "story": "Mussolini’s army invaded Ethiopia, using poison gas, and took Addis Ababa in May 1936; League of Nations sanctions failed."
+  },
+  {
+   "title": "Italy enters the war",
+   "place": "Piazza Venezia, Rome",
+   "story": "From his balcony Mussolini declared war on France and Britain as France was falling; the defeats that followed in Greece and Africa left Italy dependent on Germany."
+  },
+  {
+   "title": "The fall of Mussolini",
+   "place": "Rome",
+   "story": "After the Allied landings in Sicily, the Grand Council voted against Mussolini and the king had him arrested. Germany then occupied the north, and Italians fought on both sides."
+  },
+  {
+   "title": "Liberation Day",
+   "place": "Milan",
+   "story": "The partisans’ committee called a general uprising in the north as the Allies advanced; Milan and Turin were freed and Mussolini was caught and shot days later."
+  },
+  {
+   "title": "Italy becomes a republic",
+   "place": "Rome",
+   "story": "In Italy’s first vote with universal suffrage, 54 per cent chose a republic over the monarchy; King Umberto II left for exile in Portugal."
+  },
+  {
+   "title": "The economic miracle",
+   "place": "Turin",
+   "story": "Fiat’s tiny new 500 went on sale as Italy boomed - industrial output more than doubled in a decade, and millions moved from the south to the factories of the north."
+  },
+  {
+   "title": "The Rome Olympics",
+   "place": "Rome",
+   "story": "Rome hosted the Olympics; the Ethiopian Abebe Bikila won the marathon barefoot, finishing by torchlight on the Appian Way at the Arch of Constantine."
+  },
+  {
+   "title": "The flood of Florence",
+   "place": "Florence",
+   "story": "The Arno burst its banks and flooded Florence up to six metres deep, damaging millions of books and thousands of artworks; volunteers called the \"mud angels\" came to save them."
+  },
+  {
+   "title": "The Years of Lead",
+   "place": "Rome",
+   "story": "The Red Brigades kidnapped former prime minister Aldo Moro and murdered him after 55 days - the darkest moment of a decade of left- and right-wing terrorism."
+  },
+  {
+   "title": "Against the Mafia",
+   "place": "Palermo",
+   "story": "Cosa Nostra murdered the judges Giovanni Falcone and Paolo Borsellino, who had put hundreds of mafiosi on trial; that year the Clean Hands investigations also swept away the old parties."
+  },
+  {
+   "title": "The euro",
+   "place": "Rome",
+   "story": "Euro notes and coins replaced the lira, after 140 years; Italy had been a founding member of the euro in 1999."
+  }
+ ]
+}

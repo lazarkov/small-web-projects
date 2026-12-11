@@ -1,0 +1,256 @@
+{
+ "leaders": [
+  [
+   "Dekanawida and Hiawatha",
+   "Founders of the Haudenosaunee Confederacy (traditional dates)"
+  ],
+  [
+   "Massasoit",
+   "Wampanoag sachem"
+  ],
+  [
+   "Metacom (King Philip)",
+   "Wampanoag sachem"
+  ],
+  [
+   "Po’pay",
+   "Ohkay Owingeh leader of the Pueblo Revolt"
+  ],
+  [
+   "Pontiac",
+   "Odawa war leader"
+  ],
+  [
+   "Tecumseh",
+   "Shawnee leader"
+  ],
+  [
+   "Sequoyah",
+   "Cherokee scholar, creator of the syllabary"
+  ],
+  [
+   "John Ross",
+   "Principal Chief of the Cherokee Nation"
+  ],
+  [
+   "Black Hawk",
+   "Sauk war leader"
+  ],
+  [
+   "Osceola",
+   "Seminole war leader"
+  ],
+  [
+   "Manuelito",
+   "Diné (Navajo) leader"
+  ],
+  [
+   "Red Cloud",
+   "Oglala Lakota leader"
+  ],
+  [
+   "Crazy Horse",
+   "Oglala Lakota war leader"
+  ],
+  [
+   "Sitting Bull",
+   "Hunkpapa Lakota leader"
+  ],
+  [
+   "Chief Joseph",
+   "Nez Perce (Nimiipuu) leader"
+  ],
+  [
+   "Geronimo",
+   "Bedonkohe Apache leader"
+  ],
+  [
+   "Quanah Parker",
+   "Comanche leader"
+  ],
+  [
+   "Charles Curtis",
+   "US Vice President (Kaw Nation)"
+  ],
+  [
+   "Wilma Mankiller",
+   "Principal Chief of the Cherokee Nation"
+  ],
+  [
+   "Deb Haaland",
+   "US Secretary of the Interior (Laguna Pueblo)"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Clovis hunters",
+   "place": "Blackwater Draw, New Mexico",
+   "story": "About 13,000 years ago, hunters armed with finely fluted stone points spread across North America, taking mammoth and bison. Older sites show people had arrived earlier still."
+  },
+  {
+   "title": "Poverty Point",
+   "place": "Poverty Point, Louisiana",
+   "story": "Hunter-gatherers raised six concentric earthen ridges and huge mounds above the Mississippi floodplain, trading for copper and stone from a thousand miles away."
+  },
+  {
+   "title": "The Hopewell world",
+   "place": "Chillicothe, Ohio",
+   "story": "Peoples of the Ohio and Illinois valleys built geometric earthworks and traded obsidian from the Rockies, copper from Lake Superior and shells from the Gulf of Mexico."
+  },
+  {
+   "title": "Chaco Canyon",
+   "place": "Chaco Canyon, New Mexico",
+   "story": "Ancestral Puebloans built multistory great houses like Pueblo Bonito, aligned to the sun and moon and linked by straight roads across the desert."
+  },
+  {
+   "title": "Cahokia",
+   "place": "Cahokia, Illinois",
+   "story": "Cahokia grew into the largest city north of Mexico, a planned Mississippian center of plazas and earthen mounds - Monks Mound is 100 feet high - home to perhaps 15,000 people."
+  },
+  {
+   "title": "Mesa Verde",
+   "place": "Mesa Verde, Colorado",
+   "story": "Ancestral Puebloans built Cliff Palace and hundreds of other dwellings into the canyon walls. By 1300 they had moved south, to the Rio Grande and the Hopi mesas."
+  },
+  {
+   "title": "The Haudenosaunee Confederacy",
+   "place": "Onondaga",
+   "story": "The Mohawk, Oneida, Onondaga, Cayuga and Seneca joined under the Great Law of Peace. Traditional dates range from 1142 to about 1450; the Tuscarora joined in 1722."
+  },
+  {
+   "title": "De Soto and the epidemics",
+   "place": "Tampa Bay, Florida",
+   "story": "Hernando de Soto’s army marched through the Southeast for four years, seizing food and captives. Over the next century, smallpox and other Old World diseases killed a vast share of Native people."
+  },
+  {
+   "title": "King Philip’s War",
+   "place": "Swansea, Massachusetts",
+   "story": "The Wampanoag sachem Metacom led a coalition of New England nations against colonial expansion. Thousands died; after his death, many captives were sold into slavery in the Caribbean."
+  },
+  {
+   "title": "The Pueblo Revolt",
+   "place": "Santa Fe",
+   "story": "Led by Po’pay, the Pueblos rose together on a day set by knotted cords sent from town to town, driving the Spanish out of New Mexico for twelve years."
+  },
+  {
+   "title": "Pontiac’s War",
+   "place": "Fort Detroit",
+   "story": "The Odawa leader Pontiac besieged Detroit as a Great Lakes coalition took eight British forts. Britain answered with the Proclamation Line, barring settlement west of the Appalachians."
+  },
+  {
+   "title": "Tecumseh’s confederacy",
+   "place": "Prophetstown, Indiana",
+   "story": "The Shawnee brothers Tecumseh and Tenskwatawa united many nations against American expansion. Harrison’s army attacked Prophetstown at Tippecanoe; Tecumseh died fighting alongside the British in 1813."
+  },
+  {
+   "title": "Sequoyah’s syllabary",
+   "place": "New Echota, Cherokee Nation",
+   "story": "Sequoyah created a writing system for the Cherokee language, and within a few years most Cherokee could read it. The Cherokee Phoenix newspaper began printing in 1828."
+  },
+  {
+   "title": "The Indian Removal Act",
+   "place": "Washington, D.C.",
+   "story": "Andrew Jackson signed the act that drove the Cherokee, Muscogee, Choctaw, Chickasaw and Seminole from their homelands to Indian Territory - some 60,000 people by 1850."
+  },
+  {
+   "title": "The Second Seminole War",
+   "place": "Dade Battlefield, Florida",
+   "story": "Seminole fighters destroyed Major Dade’s column, opening a seven-year war - the costliest of the US Indian wars. Hundreds of Seminoles held out in the Everglades and were never removed."
+  },
+  {
+   "title": "The Trail of Tears",
+   "place": "Red Clay, Tennessee",
+   "story": "Despite a Supreme Court ruling for Cherokee sovereignty in 1832, troops forced about 16,000 Cherokee into camps and then west. Some 4,000 died on the way."
+  },
+  {
+   "title": "The Long Walk",
+   "place": "Bosque Redondo, New Mexico",
+   "story": "After a scorched-earth campaign, the US Army marched some 8,000 Diné about 300 miles to Bosque Redondo; hundreds died. The 1868 treaty let them return home."
+  },
+  {
+   "title": "Sand Creek",
+   "place": "Sand Creek, Colorado",
+   "story": "Colorado volunteers attacked Black Kettle’s peaceful camp of Cheyenne and Arapaho, killing around 200 people, most of them women, children and elders."
+  },
+  {
+   "title": "The Treaty of Fort Laramie",
+   "place": "Fort Laramie, Wyoming",
+   "story": "After Red Cloud’s War closed the Bozeman Trail, the US recognized the Great Sioux Reservation, including the sacred Black Hills. The discovery of gold there broke the promise within a decade."
+  },
+  {
+   "title": "Little Bighorn",
+   "place": "Little Bighorn, Montana",
+   "story": "Lakota, Northern Cheyenne and Arapaho warriors, among them Crazy Horse and Gall, wiped out Custer’s command in the camp of Sitting Bull - the greatest Native victory of the Plains wars."
+  },
+  {
+   "title": "The boarding schools",
+   "place": "Carlisle, Pennsylvania",
+   "story": "Carlisle opened as the model for hundreds of boarding schools that took Native children from their families, cut their hair and punished them for speaking their languages."
+  },
+  {
+   "title": "The Dawes Act",
+   "place": "Washington, D.C.",
+   "story": "The act broke reservations into private allotments and sold off the \"surplus\". Tribal land fell from about 138 million acres to 48 million by 1934."
+  },
+  {
+   "title": "Wounded Knee",
+   "place": "Wounded Knee, South Dakota",
+   "story": "Two weeks after Sitting Bull was killed, the 7th Cavalry opened fire while disarming Spotted Elk’s band of Lakota, killing some 250 to 300 people, many of them women and children."
+  },
+  {
+   "title": "Citizenship",
+   "place": "Washington, D.C.",
+   "story": "Congress made all Native people born in the US citizens. Some states still kept them from voting - Arizona and New Mexico until 1948."
+  },
+  {
+   "title": "The Indian Reorganization Act",
+   "place": "Washington, D.C.",
+   "story": "The \"Indian New Deal\" ended allotment and encouraged tribes to adopt their own constitutions and governments, though often on models written in Washington."
+  },
+  {
+   "title": "The Navajo Code Talkers",
+   "place": "Window Rock, Navajo Nation",
+   "story": "Diné Marines built a code from their language that the Japanese never broke, used from Guadalcanal to Iwo Jima. Choctaw, Comanche and other code talkers also served."
+  },
+  {
+   "title": "Termination and relocation",
+   "place": "Washington, D.C.",
+   "story": "Congress set out to end federal recognition of tribes; more than 100, including the Menominee and Klamath, were terminated, while relocation programs moved families to cities."
+  },
+  {
+   "title": "The occupation of Alcatraz",
+   "place": "Alcatraz Island",
+   "story": "Indians of All Tribes held the island for 19 months, claiming it as Native land. The protest helped end termination and launched the Red Power movement."
+  },
+  {
+   "title": "The Wounded Knee occupation",
+   "place": "Wounded Knee, South Dakota",
+   "story": "Oglala Lakota activists and the American Indian Movement occupied Wounded Knee for 71 days, protesting tribal corruption and broken treaties."
+  },
+  {
+   "title": "Self-determination",
+   "place": "Washington, D.C.",
+   "story": "A new law let tribes run their own schools, health care and services with federal funds - the foundation of modern tribal self-government."
+  },
+  {
+   "title": "NAGPRA",
+   "place": "Washington, D.C.",
+   "story": "Museums and federal agencies were required to return ancestral remains, burial objects and sacred items to the nations they were taken from."
+  },
+  {
+   "title": "Standing Rock",
+   "place": "Cannon Ball, North Dakota",
+   "story": "The Standing Rock Sioux Tribe opposed an oil pipeline under the Missouri River upstream of its water supply. Thousands from hundreds of nations camped in support: \"Mni Wiconi\" - water is life."
+  },
+  {
+   "title": "McGirt v. Oklahoma",
+   "place": "Okmulgee, Muscogee Nation",
+   "story": "The Supreme Court ruled that the Muscogee (Creek) reservation, promised in the 1830s, had never been abolished by Congress and remained Indian country under federal law."
+  },
+  {
+   "title": "Deb Haaland",
+   "place": "Washington, D.C.",
+   "story": "Deb Haaland of Laguna Pueblo became the first Native American cabinet secretary, leading the Interior Department that oversees the Bureau of Indian Affairs."
+  }
+ ]
+}

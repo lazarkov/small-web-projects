@@ -1,0 +1,394 @@
+{
+ "leaders": [
+  [
+   "Taira no Masakado",
+   "Caudillo rebelde de Kantō"
+  ],
+  [
+   "Minamoto no Yoshiie",
+   "Jefe de los Minamoto, “hijo del dios de la guerra Hachiman”"
+  ],
+  [
+   "Taira no Kiyomori",
+   "Jefe de los Taira, gran ministro"
+  ],
+  [
+   "Minamoto no Yoshitsune",
+   "General de los Minamoto"
+  ],
+  [
+   "Minamoto no Yoritomo",
+   "Señor de Kamakura, después shōgun"
+  ],
+  [
+   "Minamoto no Yoriie",
+   "Shōgun"
+  ],
+  [
+   "Minamoto no Sanetomo",
+   "Shōgun"
+  ],
+  [
+   "Hōjō Masako",
+   "Viuda de Yoritomo, la “shōgun monja”"
+  ],
+  [
+   "Hōjō Yoshitoki",
+   "Shikken (regente del shogunato)"
+  ],
+  [
+   "Hōjō Yasutoki",
+   "Shikken"
+  ],
+  [
+   "Hōjō Tokimune",
+   "Shikken"
+  ],
+  [
+   "Hōjō Takatoki",
+   "Shikken, después el poder en la sombra"
+  ],
+  [
+   "Kusunoki Masashige",
+   "Comandante leal al emperador Go-Daigo"
+  ],
+  [
+   "Ashikaga Takauji",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshiakira",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimitsu",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimochi",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshinori",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshimasa",
+   "Shōgun"
+  ],
+  [
+   "Hosokawa Katsumoto",
+   "Comandante del ejército del Este en la guerra Ōnin"
+  ],
+  [
+   "Yamana Sōzen",
+   "Comandante del ejército del Oeste en la guerra Ōnin"
+  ],
+  [
+   "Hōjō Sōun",
+   "Daimyō de Sagami, el primer señor del Sengoku"
+  ],
+  [
+   "Mōri Motonari",
+   "Daimyō de Aki, dueño del oeste de Honshū"
+  ],
+  [
+   "Imagawa Yoshimoto",
+   "Daimyō de Suruga"
+  ],
+  [
+   "Takeda Shingen",
+   "Daimyō de Kai"
+  ],
+  [
+   "Uesugi Kenshin",
+   "Daimyō de Echigo"
+  ],
+  [
+   "Ashikaga Yoshiteru",
+   "Shōgun"
+  ],
+  [
+   "Ashikaga Yoshiaki",
+   "Shōgun"
+  ],
+  [
+   "Oda Nobunaga",
+   "Daimyō de Owari, el primero de los unificadores"
+  ],
+  [
+   "Takeda Katsuyori",
+   "Daimyō de Kai"
+  ],
+  [
+   "Shimazu Yoshihisa",
+   "Daimyō de Satsuma"
+  ],
+  [
+   "Toyotomi Hideyoshi",
+   "Regente imperial, después taikō"
+  ],
+  [
+   "Date Masamune",
+   "Daimyō de Sendai, “el dragón tuerto”"
+  ],
+  [
+   "Ishida Mitsunari",
+   "Líder del ejército del Oeste"
+  ],
+  [
+   "Toyotomi Hideyori",
+   "Heredero de Hideyoshi, señor del castillo de Osaka"
+  ],
+  [
+   "Tokugawa Ieyasu",
+   "Vencedor de Sekigahara, shōgun 1603–1605"
+  ],
+  [
+   "Tokugawa Hidetada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemitsu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsuna",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Tsunayoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienobu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsugu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshimune",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieshige",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieharu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienari",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieyoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iesada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemochi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshinobu",
+   "El último shōgun"
+  ],
+  [
+   "Saigō Takamori",
+   "Comandante de Satsuma, después líder de la rebelión"
+  ],
+  [
+   "Meiji",
+   "Emperador"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La rebelión de Masakado",
+   "place": "Shimōsa (Kantō)",
+   "story": "Taira no Masakado, un guerrero provincial de la llanura de Kantō, se apoderó de ocho provincias y se proclamó “nuevo emperador”. Su revuelta mostró a la corte cuánto dependía ya de los hombres armados de las provincias."
+  },
+  {
+   "title": "La rebelión Hōgen",
+   "place": "Kioto",
+   "story": "Una disputa sucesoria entre un emperador retirado y el reinante se resolvió en una noche de combates de guerreros Taira y Minamoto: la primera vez que los samuráis decidieron la política en la capital."
+  },
+  {
+   "title": "La rebelión Heiji",
+   "place": "Palacio Sanjō (Kioto)",
+   "story": "Los Minamoto capturaron al emperador retirado mientras Taira no Kiyomori estaba fuera, pero Kiyomori regresó y los aplastó. Los Taira dominaron la corte durante veinte años; el niño Minamoto Yoritomo fue perdonado y desterrado."
+  },
+  {
+   "title": "La guerra Genpei",
+   "place": "Uji (Kioto)",
+   "story": "El príncipe Mochihito llamó a los Minamoto a alzarse contra los Taira. Siguieron cinco años de guerra por todo Japón entre los estandartes rojos de los Taira y los blancos de los Minamoto."
+  },
+  {
+   "title": "Ichi-no-Tani",
+   "place": "Kobe",
+   "story": "Minamoto no Yoshitsune bajó con un pequeño grupo de jinetes por un acantilado que se creía demasiado empinado para cabalgar y cayó por la espalda sobre el campamento Taira, empujándolos hacia sus barcos."
+  },
+  {
+   "title": "Dan-no-ura",
+   "place": "Estrecho de Shimonoseki",
+   "story": "En la última batalla de la guerra Genpei, la flota Minamoto derrotó a los Taira en el estrecho de mareas de Shimonoseki. El niño emperador Antoku y gran parte del clan Taira desaparecieron en el mar."
+  },
+  {
+   "title": "Yabusame",
+   "place": "Tsurugaoka Hachimangū (Kamakura)",
+   "story": "Yoritomo celebró tiro con arco a caballo en el santuario del dios de la guerra Hachiman en Kamakura: los jinetes, a pleno galope, disparan flechas contra tres blancos de madera. El santuario aún celebra el yabusame cada septiembre."
+  },
+  {
+   "title": "El primer shogunato",
+   "place": "Kamakura",
+   "story": "Minamoto no Yoritomo fue nombrado shōgun, “gran general que somete a los bárbaros”. Su gobierno guerrero de Kamakura nombró administradores y alguaciles por todo el país; el emperador de Kioto reinaba pero no gobernaba."
+  },
+  {
+   "title": "La guerra Jōkyū",
+   "place": "Kioto",
+   "story": "El emperador retirado Go-Toba llamó a la guerra contra el shogunato. Movilizados por Hōjō Masako, la viuda de Yoritomo, los samuráis del este tomaron Kioto en un mes, y Go-Toba fue desterrado."
+  },
+  {
+   "title": "El código de los samuráis",
+   "place": "Kamakura",
+   "story": "El regente Hōjō Yasutoki promulgó el Goseibai Shikimoku, 51 artículos de ley para los guerreros sobre la tierra, la herencia y la lealtad. Siguió siendo el modelo del derecho samurái durante siglos."
+  },
+  {
+   "title": "Las invasiones mongolas",
+   "place": "Bahía de Hakata",
+   "story": "Las flotas de Kublai Kan llegaron en 1274 y 1281. Los samuráis defendieron un muro de piedra alrededor de la bahía de Hakata y atacaron los barcos de noche, hasta que un tifón (el kamikaze, el “viento divino”) destrozó la segunda armada."
+  },
+  {
+   "title": "Masamune, forjador de espadas",
+   "place": "Kamakura",
+   "story": "Masamune de Sagami plegó y templó el acero en hojas de filo duro y lomo flexible, con líneas de temple como agua ondulante. Se le recuerda como el mayor forjador de espadas de Japón."
+  },
+  {
+   "title": "La caída de Kamakura",
+   "place": "Kamakura",
+   "story": "Guerreros que respondieron a la llamada del emperador Go-Daigo, dirigidos por Nitta Yoshisada, asaltaron Kamakura. El último regente Hōjō y cientos de sus seguidores se quitaron la vida; el primer shogunato había terminado."
+  },
+  {
+   "title": "El shogunato Ashikaga",
+   "place": "Muromachi (Kioto)",
+   "story": "Ashikaga Takauji se volvió contra Go-Daigo, derrotó al leal Kusunoki Masashige en Minatogawa y fue nombrado shōgun. Sus herederos gobernaron desde Kioto, con cortes imperiales rivales hasta 1392."
+  },
+  {
+   "title": "La guerra Ōnin",
+   "place": "Kioto",
+   "story": "Los ejércitos de los Hosokawa y los Yamana combatieron durante diez años en las calles de Kioto por la sucesión del shōgun. El shogunato perdió el control, y comenzó el Sengoku, la era de los estados en guerra."
+  },
+  {
+   "title": "Llega el arcabuz",
+   "place": "Tanegashima",
+   "story": "El señor de Tanegashima compró dos arcabuces portugueses y mandó a sus herreros copiarlos. En pocas décadas, Japón tenía más armas de fuego que cualquier país de Europa."
+  },
+  {
+   "title": "Okehazama",
+   "place": "Okehazama (Aichi)",
+   "story": "En plena tormenta, Oda Nobunaga, con quizá 3000 hombres, sorprendió al ejército en reposo de Imagawa Yoshimoto, diez veces mayor. La victoria convirtió al joven señor de Owari en una potencia."
+  },
+  {
+   "title": "Kawanakajima",
+   "place": "Kawanakajima (Nagano)",
+   "story": "Takeda Shingen y Uesugi Kenshin combatieron cinco veces en la llanura de Kawanakajima. En la cuarta y más feroz batalla, cuenta la leyenda, Kenshin irrumpió en el campamento de Shingen y este paró su espada con un abanico de guerra."
+  },
+  {
+   "title": "Nagashino",
+   "place": "Shitarabara (Aichi)",
+   "story": "Tras empalizadas de madera, los arcabuceros de Oda Nobunaga y Tokugawa Ieyasu dispararon por turnos y quebraron las cargas de la famosa caballería Takeda: un punto de inflexión en la guerra japonesa."
+  },
+  {
+   "title": "El incidente de Honnō-ji",
+   "place": "Honnō-ji (Kioto)",
+   "story": "El general de Nobunaga Akechi Mitsuhide volvió su ejército contra su señor en el templo de Honnō-ji. Nobunaga murió mientras ardía; en dos semanas, Hideyoshi había derrotado a Mitsuhide."
+  },
+  {
+   "title": "La caza de espadas",
+   "place": "Osaka",
+   "story": "Hideyoshi ordenó a los campesinos entregar sus espadas, lanzas y armas de fuego, cuyo metal iría a un gran Buda. Samuráis y campesinos pasaron a ser clases separadas: solo los guerreros portarían armas."
+  },
+  {
+   "title": "Sekigahara",
+   "place": "Sekigahara (Gifu)",
+   "story": "Unos 160 000 samuráis se enfrentaron en un paso envuelto en niebla. Cuando el ejército de Kobayakawa Hideaki cambió de bando, el ejército del Oeste de Ishida Mitsunari se desmoronó, y Tokugawa Ieyasu se convirtió en dueño de Japón."
+  },
+  {
+   "title": "El shogunato Tokugawa",
+   "place": "Edo (Tokio)",
+   "story": "Ieyasu fue nombrado shōgun y gobernó desde su ciudad castillo de Edo. Su familia gobernaría durante 265 años, la paz más larga de la historia de Japón."
+  },
+  {
+   "title": "El sitio de Osaka",
+   "place": "Castillo de Osaka",
+   "story": "Ieyasu sitió a Hideyori, hijo de Hideyoshi, en el gran castillo de Osaka, rellenó sus fosos durante una tregua y lo tomó el verano siguiente. Ningún señor volvería a desafiar a los Tokugawa."
+  },
+  {
+   "title": "La residencia alterna",
+   "place": "Edo (Tokio)",
+   "story": "El shōgun Iemitsu obligó a cada daimyō a vivir en Edo un año de cada dos y a dejar allí a su familia. Grandes cortejos de samuráis llenaban los caminos, y los señores estaban demasiado ocupados y endeudados para rebelarse."
+  },
+  {
+   "title": "El libro de los cinco anillos",
+   "place": "Cueva de Reigandō (Kumamoto)",
+   "story": "Miyamoto Musashi, un espadachín que decía haber ganado unos sesenta duelos, escribió El libro de los cinco anillos en una cueva cerca de Kumamoto: sobre estrategia, el combate con dos espadas y el camino del guerrero."
+  },
+  {
+   "title": "Los cuarenta y siete rōnin",
+   "place": "Sengaku-ji (Edo)",
+   "story": "Samuráis sin señor de Akō vengaron una noche nevada de invierno a su señor, obligado a quitarse la vida; después se entregaron y se les ordenó cometer seppuku. Reposan en Sengaku-ji, que aún hoy se visita."
+  },
+  {
+   "title": "Hagakure",
+   "place": "Saga",
+   "story": "Yamamoto Tsunetomo, vasallo de los señores Nabeshima, dictó sus reflexiones sobre el servicio y la muerte: “el camino del samurái se encuentra en la muerte”. En una época de paz, la mayoría de los samuráis eran ya funcionarios."
+  },
+  {
+   "title": "El Shinsengumi",
+   "place": "Mibu (Kioto)",
+   "story": "Mientras samuráis de Chōshū y Satsuma conspiraban contra el shogunato, se formó un grupo de espadachines para vigilar Kioto en nombre del shōgun. Su nombre significa “cuerpo recién seleccionado”."
+  },
+  {
+   "title": "La guerra Boshin",
+   "place": "Toba-Fushimi (Kioto)",
+   "story": "Las fuerzas imperiales de Satsuma y Chōshū, con fusiles modernos, derrotaron al ejército del último shōgun en Toba-Fushimi. La guerra terminó en Hakodate en 1869, y el emperador volvió a gobernar."
+  },
+  {
+   "title": "Un ejército de reclutas",
+   "place": "Tokio",
+   "story": "El gobierno Meiji sometió a los hombres de todas las clases a tres años de servicio. Combatir ya no era privilegio de los samuráis; sus estipendios hereditarios se convirtieron pronto en bonos."
+  },
+  {
+   "title": "La prohibición de las espadas",
+   "place": "Tokio",
+   "story": "El edicto Haitōrei prohibió llevar espada en público a todos salvo a soldados y policías. Las dos espadas que habían distinguido a los samuráis durante siglos desaparecieron de las calles."
+  },
+  {
+   "title": "La rebelión de Satsuma",
+   "place": "Castillo de Kumamoto",
+   "story": "Samuráis descontentos de Satsuma se alzaron bajo Saigō Takamori, un héroe de la Restauración, y sitiaron el castillo de Kumamoto. El nuevo ejército de reclutas, hijos de campesinos, lo defendió y los hizo retroceder."
+  },
+  {
+   "title": "Shiroyama",
+   "place": "Kagoshima",
+   "story": "Saigō y sus últimos 500 hombres resistieron en la colina de Shiroyama, sobre Kagoshima, frente a 30 000 soldados imperiales. Murió al amanecer: el fin de los samuráis como clase guerrera."
+  },
+  {
+   "title": "El bushidō",
+   "place": "Filadelfia",
+   "story": "Bushido: el alma de Japón, de Nitobe Inazō, escrito en inglés, presentó al mundo el código samurái de lealtad y honor: una imagen idealizada que marcó cómo se recordaría a los samuráis."
+  },
+  {
+   "title": "Los siete samuráis",
+   "place": "Tokio",
+   "story": "La película de Akira Kurosawa sobre samuráis sin señor que defienden una aldea campesina se convirtió en una de las películas más admiradas de la historia y en el modelo de innumerables westerns y películas de aventuras."
+  }
+ ]
+}

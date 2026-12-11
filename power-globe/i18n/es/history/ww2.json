@@ -1,0 +1,284 @@
+{
+ "leaders": [
+  [
+   "Italia fascista",
+   "Potencia del Eje, hasta la caída de Mussolini"
+  ],
+  [
+   "Alemania nazi",
+   "Potencia del Eje, hasta su rendición"
+  ],
+  [
+   "Imperio del Japón",
+   "Potencia del Eje, hasta su rendición"
+  ],
+  [
+   "Estado eslovaco",
+   "Estado cliente de Alemania"
+  ],
+  [
+   "Protectorado de Bohemia y Moravia",
+   "Protectorado alemán"
+  ],
+  [
+   "Mengjiang",
+   "Estado títere japonés"
+  ],
+  [
+   "Régimen de Wang Jingwei",
+   "Estado títere japonés"
+  ],
+  [
+   "Francia de Vichy",
+   "Régimen colaboracionista"
+  ],
+  [
+   "Francia Libre",
+   "Gobierno en el exilio"
+  ],
+  [
+   "Estado Independiente de Croacia",
+   "Estado títere del Eje"
+  ],
+  [
+   "Estado de Birmania",
+   "Estado títere japonés"
+  ],
+  [
+   "República Social Italiana",
+   "Estado títere alemán"
+  ],
+  [
+   "Segunda República Filipina",
+   "Estado títere japonés"
+  ],
+  [
+   "Líbano",
+   "Nuevo Estado independiente"
+  ],
+  [
+   "República de Islandia",
+   "Nueva república"
+  ],
+  [
+   "Indonesia",
+   "Declaró la independencia"
+  ],
+  [
+   "República Democrática de Vietnam",
+   "Declaró la independencia"
+  ]
+ ],
+ "events": [
+  {
+   "title": "El puente de Marco Polo",
+   "place": "Cerca de Pekín",
+   "story": "Un choque nocturno entre tropas chinas y japonesas a las afueras de Pekín se convirtió en una guerra abierta entre Japón y China; para muchos historiadores, el verdadero comienzo de la Segunda Guerra Mundial en Asia."
+  },
+  {
+   "title": "La masacre de Nankín",
+   "place": "Nankín",
+   "story": "Tras tomar la capital de China, las tropas japonesas mataron a civiles y prisioneros de guerra durante seis semanas. Las estimaciones de muertos van de decenas de miles a más de 200 000."
+  },
+  {
+   "title": "El Anschluss",
+   "place": "Viena",
+   "story": "Las tropas alemanas entraron en Austria sin oposición, y Hitler anexionó al Reich su país natal."
+  },
+  {
+   "title": "Los Acuerdos de Múnich",
+   "place": "Múnich",
+   "story": "Gran Bretaña y Francia permitieron que Alemania se quedara con los Sudetes de Checoslovaquia con la esperanza de evitar la guerra. Chamberlain prometió \"paz para nuestro tiempo\"; en menos de seis meses Hitler se apoderó del resto de las tierras checas."
+  },
+  {
+   "title": "El Estado eslovaco",
+   "place": "Bratislava",
+   "story": "Mientras Alemania desmembraba Checoslovaquia, Eslovaquia se declaró Estado separado bajo Jozef Tiso: nominalmente independiente, en la práctica un cliente de Alemania aliado del Reich."
+  },
+  {
+   "title": "El Protectorado de Bohemia y Moravia",
+   "place": "Praga",
+   "story": "Un día después de la secesión de Eslovaquia, las tropas alemanas ocuparon las tierras checas y Hitler las proclamó protectorado del Reich desde el castillo de Praga."
+  },
+  {
+   "title": "El pacto germano-soviético",
+   "place": "Moscú",
+   "story": "Hitler y Stalin firmaron un pacto de no agresión cuyo protocolo secreto se repartía Polonia, los países bálticos y Finlandia."
+  },
+  {
+   "title": "Alemania invade Polonia",
+   "place": "Westerplatte",
+   "story": "Las fuerzas alemanas cruzaron a Polonia al amanecer. Gran Bretaña y Francia declararon la guerra dos días después, y la Unión Soviética invadió por el este el 17 de septiembre."
+  },
+  {
+   "title": "La guerra relámpago en el oeste",
+   "place": "Sedán",
+   "story": "Alemania atacó los Países Bajos, Bélgica y Francia. Los panzer rompieron el frente en las Ardenas, en Sedán, y Francia cayó en seis semanas."
+  },
+  {
+   "title": "Dunkerque",
+   "place": "Dunkerque",
+   "story": "Buques de guerra y cientos de \"pequeños barcos\" civiles evacuaron de las playas a unos 338 000 soldados británicos y franceses mientras los alemanes cerraban el cerco."
+  },
+  {
+   "title": "La batalla de Inglaterra",
+   "place": "Londres",
+   "story": "La Real Fuerza Aérea resistió a la Luftwaffe durante el verano y el otoño, y obligó a Hitler a aplazar su invasión de Gran Bretaña. Siguió el Blitz sobre las ciudades británicas."
+  },
+  {
+   "title": "Francia de Vichy",
+   "place": "Vichy",
+   "story": "Tras la derrota de Francia, su parlamento otorgó plenos poderes al mariscal Pétain. Su régimen, con sede en la ciudad balneario de Vichy, gobernó el sur no ocupado y colaboró con Alemania."
+  },
+  {
+   "title": "El Estado Independiente de Croacia",
+   "place": "Zagreb",
+   "story": "Mientras el Eje invadía Yugoslavia, los fascistas ustachas proclamaron un Estado croata en Zagreb: un títere del Eje que persiguió a serbios, judíos y gitanos."
+  },
+  {
+   "title": "Operación Barbarroja",
+   "place": "Brest (Bielorrusia)",
+   "story": "Más de tres millones de soldados del Eje invadieron la Unión Soviética en un frente del Báltico al mar Negro: la mayor invasión de la historia."
+  },
+  {
+   "title": "El sitio de Leningrado",
+   "place": "Leningrado",
+   "story": "Las fuerzas alemanas y finlandesas aislaron Leningrado durante 872 días. Murieron cientos de miles de civiles, la mayoría de hambre."
+  },
+  {
+   "title": "Pearl Harbor",
+   "place": "Pearl Harbor (Hawái)",
+   "story": "Aviones japoneses lanzados desde portaaviones atacaron la Flota del Pacífico de EE. UU. un domingo por la mañana y mataron a 2403 estadounidenses. Al día siguiente, Estados Unidos declaró la guerra a Japón."
+  },
+  {
+   "title": "La Conferencia de Wannsee",
+   "place": "Wannsee (Berlín)",
+   "story": "Altos cargos nazis se reunieron para coordinar la \"solución final\", el asesinato sistemático de los judíos de Europa. El Holocausto mató a seis millones de judíos y a millones de personas más."
+  },
+  {
+   "title": "El internamiento de los estadounidenses de origen japonés",
+   "place": "Washington D. C.",
+   "story": "La Orden Ejecutiva 9066 llevó al traslado forzoso de unas 120 000 personas de ascendencia japonesa de la costa oeste a campos de internamiento; la mayoría eran ciudadanos estadounidenses."
+  },
+  {
+   "title": "La batalla de Midway",
+   "place": "Atolón Midway",
+   "story": "Alertados por los descifradores de códigos, los bombarderos en picado estadounidenses hundieron cuatro portaaviones japoneses en un solo día y cambiaron el curso de la guerra en el Pacífico."
+  },
+  {
+   "title": "Guadalcanal",
+   "place": "Islas Salomón",
+   "story": "Los marines estadounidenses desembarcaron en Guadalcanal en la primera gran ofensiva aliada contra Japón, que dio inicio a seis meses de combates en la selva y en el mar."
+  },
+  {
+   "title": "El Alamein",
+   "place": "El Alamein (Egipto)",
+   "story": "El Octavo Ejército de Montgomery derrotó al Afrika Korps de Rommel en el desierto egipcio. Días después, las tropas aliadas desembarcaron en Marruecos y Argelia."
+  },
+  {
+   "title": "Stalingrado",
+   "place": "Stalingrado",
+   "story": "Tras cinco meses de combates callejeros y cerco, el Sexto Ejército alemán se rindió: unos 91 000 hombres cayeron prisioneros. El frente oriental cambió de rumbo."
+  },
+  {
+   "title": "El levantamiento del gueto de Varsovia",
+   "place": "Varsovia",
+   "story": "Combatientes judíos con unas pocas pistolas y bombas caseras resistieron la deportación del gueto a Treblinka durante casi un mes, hasta que fue arrasado por el fuego."
+  },
+  {
+   "title": "Kursk",
+   "place": "Kursk",
+   "story": "La última gran ofensiva alemana en el este se convirtió en una de las mayores batallas de tanques de la historia. El Ejército Rojo resistió y después avanzó hacia el oeste."
+  },
+  {
+   "title": "La invasión de Sicilia",
+   "place": "Gela (Sicilia)",
+   "story": "Fuerzas estadounidenses y británicas desembarcaron en Sicilia. En pocas semanas Mussolini fue depuesto, y en septiembre Italia se rindió mientras los Aliados avanzaban por la península."
+  },
+  {
+   "title": "La independencia del Líbano",
+   "place": "Beirut",
+   "story": "Las autoridades de la Francia Libre detuvieron al nuevo gobierno libanés por poner fin al mandato francés; las protestas forzaron su liberación el 22 de noviembre, hoy Día de la Independencia del Líbano."
+  },
+  {
+   "title": "El Día D",
+   "place": "Playa de Omaha (Normandía)",
+   "story": "Unos 156 000 soldados aliados cruzaron el canal de la Mancha y asaltaron cinco playas de Normandía: la mayor invasión marítima de la historia. París fue liberado en agosto."
+  },
+  {
+   "title": "La República de Islandia",
+   "place": "Þingvellir",
+   "story": "Con Dinamarca bajo ocupación alemana, Islandia puso fin a su unión con la corona danesa y proclamó la república en Þingvellir, sede de su antiguo parlamento."
+  },
+  {
+   "title": "La liberación de París",
+   "place": "París",
+   "story": "La Resistencia francesa se sublevó y las tropas de la Francia Libre y estadounidenses entraron en la ciudad. De Gaulle recorrió los Campos Elíseos al día siguiente."
+  },
+  {
+   "title": "El golfo de Leyte",
+   "place": "Golfo de Leyte (Filipinas)",
+   "story": "En la mayor batalla naval de la historia, la Armada de EE. UU. aplastó a la flota japonesa frente a Filipinas. Japón lanzó sus primeros ataques kamikaze organizados."
+  },
+  {
+   "title": "La batalla de las Ardenas",
+   "place": "Bastoña (Bélgica)",
+   "story": "La ofensiva invernal sorpresa de Alemania en las Ardenas fue la mayor batalla que libró el Ejército de EE. UU. en la guerra. La 101.ª División Aerotransportada resistió cercada en Bastoña."
+  },
+  {
+   "title": "La liberación de Auschwitz",
+   "place": "Oświęcim (Polonia)",
+   "story": "Los soldados soviéticos encontraron a unos 7000 prisioneros con vida en Auschwitz, donde habían sido asesinadas cerca de 1,1 millones de personas, en su mayoría judíos."
+  },
+  {
+   "title": "La Conferencia de Yalta",
+   "place": "Yalta (Crimea)",
+   "story": "Roosevelt, Churchill y Stalin planearon la derrota y la ocupación de Alemania, las Naciones Unidas y la entrada soviética en la guerra contra Japón."
+  },
+  {
+   "title": "Iwo Jima",
+   "place": "Iwo Jima",
+   "story": "Los marines estadounidenses lucharon cinco semanas por esta isla volcánica; murieron casi 7000 estadounidenses. La foto de la bandera izada en el monte Suribachi se convirtió en un icono."
+  },
+  {
+   "title": "Okinawa",
+   "place": "Okinawa",
+   "story": "La batalla más sangrienta de la guerra del Pacífico duró casi tres meses y causó la muerte de más de 12 000 estadounidenses, de la mayoría de los defensores japoneses y de decenas de miles de civiles de Okinawa."
+  },
+  {
+   "title": "La caída de Berlín",
+   "place": "Berlín",
+   "story": "El Ejército Rojo se abrió paso hasta Berlín. Hitler se suicidó en su búnker el 30 de abril, y la guarnición de la ciudad se rindió dos días después."
+  },
+  {
+   "title": "Alemania se rinde",
+   "place": "Reims",
+   "story": "Alemania firmó la rendición incondicional, efectiva el 8 de mayo: el Día de la Victoria en Europa, celebrado por multitudes de Times Square a la Plaza Roja."
+  },
+  {
+   "title": "Hiroshima",
+   "place": "Hiroshima",
+   "story": "Un solo B-29 estadounidense lanzó la primera bomba atómica usada en una guerra, fruto del Proyecto Manhattan. Unas 70 000 personas murieron en el acto, y muchas más antes de fin de año."
+  },
+  {
+   "title": "Nagasaki",
+   "place": "Nagasaki",
+   "story": "Una segunda bomba atómica destruyó gran parte de Nagasaki, un día después de que la Unión Soviética declarara la guerra a Japón e invadiera Manchuria."
+  },
+  {
+   "title": "Indonesia declara su independencia",
+   "place": "Yakarta",
+   "story": "Dos días después de la rendición de Japón, Sukarno y Mohammad Hatta proclamaron la independencia de Indonesia en Yakarta; siguieron cuatro años de guerra con los neerlandeses."
+  },
+  {
+   "title": "Japón se rinde",
+   "place": "Bahía de Tokio",
+   "story": "Los enviados de Japón firmaron el acta de rendición a bordo del USS Missouri, bajo la presidencia del general MacArthur. La guerra más mortífera de la historia había terminado."
+  },
+  {
+   "title": "Vietnam declara su independencia",
+   "place": "Hanói",
+   "story": "El mismo día en que Japón firmó su rendición, Ho Chi Minh leyó la declaración de la República Democrática de Vietnam ante una inmensa multitud en la plaza Ba Đình de Hanói."
+  }
+ ]
+}

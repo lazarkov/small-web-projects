@@ -1,4 +1,5 @@
 import { cachedJson } from '../cache';
+import { t } from '../i18n';
 import { formatYear, momentIn, piecewiseScale } from '../timescale';
 import type { TourStop } from '../tour';
 
@@ -61,6 +62,6 @@ export function discoveryStop(d: Discovery): TourStop {
     ...d,
     kind: d.field,
     moment: momentIn(d.year, m, day, h),
-    dateLabel: d.when ? undefined : d.year < 1500 ? `c. ${formatYear(d.year)}` : formatYear(d.year),
+    dateLabel: d.when ? undefined : d.year < 1500 ? t('c. {year}', { year: formatYear(d.year) }) : formatYear(d.year),
   };
 }

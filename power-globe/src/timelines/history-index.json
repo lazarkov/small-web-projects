@@ -2685,6 +2685,373 @@
   }
  },
  {
+  "id": "japan",
+  "polities": [
+   "Yamato",
+   "Japan",
+   "Imperial Japan (Fujiwara)",
+   "Shogun Japan (Kamakura)",
+   "Japan (Warring States)",
+   "Tokugawa shogunate",
+   "Imperial Japan",
+   "Empire of Japan",
+   "Saipan",
+   "Japan (USA)"
+  ],
+  "title": "History of Japan",
+  "iso": "JPN",
+  "view": [
+   137,
+   36
+  ],
+  "span": "c. 14,000 BC – today",
+  "summary": "From Jōmon pottery and the Yamato kings through the shoguns, Perry’s Black Ships and the Meiji Restoration to empire, defeat, the shinkansen and the Reiwa era.",
+  "keywords": "japan japanese nippon emperors shoguns samurai jomon yayoi nara heian kamakura muromachi sengoku edo tokugawa meiji taisho showa heisei reiwa prime ministers tokyo kyoto",
+  "scale": [
+   [
+    -14000,
+    0
+   ],
+   [
+    -300,
+    0.07
+   ],
+   [
+    500,
+    0.13
+   ],
+   [
+    794,
+    0.2
+   ],
+   [
+    1185,
+    0.29
+   ],
+   [
+    1467,
+    0.38
+   ],
+   [
+    1603,
+    0.47
+   ],
+   [
+    1853,
+    0.58
+   ],
+   [
+    1912,
+    0.68
+   ],
+   [
+    1945,
+    0.79
+   ],
+   [
+    1990,
+    0.9
+   ],
+   [
+    2026,
+    1
+   ]
+  ],
+  "start": 1853,
+  "territory": {
+   "unit": "sq mi",
+   "note": "Land each state ruled, including colonies and puppet states (Manchukuo from 1932; the wartime peak of 1942 counts occupied lands). Japan before 1869 excludes Ezo (Hokkaido); China is the main state ruling from China; Korea the peninsula’s states (both Koreas after 1945); Russia the USSR until 1991. Rough figures from Wikipedia and Taagepera.",
+   "years": [
+    500,
+    800,
+    1100,
+    1600,
+    1700,
+    1800,
+    1880,
+    1895,
+    1905,
+    1910,
+    1932,
+    1938,
+    1942,
+    1945,
+    1946,
+    1972,
+    1991,
+    1992,
+    2024
+   ],
+   "powers": [
+    {
+     "name": "Japan",
+     "values": [
+      60000,
+      95000,
+      105000,
+      113000,
+      115000,
+      116000,
+      146000,
+      160000,
+      175000,
+      260000,
+      760000,
+      766000,
+      2900000,
+      2000000,
+      143000,
+      145900,
+      145900,
+      145900,
+      145900
+     ]
+    },
+    {
+     "name": "China",
+     "values": [
+      1000000,
+      1150000,
+      1200000,
+      2000000,
+      3800000,
+      5680000,
+      5250000,
+      5100000,
+      4600000,
+      4600000,
+      3200000,
+      2900000,
+      2800000,
+      2700000,
+      3700000,
+      3705000,
+      3705000,
+      3705000,
+      3705000
+     ]
+    },
+    {
+     "name": "Korea",
+     "values": [
+      110000,
+      55000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000
+     ]
+    },
+    {
+     "name": "Russia",
+     "values": [
+      0,
+      0,
+      500000,
+      2085000,
+      5900000,
+      6560000,
+      8400000,
+      8500000,
+      8650000,
+      8650000,
+      8190000,
+      8190000,
+      7900000,
+      8600000,
+      8650000,
+      8650000,
+      8650000,
+      6600000,
+      6600000
+     ]
+    },
+    {
+     "name": "United States",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      865000,
+      3600000,
+      3600000,
+      3740000,
+      3740000,
+      3740000,
+      3740000,
+      3620000,
+      3740000,
+      3620000,
+      3620000,
+      3620000,
+      3620000,
+      3620000
+     ]
+    }
+   ]
+  },
+  "population": {
+   "unit": "people",
+   "note": "Within each country’s modern borders (Korea: the whole peninsula; Russia: the lands of the former USSR until 1991). Farris and Maddison Project estimates before 1950, UN figures after; early ones uncertain.",
+   "years": [
+    730,
+    1000,
+    1280,
+    1500,
+    1600,
+    1700,
+    1820,
+    1870,
+    1913,
+    1940,
+    1950,
+    1970,
+    1990,
+    1991,
+    1992,
+    2008,
+    2024
+   ],
+   "powers": [
+    {
+     "name": "Japan",
+     "values": [
+      5800000,
+      7500000,
+      6000000,
+      15400000,
+      18500000,
+      27000000,
+      31000000,
+      34400000,
+      51700000,
+      71900000,
+      83800000,
+      104300000,
+      123500000,
+      124000000,
+      124400000,
+      128100000,
+      123800000
+     ]
+    },
+    {
+     "name": "China",
+     "values": [
+      48000000,
+      59000000,
+      75000000,
+      103000000,
+      160000000,
+      138000000,
+      381000000,
+      358000000,
+      437000000,
+      520000000,
+      547000000,
+      818000000,
+      1135000000,
+      1150000000,
+      1165000000,
+      1325000000,
+      1419000000
+     ]
+    },
+    {
+     "name": "Korea",
+     "values": [
+      3000000,
+      3900000,
+      4500000,
+      8000000,
+      10000000,
+      12200000,
+      13800000,
+      14300000,
+      16000000,
+      24000000,
+      30000000,
+      46000000,
+      63000000,
+      63500000,
+      64000000,
+      72000000,
+      78000000
+     ]
+    },
+    {
+     "name": "Russia",
+     "values": [
+      0,
+      7100000,
+      9000000,
+      16900000,
+      20700000,
+      26600000,
+      54800000,
+      88700000,
+      156000000,
+      195000000,
+      180000000,
+      242800000,
+      289000000,
+      290000000,
+      148500000,
+      142700000,
+      144000000
+     ]
+    },
+    {
+     "name": "United States",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9980000,
+      40200000,
+      97600000,
+      132000000,
+      152000000,
+      205000000,
+      250000000,
+      253000000,
+      256500000,
+      304000000,
+      340000000
+     ]
+    }
+   ]
+  },
+  "seo": {
+   "slug": "history-of-japan",
+   "titleTag": "History of Japan Timeline: Interactive Map from Jōmon to Reiwa",
+   "description": "Explore the history of Japan on a 3D globe: Nara and Heian, the shoguns and samurai, Sekigahara, Perry, the Meiji Restoration, WW2 and modern Japan.",
+   "about": {
+    "name": "History of Japan",
+    "wikipedia": "https://en.wikipedia.org/wiki/History_of_Japan"
+   },
+   "intro": "A timeline of Japanese history on a 3D globe, from Jōmon pottery and Yayoi rice farming to Queen Himiko, the Kofun tombs and Prince Shōtoku; the Great Buddha of Nara and the Heian court of The Tale of Genji; the Kamakura shogunate, the Mongol invasions and the kamikaze; the Ashikaga, the Ōnin War and the warring states; Nobunaga, Hideyoshi and Ieyasu at Sekigahara; Edo and the closed country; Perry’s Black Ships, the Meiji Restoration and the Empire of Japan; the Second World War, the postwar constitution, the shinkansen and the 1964 Tokyo Olympics, the economic miracle, the 2011 earthquake and the Reiwa era - with every emperor of note, every shōgun and every prime minister since 1885."
+  }
+ },
+ {
   "id": "native-nations",
   "polities": [
    "Archaic Amerindian hunter-gatherers",
@@ -4254,6 +4621,76 @@
     "wikipedia": "https://en.wikipedia.org/wiki/Roman_Empire"
    },
    "intro": "A timeline of ancient Rome on a 3D globe, from the founding of the city in 753 BC through the Roman Republic, the Punic Wars and Hannibal, Julius Caesar and the Ides of March, to Augustus and the emperors who followed - Nero, Trajan, Hadrian, Marcus Aurelius and Constantine. Watch the borders of the Roman Empire grow to their greatest extent, split into East and West, and see why Rome fell in 476 while the Byzantine Empire lasted until 1453."
+  }
+ },
+ {
+  "id": "samurai",
+  "polities": [
+   "Yamato",
+   "Imperial Japan (Fujiwara)",
+   "Shogun Japan (Kamakura)",
+   "Japan",
+   "Japan (Warring States)",
+   "Tokugawa shogunate",
+   "Imperial Japan"
+  ],
+  "title": "History of the Samurai",
+  "iso": "JPN",
+  "view": [
+   136,
+   35.5
+  ],
+  "span": "939 – 1877",
+  "summary": "From the Taira and Minamoto through the shoguns, the warring states, Nagashino and Sekigahara to the 47 rōnin, the sword ban and the last stand at Shiroyama.",
+  "keywords": "samurai bushi bushido shogun shogunate daimyo ronin katana japan japanese warriors minamoto taira genpei kamakura sengoku nobunaga hideyoshi ieyasu sekigahara 47 ronin satsuma rebellion saigo takamori",
+  "scale": [
+   [
+    930,
+    0
+   ],
+   [
+    1180,
+    0.16
+   ],
+   [
+    1340,
+    0.3
+   ],
+   [
+    1467,
+    0.37
+   ],
+   [
+    1600,
+    0.6
+   ],
+   [
+    1703,
+    0.7
+   ],
+   [
+    1853,
+    0.78
+   ],
+   [
+    1877,
+    0.92
+   ],
+   [
+    1960,
+    1
+   ]
+  ],
+  "start": 1575,
+  "seo": {
+   "slug": "history-of-the-samurai",
+   "titleTag": "History of the Samurai: Interactive Timeline from the Genpei War to 1877",
+   "description": "Follow the samurai on a 3D globe: Taira and Minamoto, the shoguns, the Mongol invasions, the warring states, Sekigahara, the 47 rōnin and the Satsuma Rebellion.",
+   "about": {
+    "name": "Samurai",
+    "wikipedia": "https://en.wikipedia.org/wiki/Samurai"
+   },
+   "intro": "A timeline of the samurai on a 3D globe, from the first provincial warriors of the Heian period and the rivalry of the Taira and Minamoto in the Genpei War, Ichi-no-Tani and Dan-no-ura, to Minamoto no Yoritomo, the first shōgun, and the Kamakura shogunate that faced the Mongol invasions. Follow the Ashikaga, the Ōnin War and the Sengoku daimyō - Takeda Shingen and Uesugi Kenshin at Kawanakajima, Oda Nobunaga’s guns at Nagashino, the Honnō-ji incident, Hideyoshi’s sword hunt and Tokugawa Ieyasu’s victory at Sekigahara - then the long Edo peace of the 47 rōnin, Musashi and Hagakure, until the Boshin War, the sword ban of 1876 and Saigō Takamori’s last stand at Shiroyama in 1877."
   }
  },
  {

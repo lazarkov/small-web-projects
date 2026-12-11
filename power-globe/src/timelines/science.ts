@@ -1,4 +1,5 @@
 import { track } from '../analytics';
+import { t } from '../i18n';
 import { Lifelines } from '../lifelines';
 import { sequential } from '../palette';
 import { formatYear } from '../timescale';
@@ -18,23 +19,24 @@ export const SCIENCE: TimelineDef = {
     const { globe, painter, labels, tour } = ctx;
     let cached = 0;
     const note = (hit: boolean) => (cached += hit ? 1 : 0);
-    ctx.progress('Loading the discoveries', 0.25);
+    ctx.progress(t('Loading the discoveries'), 0.25);
     const discoveries = await loadDiscoveries(note);
-    ctx.progress('Loading the people who made them', 0.55);
+    ctx.progress(t('Loading the people who made them'), 0.55);
     const people = await loadPeople(note);
-    ctx.progress(cached === 2 ? 'Restored from this browser' : 'Drawing their lifelines', 0.85);
+    ctx.progress(cached === 2 ? t('Restored from this browser') : t('Drawing their lifelines'), 0.85);
 
     const byKey = new Map(people.map((p) => [p.key, p]));
     const scale = scienceScale();
     const end = (p: Discoverer) => p.death ?? NOW;
-    const life = (p: Discoverer) => `${formatYear(p.birth)} – ${p.death == null ? 'living' : formatYear(p.death)}`;
+    const life = (p: Discoverer) =>
+      p.death == null ? t('{from} – living', { from: formatYear(p.birth) }) : `${formatYear(p.birth)} – ${formatYear(p.death)}`;
     const ageIn = (p: Discoverer, year: number) => year - p.birth - (p.birth < 0 && year > 0 ? 1 : 0);
     const aliveIn = (year: number) => people.filter((p) => p.birth <= year && end(p) >= year);
     const featureName = new Map(painter.features.map((f) => [f.id, f.properties.name]));
     const bornIn = (p: Discoverer) => {
       if (p.lat == null || p.lon == null) return null;
-      const t = painter.modernAt(p.lon, p.lat);
-      return t ? featureName.get(t) ?? null : null;
+      const fid = painter.modernAt(p.lon, p.lat);
+      return fid ? featureName.get(fid) ?? null : null;
     };
 
     let selected: Discoverer | null = null;
@@ -63,7 +65,7 @@ export const SCIENCE: TimelineDef = {
         tooltip: $('tooltip'),
         placeTooltip,
         onSelect: (key) => select(byKey.get(key) ?? null, true, 'lifelines'),
-        label: 'Lifelines: each discoverer as a bar from birth to death, with a dot for each discovery',
+        label: t('Lifelines: each discoverer as a bar from birth to death, with a dot for each discovery'),
       }
     );
     const drawStrip = (): void => {
@@ -77,14 +79,14 @@ export const SCIENCE: TimelineDef = {
         .map((i) => {
           const d = discoveries[i];
           const ahead = d.year - year;
-          return ahead > 0 ? `${d.title} in ${ahead} yr` : d.title;
+          return ahead > 0 ? t('{title} in {n} yr', { title: d.title, n: ahead }) : d.title;
         })
         .join(' · ');
     }
 
     function renderList(year: number): void {
       const alive = aliveIn(year);
-      $('ranking-title').textContent = `Alive in ${formatYear(year)}`;
+      $('ranking-title').textContent = t('Alive in {year}', { year: formatYear(year) });
       const host = $<HTMLOListElement>('ranking');
       host.replaceChildren();
       if (alive.length === 0) {
@@ -92,8 +94,8 @@ export const SCIENCE: TimelineDef = {
         const li = document.createElement('li');
         li.className = 'rank-empire';
         li.textContent = next
-          ? `No discoverer alive. Next born: ${next.name}, ${formatYear(next.birth)}.`
-          : 'No discoverer alive.';
+          ? t('No discoverer alive. Next born: {name}, {year}.', { name: next.name, year: formatYear(next.birth) })
+          : t('No discoverer alive.');
         host.append(li);
         return;
       }
@@ -110,13 +112,13 @@ export const SCIENCE: TimelineDef = {
         name.textContent = p.name;
         const meta = document.createElement('span');
         meta.className = 'rank-meta';
-        meta.textContent = `${p.field} · age ${ageIn(p, year)} · ${contributions(p, year)}`;
+        meta.textContent = t('{field} · age {age} · {works}', { field: p.field, age: ageIn(p, year), works: contributions(p, year) });
         // How much of their life has passed by this year.
         const bar = document.createElement('span');
         bar.className = 'rank-bar';
-        const t = Math.min(1, (year - p.birth) / Math.max(1, end(p) - p.birth));
-        bar.style.width = `${Math.max(3, t * 100)}%`;
-        bar.style.background = sequential(t);
+        const done = Math.min(1, (year - p.birth) / Math.max(1, end(p) - p.birth));
+        bar.style.width = `${Math.max(3, done * 100)}%`;
+        bar.style.background = sequential(done);
         main.append(name, meta, bar);
         const value = document.createElement('span');
         value.className = 'rank-value';
@@ -149,16 +151,16 @@ export const SCIENCE: TimelineDef = {
       sub.className = 'detail-sub';
       const born = bornIn(p);
       const when = p.birth > year
-        ? `born ${p.birth - year} years after ${formatYear(year)}`
+        ? t('born {n} years after {year}', { n: p.birth - year, year: formatYear(year) })
         : end(p) < year
-          ? `died ${year - end(p)} years before ${formatYear(year)}`
-          : `aged ${ageIn(p, year)} in ${formatYear(year)}`;
-      sub.textContent = `${born ? `Born in today’s ${born} · ` : ''}${when}`;
+          ? t('died {n} years before {year}', { n: year - end(p), year: formatYear(year) })
+          : t('aged {age} in {year}', { age: ageIn(p, year), year: formatYear(year) });
+      sub.textContent = born ? t('Born in today’s {country} · {when}', { country: born, when }) : when;
       body.append(name, lived, sub);
 
       const h = document.createElement('p');
       h.className = 'detail-section';
-      h.textContent = p.works.length === 1 ? 'Contribution' : 'Contributions';
+      h.textContent = p.works.length === 1 ? t('Contribution') : t('Contributions');
       const ul = document.createElement('ul');
       ul.className = 'detail-discoveries';
       for (const i of p.works) {
@@ -169,7 +171,7 @@ export const SCIENCE: TimelineDef = {
         b.className = 'link-btn';
         b.textContent = `${formatYear(d.year)} · ${d.title}`;
         const age = ageIn(p, d.year);
-        b.title = Number.isFinite(age) ? `aged about ${age}` : '';
+        b.title = Number.isFinite(age) ? t('aged about {age}', { age }) : '';
         b.addEventListener('click', () => {
           track('event_open', { stop_title: d.title, stop_year: d.year, method: 'person_detail', person: p.name });
           tour.stop();
@@ -180,7 +182,7 @@ export const SCIENCE: TimelineDef = {
         if (with_.length) {
           const small = document.createElement('span');
           small.className = 'detail-with';
-          small.textContent = ` with ${with_.join(', ')}`;
+          small.textContent = ` ${t('with {names}', { names: with_.join(', ') })}`;
           li.append(small);
         }
         ul.append(li);
@@ -192,7 +194,7 @@ export const SCIENCE: TimelineDef = {
         a.href = `https://www.wikidata.org/wiki/${p.qid}`;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.textContent = 'More on Wikidata';
+        a.textContent = t('More on Wikidata');
         body.append(a);
       }
     }
@@ -217,42 +219,38 @@ export const SCIENCE: TimelineDef = {
         ...made.map((d) => ({ lon: d.lon, lat: d.lat, size: 0.18 })),
       ]);
       labels.set([
-        ...alive.map((p) => ({ lon: p.lon!, lat: p.lat!, name: p.name, sub: `age ${ageIn(p, year)}` })),
+        ...alive.map((p) => ({ lon: p.lon!, lat: p.lat!, name: p.name, sub: t('age {age}', { age: ageIn(p, year) }) })),
         ...[...made].reverse().slice(0, 6).map((d) => ({ lon: d.lon, lat: d.lat, name: d.title, sub: formatYear(d.year) })),
       ]);
       const living = aliveIn(year).length;
       $('year-note').textContent =
-        `${living} discoverer${living === 1 ? '' : 's'} alive · ${made.length} of ${discoveries.length} discoveries made.`;
+        living === 1
+          ? t('1 discoverer alive · {n} of {total} discoveries made.', { n: made.length, total: discoveries.length })
+          : t('{living} discoverers alive · {n} of {total} discoveries made.', { living, n: made.length, total: discoveries.length });
       renderList(year);
       renderDetail(year);
       drawStrip();
     }
 
     // ------------------------------------------------- "How it works" sheet
-    $('how').innerHTML = `
-      <h3>How this timeline works</h3>
-      <p class="hint">Above the slider, each person behind a discovery is a bar from birth to
-      death, with a red dot for each discovery - hover for who, click to open their life. The
-      list shows who is alive in the chosen year, how far through their life they are, and what
-      they found or will find. Play visits the discoveries in order; each card names its makers.</p>`;
-    renderLegend('born', 'end of life');
+    $('how').innerHTML = ['', t('<h3>How this timeline works</h3>'), t(`<p class="hint">Above the slider, each person behind a discovery is a bar from birth to death, with a red dot for each discovery - hover for who, click to open their life. The list shows who is alive in the chosen year, how far through their life they are, and what they found or will find. Play visits the discoveries in order; each card names its makers.</p>`)].join('\n      ');
+    renderLegend(t('born'), t('end of life'));
     renderKey([
-      ['key-life', 'a life, birth to death'],
-      ['key-dot key-work', 'a discovery'],
-      ['key-dot', 'discovery mark - click, or press Play'],
+      ['key-life', t('a life, birth to death')],
+      ['key-dot key-work', t('a discovery')],
+      ['key-dot', t('discovery mark - click, or press Play')],
     ]);
     renderSources([
       {
-        label: 'Life dates & birthplaces',
-        cite: 'Laouenan et al., A cross-verified database of notable people, Scientific Data (2022), CC BY-SA 4.0; a few added or updated by hand',
+        label: t('Life dates & birthplaces'),
+        cite: t('Laouenan et al., A cross-verified database of notable people, Scientific Data (2022), CC BY-SA 4.0; a few added or updated by hand'),
       },
-      { label: 'Discoveries', cite: 'Written for this timeline; ancient dates are the conventional estimates' },
+      { label: t('Discoveries'), cite: t('Written for this timeline; ancient dates are the conventional estimates') },
       ...SHARED_SOURCES,
     ]);
-    $('caveats').textContent =
-      'A selection of 81 discoveries and the 102 people named behind them - not a complete ' +
-      'history, and it leans toward what is most often taught today. Ancient life dates are ' +
-      'estimates; where only a birth year is known, a lifespan of 70 is assumed. Borders are the historical snapshot at or before the year.';
+    $('caveats').textContent = t(
+      'A selection of 81 discoveries and the 102 people named behind them - not a complete history, and it leans toward what is most often taught today. Ancient life dates are estimates; where only a birth year is known, a lifespan of 70 is assumed. Borders are the historical snapshot at or before the year.'
+    );
 
     $('detail-close').addEventListener('click', () => select(null, false, 'close_button'));
     ctx.onEscape(() => select(null, false, 'escape'));

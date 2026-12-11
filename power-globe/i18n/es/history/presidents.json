@@ -1,0 +1,429 @@
+{
+ "leaders": [
+  [
+   "George Washington",
+   "Presidente"
+  ],
+  [
+   "John Adams",
+   "Presidente"
+  ],
+  [
+   "Thomas Jefferson",
+   "Presidente"
+  ],
+  [
+   "James Madison",
+   "Presidente"
+  ],
+  [
+   "James Monroe",
+   "Presidente"
+  ],
+  [
+   "John Quincy Adams",
+   "Presidente"
+  ],
+  [
+   "Andrew Jackson",
+   "Presidente"
+  ],
+  [
+   "Martin Van Buren",
+   "Presidente"
+  ],
+  [
+   "William Henry Harrison",
+   "Presidente"
+  ],
+  [
+   "John Tyler",
+   "Presidente"
+  ],
+  [
+   "James K. Polk",
+   "Presidente"
+  ],
+  [
+   "Zachary Taylor",
+   "Presidente"
+  ],
+  [
+   "Millard Fillmore",
+   "Presidente"
+  ],
+  [
+   "Franklin Pierce",
+   "Presidente"
+  ],
+  [
+   "James Buchanan",
+   "Presidente"
+  ],
+  [
+   "Abraham Lincoln",
+   "Presidente"
+  ],
+  [
+   "Andrew Johnson",
+   "Presidente"
+  ],
+  [
+   "Ulysses S. Grant",
+   "Presidente"
+  ],
+  [
+   "Rutherford B. Hayes",
+   "Presidente"
+  ],
+  [
+   "James A. Garfield",
+   "Presidente"
+  ],
+  [
+   "Chester A. Arthur",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "Benjamin Harrison",
+   "Presidente"
+  ],
+  [
+   "Grover Cleveland",
+   "Presidente"
+  ],
+  [
+   "William McKinley",
+   "Presidente"
+  ],
+  [
+   "Theodore Roosevelt",
+   "Presidente"
+  ],
+  [
+   "William Howard Taft",
+   "Presidente"
+  ],
+  [
+   "Woodrow Wilson",
+   "Presidente"
+  ],
+  [
+   "Warren G. Harding",
+   "Presidente"
+  ],
+  [
+   "Calvin Coolidge",
+   "Presidente"
+  ],
+  [
+   "Herbert Hoover",
+   "Presidente"
+  ],
+  [
+   "Franklin D. Roosevelt",
+   "Presidente"
+  ],
+  [
+   "Harry S. Truman",
+   "Presidente"
+  ],
+  [
+   "Dwight D. Eisenhower",
+   "Presidente"
+  ],
+  [
+   "John F. Kennedy",
+   "Presidente"
+  ],
+  [
+   "Lyndon B. Johnson",
+   "Presidente"
+  ],
+  [
+   "Richard Nixon",
+   "Presidente"
+  ],
+  [
+   "Gerald Ford",
+   "Presidente"
+  ],
+  [
+   "Jimmy Carter",
+   "Presidente"
+  ],
+  [
+   "Ronald Reagan",
+   "Presidente"
+  ],
+  [
+   "George H. W. Bush",
+   "Presidente"
+  ],
+  [
+   "Bill Clinton",
+   "Presidente"
+  ],
+  [
+   "George W. Bush",
+   "Presidente"
+  ],
+  [
+   "Barack Obama",
+   "Presidente"
+  ],
+  [
+   "Donald Trump",
+   "Presidente"
+  ],
+  [
+   "Joe Biden",
+   "Presidente"
+  ],
+  [
+   "Donald Trump",
+   "Presidente"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Washington presta juramento",
+   "place": "Federal Hall (Nueva York)",
+   "story": "George Washington juró como primer presidente en el balcón del Federal Hall. Al retirarse tras dos mandatos, sentó un precedente que se mantuvo hasta 1940."
+  },
+  {
+   "title": "Las Leyes de Extranjería y Sedición",
+   "place": "Filadelfia",
+   "story": "Durante una guerra naval no declarada con Francia, John Adams firmó leyes contra las críticas \"sediciosas\" al gobierno. La reacción ayudó a Jefferson a ganar las elecciones de 1800."
+  },
+  {
+   "title": "La compra de Luisiana",
+   "place": "Nueva Orleans",
+   "story": "Thomas Jefferson compró por 15 millones de dólares la reclamación francesa sobre unos 2,1 millones de km² al oeste del Misisipi, lo que casi duplicó el tamaño del país."
+  },
+  {
+   "title": "La guerra de 1812",
+   "place": "Washington D. C.",
+   "story": "A petición de James Madison, el Congreso declaró la guerra a Gran Bretaña por las restricciones comerciales y el reclutamiento forzoso de marineros. Las tropas británicas incendiaron Washington en 1814 antes de que la paz restableciera las antiguas fronteras."
+  },
+  {
+   "title": "La Doctrina Monroe",
+   "place": "Washington D. C.",
+   "story": "En su mensaje anual, James Monroe advirtió a Europa contra nuevas colonizaciones en América: un principio que guió la política exterior de EE. UU. durante un siglo."
+  },
+  {
+   "title": "El Arancel de las Abominaciones",
+   "place": "Washington D. C.",
+   "story": "John Quincy Adams firmó un fuerte arancel proteccionista al que los estados del Sur se opusieron con dureza, lo que preparó la crisis de la Nulificación unos años después."
+  },
+  {
+   "title": "La Ley de Traslado Forzoso de los Indios",
+   "place": "Washington D. C.",
+   "story": "Andrew Jackson firmó una ley para trasladar a las naciones nativas al oeste del Misisipi. Decenas de miles fueron expulsados de sus tierras, y miles murieron en el camino."
+  },
+  {
+   "title": "El pánico de 1837",
+   "place": "Nueva York",
+   "story": "Semanas después de que Martin Van Buren asumiera el cargo, los bancos de Nueva York dejaron de pagar en oro y plata, lo que desató una depresión que duró casi todo su mandato."
+  },
+  {
+   "title": "Treinta y un días",
+   "place": "Washington D. C.",
+   "story": "William Henry Harrison pronunció el discurso inaugural más largo registrado y murió un mes después: el primer presidente fallecido en el cargo y la presidencia más corta."
+  },
+  {
+   "title": "La anexión de Texas",
+   "place": "Washington D. C.",
+   "story": "En sus últimos días en el cargo, John Tyler firmó una resolución conjunta del Congreso que ofrecía anexionar la República de Texas, que se unió a la Unión en diciembre."
+  },
+  {
+   "title": "La guerra con México",
+   "place": "Washington D. C.",
+   "story": "James K. Polk llevó al país a la guerra con México. El tratado de paz de 1848 añadió California y la mayor parte del Suroeste a Estados Unidos."
+  },
+  {
+   "title": "Taylor muere en el cargo",
+   "place": "Washington D. C.",
+   "story": "Zachary Taylor, héroe de guerra que se oponía a extender la esclavitud a los nuevos territorios, murió tras 16 meses en el cargo mientras el Congreso debatía el futuro del Oeste."
+  },
+  {
+   "title": "El Compromiso de 1850",
+   "place": "Washington D. C.",
+   "story": "Millard Fillmore firmó un paquete de leyes que admitió a California como estado libre y promulgó una dura Ley de Esclavos Fugitivos, lo que aplazó una década la crisis entre el Norte y el Sur."
+  },
+  {
+   "title": "La Ley Kansas-Nebraska",
+   "place": "Territorio de Kansas",
+   "story": "Franklin Pierce firmó una ley que dejaba a los colonos decidir sobre la esclavitud en Kansas y Nebraska, anuló el Compromiso de Misuri y desembocó en la violencia del \"Kansas sangrante\"."
+  },
+  {
+   "title": "La sentencia Dred Scott",
+   "place": "Washington D. C.",
+   "story": "Dos días después de que James Buchanan asumiera el cargo, el Tribunal Supremo dictaminó que los afroamericanos no podían ser ciudadanos. Al final de su mandato, siete estados se habían separado."
+  },
+  {
+   "title": "La Proclamación de Emancipación",
+   "place": "Washington D. C.",
+   "story": "Abraham Lincoln declaró libres a los esclavizados de los estados rebeldes y abrió el ejército de la Unión a los soldados negros. Fue asesinado en abril de 1865, días después de la rendición de Lee."
+  },
+  {
+   "title": "El primer juicio político a un presidente",
+   "place": "Capitolio de EE. UU.",
+   "story": "Enfrentado al Congreso por la Reconstrucción, Andrew Johnson fue el primer presidente sometido a juicio político por la Cámara. El Senado lo absolvió por un solo voto."
+  },
+  {
+   "title": "La Decimoquinta Enmienda",
+   "place": "Washington D. C.",
+   "story": "Con Ulysses S. Grant, la Constitución prohibió negar el voto por motivos de raza, y las tropas y los fiscales federales actuaron contra el Ku Klux Klan."
+  },
+  {
+   "title": "El fin de la Reconstrucción",
+   "place": "Nueva Orleans",
+   "story": "Tras unas elecciones disputadas, Rutherford B. Hayes retiró las últimas tropas federales de los capitolios del Sur, puso fin a la Reconstrucción y dejó sin protección los derechos civiles de los afroamericanos durante décadas."
+  },
+  {
+   "title": "Disparan a Garfield",
+   "place": "Washington D. C.",
+   "story": "A los cuatro meses de mandato, James A. Garfield recibió un disparo en una estación de tren de Washington a manos de un aspirante a cargo público despechado. Murió once semanas después."
+  },
+  {
+   "title": "La reforma de la función pública",
+   "place": "Washington D. C.",
+   "story": "Chester A. Arthur, antiguo producto del sistema de clientelismo, firmó la Ley Pendleton, que obligaba a cubrir muchos empleos federales por mérito mediante examen."
+  },
+  {
+   "title": "La Estatua de la Libertad",
+   "place": "Puerto de Nueva York",
+   "story": "Grover Cleveland inauguró la Estatua de la Libertad, un regalo de Francia. Llegaría a vetar más leyes que ningún presidente anterior."
+  },
+  {
+   "title": "La Ley Sherman Antimonopolio",
+   "place": "Washington D. C.",
+   "story": "Benjamin Harrison firmó la primera ley federal contra los monopolios. Seis estados se unieron a la Unión durante su mandato, más que con ningún otro presidente."
+  },
+  {
+   "title": "La huelga Pullman",
+   "place": "Chicago",
+   "story": "En su segundo mandato, no consecutivo, y en plena depresión, Grover Cleveland envió tropas federales para sofocar una huelga ferroviaria nacional que había empezado en la fábrica Pullman."
+  },
+  {
+   "title": "La guerra hispano-estadounidense",
+   "place": "La Habana",
+   "story": "Tras la explosión del USS Maine en el puerto de La Habana, William McKinley entró en guerra con España. La victoria puso Puerto Rico, Guam y Filipinas bajo control de EE. UU."
+  },
+  {
+   "title": "El canal de Panamá",
+   "place": "Corte Culebra (Panamá)",
+   "story": "Theodore Roosevelt apoyó la independencia de Panamá y se hizo cargo del proyecto del canal. El canal se abrió en 1914 y unió el Atlántico y el Pacífico."
+  },
+  {
+   "title": "El impuesto sobre la renta",
+   "place": "Washington D. C.",
+   "story": "La Decimosexta Enmienda, que William Howard Taft había respaldado, se ratificó semanas antes de que dejara el cargo y permitió un impuesto federal sobre la renta."
+  },
+  {
+   "title": "Estados Unidos entra en la Primera Guerra Mundial",
+   "place": "Washington D. C.",
+   "story": "A petición de Woodrow Wilson, el Congreso declaró la guerra a Alemania. Tras la guerra defendió la Sociedad de Naciones, a la que el Senado se negó a adherirse."
+  },
+  {
+   "title": "El escándalo Teapot Dome",
+   "place": "Teapot Dome (Wyoming)",
+   "story": "El secretario del Interior de Warren G. Harding arrendó en secreto reservas federales de petróleo a cambio de sobornos. Harding murió en el cargo en 1923, cuando el escándalo salía a la luz."
+  },
+  {
+   "title": "Ciudadanía para los nativos americanos",
+   "place": "Washington D. C.",
+   "story": "Calvin Coolidge firmó la Ley de Ciudadanía India, que concedió la ciudadanía estadounidense a todos los nativos americanos nacidos en el país, en una década de auge económico."
+  },
+  {
+   "title": "El crac de Wall Street",
+   "place": "Nueva York",
+   "story": "Siete meses después de que Herbert Hoover asumiera el cargo, la bolsa se hundió y comenzó la Gran Depresión. En 1933, el desempleo afectaba a cerca de una cuarta parte de la población activa."
+  },
+  {
+   "title": "El New Deal",
+   "place": "Washington D. C.",
+   "story": "Los programas de Franklin D. Roosevelt (Seguridad Social, obras públicas, regulación bancaria) transformaron el gobierno. Elegido cuatro veces, guió al país durante la Segunda Guerra Mundial."
+  },
+  {
+   "title": "La bomba atómica",
+   "place": "Hiroshima",
+   "story": "Meses después de asumir el cargo, Harry S. Truman ordenó lanzar bombas atómicas sobre Hiroshima y Nagasaki, y Japón se rindió. Siguió la Guerra Fría."
+  },
+  {
+   "title": "Little Rock",
+   "place": "Little Rock (Arkansas)",
+   "story": "Dwight D. Eisenhower envió a la 101.ª División Aerotransportada para escoltar a nueve estudiantes negros al Instituto Central, haciendo cumplir la sentencia del Tribunal Supremo contra la segregación escolar."
+  },
+  {
+   "title": "La crisis de los misiles de Cuba",
+   "place": "Cuba",
+   "story": "John F. Kennedy impuso una cuarentena naval tras descubrirse misiles soviéticos en Cuba, y los soviéticos los retiraron. Kennedy fue asesinado en Dallas al año siguiente."
+  },
+  {
+   "title": "La Ley de Derechos Civiles",
+   "place": "Washington D. C.",
+   "story": "Lyndon B. Johnson firmó una ley que prohibía la segregación y la discriminación laboral. Su mandato trajo también la Ley de Derecho al Voto, Medicare y la escalada de la guerra de Vietnam."
+  },
+  {
+   "title": "Dimisión de Nixon",
+   "place": "Washington D. C.",
+   "story": "Ante un probable juicio político por el encubrimiento del Watergate, Richard Nixon se convirtió en el único presidente que ha dimitido. Su mandato también había visto la apertura a China."
+  },
+  {
+   "title": "El indulto a Nixon",
+   "place": "Washington D. C.",
+   "story": "Gerald Ford, el único presidente que nunca fue elegido ni presidente ni vicepresidente, concedió a Nixon un indulto total un mes después de asumir el cargo."
+  },
+  {
+   "title": "Los Acuerdos de Camp David",
+   "place": "Camp David (Maryland)",
+   "story": "Jimmy Carter medió en trece días de conversaciones entre Egipto e Israel que condujeron a un tratado de paz al año siguiente."
+  },
+  {
+   "title": "\"¡Derribe este muro!\"",
+   "place": "Puerta de Brandeburgo (Berlín)",
+   "story": "Ronald Reagan desafió a Mijaíl Gorbachov a abrir el Muro de Berlín. Meses después, ambos firmaron un tratado que eliminaba los misiles nucleares de alcance intermedio."
+  },
+  {
+   "title": "La guerra del Golfo",
+   "place": "Kuwait",
+   "story": "George H. W. Bush encabezó una coalición de 35 naciones que expulsó al ejército iraquí de Kuwait. La Unión Soviética se disolvió ese mismo año, y terminó la Guerra Fría."
+  },
+  {
+   "title": "Juicio político a Clinton",
+   "place": "Capitolio de EE. UU.",
+   "story": "Durante un largo auge económico y los primeros superávits presupuestarios federales en décadas, la Cámara sometió a juicio político a Bill Clinton. El Senado lo absolvió en 1999."
+  },
+  {
+   "title": "El 11 de septiembre",
+   "place": "Nueva York",
+   "story": "Los atentados de Al Qaeda mataron a casi 3000 personas. George W. Bush respondió con las guerras de Afganistán y, desde 2003, de Irak."
+  },
+  {
+   "title": "La Ley de Atención Médica Asequible",
+   "place": "Washington D. C.",
+   "story": "Barack Obama, el primer presidente afroamericano, firmó una ley sanitaria que amplió la cobertura de seguros, tras llegar al cargo en plena crisis financiera de 2008."
+  },
+  {
+   "title": "La pandemia de COVID-19",
+   "place": "Washington D. C.",
+   "story": "Donald Trump declaró la emergencia nacional al extenderse la COVID-19. Su primer mandato trajo también una gran reforma fiscal y tres nombramientos para el Tribunal Supremo."
+  },
+  {
+   "title": "La retirada de Afganistán",
+   "place": "Kabul",
+   "story": "Joe Biden puso fin a 20 años de presencia militar de EE. UU. en Afganistán; el último vuelo salió del aeropuerto de Kabul mientras los talibanes tomaban el poder. También firmó una gran ley de infraestructuras."
+  },
+  {
+   "title": "Un segundo mandato no consecutivo",
+   "place": "Capitolio de EE. UU.",
+   "story": "Donald Trump volvió a jurar el cargo, el primer presidente desde Grover Cleveland con mandatos no consecutivos. El frío trasladó la ceremonia al interior, a la Rotonda del Capitolio."
+  }
+ ]
+}

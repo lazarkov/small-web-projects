@@ -1,3 +1,5 @@
+import { redirectToChosenLanguage, setupLanguagePicker } from './lang-picker';
+import { isEnglish, LANG, LANG_PATH, t } from './i18n';
 import './style.css';
 import { initAnalytics, settle, track, trackAllClicks, trackBeforeLeaving, trackErrors } from './analytics';
 import { cachedJson } from './cache';
@@ -43,13 +45,15 @@ const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) 
 const PAGE_TIMELINE = document.documentElement.dataset.timeline;
 /** An event's page (/world-war-2/1941-attack-on-pearl-harbor/) opens at its card. */
 const PAGE_EVENT = document.documentElement.dataset.event ?? new URLSearchParams(location.search).get('event');
+// Links stay in the page's language: /de/... pages link to /de/... (the dev server keeps ?lang=).
+const DEV_LANG = isEnglish ? '' : `&lang=${LANG}`;
 function timelineHref(t: TimelineDef | null, extra?: string): string {
-  if (import.meta.env.DEV) return t ? `?timeline=${t.id}${extra ? `&${extra}` : ''}` : './';
-  return t ? `${SEO[t.id]?.slug ?? t.id}/${extra ? `?${extra}` : ''}` : './';
+  if (import.meta.env.DEV) return t ? `?timeline=${t.id}${extra ? `&${extra}` : ''}${DEV_LANG}` : isEnglish ? './' : `?lang=${LANG}`;
+  return t ? `${LANG_PATH}${SEO[t.id]?.slug ?? t.id}/${extra ? `?${extra}` : ''}` : `./${LANG_PATH}`;
 }
 function eventHref(timelineId: string, slug: string): string {
-  if (import.meta.env.DEV) return `?timeline=${timelineId}&event=${slug}`;
-  return `${SEO[timelineId]?.slug ?? timelineId}/${slug}/`;
+  if (import.meta.env.DEV) return `?timeline=${timelineId}&event=${slug}${DEV_LANG}`;
+  return `${LANG_PATH}${SEO[timelineId]?.slug ?? timelineId}/${slug}/`;
 }
 /** Whether the tour may start by itself: not for people who prefer reduced motion. */
 const motionOk = (): boolean => !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,6 +67,8 @@ async function main(): Promise<void> {
     location.replace(new URL(timelineHref(def), document.baseURI).href);
     return;
   }
+  if (redirectToChosenLanguage()) return;
+  setupLanguagePicker();
   const started = performance.now();
   void initAnalytics(def?.id ?? null);
   trackAllClicks();
@@ -77,8 +83,8 @@ async function main(): Promise<void> {
     step.textContent = text;
     bar.style.width = `${Math.round(Math.min(1, done) * 100)}%`;
   };
-  $('loading-title').textContent = def ? def.title : 'Timelines';
-  progress('Loading the globe', 0.05);
+  $('loading-title').textContent = def ? def.title : t('Timelines');
+  progress(t('Loading the globe'), 0.05);
 
   const world = await cachedJson<WorldTopology>('world', 'data/world.json');
   const painter = new SurfacePainter(world);
@@ -224,7 +230,7 @@ async function main(): Promise<void> {
   }
 
   // Built pages carry a title written for search results; keep it.
-  if (!PAGE_TIMELINE) document.title = `${def.title} · Timelines`;
+  if (!PAGE_TIMELINE) document.title = t('{title} · Timelines', { title: def.title });
   $('timeline-title').textContent = def.title;
   if (def.ownStage) document.body.classList.add('own-stage');
   await def.mount(ctx);
@@ -239,7 +245,7 @@ async function main(): Promise<void> {
   const quiz = document.body.classList.contains('quiz-mode');
   setupCardShare(tour, def, quiz ? null : PAGE_EVENT, motionOk());
   if (!quiz && !PAGE_EVENT && motionOk()) autoplay(tour);
-  progress('Ready', 1);
+  progress(t('Ready'), 1);
   track('timeline_load', {
     load_ms: Math.round(performance.now() - started),
     start_year: Math.round(year),
@@ -356,10 +362,13 @@ function setupPicker(current: TimelineDef | null): void {
   // Under the featured list: how many more there are, and a few to try.
   const more = $('picker-more');
   const hidden = TIMELINES.filter((t) => !FEATURED.includes(t.id));
-  more.textContent = `${hidden.length} more timelines - search for them, e.g. ${hidden
-    .slice(0, 3)
-    .map((t) => t.title.replace(/^The /, ''))
-    .join(', ')}.`;
+  more.textContent = t('{n} more timelines - search for them, e.g. {examples}.', {
+    n: hidden.length,
+    examples: hidden
+      .slice(0, 3)
+      .map((x) => x.title.replace(/^The /, ''))
+      .join(', '),
+  });
 
   search.addEventListener('input', () => {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -407,5 +416,5 @@ main().catch((err) => {
   console.error(err);
   track('timeline_load_failed', { description: String((err as Error)?.message ?? err) });
   const el = document.getElementById('loading-step');
-  if (el) el.textContent = 'Could not load this timeline. Run `npm run data` first.';
+  if (el) el.textContent = t('Could not load this timeline. Run `npm run data` first.');
 });

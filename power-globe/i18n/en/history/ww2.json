@@ -1,0 +1,284 @@
+{
+ "leaders": [
+  [
+   "Fascist Italy",
+   "Axis power, until Mussolini fell"
+  ],
+  [
+   "Nazi Germany",
+   "Axis power, until its surrender"
+  ],
+  [
+   "Empire of Japan",
+   "Axis power, until its surrender"
+  ],
+  [
+   "Slovak State",
+   "German client state"
+  ],
+  [
+   "Protectorate of Bohemia and Moravia",
+   "German protectorate"
+  ],
+  [
+   "Mengjiang",
+   "Japanese puppet state"
+  ],
+  [
+   "Wang Jingwei regime",
+   "Japanese puppet state"
+  ],
+  [
+   "Vichy France",
+   "Collaborationist regime"
+  ],
+  [
+   "Free France",
+   "Government in exile"
+  ],
+  [
+   "Independent State of Croatia",
+   "Axis puppet state"
+  ],
+  [
+   "State of Burma",
+   "Japanese puppet state"
+  ],
+  [
+   "Italian Social Republic",
+   "German puppet state"
+  ],
+  [
+   "Second Philippine Republic",
+   "Japanese puppet state"
+  ],
+  [
+   "Lebanon",
+   "New independent state"
+  ],
+  [
+   "Republic of Iceland",
+   "New republic"
+  ],
+  [
+   "Indonesia",
+   "Declared independence"
+  ],
+  [
+   "Democratic Republic of Vietnam",
+   "Declared independence"
+  ]
+ ],
+ "events": [
+  {
+   "title": "The Marco Polo Bridge",
+   "place": "Near Beijing",
+   "story": "A night clash between Chinese and Japanese troops outside Beijing escalated into full-scale war between Japan and China - for many historians, the true start of World War II in Asia."
+  },
+  {
+   "title": "The Nanjing Massacre",
+   "place": "Nanjing",
+   "story": "After capturing China’s capital, Japanese troops killed civilians and prisoners of war over six weeks. Estimates of the dead range from tens of thousands to more than 200,000."
+  },
+  {
+   "title": "The Anschluss",
+   "place": "Vienna",
+   "story": "German troops marched into Austria unopposed, and Hitler annexed his birth country into the Reich."
+  },
+  {
+   "title": "The Munich Agreement",
+   "place": "Munich",
+   "story": "Britain and France let Germany take Czechoslovakia’s Sudetenland in hope of avoiding war. Chamberlain promised \"peace for our time\"; within six months Hitler seized the rest of the Czech lands."
+  },
+  {
+   "title": "The Slovak State",
+   "place": "Bratislava",
+   "story": "As Germany dismantled Czechoslovakia, Slovakia declared itself a separate state under Jozef Tiso - nominally independent, in practice a German client allied with the Reich."
+  },
+  {
+   "title": "The Protectorate of Bohemia and Moravia",
+   "place": "Prague",
+   "story": "A day after Slovakia broke away, German troops occupied the Czech lands and Hitler proclaimed them a protectorate of the Reich from Prague Castle."
+  },
+  {
+   "title": "The Nazi-Soviet Pact",
+   "place": "Moscow",
+   "story": "Hitler and Stalin signed a non-aggression pact whose secret protocol divided Poland, the Baltic states and Finland between them."
+  },
+  {
+   "title": "Germany invades Poland",
+   "place": "Westerplatte",
+   "story": "German forces crossed into Poland at dawn. Britain and France declared war two days later, and the Soviet Union invaded from the east on September 17."
+  },
+  {
+   "title": "Blitzkrieg in the West",
+   "place": "Sedan",
+   "story": "Germany struck the Netherlands, Belgium and France. Panzers broke through the Ardennes at Sedan, and France fell in six weeks."
+  },
+  {
+   "title": "Dunkirk",
+   "place": "Dunkirk",
+   "story": "Warships and hundreds of civilian \"little ships\" lifted some 338,000 British and French soldiers off the beaches as the Germans closed in."
+  },
+  {
+   "title": "The Battle of Britain",
+   "place": "London",
+   "story": "The Royal Air Force fought off the Luftwaffe through the summer and fall, forcing Hitler to shelve his invasion of Britain. The Blitz on British cities followed."
+  },
+  {
+   "title": "Vichy France",
+   "place": "Vichy",
+   "story": "After France’s defeat, its parliament voted full powers to Marshal Pétain. His regime, based in the spa town of Vichy, ruled the unoccupied south and collaborated with Germany."
+  },
+  {
+   "title": "The Independent State of Croatia",
+   "place": "Zagreb",
+   "story": "As the Axis invaded Yugoslavia, the fascist Ustaše proclaimed a Croatian state in Zagreb - an Axis puppet that persecuted Serbs, Jews and Roma."
+  },
+  {
+   "title": "Operation Barbarossa",
+   "place": "Brest, Belarus",
+   "story": "More than three million Axis troops invaded the Soviet Union along a front from the Baltic to the Black Sea - the largest invasion in history."
+  },
+  {
+   "title": "The Siege of Leningrad",
+   "place": "Leningrad",
+   "story": "German and Finnish forces cut off Leningrad for 872 days. Hundreds of thousands of civilians died, most of them from starvation."
+  },
+  {
+   "title": "Pearl Harbor",
+   "place": "Pearl Harbor, Hawaii",
+   "story": "Japanese carrier planes struck the US Pacific Fleet on a Sunday morning, killing 2,403 Americans. The next day the United States declared war on Japan."
+  },
+  {
+   "title": "The Wannsee Conference",
+   "place": "Wannsee, Berlin",
+   "story": "Senior Nazi officials met to coordinate the \"Final Solution\", the systematic murder of Europe’s Jews. The Holocaust killed six million Jews and millions of others."
+  },
+  {
+   "title": "Japanese American internment",
+   "place": "Washington, D.C.",
+   "story": "Executive Order 9066 led to the forced removal of about 120,000 people of Japanese descent from the West Coast to camps - most of them US citizens."
+  },
+  {
+   "title": "The Battle of Midway",
+   "place": "Midway Atoll",
+   "story": "Forewarned by codebreakers, US dive bombers sank four Japanese carriers in a single day, turning the tide of the war in the Pacific."
+  },
+  {
+   "title": "Guadalcanal",
+   "place": "Solomon Islands",
+   "story": "US Marines landed on Guadalcanal in the first major Allied offensive against Japan, beginning six months of jungle and naval battles."
+  },
+  {
+   "title": "El Alamein",
+   "place": "El Alamein, Egypt",
+   "story": "Montgomery’s Eighth Army broke Rommel’s Afrika Korps in the Egyptian desert. Days later Allied troops landed in Morocco and Algeria."
+  },
+  {
+   "title": "Stalingrad",
+   "place": "Stalingrad",
+   "story": "After five months of street fighting and encirclement, the German Sixth Army surrendered - about 91,000 men went into captivity. The Eastern Front turned."
+  },
+  {
+   "title": "The Warsaw Ghetto Uprising",
+   "place": "Warsaw",
+   "story": "Jewish fighters with a few pistols and homemade bombs resisted the deportation of the ghetto to Treblinka for almost a month before it was burned to the ground."
+  },
+  {
+   "title": "Kursk",
+   "place": "Kursk",
+   "story": "Germany’s last great offensive in the East became one of the largest tank battles ever fought. The Red Army held, then drove west."
+  },
+  {
+   "title": "The invasion of Sicily",
+   "place": "Gela, Sicily",
+   "story": "American and British forces landed in Sicily. Within weeks Mussolini was deposed, and in September Italy surrendered as the Allies fought onto the mainland."
+  },
+  {
+   "title": "Lebanon’s independence",
+   "place": "Beirut",
+   "story": "Free French authorities arrested Lebanon’s new government for ending the French mandate; protests forced their release on 22 November, now Lebanon’s Independence Day."
+  },
+  {
+   "title": "D-Day",
+   "place": "Omaha Beach, Normandy",
+   "story": "About 156,000 Allied troops crossed the English Channel and stormed five beaches in Normandy - the largest seaborne invasion in history. Paris was liberated in August."
+  },
+  {
+   "title": "The Republic of Iceland",
+   "place": "Þingvellir",
+   "story": "With Denmark under German occupation, Iceland ended its union with the Danish crown and declared a republic at Þingvellir, site of its ancient parliament."
+  },
+  {
+   "title": "The liberation of Paris",
+   "place": "Paris",
+   "story": "The French Resistance rose and Free French and American troops entered the city. De Gaulle walked down the Champs-Élysées the next day."
+  },
+  {
+   "title": "Leyte Gulf",
+   "place": "Leyte Gulf, Philippines",
+   "story": "In the largest naval battle in history, the US Navy crushed the Japanese fleet off the Philippines. Japan launched its first organized kamikaze attacks."
+  },
+  {
+   "title": "The Battle of the Bulge",
+   "place": "Bastogne, Belgium",
+   "story": "Germany’s surprise winter offensive in the Ardennes became the largest battle the US Army fought in the war. The 101st Airborne held out, surrounded, at Bastogne."
+  },
+  {
+   "title": "Auschwitz liberated",
+   "place": "Oświęcim, Poland",
+   "story": "Soviet soldiers found about 7,000 prisoners left alive at Auschwitz, where some 1.1 million people, most of them Jews, had been murdered."
+  },
+  {
+   "title": "The Yalta Conference",
+   "place": "Yalta, Crimea",
+   "story": "Roosevelt, Churchill and Stalin planned the defeat and occupation of Germany, the United Nations and the Soviet entry into the war against Japan."
+  },
+  {
+   "title": "Iwo Jima",
+   "place": "Iwo Jima",
+   "story": "US Marines fought for five weeks for this volcanic island; nearly 7,000 Americans died. The photo of the flag raising on Mount Suribachi became an icon."
+  },
+  {
+   "title": "Okinawa",
+   "place": "Okinawa",
+   "story": "The bloodiest battle of the Pacific War lasted nearly three months, killing more than 12,000 Americans, most of the Japanese defenders and tens of thousands of Okinawan civilians."
+  },
+  {
+   "title": "The fall of Berlin",
+   "place": "Berlin",
+   "story": "The Red Army fought its way into Berlin. Hitler killed himself in his bunker on April 30, and the city’s garrison surrendered two days later."
+  },
+  {
+   "title": "Germany surrenders",
+   "place": "Reims",
+   "story": "Germany signed an unconditional surrender, effective May 8 - Victory in Europe Day, celebrated in crowds from Times Square to Red Square."
+  },
+  {
+   "title": "Hiroshima",
+   "place": "Hiroshima",
+   "story": "A single American B-29 dropped the first atomic bomb used in war, the product of the Manhattan Project. Around 70,000 people died at once, and many more by the end of the year."
+  },
+  {
+   "title": "Nagasaki",
+   "place": "Nagasaki",
+   "story": "A second atomic bomb destroyed much of Nagasaki, a day after the Soviet Union declared war on Japan and invaded Manchuria."
+  },
+  {
+   "title": "Indonesia declares independence",
+   "place": "Jakarta",
+   "story": "Two days after Japan’s surrender, Sukarno and Mohammad Hatta proclaimed Indonesia’s independence in Jakarta; four years of war with the Dutch followed."
+  },
+  {
+   "title": "Japan surrenders",
+   "place": "Tokyo Bay",
+   "story": "Japan’s envoys signed the instrument of surrender aboard the USS Missouri, with General MacArthur presiding. The deadliest war in history was over."
+  },
+  {
+   "title": "Vietnam declares independence",
+   "place": "Hanoi",
+   "story": "On the day Japan signed its surrender, Ho Chi Minh read the declaration of the Democratic Republic of Vietnam to a vast crowd in Hanoi’s Ba Đình Square."
+  }
+ ]
+}

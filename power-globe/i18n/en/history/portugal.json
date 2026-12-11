@@ -1,0 +1,505 @@
+{
+ "leaders": [
+  [
+   "Viriathus",
+   "Leader of the Lusitanians"
+  ],
+  [
+   "Afonso I (Afonso Henriques)",
+   "Count, then King of Portugal"
+  ],
+  [
+   "Sancho I",
+   "King"
+  ],
+  [
+   "Afonso II",
+   "King"
+  ],
+  [
+   "Sancho II",
+   "King"
+  ],
+  [
+   "Afonso III",
+   "King"
+  ],
+  [
+   "Denis",
+   "King"
+  ],
+  [
+   "Afonso IV",
+   "King"
+  ],
+  [
+   "Peter I",
+   "King"
+  ],
+  [
+   "Ferdinand I",
+   "King"
+  ],
+  [
+   "John I",
+   "King"
+  ],
+  [
+   "Edward (Duarte)",
+   "King"
+  ],
+  [
+   "Henry the Navigator",
+   "Prince, patron of the voyages"
+  ],
+  [
+   "Afonso V",
+   "King"
+  ],
+  [
+   "John II",
+   "King"
+  ],
+  [
+   "Manuel I",
+   "King"
+  ],
+  [
+   "John III",
+   "King"
+  ],
+  [
+   "Sebastian",
+   "King"
+  ],
+  [
+   "Henry",
+   "King"
+  ],
+  [
+   "Philip I (Philip II of Spain)",
+   "King"
+  ],
+  [
+   "Philip II (Philip III of Spain)",
+   "King"
+  ],
+  [
+   "Philip III (Philip IV of Spain)",
+   "King"
+  ],
+  [
+   "John IV",
+   "King"
+  ],
+  [
+   "Afonso VI",
+   "King"
+  ],
+  [
+   "Peter II",
+   "Regent, then King"
+  ],
+  [
+   "John V",
+   "King"
+  ],
+  [
+   "Joseph I",
+   "King"
+  ],
+  [
+   "Marquis of Pombal",
+   "Chief Minister"
+  ],
+  [
+   "Maria I",
+   "Queen"
+  ],
+  [
+   "John VI",
+   "Prince Regent, then King"
+  ],
+  [
+   "Peter IV",
+   "King"
+  ],
+  [
+   "Maria II",
+   "Queen"
+  ],
+  [
+   "Miguel",
+   "King"
+  ],
+  [
+   "Maria II",
+   "Queen"
+  ],
+  [
+   "Peter V",
+   "King"
+  ],
+  [
+   "Luís I",
+   "King"
+  ],
+  [
+   "Carlos I",
+   "King"
+  ],
+  [
+   "Manuel II",
+   "King"
+  ],
+  [
+   "Teófilo Braga",
+   "President of the Provisional Government"
+  ],
+  [
+   "Manuel de Arriaga",
+   "President"
+  ],
+  [
+   "Bernardino Machado",
+   "President"
+  ],
+  [
+   "Sidónio Pais",
+   "President"
+  ],
+  [
+   "António José de Almeida",
+   "President"
+  ],
+  [
+   "Manuel Teixeira Gomes",
+   "President"
+  ],
+  [
+   "Bernardino Machado",
+   "President"
+  ],
+  [
+   "Óscar Carmona",
+   "President"
+  ],
+  [
+   "António de Oliveira Salazar",
+   "Prime Minister (dictator)"
+  ],
+  [
+   "Francisco Craveiro Lopes",
+   "President"
+  ],
+  [
+   "Américo Tomás",
+   "President"
+  ],
+  [
+   "Marcelo Caetano",
+   "Prime Minister"
+  ],
+  [
+   "António de Spínola",
+   "President"
+  ],
+  [
+   "Francisco da Costa Gomes",
+   "President"
+  ],
+  [
+   "António Ramalho Eanes",
+   "President"
+  ],
+  [
+   "Mário Soares",
+   "President"
+  ],
+  [
+   "Jorge Sampaio",
+   "President"
+  ],
+  [
+   "Aníbal Cavaco Silva",
+   "President"
+  ],
+  [
+   "Marcelo Rebelo de Sousa",
+   "President"
+  ],
+  [
+   "António José Seguro",
+   "President"
+  ],
+  [
+   "Adelino da Palma Carlos",
+   "Prime Minister"
+  ],
+  [
+   "Vasco Gonçalves",
+   "Prime Minister"
+  ],
+  [
+   "José Pinheiro de Azevedo",
+   "Prime Minister"
+  ],
+  [
+   "Mário Soares",
+   "Prime Minister"
+  ],
+  [
+   "Alfredo Nobre da Costa",
+   "Prime Minister"
+  ],
+  [
+   "Carlos Mota Pinto",
+   "Prime Minister"
+  ],
+  [
+   "Maria de Lourdes Pintasilgo",
+   "Prime Minister"
+  ],
+  [
+   "Francisco Sá Carneiro",
+   "Prime Minister"
+  ],
+  [
+   "Francisco Pinto Balsemão",
+   "Prime Minister"
+  ],
+  [
+   "Mário Soares",
+   "Prime Minister"
+  ],
+  [
+   "Aníbal Cavaco Silva",
+   "Prime Minister"
+  ],
+  [
+   "António Guterres",
+   "Prime Minister"
+  ],
+  [
+   "José Manuel Durão Barroso",
+   "Prime Minister"
+  ],
+  [
+   "Pedro Santana Lopes",
+   "Prime Minister"
+  ],
+  [
+   "José Sócrates",
+   "Prime Minister"
+  ],
+  [
+   "Pedro Passos Coelho",
+   "Prime Minister"
+  ],
+  [
+   "António Costa",
+   "Prime Minister"
+  ],
+  [
+   "Luís Montenegro",
+   "Prime Minister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Viriathus",
+   "place": "Lusitania",
+   "story": "The Lusitanian shepherd-turned-commander Viriathus beat Roman armies for eight years until Rome paid his own envoys to murder him. Lusitania became a Roman province."
+  },
+  {
+   "title": "São Mamede",
+   "place": "Guimarães",
+   "story": "Young Afonso Henriques beat his mother’s forces near Guimarães and took control of the County of Portugal - the battle Portuguese call the first afternoon of their country."
+  },
+  {
+   "title": "Afonso Henriques, first king",
+   "place": "Ourique",
+   "story": "After a victory over the Almoravids at Ourique, Afonso Henriques called himself King of Portugal; León recognised the kingdom at Zamora in 1143, the Pope in 1179."
+  },
+  {
+   "title": "The Siege of Lisbon",
+   "place": "Lisbon",
+   "story": "With English, Flemish and German crusaders on their way to the Holy Land, Afonso took Lisbon from the Moors after a four-month siege."
+  },
+  {
+   "title": "The Algarve",
+   "place": "Faro",
+   "story": "Afonso III took Faro, completing Portugal’s Reconquista. Its borders, settled with Castile in 1297, are among the oldest in Europe."
+  },
+  {
+   "title": "The University of Coimbra",
+   "place": "Coimbra",
+   "story": "King Denis - the poet-king who planted the pine forest of Leiria - founded a university in Lisbon; it settled for good in Coimbra in 1537."
+  },
+  {
+   "title": "Aljubarrota",
+   "place": "Aljubarrota",
+   "story": "John of Aviz and Nuno Álvares Pereira, with English archers, beat a much larger Castilian army and kept Portugal independent. The Batalha monastery marks the victory."
+  },
+  {
+   "title": "The Treaty of Windsor",
+   "place": "Windsor",
+   "story": "Portugal and England sealed a \"perpetual friendship\", sealed again by John I’s marriage to Philippa of Lancaster - the oldest alliance still in force."
+  },
+  {
+   "title": "Ceuta",
+   "place": "Ceuta",
+   "story": "John I and his sons, Prince Henry among them, took the Moroccan port - Portugal’s first possession overseas, and the beginning of its empire."
+  },
+  {
+   "title": "Madeira and the Azores",
+   "place": "Madeira",
+   "story": "Portuguese captains reached the empty islands of Madeira; settlers followed, and the Azores from the 1430s. Sugar from Madeira paid for further voyages."
+  },
+  {
+   "title": "Henry the Navigator",
+   "place": "Sagres",
+   "story": "Prince Henry sent ship after ship down the African coast from the Algarve. In 1434 Gil Eanes passed Cape Bojador, beyond which sailors had feared to go."
+  },
+  {
+   "title": "Dias rounds the Cape",
+   "place": "Cape of Good Hope",
+   "story": "Bartolomeu Dias was blown past the southern tip of Africa and sailed into the Indian Ocean, proving there was a sea route to the east."
+  },
+  {
+   "title": "The Treaty of Tordesillas",
+   "place": "Tordesillas",
+   "story": "Portugal and Spain split the newly found lands along a meridian west of Cape Verde - a line that later gave Portugal Brazil."
+  },
+  {
+   "title": "Vasco da Gama reaches India",
+   "place": "Calicut",
+   "story": "Vasco da Gama’s four ships rounded Africa and crossed the Indian Ocean to Calicut, opening the sea route from Europe to Asia."
+  },
+  {
+   "title": "Cabral lands in Brazil",
+   "place": "Porto Seguro, Brazil",
+   "story": "Sailing for India, Pedro Álvares Cabral’s fleet swung far west and sighted Brazil, which he claimed for Portugal."
+  },
+  {
+   "title": "Goa",
+   "place": "Goa",
+   "story": "Afonso de Albuquerque took Goa, which became the capital of the Estado da Índia; Malacca followed in 1511 and Hormuz in 1515."
+  },
+  {
+   "title": "The Portuguese in Japan",
+   "place": "Tanegashima",
+   "story": "Portuguese traders blown ashore on Tanegashima were the first Europeans in Japan; Macau, leased from China in 1557, became their base for the trade."
+  },
+  {
+   "title": "The Lusiads",
+   "place": "Lisbon",
+   "story": "Luís de Camões published his epic of da Gama’s voyage, written in part during his own years in Asia - Portugal’s national poem."
+  },
+  {
+   "title": "Alcácer Quibir",
+   "place": "Ksar el-Kebir, Morocco",
+   "story": "Young King Sebastian led a crusade into Morocco and vanished in a disastrous defeat, leaving no heir."
+  },
+  {
+   "title": "The Iberian Union",
+   "place": "Lisbon",
+   "story": "Philip II of Spain claimed the empty throne and took Portugal by force. For sixty years one king ruled both empires, and Portugal’s enemies became Spain’s."
+  },
+  {
+   "title": "The Restoration",
+   "place": "Lisbon",
+   "story": "Conspirators seized the palace in Lisbon and proclaimed the Duke of Braganza King John IV; Spain recognised Portugal’s independence again in 1668."
+  },
+  {
+   "title": "Brazil’s gold",
+   "place": "Ouro Preto, Brazil",
+   "story": "Gold found in Minas Gerais drew hundreds of thousands of settlers and enslaved Africans; its wealth built the baroque churches of Lisbon and Mafra."
+  },
+  {
+   "title": "The Lisbon earthquake",
+   "place": "Lisbon",
+   "story": "On All Saints’ morning an earthquake, a tsunami and fires destroyed most of Lisbon and killed tens of thousands. Thinkers across Europe argued over what it meant."
+  },
+  {
+   "title": "The Pombaline Baixa",
+   "place": "Baixa, Lisbon",
+   "story": "The Marquis of Pombal rebuilt Lisbon’s centre on a grid of straight streets, with standard buildings framed in a wooden cage designed to sway in an earthquake."
+  },
+  {
+   "title": "The court sails to Brazil",
+   "place": "Lisbon",
+   "story": "With Napoleon’s army days away, Prince Regent John and the court - some 10,000 people - sailed for Rio de Janeiro under British escort."
+  },
+  {
+   "title": "The Liberal Revolution",
+   "place": "Porto",
+   "story": "A rising in Porto demanded a constitution and the king’s return from Brazil; John VI came back the next year."
+  },
+  {
+   "title": "Brazil independent",
+   "place": "São Paulo",
+   "story": "John VI’s son Pedro, left behind as regent, declared Brazil independent and became its emperor."
+  },
+  {
+   "title": "The Lisbon regicide",
+   "place": "Praça do Comércio, Lisbon",
+   "story": "Republican gunmen shot King Carlos and his heir as their carriage crossed the Praça do Comércio; the young Manuel II reigned less than three years."
+  },
+  {
+   "title": "The Republic",
+   "place": "Lisbon",
+   "story": "A revolt by soldiers, sailors and republicans overthrew the monarchy, proclaimed from the balcony of Lisbon’s city hall."
+  },
+  {
+   "title": "Salazar’s Estado Novo",
+   "place": "Lisbon",
+   "story": "António de Oliveira Salazar, a finance professor, made his dictatorship permanent with a new constitution. Censorship and the secret police lasted 41 years."
+  },
+  {
+   "title": "A founder of NATO",
+   "place": "Washington, D.C.",
+   "story": "Neutral in the Second World War, Portugal was a founding member of NATO - its Azores air base too useful to leave out, dictatorship or not."
+  },
+  {
+   "title": "The Colonial War",
+   "place": "Luanda, Angola",
+   "story": "Uprisings in Angola began thirteen years of war against independence movements in Angola, Guinea and Mozambique; India took Goa that December."
+  },
+  {
+   "title": "The Carnation Revolution",
+   "place": "Largo do Carmo, Lisbon",
+   "story": "Young officers tired of the colonial wars toppled the dictatorship in a nearly bloodless coup. Crowds handed soldiers red carnations, which they put in their rifle barrels."
+  },
+  {
+   "title": "The end of the empire",
+   "place": "Luanda, Angola",
+   "story": "After Guinea-Bissau in 1974, Mozambique, Cape Verde, São Tomé and Príncipe and Angola became independent; about half a million settlers returned to Portugal."
+  },
+  {
+   "title": "The democratic constitution",
+   "place": "Lisbon",
+   "story": "After a turbulent revolutionary period, a new constitution took effect and Portugal held its first free presidential election."
+  },
+  {
+   "title": "Joining Europe",
+   "place": "Lisbon",
+   "story": "Portugal joined the European Community together with Spain; it adopted the euro with the first group of countries in 1999."
+  },
+  {
+   "title": "Expo 98",
+   "place": "Parque das Nações, Lisbon",
+   "story": "Lisbon’s World’s Fair, on the oceans, marked 500 years since da Gama’s voyage; the Vasco da Gama Bridge, then Europe’s longest, opened for it."
+  },
+  {
+   "title": "The Macau handover",
+   "place": "Macau",
+   "story": "Portugal handed Macau to China, the last European colony in Asia, after 442 years."
+  },
+  {
+   "title": "Champions of Europe",
+   "place": "Saint-Denis, France",
+   "story": "Portugal beat the host, France, 1-0 in extra time to win its first major football trophy."
+  }
+ ]
+}

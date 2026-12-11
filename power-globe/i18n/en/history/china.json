@@ -1,0 +1,475 @@
+{
+ "leaders": [
+  [
+   "Shang dynasty",
+   "Dynasty"
+  ],
+  [
+   "Zhou dynasty",
+   "Dynasty"
+  ],
+  [
+   "Qin dynasty",
+   "Dynasty"
+  ],
+  [
+   "Han dynasty",
+   "Dynasty"
+  ],
+  [
+   "Three Kingdoms",
+   "Era"
+  ],
+  [
+   "Jin dynasty",
+   "Dynasty"
+  ],
+  [
+   "Northern and Southern dynasties",
+   "Era"
+  ],
+  [
+   "Sui dynasty",
+   "Dynasty"
+  ],
+  [
+   "Tang dynasty",
+   "Dynasty"
+  ],
+  [
+   "Five Dynasties and Ten Kingdoms",
+   "Era"
+  ],
+  [
+   "Song dynasty",
+   "Dynasty"
+  ],
+  [
+   "Yuan dynasty",
+   "Dynasty"
+  ],
+  [
+   "Ming dynasty",
+   "Dynasty"
+  ],
+  [
+   "Qing dynasty",
+   "Dynasty"
+  ],
+  [
+   "Republic of China",
+   "State"
+  ],
+  [
+   "People’s Republic of China",
+   "State"
+  ],
+  [
+   "Qin Shi Huang",
+   "Emperor"
+  ],
+  [
+   "Emperor Gaozu of Han",
+   "Emperor"
+  ],
+  [
+   "Emperor Wu of Han",
+   "Emperor"
+  ],
+  [
+   "Emperor Guangwu of Han",
+   "Emperor"
+  ],
+  [
+   "Emperor Wen of Sui",
+   "Emperor"
+  ],
+  [
+   "Emperor Yang of Sui",
+   "Emperor"
+  ],
+  [
+   "Emperor Gaozu of Tang",
+   "Emperor"
+  ],
+  [
+   "Emperor Taizong of Tang",
+   "Emperor"
+  ],
+  [
+   "Wu Zetian",
+   "Empress"
+  ],
+  [
+   "Emperor Xuanzong of Tang",
+   "Emperor"
+  ],
+  [
+   "Emperor Taizu of Song",
+   "Emperor"
+  ],
+  [
+   "Emperor Huizong of Song",
+   "Emperor"
+  ],
+  [
+   "Genghis Khan",
+   "Great Khan of the Mongols"
+  ],
+  [
+   "Kublai Khan",
+   "Great Khan; Yuan emperor from 1271"
+  ],
+  [
+   "Hongwu Emperor",
+   "Emperor"
+  ],
+  [
+   "Yongle Emperor",
+   "Emperor"
+  ],
+  [
+   "Wanli Emperor",
+   "Emperor"
+  ],
+  [
+   "Chongzhen Emperor",
+   "Emperor"
+  ],
+  [
+   "Shunzhi Emperor",
+   "Emperor"
+  ],
+  [
+   "Kangxi Emperor",
+   "Emperor"
+  ],
+  [
+   "Yongzheng Emperor",
+   "Emperor"
+  ],
+  [
+   "Qianlong Emperor",
+   "Emperor"
+  ],
+  [
+   "Jiaqing Emperor",
+   "Emperor"
+  ],
+  [
+   "Daoguang Emperor",
+   "Emperor"
+  ],
+  [
+   "Xianfeng Emperor",
+   "Emperor"
+  ],
+  [
+   "Empress Dowager Cixi",
+   "Regent"
+  ],
+  [
+   "Guangxu Emperor",
+   "Emperor"
+  ],
+  [
+   "Puyi",
+   "Emperor"
+  ],
+  [
+   "Sun Yat-sen",
+   "Provisional President"
+  ],
+  [
+   "Yuan Shikai",
+   "President"
+  ],
+  [
+   "Li Yuanhong",
+   "President"
+  ],
+  [
+   "Xu Shichang",
+   "President"
+  ],
+  [
+   "Chiang Kai-shek",
+   "Chairman of the National Government"
+  ],
+  [
+   "Lin Sen",
+   "Chairman of the National Government"
+  ],
+  [
+   "Chiang Kai-shek",
+   "Chairman, then President"
+  ],
+  [
+   "Mao Zedong",
+   "Chairman of the Communist Party"
+  ],
+  [
+   "Zhou Enlai",
+   "Premier"
+  ],
+  [
+   "Liu Shaoqi",
+   "State Chairman"
+  ],
+  [
+   "Hua Guofeng",
+   "Chairman of the Communist Party"
+  ],
+  [
+   "Deng Xiaoping",
+   "Paramount leader"
+  ],
+  [
+   "Zhao Ziyang",
+   "Premier"
+  ],
+  [
+   "Zhao Ziyang",
+   "General Secretary"
+  ],
+  [
+   "Li Peng",
+   "Premier"
+  ],
+  [
+   "Jiang Zemin",
+   "General Secretary; President from 1993"
+  ],
+  [
+   "Zhu Rongji",
+   "Premier"
+  ],
+  [
+   "Hu Jintao",
+   "General Secretary and President"
+  ],
+  [
+   "Wen Jiabao",
+   "Premier"
+  ],
+  [
+   "Xi Jinping",
+   "General Secretary and President"
+  ],
+  [
+   "Li Keqiang",
+   "Premier"
+  ],
+  [
+   "Li Qiang",
+   "Premier"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Oracle bones",
+   "place": "Anyang",
+   "story": "Shang kings put questions to their ancestors by heating bones and turtle shells and reading the cracks, then carved the answers on them - the earliest known Chinese writing."
+  },
+  {
+   "title": "The Mandate of Heaven",
+   "place": "Muye",
+   "story": "The Zhou overthrew the Shang and justified it by the Mandate of Heaven - the idea that heaven withdraws its favour from unjust rulers, invoked by every dynasty after."
+  },
+  {
+   "title": "Confucius",
+   "place": "Qufu",
+   "story": "Confucius (551–479 BC) taught that good government rests on virtue, ritual and respect within the family - ideas that shaped Chinese state and society for two thousand years."
+  },
+  {
+   "title": "The first emperor",
+   "place": "Xianyang",
+   "story": "Ying Zheng of Qin conquered the last of the Warring States and took the title Qin Shi Huang, \"first emperor\", standardising writing, coins, weights and axle widths."
+  },
+  {
+   "title": "The Terracotta Army",
+   "place": "Xi’an",
+   "story": "The first emperor was buried with some 8,000 life-size clay soldiers, horses and chariots, each face different. Farmers digging a well found them in 1974."
+  },
+  {
+   "title": "The Han dynasty",
+   "place": "Chang’an",
+   "story": "Liu Bang, a peasant-born rebel, founded the Han, which ruled for four centuries and made Confucianism the creed of the state; most Chinese still call themselves Han."
+  },
+  {
+   "title": "The Silk Road",
+   "place": "Dunhuang",
+   "story": "The envoy Zhang Qian travelled west to Central Asia for Emperor Wu, opening the caravan routes that carried Chinese silk to Rome and Buddhism back to China."
+  },
+  {
+   "title": "Paper",
+   "place": "Luoyang",
+   "story": "The court official Cai Lun presented the emperor with a way to make paper from bark, hemp, rags and old fishing nets - cheaper than silk and lighter than bamboo."
+  },
+  {
+   "title": "The Red Cliffs",
+   "place": "Chibi",
+   "story": "The southern warlords Sun Quan and Liu Bei burned Cao Cao’s fleet on the Yangtze, and the end of the Han split China into the Three Kingdoms."
+  },
+  {
+   "title": "The Grand Canal",
+   "place": "Yangzhou",
+   "story": "The Sui joined older waterways into a canal linking the Yellow River and the Yangtze to feed the north with southern rice. Rebuilt under the Yuan, it is still the longest canal in the world."
+  },
+  {
+   "title": "The Tang dynasty",
+   "place": "Chang’an",
+   "story": "Under the Tang, Chang’an grew to perhaps a million people, the largest city in the world, open to merchants, monks and envoys from across Asia; it was the golden age of Chinese poetry."
+  },
+  {
+   "title": "Wu Zetian",
+   "place": "Luoyang",
+   "story": "Wu Zetian, the widow of one emperor and mother of two, took the throne herself - the only woman ever to rule China as emperor in her own name."
+  },
+  {
+   "title": "The oldest printed book",
+   "place": "Dunhuang",
+   "story": "A woodblock-printed copy of the Diamond Sutra, sealed in a cave at Dunhuang and found in 1900, is the oldest surviving printed book with a date."
+  },
+  {
+   "title": "The Song dynasty",
+   "place": "Kaifeng",
+   "story": "The general Zhao Kuangyin founded the Song, which issued the world’s first paper money and chose its officials by examination - perhaps the most advanced economy of its time."
+  },
+  {
+   "title": "Gunpowder",
+   "place": "Kaifeng",
+   "story": "A Song military manual printed the first known formulas for gunpowder. Song scholars of the same century also described the magnetic compass and printing with movable type."
+  },
+  {
+   "title": "Kublai Khan",
+   "place": "Beijing",
+   "story": "Genghis Khan’s grandson proclaimed the Yuan dynasty, built his capital at Dadu - today’s Beijing - and finished conquering the Song in 1279. Marco Polo described his court."
+  },
+  {
+   "title": "The Ming dynasty",
+   "place": "Nanjing",
+   "story": "Zhu Yuanzhang, an orphan who had begged as a monk, led the Red Turban rebels who drove out the Mongols, and made himself the Hongwu Emperor."
+  },
+  {
+   "title": "Zheng He’s voyages",
+   "place": "Nanjing",
+   "story": "The admiral Zheng He led seven treasure fleets, the largest of more than 250 ships, across the Indian Ocean as far as East Africa between 1405 and 1433. Then the voyages stopped."
+  },
+  {
+   "title": "The Forbidden City",
+   "place": "Beijing",
+   "story": "The Yongle Emperor moved the capital to Beijing and finished the Forbidden City, its 980 buildings home to 24 emperors over five centuries."
+  },
+  {
+   "title": "The Great Wall",
+   "place": "Badaling",
+   "story": "Against Mongol raids the Ming rebuilt the northern walls in brick and stone, with watchtowers on the ridges - most of the Great Wall seen today dates from this era."
+  },
+  {
+   "title": "The Qing conquest",
+   "place": "Shanhai Pass",
+   "story": "Rebels took Beijing and the last Ming emperor hanged himself; the Ming general Wu Sangui let the Manchus through the Great Wall, and they founded the Qing."
+  },
+  {
+   "title": "The Macartney embassy",
+   "place": "Chengde",
+   "story": "The Qianlong Emperor received Britain’s envoy and wrote to George III that China had no need of his country’s manufactures."
+  },
+  {
+   "title": "The Opium War",
+   "place": "Humen",
+   "story": "Commissioner Lin Zexu destroyed British opium, and Britain went to war. The Treaty of Nanking ceded Hong Kong - the start of what China calls the \"century of humiliation\"."
+  },
+  {
+   "title": "The Taiping Rebellion",
+   "place": "Jintian, Guangxi",
+   "story": "Hong Xiuquan, who believed himself the younger brother of Jesus, led a rebellion that held Nanjing for eleven years. The civil war cost perhaps 20 to 30 million lives."
+  },
+  {
+   "title": "The First Sino-Japanese War",
+   "place": "Yalu River",
+   "story": "Japan’s modernised navy and army defeated the Qing in months; China gave up Taiwan and its influence over Korea, a shock that discredited the dynasty."
+  },
+  {
+   "title": "The Boxer Rebellion",
+   "place": "Beijing",
+   "story": "Anti-foreign \"Boxers\", backed by the court, besieged the foreign legations in Beijing for 55 days until an eight-nation army took the city."
+  },
+  {
+   "title": "The end of the empire",
+   "place": "Wuchang",
+   "story": "An army uprising at Wuchang spread across China; Sun Yat-sen proclaimed a republic, and the last emperor, Puyi, abdicated in 1912, ending two thousand years of imperial rule."
+  },
+  {
+   "title": "The May Fourth Movement",
+   "place": "Beijing",
+   "story": "Students protested the handing of Germany’s concessions in China to Japan at Versailles, launching a movement for science, democracy and a new culture."
+  },
+  {
+   "title": "The Long March",
+   "place": "Ruijin",
+   "story": "Encircled by the Nationalists, the Communists broke out and marched some 10,000 km to the northwest; fewer than one in ten arrived, and Mao Zedong emerged as their leader."
+  },
+  {
+   "title": "War with Japan",
+   "place": "Marco Polo Bridge",
+   "story": "A clash near Beijing became full-scale war. Japan’s invasion, including the massacre at Nanjing that December, cost China perhaps 15 to 20 million lives by 1945."
+  },
+  {
+   "title": "The People’s Republic",
+   "place": "Tiananmen, Beijing",
+   "story": "After winning the civil war, Mao proclaimed the People’s Republic from the Gate of Heavenly Peace; Chiang Kai-shek’s Nationalists withdrew to Taiwan."
+  },
+  {
+   "title": "Tibet",
+   "place": "Lhasa",
+   "story": "The People’s Liberation Army entered Tibet, which had run its own affairs since 1912; after a failed uprising in 1959 the Dalai Lama fled to India, where he still lives."
+  },
+  {
+   "title": "The Great Leap Forward",
+   "place": "Henan",
+   "story": "Mao’s drive to overtake Britain in steel and grain herded farmers into communes and backyard furnaces; the famine that followed killed an estimated 15 to 45 million people."
+  },
+  {
+   "title": "The Cultural Revolution",
+   "place": "Beijing",
+   "story": "Mao set students organised as Red Guards against \"bourgeois\" officials, teachers and traditions; a decade of persecution and upheaval followed, ending only with his death in 1976."
+  },
+  {
+   "title": "Reform and opening",
+   "place": "Shenzhen",
+   "story": "Under Deng Xiaoping China let farmers sell their crops and opened special economic zones to foreign investment; some 800 million people rose out of extreme poverty over the next four decades."
+  },
+  {
+   "title": "Tiananmen Square",
+   "place": "Beijing",
+   "story": "Weeks of student-led protests for reform ended when the army cleared Beijing’s streets on the night of 3–4 June, killing hundreds, perhaps thousands, of people."
+  },
+  {
+   "title": "The Hong Kong handover",
+   "place": "Hong Kong",
+   "story": "At midnight Britain returned Hong Kong to China after 156 years, under the promise of \"one country, two systems\" for fifty years."
+  },
+  {
+   "title": "The Three Gorges Dam",
+   "place": "Yichang",
+   "story": "The wall of the dam across the Yangtze was finished; its power station, the largest in the world, was completed in 2012. Some 1.3 million people were moved from the valley it flooded."
+  },
+  {
+   "title": "The Beijing Olympics",
+   "place": "Beijing",
+   "story": "The Games, opened at 8 pm on 8/8/08 in the Bird’s Nest stadium, were watched as a sign of China’s return as a great power; China won the most gold medals."
+  },
+  {
+   "title": "China becomes the second-largest economy",
+   "place": "Shanghai",
+   "story": "China passed Japan to become the world’s second-largest economy, after the United States; it had also become the world’s largest exporter."
+  },
+  {
+   "title": "Chang’e 4 on the far side",
+   "place": "Xichang",
+   "story": "Chang’e 4 made the first soft landing on the far side of the Moon, in the Von Kármán crater; in 2024 Chang’e 6 brought the first samples back from there."
+  }
+ ]
+}
