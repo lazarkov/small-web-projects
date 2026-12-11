@@ -3,15 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Earth Invaders: Defend Earth in a Free 3D Space Strategy Game</title>
+    <meta
+      name="description"
+      content="Aliens hold the Solar System and Earth is next. Deploy satellites, platforms and a fleet, research weapons, strike back. Free 3D strategy in your browser."
+    />
+    <link rel="canonical" href="https://www.earthinvaders.xyz/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Defend Earth, take back the Solar System, destroy the alien mothership. A 1978-style arcade shooter where time is your currency." />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- The alien is Twemoji 1f47d (CC BY 4.0), the same on every device. -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <title>EARTH INVADERS</title>
+    <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <!-- Sharing: Open Graph and X/Twitter cards. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Earth Invaders" />
+    <meta property="og:title" content="Earth Invaders: Defend Earth from the Aliens" />
+    <meta
+      property="og:description"
+      content="A free 3D space strategy game in your browser. Build Earth's defences in orbit, research, upgrade, then strike back across the Solar System."
+    />
+    <meta property="og:url" content="https://www.earthinvaders.xyz/" />
+    <meta property="og:image" content="https://www.earthinvaders.xyz/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Earth Invaders title screen over a 3D Earth ringed by satellites under alien attack" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Earth Invaders: Defend Earth from the Aliens" />
+    <meta name="twitter:description" content="A free 3D space strategy game in your browser. Build Earth's defences in orbit, then strike back across the Solar System." />
+    <meta name="twitter:image" content="https://www.earthinvaders.xyz/og.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Earth Invaders",
+        "url": "https://www.earthinvaders.xyz/",
+        "image": "https://www.earthinvaders.xyz/og.jpg",
+        "description": "A free 3D space strategy game in the browser. Aliens hold the Solar System; deploy satellites, orbital platforms and a fleet into eight sectors round Earth, research new generations of weapons, then take back the Moon, Mars and the outer worlds and destroy the alien boss ship.",
+        "genre": ["Strategy", "Tower defense", "Space"],
+        "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
+    <!-- What the game is, in words: the game itself is drawn on a canvas.
+         Read by search engines and screen readers; kept off screen. -->
+    <main class="about">
+      <h1>Earth Invaders</h1>
+      <p>
+        Aliens have taken the Solar System, and Earth is next. In this free 3D strategy game you never fire a shot yourself:
+        you deploy defence satellites into eight sectors round the planet, see where each wave will come from, research
+        orbital platforms and a fleet of warships, and upgrade or move your defences as the attack comes in. Time is the
+        currency: every invader destroyed buys more days to spend.
+      </p>
+      <p>Hold Earth, then strike back: free the Moon, Mars and the outer worlds, and face the alien boss ship beyond them. Play in your browser on desktop or phone, in Normal or Hard.</p>
+    </main>
     <div id="app"></div>
     <div id="overlay"></div>
     <div class="crt" aria-hidden="true"></div>
+    <noscript><p style="color:#fff;font-family:monospace;padding:24px">Earth Invaders needs JavaScript and WebGL to play.</p></noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

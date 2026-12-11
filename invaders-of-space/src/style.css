@@ -12,6 +12,8 @@ html, body { margin: 0; height: 100%; background: #000; color: var(--white); ove
 body { font-family: var(--font); font-size: 12px; line-height: 1.6; -webkit-font-smoothing: none; user-select: none; -webkit-user-select: none; touch-action: none; text-transform: uppercase; }
 button { font: inherit; color: inherit; text-transform: uppercase; }
 [hidden] { display: none !important; }
+/* The page's description in words, for search engines and screen readers; off screen. */
+.about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .green { color: var(--green); }
 .red { color: var(--red); }
 .yellow { color: var(--yellow); }

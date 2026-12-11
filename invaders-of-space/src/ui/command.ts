@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
@@ -134,7 +135,9 @@ export class Command {
       this.alert(`${SECTOR_DEFS[to].short}: ${lock}`, 'red');
       return;
     }
+    const from = this.s.orbit.find((x) => x.id === id)!.sector;
     const u = moveUnit(this.s, id, to)!;
+    track('move_unit', { unit: u.kind, from: SECTOR_DEFS[from].short, to: SECTOR_DEFS[to].short, in_battle: this.mode === 'battle' });
     this.moving = -1;
     sfx.launch();
     this.battle.moved(u);
@@ -431,12 +434,15 @@ export class Command {
       const u = deploy(this.s, ds.deploy as HumanKind, this.sector);
       if (u) {
         sfx.coin();
+        track('deploy', { unit: u.kind, sector: SECTOR_DEFS[u.sector].short, in_battle: this.mode === 'battle', wave: this.s.wave + 1, days_left: Math.floor(this.s.days) });
         this.battle.deployed(u);
         this.changed();
       } else sfx.deny();
     } else if (ds.refit) {
+      const was = [...this.s.orbit, ...this.s.fleet].find((x) => x.id === Number(ds.refit))?.kind;
       const u = refit(this.s, Number(ds.refit), ds.to as HumanKind);
       if (u) {
+        track('upgrade', { from: was, to: u.kind, in_battle: this.mode === 'battle' });
         sfx.coin();
         this.battle.refitted(u);
         this.alert(`UPGRADED TO ${HUMAN[u.kind].name}`);
@@ -456,6 +462,7 @@ export class Command {
       }
       if (n) {
         sfx.coin();
+        track('upgrade_all', { to, count: n, in_battle: this.mode === 'battle' });
         this.alert(`${n} UPGRADED TO ${HUMAN[to].name}`);
         this.changed();
       } else sfx.deny();
@@ -471,6 +478,7 @@ export class Command {
     } else if (ds.scrap) {
       sfx.click();
       const id = Number(ds.scrap);
+      track('scrap', { unit: this.s.orbit.find((x) => x.id === id)?.kind, in_battle: this.mode === 'battle' });
       this.battle.scrapped(id);
       scrap(this.s, id);
       this.changed();
@@ -478,6 +486,7 @@ export class Command {
       const before = new Set(HUMAN_KINDS.filter((k) => unlocked(this.s, k)));
       if (this.mode !== 'battle' && buyResearch(this.s, ds.research as never)) {
         sfx.coin();
+        track('research', { field: ds.research, tier: this.s.research[ds.research as keyof Save['research']], wave: this.s.wave + 1 });
         for (const k of HUMAN_KINDS.filter((x) => !before.has(x) && unlocked(this.s, x))) {
           const n = refitCandidates(this.s, k).filter((u) => HUMAN[u.kind].gen === HUMAN[k].gen).length;
           this.alert(n ? `${HUMAN[k].name} READY. UPGRADE ${n} UNIT${n > 1 ? 'S' : ''} WITH ▲ IN THE SECTOR TAB` : `${HUMAN[k].name} READY TO DEPLOY`);
@@ -495,6 +504,7 @@ export class Command {
     } else if (ds.act === 'fleet-here') {
       sfx.click();
       this.battle.moveFleet(this.sector);
+      track('fleet_move', { to: SECTOR_DEFS[this.sector].short, ships: this.s.fleet.length, in_battle: this.mode === 'battle' });
       this.alert(`FLEET MOVING TO ${SECTOR_DEFS[this.sector].name}`);
       this.changed();
     } else if (ds.act === 'start') this.onStart?.();

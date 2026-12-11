@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.1.0",
+    "firebase": "^13.5.0",
     "three": "^0.171.0"
   },
   "devDependencies": {

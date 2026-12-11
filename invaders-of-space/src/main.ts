@@ -1,10 +1,10 @@
 import '@fontsource/press-start-2p';
 import './style.css';
 
+import { initAnalytics, setContext, track, trackAllClicks, trackErrors } from './analytics';
 import { setQuiet, unlockAudio } from './audio';
 import { Battle } from './battle/sim';
 import { Theater } from './battle/theater';
-import { TITLE } from './game/config';
 import { SECTORS } from './game/sectors';
 import { DEFEND, clearSave, deploy, finishBattle, hiScore, load, newGame, store, type Mission, type Save } from './game/state';
 import type { HumanKind } from './game/units';
@@ -20,7 +20,9 @@ import { Tutorial } from './ui/tutorial';
  * exists, until the mothership falls or Earth does.
  */
 
-document.title = TITLE;
+trackErrors();
+trackAllClicks();
+void initAnalytics();
 const app = document.getElementById('app')!;
 const host = document.createElement('div');
 host.className = 'theater';
@@ -85,8 +87,10 @@ async function title(): Promise<void> {
   host.hidden = false;
   th.home();
   tut.bind(null);
+  setContext('title');
   startDemo();
   const choice = await titleScreen(hiScore(), load());
+  track('game_start', { action: choice.action, difficulty: choice.difficulty, hi_score: hiScore() });
   setQuiet(false);
   demo = false;
   th.controls.autoRotate = false;
@@ -101,7 +105,10 @@ async function title(): Promise<void> {
   clearSave();
   save = newGame(choice.difficulty);
   store(save);
+  setContext('story', save.difficulty);
   await storyScreen(save.start);
+  track('intro_done');
+  track('tutorial_step', { step: 1 });
   command();
 }
 
@@ -116,6 +123,7 @@ function command(): void {
   battle = new Battle(th, s, null);
   cmd.bind(s, battle, 'plan');
   tut.bind(s);
+  setContext('command', s.difficulty);
 }
 
 function fight(m: Mission): void {
@@ -141,12 +149,22 @@ function fight(m: Mission): void {
       if (performance.now() - th.touched > 8000) cmd.select(sec, true);
     },
     onEnd: async (r) => {
+      const wave = s.wave + 1;
+      const seconds = Math.round(battle?.elapsed ?? 0);
       const d = finishBattle(s, m, r);
+      track('wave_end', {
+        wave, mission: m.kind, world: m.world, stage: m.stage, won: r.won, kills: r.kills,
+        cities_fallen: r.citiesFallen.length, cities_left: s.cities.filter((h) => h > 0).length,
+        units_lost: r.unitsLost, days_earned: d.total, seconds, alien_tech: Math.floor(s.alienTech),
+      });
       store(s);
       cmd.hide();
+      setContext('debrief');
       await debriefScreen(d, s, r.won);
       clearScreen();
       if (s.over) {
+        track('game_over', { result: s.over, wave: s.wave, score: s.score, days_earned: Math.round(s.daysEarned) });
+        setContext('end');
         clearSave();
         await endScreen(s, hiScore(s.score));
         void title();
@@ -155,6 +173,11 @@ function fight(m: Mission): void {
   });
   cmd.bind(s, battle, 'battle');
   tut.bind(s);
+  setContext('battle', s.difficulty);
+  track('wave_start', {
+    wave: s.wave + 1, mission: m.kind, world: m.world, stage: m.stage, satellites: s.orbit.length, fleet: s.fleet.length,
+    days: Math.floor(s.days), alien_tech: Math.floor(s.alienTech), tutorial: (s.tut ?? -1) >= 0,
+  });
   cmd.alert(`${plan.title}: ${plan.subtitle}`);
   th.home();
   if (m.kind === 'assault') cmd.select(arrive, true);
@@ -168,6 +191,8 @@ cmd.onChange = () => save && store(save);
 cmd.onSolar = () => {
   host.hidden = true;
   cmd.hide();
+  setContext('solar');
+  track('solar_open', { wave: save!.wave + 1, fleet: save!.fleet.length });
   solar.open(save!);
 };
 solar.onBack = () => command();
@@ -175,7 +200,10 @@ solar.onAssault = (m) => fight(m);
 cmd.onMenu = async () => {
   if (battle?.running) return pause();
   const a = await menuScreen();
-  if (a === 'tutorial') tut.restart();
+  if (a === 'tutorial') {
+    track('tutorial_replay');
+    tut.restart();
+  }
   if (a === 'title') {
     store(save!);
     void title();
@@ -190,7 +218,10 @@ async function pause(): Promise<void> {
   const a = await pauseScreen();
   if (!battle) return;
   battle.speed = pausedSpeed;
-  if (a === 'retreat') battle.debugEnd(false);
+  if (a === 'retreat') {
+    track('battle_retreat', { seconds: Math.round(battle.elapsed) });
+    battle.debugEnd(false);
+  }
 }
 
 addEventListener('keydown', (e) => {

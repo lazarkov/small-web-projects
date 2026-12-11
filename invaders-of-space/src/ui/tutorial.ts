@@ -1,3 +1,4 @@
+import { track } from '../analytics';
 import { sfx } from '../audio';
 import { DEFENCE_WAVES, SUGGESTED_DEFENCE } from '../game/config';
 import { SECTOR_DEFS, type SectorId } from '../game/sectors';
@@ -133,7 +134,10 @@ export class Tutorial {
       const b = (e.target as HTMLElement).closest('button');
       if (!b || !this.s) return;
       sfx.click();
-      if (b.dataset.t === 'skip') this.set(-1);
+      if (b.dataset.t === 'skip') {
+        track('tutorial_skip', { step: (this.s.tut ?? 0) + 1 });
+        this.set(-1);
+      }
     });
   }
 
@@ -149,7 +153,11 @@ export class Tutorial {
   }
 
   private set(n: number): void {
+    const was = this.s!.tut;
     this.s!.tut = n >= STEPS.length ? -1 : n;
+    // Steps reached and the end, for the funnel; a skip is tracked where it is pressed.
+    if (n >= STEPS.length) track('tutorial_complete');
+    else if (n >= 0 && n !== was) track('tutorial_step', { step: n + 1 });
     this.onChange?.();
     this.update();
   }
