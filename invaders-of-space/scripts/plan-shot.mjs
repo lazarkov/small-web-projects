@@ -1,0 +1,22 @@
+// One screenshot of the command screen at Earth, zoomed in: node scripts/plan-shot.mjs [port]
+import { execSync } from 'node:child_process';
+import { chromium } from 'playwright';
+const port = process.argv[2] ?? '5288';
+const found = execSync('find ~/Library/Caches/ms-playwright -name chrome-headless-shell -type f 2>/dev/null | sort | tail -1').toString().trim();
+const browser = await chromium.launch({ executablePath: found || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+page.setDefaultTimeout(240000);
+page.on('pageerror', (e) => console.log('pageerror:', e.message));
+await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'domcontentloaded' });
+await page.evaluate(() => localStorage.clear());
+await page.waitForSelector('[data-a="normal"]', { state: 'visible' });
+await page.click('[data-a="normal"]');
+await page.keyboard.press('Space');
+await page.keyboard.press('Space');
+await page.waitForSelector('.command .go');
+await page.mouse.move(800, 420);
+await page.mouse.wheel(0, -400);
+await page.waitForTimeout(20000);
+await page.screenshot({ path: '/tmp/ios-shots/earth-plan.png', timeout: 240000 });
+await browser.close();
+console.log('done');

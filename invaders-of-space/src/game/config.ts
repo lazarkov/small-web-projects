@@ -1,0 +1,39 @@
+/** The game's name, in one place: change it here and everywhere follows. */
+export const TITLE = 'EARTH INVADERS';
+export const SAVE_KEY = 'ios-save-v2';
+export const HISCORE_KEY = 'ios-hiscore';
+
+export type Difficulty = 'normal' | 'hard';
+
+/** What changes between Normal and Hard. */
+export const DIFFICULTY: Record<Difficulty, {
+  label: string;
+  /** Days earned, multiplier. */
+  income: number;
+  /** Alien tech gained per wave. */
+  alienPace: number;
+  /** Size of alien waves, multiplier. */
+  waveSize: number;
+  /** Days to start with. */
+  startDays: number;
+}> = {
+  normal: { label: 'NORMAL', income: 1, alienPace: 1, waveSize: 1, startDays: 240 },
+  hard: { label: 'HARD', income: 0.8, alienPace: 1.4, waveSize: 1.3, startDays: 180 },
+};
+
+/** Calendar days that pass with each wave. */
+export const DAYS_PER_WAVE = 91;
+/** Waves of Earth defence before humanity can strike back. */
+export const DEFENCE_WAVES = 5;
+/** Cities lost before the war is lost: half of them. */
+export const CITIES_TO_LOSE = 12;
+
+export const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+export function formatDate(ms: number): string {
+  const d = new Date(ms);
+  return `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+/** Satellites we suggest in each sector a wave will come over. */
+export const SUGGESTED_DEFENCE = 2;

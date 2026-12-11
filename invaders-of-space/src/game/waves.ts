@@ -1,0 +1,143 @@
+import { DIFFICULTY } from './config';
+import { SECTORS, type SectorId } from './sectors';
+import type { Mission, Save } from './state';
+import { ALIEN, WAVE_KINDS, type AlienKind } from './units';
+import { world } from './worlds';
+
+/**
+ * What comes at you: groups of alien ships, each arriving over a sector
+ * at a moment of the wave. Assaults add the target's fixed defences.
+ */
+
+export interface Group {
+  /** Seconds into the battle it arrives. */
+  at: number;
+  sector: SectorId;
+  /** Up or down out of the sector's plane, for variety. */
+  tilt: number;
+  ships: AlienKind[];
+}
+
+export interface BattlePlan {
+  title: string;
+  subtitle: string;
+  mission: Mission;
+  groups: Group[];
+  /** Assaults: the target's fixed defences. */
+  spires: SectorId[];
+  core: 'core' | 'mother' | null;
+  coreSector: SectorId;
+  /** Hit points multiplier for every alien. */
+  toughness: number;
+  /** Seconds the battle may last. */
+  limit: number;
+}
+
+/** How much of a full wave the first few are. */
+const EASE = [0.4, 0.55, 0.7, 0.85];
+
+/** Where a defence wave will come from, in the order it arrives. */
+export function expectedSectors(p: BattlePlan): SectorId[] {
+  return [...new Set(p.groups.map((g) => g.sector))];
+}
+
+function rng(seed: number) {
+  let x = (seed * 2654435761) % 4294967296;
+  return () => {
+    x = (x * 1664525 + 1013904223) % 4294967296;
+    return x / 4294967296;
+  };
+}
+
+function fill(budget: number, tech: number, rand: () => number, bias: 'mixed' | 'heavy'): AlienKind[] {
+  const pool = WAVE_KINDS.filter((k) => ALIEN[k].tech <= tech);
+  const out: AlienKind[] = [];
+  let left = budget;
+  let guard = 0;
+  while (left > 0 && guard++ < 200) {
+    const fit = pool.filter((k) => ALIEN[k].points <= left);
+    if (!fit.length) break;
+    // Heavier ships more likely as their tech matures.
+    const weights = fit.map((k) => (bias === 'heavy' ? ALIEN[k].points : 1) * (1 + Math.min(1, (tech - ALIEN[k].tech) / 6)));
+    let r = rand() * weights.reduce((a, b) => a + b, 0);
+    let pick = fit[0];
+    for (let i = 0; i < fit.length; i++) if ((r -= weights[i]) <= 0) {
+      pick = fit[i];
+      break;
+    }
+    out.push(pick);
+    left -= ALIEN[pick].points;
+  }
+  return out;
+}
+
+export function planBattle(s: Save, m: Mission): BattlePlan {
+  const rand = rng(s.wave * 97 + m.stage * 13 + m.world.length * 7 + 1);
+  const t = s.alienTech;
+  const size = DIFFICULTY[s.difficulty].waveSize;
+  const toughness = 1 + t * 0.03;
+  if (m.kind === 'defend') {
+    // The first waves are a gentle start: small, slow to come, from two sides.
+    const ease = EASE[s.wave] ?? 1;
+    const budget = Math.round((22 + s.wave * 9 + t * 2) * size * ease);
+    const nGroups = groupsIn(s.wave);
+    const lead = s.wave < EASE.length ? 20 : 8;
+    const groups: Group[] = [];
+    const sectors = waveSectors(s.wave);
+    for (let i = 0; i < nGroups; i++) {
+      groups.push({
+        at: lead + (i * 100) / Math.max(1, nGroups - 1) + rand() * 6,
+        sector: sectors[i % SECTORS],
+        tilt: (rand() - 0.5) * 0.8,
+        ships: fill(Math.round(budget / nGroups), t, rand, 'mixed'),
+      });
+    }
+    return {
+      title: s.raid ? 'EARTH UNDER ATTACK' : `WAVE ${s.wave + 1}`,
+      subtitle: s.wave === 0 ? 'THEY ARE HERE' : 'DEFEND EARTH',
+      mission: m, groups, spires: [], core: null, coreSector: 0, toughness, limit: 190,
+    };
+  }
+  const w = world(m.world);
+  const last = m.stage === w.stages - 1;
+  const budget = Math.round((18 + w.reach * 10 + t * 2) * size);
+  const groups: Group[] = [];
+  for (let i = 0; i < 3 + w.reach; i++) {
+    groups.push({ at: 10 + i * 32, sector: Math.floor(rand() * SECTORS), tilt: (rand() - 0.5) * 0.8, ships: fill(Math.round(budget / 3), t + 2, rand, 'heavy') });
+  }
+  const spires = shuffle([...Array(SECTORS).keys()], rand).slice(0, Math.min(SECTORS, 2 + w.reach + m.stage));
+  return {
+    title: `ASSAULT ${w.name}`,
+    subtitle: last ? (m.world === 'mothership' ? 'DESTROY THE MOTHERSHIP' : 'DESTROY THE STATION CORE') : `STAGE ${m.stage + 1} OF ${w.stages}: DESTROY THE SPIRES`,
+    mission: m, groups, spires,
+    core: last ? (m.world === 'mothership' ? 'mother' : 'core') : null,
+    coreSector: spires[0] ?? 0,
+    toughness: toughness * (1 + w.reach * 0.12) * (m.world === 'mothership' && s.worlds.pluto.station ? 0.8 : 1),
+    limit: 240,
+  };
+}
+
+/**
+ * The order of sectors a defence wave comes over. The first waves keep
+ * one foot in the last wave's sectors: one sector it hit comes back (so
+ * what is there is worth upgrading), the next is new (worth covering).
+ */
+export function waveSectors(wave: number): SectorId[] {
+  const order = shuffle([...Array(SECTORS).keys()], rng(wave * 131 + 7));
+  if (wave < 1 || wave >= EASE.length) return order;
+  const before = waveSectors(wave - 1).slice(0, groupsIn(wave - 1));
+  const again = before[wave % before.length];
+  const fresh = order.filter((x) => !before.includes(x));
+  return [again, ...fresh, ...before.filter((x) => x !== again)];
+}
+
+/** How many groups a defence wave sends. */
+const groupsIn = (wave: number) => Math.min(6, 2 + Math.floor(wave / 3));
+
+function shuffle<T>(a: T[], rand: () => number): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
