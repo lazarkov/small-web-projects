@@ -44,6 +44,9 @@ export function expectedSectors(p: BattlePlan): SectorId[] {
 /** Ships that hunt our satellites, not just cities: worth a warning on the radar. */
 export const isHunter = (k: AlienKind) => k !== 'swarmer' && (ALIEN[k].goes === 'units' || ALIEN[k].goes === 'both');
 
+/** Hunters armoured enough to live through a sector's guns and strip its satellites. */
+export const isStripper = (k: AlienKind) => isHunter(k) && ALIEN[k].hp >= 60;
+
 export interface SectorThreat {
   sector: SectorId;
   /** Seconds into the wave its first group arrives. */
@@ -57,6 +60,12 @@ export interface SectorThreat {
   hull: number;
   /** Damage a second our units over this sector need to hold its cities: hull / HOLD_SECONDS. */
   need: number;
+  /**
+   * Damage a second the armoured hunters (gunships, cruisers) turn on our
+   * satellites. Swarmers and raiders die before they do much; these live long
+   * enough to strip a sector's satellites, unless a battle station draws them.
+   */
+  fire: number;
 }
 
 /**
@@ -77,17 +86,19 @@ export function threats(p: BattlePlan): SectorThreat[] {
   const by = new Map<SectorId, SectorThreat>();
   for (const g of p.groups) {
     let t = by.get(g.sector);
-    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {}, hull: 0, need: 0 }));
+    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {}, hull: 0, need: 0, fire: 0 }));
     for (const k of g.ships) {
       t.ships++;
       if (isHunter(k)) t.hunters++;
       t.kinds[k] = (t.kinds[k] ?? 0) + 1;
       t.hull += hullOf(k) * p.toughness;
+      if (isStripper(k)) t.fire += ALIEN[k].dmg * ALIEN[k].rate;
     }
   }
   for (const t of by.values()) {
     t.hull = Math.round(t.hull);
     t.need = Math.round(t.hull / HOLD_SECONDS);
+    t.fire = Math.round(t.fire);
   }
   return [...by.values()];
 }

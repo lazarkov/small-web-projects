@@ -260,6 +260,19 @@ export function firepowerIn(s: Save, sector: SectorId): number {
   return Math.round(n);
 }
 
+/**
+ * What the hunters over a sector will do to its satellites: the hit points
+ * of its low-orbit satellites, and the seconds the hunters' fire would take
+ * to strip them. A battle station there draws that fire onto its armour
+ * instead (the hunters go for it first), so the satellites live to the next wave.
+ */
+export function hunterRisk(s: Save, sector: SectorId, fire: number): { ring: boolean; satHp: number; life: number | null } {
+  const here = s.orbit.filter((u) => u.sector === sector);
+  const ring = here.some((u) => u.kind === 'station');
+  const satHp = here.filter((u) => HUMAN[u.kind].layer === 'low').reduce((a, u) => a + maxHp(s, u.kind), 0);
+  return { ring, satHp, life: fire > 0 && satHp > 0 ? Math.round(satHp / fire) : null };
+}
+
 // -------------------------------------------------------- unit numbers
 
 export function maxHp(s: Save, k: HumanKind): number {
@@ -435,9 +448,10 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
 
 const ALIEN_NEWS: [number, string][] = [
   [4, 'ALIEN TECH: RAIDERS. THEY HIT SATELLITES AND CITIES'],
-  [8, 'ALIEN TECH: GUNSHIPS. HEAVY GUNS AGAINST OUR ORBIT'],
+  [5, 'SCOUTS: GUNSHIPS ARE BEING BUILT, DUE IN A FEW WAVES. THEY STRIP SATELLITES; A BATTLE STATION DRAWS THEIR FIRE'],
+  [8, 'ALIEN TECH: GUNSHIPS. HEAVY GUNS AGAINST OUR ORBIT: BATTLE STATIONS DRAW THEIR FIRE'],
   [12, 'ALIEN TECH: BROOD CARRIERS THAT SPAWN SWARMERS'],
-  [18, 'ALIEN TECH: CRUISERS. THEIR THIRD GENERATION'],
+  [18, 'ALIEN TECH: CRUISERS. THEIR THIRD GENERATION, DRAWN BY BATTLE STATIONS TOO'],
   [24, 'ALIEN TECH: SIEGE SHIPS. THEY SHELL CITIES FROM AFAR'],
 ];
 

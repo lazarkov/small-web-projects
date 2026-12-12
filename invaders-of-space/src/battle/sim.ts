@@ -533,6 +533,11 @@ export class Battle {
     const wantsUnits = d.goes === 'units' || d.goes === 'both';
     const wantsCities = (d.goes === 'cities' || d.goes === 'both') && this.th.worldId === 'earth';
     if (e.target && (!e.target.alive || e.target.arriving > 0)) e.target = null;
+    // A battle station draws the fire of the hunters over its sector (swarmers, gunships, cruisers): they go for it before the satellites.
+    if ((d.goes === 'units' || e.kind === 'cruiser') && !fixed && e.target?.kind !== 'station') {
+      const ring = this.nearest(e.pos, 'us', 999, (x) => x.kind === 'station' && x.sector === e.sector);
+      if (ring) e.target = ring;
+    }
     if (wantsUnits && !e.target) e.target = this.nearest(e.pos, 'us', fixed ? e.range : d.goes === 'both' ? 9 : 40);
     if (!e.target && wantsCities && e.city < 0) e.city = this.pickCity(e);
     if (!e.target && (!wantsCities || e.city < 0) && wantsUnits && !fixed) e.target = this.nearest(e.pos, 'us', 999);

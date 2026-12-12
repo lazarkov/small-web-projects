@@ -36,7 +36,7 @@ import type { Theater } from '../../src/battle/theater';
 import { CITIES_TO_LOSE, CITY_REPAIR, FRONT_RELIEF, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
-  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
+  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
   newGame, refit, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type BattleResult, type Mission, type Save,
 } from '../../src/game/state';
@@ -184,10 +184,15 @@ function threatText(s: Save, f: SectorThreat): string {
 /** The radar's verdict for a sector: the firepower it needs to hold against what it has. */
 function holdText(s: Save, f: SectorThreat): string {
   const have = firepowerIn(s, f.sector);
-  const verdict = !s.cities.some((h, i) => h > 0 && CITIES[i].sector === f.sector)
+  const razed = !s.cities.some((h, i) => h > 0 && CITIES[i].sector === f.sector);
+  const verdict = razed
     ? 'RAZED: no cities left, its attackers will hunt satellites elsewhere'
     : have >= f.need * 1.33 ? 'SAFE' : have >= f.need ? 'SHOULD HOLD, satellites at risk' : have >= f.need * 0.75 ? 'CLOSE: cities at risk' : 'SHORT: likely razed';
-  return `hull ${f.hull}, to hold ~${f.need} dmg/s, you have ${have}: ${verdict}`;
+  const r = hunterRisk(s, f.sector, f.fire);
+  const strip = !f.fire || razed ? ''
+    : r.ring ? `; gunships fire ${f.fire} dmg/s at satellites, but your battle station here draws it`
+    : `; GUNSHIPS fire ${f.fire} dmg/s at satellites: ${r.satHp ? `your ${r.satHp} hp of satellites here go in ~${r.life}s of it, so expect to lose most of them` : 'nothing here yet'} (a battle station here draws their fire)`;
+  return `hull ${f.hull}, to hold ~${f.need} dmg/s, you have ${have}: ${verdict}${strip}`;
 }
 
 /** Everything the player could afford to do right now, one entry per distinct choice. */
@@ -223,9 +228,9 @@ function status(g: Game): string {
   if (s.over) L.push('(No more waves: the status below is how the war ended.)');
   else if (s.research.intel < 1) L.push('FORECAST: none. Without Deep Radar (intel) you do not know where the next wave comes from.');
   else {
-    L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Rule of thumb: a sector's cities hold when the dmg/s over it (its satellites, platforms and fleet) reaches the 'to hold' figure; a third more keeps most satellites alive; much less and it is razed. Gunships and swarmers, and the attackers of a razed sector, roam to other sectors. Wave 1: at least ${SUGGESTED_DEFENCE} satellites in each.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
+    L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Rule of thumb: a sector's cities hold when the dmg/s over it (its satellites, platforms and fleet) reaches the 'to hold' figure; a third more keeps most satellites alive; much less and it is razed. Gunships and swarmers, and the attackers of a razed sector, roam to other sectors, except that a sector's gunships, cruisers and swarmers go for a battle station over it first. 'To hold' is about the cities: gunships and cruisers live long enough to strip a sector's satellites, which the forecast flags. Wave 1: at least ${SUGGESTED_DEFENCE} satellites in each.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
   }
-  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Mission pay (defence or assault) grows +${MOBILISATION} days per wave (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth, or in an assault stage that is won, comes back after the battle (a lost assault salvages nothing). Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
+  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. A battle station draws the fire of the gunships, cruisers and swarmers over its sector (they go for it before the satellites), so it and the satellites under it can live to the next wave. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Mission pay (defence or assault) grows +${MOBILISATION} days per wave (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth, or in an assault stage that is won, comes back after the battle (a lost assault salvages nothing). Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
   L.push('');
   L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
   for (const sd of SECTOR_DEFS) {

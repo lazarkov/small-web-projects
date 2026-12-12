@@ -37,7 +37,7 @@ export const FIELDS: Field[] = [
   {
     id: 'platforms', name: 'GEN 2: PLATFORMS', color: '#55ccff', after: ['orbital', 1],
     tiers: [
-      { name: 'BATTLE STATIONS', text: 'Unlocks Battle Station' },
+      { name: 'BATTLE STATIONS', text: 'Unlocks Battle Station: the answer to gunships, it draws their fire off your satellites' },
       { name: 'RAILGUNS', text: 'Unlocks Rail Platform' },
       { name: 'MINEFIELDS', text: 'Unlocks Minefield' },
       { name: 'DRONE HIVES', text: 'Unlocks Drone Hive' },

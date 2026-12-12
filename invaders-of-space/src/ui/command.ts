@@ -5,7 +5,7 @@ import type { Theater } from '../battle/theater';
 import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -218,9 +218,13 @@ export class Command {
       const ok = razed || (n >= SUGGESTED_DEFENCE && have >= t.need);
       const verdict = razed ? 'RAZED: NO CITIES LEFT, ITS ATTACKERS WILL HUNT SATELLITES ELSEWHERE'
         : have >= t.need * 1.33 ? 'SAFE' : have >= t.need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= t.need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
+      const risk = hunterRisk(this.s, sec, t.fire);
+      const strip = !t.fire || razed ? ''
+        : risk.ring ? ` Gunships fire ${t.fire} damage a second at satellites, but your battle station here draws it.`
+        : ` GUNSHIPS fire ${t.fire} damage a second at satellites: ${risk.satHp ? `your ${risk.satHp} hp of satellites here go in about ${risk.life} s of it, so expect to lose most of them` : 'nothing here yet'}. A battle station here draws their fire.`;
       const mix = Object.entries(t.kinds).map(([k, c]) => `${c} ${ALIEN[k as AlienKind].name}`).join(', ');
-      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${t.need} damage a second over it (satellites, platforms, fleet); a third more keeps most satellites alive. You have ${have}: ${verdict}.${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
-      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${t.need} DPS`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
+      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${t.need} damage a second over it (satellites, platforms, fleet); a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
+      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${t.need} DPS`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
     return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }
@@ -290,6 +294,10 @@ export class Command {
     const s = this.s;
     const thin = [...this.expected()].filter((sec) => defenceIn(s, sec) < SUGGESTED_DEFENCE);
     if (thin.length) return `PUT AT LEAST ${SUGGESTED_DEFENCE} SATELLITES IN EACH RED SECTOR. STILL THIN: ${thin.map((x) => SECTOR_DEFS[x].short).join(', ')}.`;
+    if (s.research.intel >= 1) {
+      const bare = threats(planBattle(s, { kind: 'defend', world: 'earth', stage: 0 })).filter((t) => t.fire && !hunterRisk(s, t.sector, t.fire).ring).map((t) => SECTOR_DEFS[t.sector].short);
+      if (bare.length) return `GUNSHIPS OVER ${bare.join(', ')} WILL STRIP THE SATELLITES THERE. A BATTLE STATION${s.research.platforms ? '' : ' (GEN 2: PLATFORMS)'} DRAWS THEIR FIRE, SO THE SATELLITES LIVE TO THE NEXT WAVE.`;
+    }
     if (s.raid) return '<span class="red blink">WARNING</span> A WAVE IS COMING FOR EARTH. BUILD UP AND DEFEND.';
     // From the third wave, a nudge (not an order) toward the first upgrade.
     if (s.wave >= 2 && s.research.orbital === 0) return 'TIP: LASER SATS ARE WORTH IT NOW. RESEARCH GEN 1: ORBITAL, THEN PRESS ▲ ON A KINETIC SAT TO UPGRADE IT.';
