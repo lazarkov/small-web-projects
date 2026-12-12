@@ -439,10 +439,12 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   const news: string[] = [];
   const w = world(m.world);
   const last = m.kind === 'assault' && m.stage === w.stages - 1;
-  const base = m.kind === 'defend' ? 40 : last ? 100 : 60;
-  const lines: [string, number][] = [['MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
+  // A lost assault earns no mission pay and no mobilisation: only what it killed.
+  const failed = m.kind === 'assault' && !r.won;
+  const base = m.kind === 'defend' ? 40 : failed ? 0 : last ? 100 : 60;
+  const lines: [string, number][] = [[failed ? 'MISSION PAY (ASSAULT LOST)' : 'MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
   if (m.kind === 'defend') lines.push([`CITIES STANDING: ${citiesLeft(s)}`, citiesLeft(s) * 2]);
-  const mob = mobilisation(s);
+  const mob = failed ? 0 : mobilisation(s);
   // Earth's war economy runs on whether the fleet is out or the orbit is fighting.
   if (mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
   // Wrecks are hauled in and rebuilt: half of what was lost comes back, from
@@ -488,7 +490,14 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
         }
       } else news.push(`${w.name}: STAGE ${st.progress} OF ${w.stages} WON`);
       if (m.world === 'moon' || m.world === 'mars') news.push(`THEIR STAGING IS SHAKEN: WAVES ON EARTH ARE NOW ${Math.round(frontScale(s) * 100)}% OF FULL SIZE`);
-    } else news.push(`THE FLEET FELL BACK FROM ${w.name}`);
+    } else {
+      news.push(`THE FLEET FELL BACK FROM ${w.name}`);
+      // A beaten fleet invites a counterstroke: the next turn is a raid on Earth.
+      if (!s.over) {
+        s.raid = true;
+        news.push('THEY PRESS THE ADVANTAGE: A WAVE IS HEADING FOR EARTH. DEFEND IT NEXT.');
+      }
+    }
   }
   // Survivors are repaired between battles, and standing cities rebuild.
   for (const u of [...s.orbit, ...s.fleet]) {
@@ -510,7 +519,7 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   for (const [lvl, text] of ALIEN_NEWS) if (before < lvl && s.alienTech >= lvl) news.push(text);
 
   // Once the offensive starts, every fourth wave they come for Earth.
-  if (!s.over && s.wave > DEFENCE_WAVES && (s.wave - DEFENCE_WAVES) % 3 === 0 && targets({ ...s, raid: false }).length) {
+  if (!s.over && !s.raid && s.wave > DEFENCE_WAVES && (s.wave - DEFENCE_WAVES) % 3 === 0 && targets({ ...s, raid: false }).length) {
     s.raid = true;
     news.push('WARNING: A WAVE IS HEADING FOR EARTH. DEFEND IT NEXT.');
   }
