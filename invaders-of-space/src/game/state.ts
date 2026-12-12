@@ -1,4 +1,4 @@
-import { CITIES_TO_LOSE, CITY_REPAIR, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, CITY_REPAIR, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { HUMAN, SLOTS, type HumanKind } from './units';
@@ -303,6 +303,8 @@ export interface BattleResult {
   kills: number;
   citiesFallen: string[];
   unitsLost: number;
+  /** Days our lost units cost (what they would cost to build now). */
+  lostValue: number;
 }
 
 export interface Debrief {
@@ -338,6 +340,9 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   if (m.kind === 'defend') lines.push([`CITIES STANDING: ${citiesLeft(s)}`, citiesLeft(s) * 2]);
   const mob = mobilisation(s);
   if (m.kind === 'defend' && mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
+  // Wrecks over Earth are hauled down and rebuilt: half of what was lost comes back.
+  const salvage = m.kind === 'defend' ? Math.round((r.lostValue ?? 0) * SALVAGE) : 0;
+  if (salvage) lines.push([`SALVAGE: ${r.unitsLost} WRECK${r.unitsLost > 1 ? 'S' : ''} RECOVERED`, salvage]);
   if (m.kind === 'assault' && r.won) lines.push(['TARGET DESTROYED', 50]);
   const inc = income(s);
   if (inc) lines.push(['FROM FREED WORLDS', inc]);

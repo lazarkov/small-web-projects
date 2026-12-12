@@ -2,7 +2,7 @@ import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SUGGESTED_DEFENCE } from '../game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
   buyResearch, citiesLeft, citiesLost, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
@@ -10,8 +10,8 @@ import {
   type Save,
 } from '../game/state';
 import { FIELDS } from '../game/tech';
-import { HUMAN, HUMAN_KINDS, SLOTS, type HumanKind } from '../game/units';
-import { expectedSectors, planBattle } from '../game/waves';
+import { ALIEN, HUMAN, HUMAN_KINDS, SLOTS, type AlienKind, type HumanKind } from '../game/units';
+import { expectedSectors, planBattle, threats } from '../game/waves';
 import { world } from '../game/worlds';
 
 /**
@@ -207,15 +207,16 @@ export class Command {
       const c = researchCost(this.s, 'intel')!;
       return `<div class="forecast"><span class="dim">NO RADAR: THE WAVE COULD COME FROM ANY SIDE.</span> <button type="button" class="buy" data-research="intel" data-cost="${c}" ${this.s.days < c ? 'disabled' : ''}>RESEARCH DEEP RADAR · ${c} D</button></div>`;
     }
-    // Signal Analysis adds when each group arrives.
+    // Deep Radar counts the ships and the hunters; Signal Analysis adds when each arrives and the make-up.
     const radar = this.s.research.intel >= 2;
-    const by = new Map<SectorId, number>();
-    for (const g of plan.groups) if (!by.has(g.sector)) by.set(g.sector, g.at);
     // Each tag counts what is up there against the suggested two.
-    const list = [...by].map(([sec, at]) => {
+    const list = threats(plan).map((t) => {
+      const sec = t.sector;
       const n = defenceIn(this.s, sec);
       const ok = n >= SUGGESTED_DEFENCE;
-      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${ok ? 'Defended' : `Put at least ${SUGGESTED_DEFENCE} satellites here`}">${SECTOR_DEFS[sec].short} ${ok ? 'OK' : `${n}/${SUGGESTED_DEFENCE}`}${radar ? ` · ${Math.floor(at / 60)}:${String(Math.floor(at % 60)).padStart(2, '0')}` : ''}</button>`;
+      const mix = Object.entries(t.kinds).map(([k, c]) => `${c} ${ALIEN[k as AlienKind].name}`).join(', ');
+      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. ${ok ? 'Defended' : `Put at least ${SUGGESTED_DEFENCE} satellites here`}`;
+      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${ok ? 'OK' : `${n}/${SUGGESTED_DEFENCE}`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
     return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }
@@ -243,7 +244,9 @@ export class Command {
       const ts = targets(s);
       const hint = this.hint();
       const plan = planBattle(s, { kind: 'defend', world: 'earth', stage: 0 });
-      const intel = s.research.intel >= 2 ? `<div class="intel"><span class="dim">INTEL:</span> ${plan.groups.reduce((a, g) => a + g.ships.length, 0)} SHIPS IN ${plan.groups.length} GROUPS</div>` : '';
+      const all = threats(plan);
+      const hunters = all.reduce((a, t) => a + t.hunters, 0);
+      const intel = s.research.intel >= 1 ? `<div class="intel"><span class="dim">RADAR:</span> ${all.reduce((a, t) => a + t.ships, 0)} SHIPS${hunters ? `, <b class="red">⚠${hunters} HUNT SATELLITES</b>` : ''} · <span class="dim">LOST UNITS: ${Math.round(SALVAGE * 100)}% SALVAGED</span></div>` : '';
       info = `<div class="hint">${hint}</div>${this.forecast()}${intel}`;
       act = `<div class="row">
         <button type="button" class="go ${s.raid ? 'red' : ''}" data-act="start">▶ ${s.raid ? 'DEFEND EARTH' : `START WAVE ${s.wave + 1}`}<small>${s.raid ? 'A WAVE IS COMING' : 'ALIENS INBOUND WHEN READY'}</small></button>

@@ -47,3 +47,6 @@ export const SUGGESTED_DEFENCE = 2;
 
 /** Deep Radar, the first thing to research: cheap, so it can come before any defence. */
 export const RADAR_COST = 50;
+
+/** Share of the cost of units lost defending Earth that comes back as salvage after the wave. */
+export const SALVAGE = 0.5;

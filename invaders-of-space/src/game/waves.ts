@@ -41,6 +41,35 @@ export function expectedSectors(p: BattlePlan): SectorId[] {
   return [...new Set(p.groups.map((g) => g.sector))];
 }
 
+/** Ships that hunt our satellites, not just cities: worth a warning on the radar. */
+export const isHunter = (k: AlienKind) => k !== 'swarmer' && (ALIEN[k].goes === 'units' || ALIEN[k].goes === 'both');
+
+export interface SectorThreat {
+  sector: SectorId;
+  /** Seconds into the wave its first group arrives. */
+  at: number;
+  ships: number;
+  /** Raiders, gunships, cruisers: ships that go for satellites. */
+  hunters: number;
+  /** How many of each kind. */
+  kinds: Partial<Record<AlienKind, number>>;
+}
+
+/** What the radar sees of a defence wave, sector by sector, in the order it arrives. */
+export function threats(p: BattlePlan): SectorThreat[] {
+  const by = new Map<SectorId, SectorThreat>();
+  for (const g of p.groups) {
+    let t = by.get(g.sector);
+    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {} }));
+    for (const k of g.ships) {
+      t.ships++;
+      if (isHunter(k)) t.hunters++;
+      t.kinds[k] = (t.kinds[k] ?? 0) + 1;
+    }
+  }
+  return [...by.values()];
+}
+
 function rng(seed: number) {
   let x = (seed * 2654435761) % 4294967296;
   return () => {

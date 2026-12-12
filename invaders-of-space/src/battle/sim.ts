@@ -2,7 +2,7 @@ import { type Group, Quaternion, Vector3 } from 'three';
 
 import { sfx } from '../audio';
 import { CITIES, ORBIT, R, SECTOR_DEFS, onSphere, type SectorId } from '../game/sectors';
-import { maxHp, mods, type BattleResult, type Mods, type Save, type Unit } from '../game/state';
+import { maxHp, mods, unitCost, type BattleResult, type Mods, type Save, type Unit } from '../game/state';
 import { ALIEN, HUMAN, type AlienKind, type HumanKind, type Weapon } from '../game/units';
 import type { BattlePlan } from '../game/waves';
 import { alienModel, droneModel, humanModel } from './models';
@@ -118,7 +118,7 @@ export class Battle {
   private ended = false;
   private endT = -1;
   private mods: Mods;
-  private result: BattleResult = { won: false, killDays: 0, points: 0, kills: 0, citiesFallen: [], unitsLost: 0 };
+  private result: BattleResult = { won: false, killDays: 0, points: 0, kills: 0, citiesFallen: [], unitsLost: 0, lostValue: 0 };
   /** Shield left over each sector's cities. */
   private shields = new Array(8).fill(0);
   /** Sectors whose cities have all fallen, announced once. */
@@ -677,6 +677,7 @@ export class Battle {
       this.ev.onDays?.(d.days, e.pos.clone());
     } else if (e.unit) {
       this.result.unitsLost++;
+      this.result.lostValue += unitCost(this.s, e.unit.kind);
       const list = HUMAN[e.unit.kind].layer === 'fleet' ? this.s.fleet : this.s.orbit;
       const i = list.indexOf(e.unit);
       if (i >= 0) list.splice(i, 1);
