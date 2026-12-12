@@ -5,7 +5,7 @@ import type { Theater } from '../battle/theater';
 import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveCost, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, spillover, dateOf, defenceIn, deploy, deployLock, bestRefit, moveCost, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -211,21 +211,26 @@ export class Command {
     // Deep Radar counts the ships and the hunters; Signal Analysis adds when each arrives and the make-up.
     const radar = this.s.research.intel >= 2;
     // Each tag sets the firepower over the sector against what the radar says it needs to hold.
-    const list = threats(plan).map((t) => {
+    const all = threats(plan);
+    const spill = spillover(this.s, all);
+    const list = all.map((t) => {
       const sec = t.sector;
       const n = defenceIn(this.s, sec);
       const have = firepowerIn(this.s, sec);
+      // Roamers from razed or outgunned sectors nearby come for this one too.
+      const sp = spill.get(sec);
+      const need = t.need + (sp?.need ?? 0);
       const razed = !this.s.cities.some((h, i) => h > 0 && CITIES[i].sector === sec);
-      const ok = razed || (n >= SUGGESTED_DEFENCE && have >= t.need);
+      const ok = razed || (n >= SUGGESTED_DEFENCE && have >= need);
       const verdict = razed ? 'RAZED: NO CITIES LEFT, ITS ATTACKERS WILL HUNT SATELLITES ELSEWHERE'
-        : have >= t.need * 1.33 ? 'SAFE' : have >= t.need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= t.need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
+        : have >= need * 1.33 ? 'SAFE' : have >= need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
       const risk = hunterRisk(this.s, sec, t.fire);
       const strip = !t.fire || razed ? ''
         : risk.ring ? ` Gunships fire ${t.fire} damage a second at satellites, but your battle station here draws it.`
         : ` GUNSHIPS fire ${t.fire} damage a second at satellites: ${risk.satHp ? `your ${risk.satHp} hp of satellites here go in about ${risk.life} s of it, so expect to lose most of them` : 'nothing here yet'}. A battle station here draws their fire.`;
       const mix = Object.entries(t.kinds).map(([k, c]) => `${c} ${ALIEN[k as AlienKind].name}`).join(', ');
-      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${t.need} damage a second over it (satellites, platforms, fleet); a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
-      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${t.need} DPS`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
+      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${need} damage a second over it (satellites, platforms, fleet)${sp && !razed ? `, of which ${sp.need} is for hunters ROAMING IN from ${sp.from.map((x) => SECTOR_DEFS[x].short).join('/')} (razed or short there; a battle station does not draw roamers)` : ''}; a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
+      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${need} DPS`}${sp && !razed ? ' <i>+ROAM</i>' : ''} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
     return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }

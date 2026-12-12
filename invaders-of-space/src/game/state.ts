@@ -1,4 +1,4 @@
-import { BROOD_SWARM, frontScale, type BattlePlan } from './waves';
+import { BROOD_SWARM, HOLD_SECONDS, frontScale, type BattlePlan, type SectorThreat } from './waves';
 import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, MOVE_FUEL, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
@@ -302,6 +302,47 @@ export function hunterRisk(s: Save, sector: SectorId, fire: number): { ring: boo
   const ring = here.some((u) => u.kind === 'station');
   const satHp = here.filter((u) => HUMAN[u.kind].layer === 'low').reduce((a, u) => a + maxHp(s, u.kind), 0);
   return { ring, satHp, life: fire > 0 && satHp > 0 ? Math.round(satHp / fire) : null };
+}
+
+/**
+ * The attackers that will roam into a sector. When a forecast sector is razed
+ * already, or what is over it falls short of its 'to hold' figure, the ships
+ * there that hunt units (in the share it falls short by) leave it and go for
+ * the nearest defended sector, stripping its satellites while its own wave
+ * comes in. A battle station only draws the hunters of its own sector, not
+ * roamers. This is what each forecast sector must hold on top of its own.
+ */
+export interface Spill {
+  /** Sectors the roamers come from. */
+  from: SectorId[];
+  /** Hull roaming in, and the damage a second it adds to 'to hold'. */
+  hull: number;
+  need: number;
+}
+
+export function spillover(s: Save, ts: SectorThreat[]): Map<SectorId, Spill> {
+  const out = new Map<SectorId, Spill>();
+  const defended = [...new Set([...s.orbit, ...s.fleet].map((u) => u.sector))];
+  for (const t of ts) {
+    if (!t.roam) continue;
+    const short = 1 - Math.min(1, firepowerIn(s, t.sector) / Math.max(1, t.need));
+    if (short <= 0) continue;
+    const near = defended.filter((x) => x !== t.sector);
+    if (!near.length) continue;
+    const d = Math.min(...near.map((x) => sectorSteps(t.sector, x)));
+    const to = near.filter((x) => sectorSteps(t.sector, x) === d);
+    for (const x of to) {
+      const sp = out.get(x) ?? { from: [], hull: 0, need: 0 };
+      sp.from.push(t.sector);
+      sp.hull += (t.roam * short) / to.length;
+      out.set(x, sp);
+    }
+  }
+  for (const sp of out.values()) {
+    sp.hull = Math.round(sp.hull);
+    sp.need = Math.round(sp.hull / HOLD_SECONDS);
+  }
+  return out;
 }
 
 // -------------------------------------------------------- unit numbers
