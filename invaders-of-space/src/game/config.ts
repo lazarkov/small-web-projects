@@ -27,15 +27,6 @@ export const DAYS_PER_WAVE = 91;
 export const DEFENCE_WAVES = 5;
 /** Cities lost before the war is lost: half of them. */
 export const CITIES_TO_LOSE = 12;
-/**
- * Civil defence: once this many cities have fallen in one defence wave, the
- * rest of Earth's cities dig in and none can fall until the wave is over
- * (they can be bombed down to DUG_IN_HP, no lower). A bad wave costs a lot,
- * but never the whole war: failure is gradual, and there is a turn left to
- * change course (a strike, a sacrifice, a new line of research).
- */
-export const CITY_FALL_CAP = 3;
-export const DUG_IN_HP = 15;
 
 export const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
@@ -72,11 +63,3 @@ export const FRONT_RELIEF = 0.25;
 export const MOON_GARRISON = 0.6;
 /** The Moon's station core, against the fortresses' beyond: a forward base, so freeing it is a step up from its first stage, not a wall. */
 export const MOON_CORE = 0.45;
-
-/**
- * Orbital transfers burn fuel: a satellite or platform moves free to a
- * neighbouring sector of where it began the turn, and pays this share of
- * its cost for every sector farther. Where you build is a commitment; the
- * fleet is what flies anywhere.
- */
-export const MOVE_FUEL = 0.2;

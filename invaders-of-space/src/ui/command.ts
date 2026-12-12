@@ -2,10 +2,10 @@ import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
-import { CITIES_TO_LOSE, CITY_FALL_CAP, CITY_REPAIR, DUG_IN_HP, DEFENCE_WAVES, MONTHS, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, spillover, dateOf, defenceIn, deploy, deployLock, bestRefit, moveCost, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -138,13 +138,12 @@ export class Command {
       return;
     }
     const from = this.s.orbit.find((x) => x.id === id)!.sector;
-    const fuel = moveCost(this.s, id, to);
     const u = moveUnit(this.s, id, to)!;
     track('move_unit', { unit: u.kind, from: SECTOR_DEFS[from].short, to: SECTOR_DEFS[to].short, in_battle: this.mode === 'battle' });
     this.moving = -1;
     sfx.launch();
     this.battle.moved(u);
-    this.alert(`${HUMAN[u.kind].name} MOVING TO ${SECTOR_DEFS[to].name}${fuel ? ` · FUEL ${fuel} D` : ''}`);
+    this.alert(`${HUMAN[u.kind].name} MOVING TO ${SECTOR_DEFS[to].name}`);
     this.changed();
   }
 
@@ -211,28 +210,23 @@ export class Command {
     // Deep Radar counts the ships and the hunters; Signal Analysis adds when each arrives and the make-up.
     const radar = this.s.research.intel >= 2;
     // Each tag sets the firepower over the sector against what the radar says it needs to hold.
-    const all = threats(plan);
-    const spill = spillover(this.s, all);
-    const list = all.map((t) => {
+    const list = threats(plan).map((t) => {
       const sec = t.sector;
       const n = defenceIn(this.s, sec);
       const have = firepowerIn(this.s, sec);
-      // Roamers from razed or outgunned sectors nearby come for this one too.
-      const sp = spill.get(sec);
-      const need = t.need + (sp?.need ?? 0);
       const razed = !this.s.cities.some((h, i) => h > 0 && CITIES[i].sector === sec);
-      const ok = razed || (n >= SUGGESTED_DEFENCE && have >= need);
+      const ok = razed || (n >= SUGGESTED_DEFENCE && have >= t.need);
       const verdict = razed ? 'RAZED: NO CITIES LEFT, ITS ATTACKERS WILL HUNT SATELLITES ELSEWHERE'
-        : have >= need * 1.33 ? 'SAFE' : have >= need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
+        : have >= t.need * 1.33 ? 'SAFE' : have >= t.need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= t.need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
       const risk = hunterRisk(this.s, sec, t.fire);
       const strip = !t.fire || razed ? ''
         : risk.ring ? ` Gunships fire ${t.fire} damage a second at satellites, but your battle station here draws it.`
         : ` GUNSHIPS fire ${t.fire} damage a second at satellites: ${risk.satHp ? `your ${risk.satHp} hp of satellites here go in about ${risk.life} s of it, so expect to lose most of them` : 'nothing here yet'}. A battle station here draws their fire.`;
       const mix = Object.entries(t.kinds).map(([k, c]) => `${c} ${ALIEN[k as AlienKind].name}`).join(', ');
-      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${need} damage a second over it (satellites, platforms, fleet)${sp && !razed ? `, of which ${sp.need} is for hunters ROAMING IN from ${sp.from.map((x) => SECTOR_DEFS[x].short).join('/')} (razed or short there; a battle station does not draw roamers)` : ''}; a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
-      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${need} DPS`}${sp && !razed ? ' <i>+ROAM</i>' : ''} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
+      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${t.need} damage a second over it (satellites, platforms, fleet); a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
+      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${t.need} DPS`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
-    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Civil defence: once ${CITY_FALL_CAP} cities fall in one wave, the rest dig in and none can fall until it is over (down to ${DUG_IN_HP} health at worst). Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK, AT MOST ${CITY_FALL_CAP} CAN FALL</span></div>`;
+    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }
 
   private renderTop(): void {
@@ -317,7 +311,7 @@ export class Command {
       const k = lineShip(s);
       if (o.odds < STRIKE_SURE && n !== null && k) return `STRIKE FORECAST, ${world(m.world).name} STAGE ${m.stage + 1}: ODDS ${o.odds.toFixed(1)} (1 = EVEN). ${n} MORE ${HUMAN[k].name}${n > 1 ? 'S' : ''} MAKE IT SURE; A LOST ASSAULT SALVAGES NOTHING.`;
     }
-    if (ts.length) return `THE FLEET CAN REACH ${ts.map((t) => world(t.world).name).join(', ')}. OPEN THE SOLAR SYSTEM. THE MOON AND MARS STAGE THEIR RAIDS: EVERY STAGE WON SHRINKS LATER WAVES ON EARTH; EACH FREED: 25% SMALLER. A WON STAGE EARNS MOBILISATION PAY AND SALVAGES ITS WRECKS; A LOST ASSAULT PAYS ONLY ITS KILLS AND BRINGS A RAID ON EARTH NEXT TURN.`;
+    if (ts.length) return `THE FLEET CAN REACH ${ts.map((t) => world(t.world).name).join(', ')}. OPEN THE SOLAR SYSTEM. THE MOON AND MARS STAGE THEIR RAIDS: EVERY STAGE WON SHRINKS LATER WAVES ON EARTH; EACH FREED: 25% SMALLER. ASSAULTS EARN MOBILISATION PAY, AND A WON STAGE SALVAGES ITS WRECKS.`;
     return 'RESEARCH PROPULSION TO TAKE THE FLEET FURTHER.';
   }
 
@@ -380,7 +374,7 @@ export class Command {
     const earth = this.th.worldId === 'earth';
     const mv = this.moving >= 0 ? s.orbit.find((u) => u.id === this.moving) : undefined;
     // While moving a unit, the sectors it can go to are marked.
-    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}" data-tip="${this.sectorTip(x.id)}">${x.short}${this.sectorCount(x.id)}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. FREE TO A NEIGHBOUR OF WHERE IT BEGAN THE TURN; EACH SECTOR FARTHER BURNS ${Math.round(unitCost(s, mv.kind) * MOVE_FUEL)} DAYS OF FUEL. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
+    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}" data-tip="${this.sectorTip(x.id)}">${x.short}${this.sectorCount(x.id)}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
     if (!earth) {
       return `${grid}<h2>${d.name}</h2><p class="dim">IN AN ASSAULT ONLY THE FLEET FIGHTS. SEND IT FROM THE FLEET TAB, OR:</p>
         <button type="button" class="buy wide plain" data-act="fleet-here">▲ MOVE THE FLEET HERE</button>`;
@@ -442,8 +436,7 @@ export class Command {
     const here = SECTOR_DEFS[this.sector].short;
     const rows = [...by].sort(([a], [b]) => a - b).map(([sec, us]) => `<div class="pull-sec"><span class="dim">FROM ${SECTOR_DEFS[sec].short}${this.th.threatened.has(sec) ? ' <i class="red">▲ UNDER THREAT</i>' : ''}</span>${us.map((u) => {
       const lock = moveLock(this.s, u.id, this.sector);
-      const fuel = moveCost(this.s, u.id, this.sector);
-      return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}<button type="button" class="x pull" data-pull="${u.id}" ${lock ? 'disabled' : ''} data-tip="${lock ?? `MOVE TO ${here}${fuel ? `: ${fuel} DAYS OF FUEL` : ': FREE, A NEIGHBOUR'}`}">TO ${here}${fuel ? ` · ${fuel} D` : ''}</button></div>`;
+      return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}<button type="button" class="x pull" data-pull="${u.id}" ${lock ? 'disabled' : ''} data-tip="${lock ?? `MOVE TO ${here}`}">TO ${here}</button></div>`;
     }).join('')}</div>`).join('');
     return `<h3>MOVE UNITS HERE <button type="button" class="x" data-act="pull-close">CLOSE</button></h3>${rows}`;
   }
@@ -453,7 +446,7 @@ export class Command {
     const to = bestRefit(this.s, u);
     const c = to ? refitCost(this.s, u, to) : 0;
     const up = to ? `<button type="button" class="x up" data-refit="${u.id}" data-to="${to}" data-cost="${c}" data-tip="UPGRADE TO ${HUMAN[to].name} · ${c} D" ${this.s.days < c ? 'disabled' : ''}>▲</button>` : '';
-    return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}${up}${canScrap ? `<button type="button" class="x mv ${this.moving === u.id ? 'on' : ''}" data-move="${u.id}" data-tip="MOVE TO ANOTHER SECTOR: FREE TO A NEIGHBOUR, FARTHER BURNS FUEL">⇄</button>` : ''}${extra}${canScrap ? `<button type="button" class="x" data-scrap="${u.id}" data-tip="SCRAP: HALF ITS COST BACK">✖</button>` : ''}</div>`;
+    return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}${up}${canScrap ? `<button type="button" class="x mv ${this.moving === u.id ? 'on' : ''}" data-move="${u.id}" data-tip="MOVE TO ANOTHER SECTOR">⇄</button>` : ''}${extra}${canScrap ? `<button type="button" class="x" data-scrap="${u.id}" data-tip="SCRAP: HALF ITS COST BACK">✖</button>` : ''}</div>`;
   }
 
   /** One button for an upgrade that several units in the sector can take. */

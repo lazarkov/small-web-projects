@@ -1,7 +1,6 @@
 import { type Group, Quaternion, Vector3 } from 'three';
 
 import { sfx } from '../audio';
-import { CITY_FALL_CAP, DUG_IN_HP } from '../game/config';
 import { CITIES, ORBIT, R, SECTOR_DEFS, onSphere, type SectorId } from '../game/sectors';
 import { maxHp, mods, unitCost, type BattleResult, type Mods, type Save, type Unit } from '../game/state';
 import { ALIEN, HUMAN, type AlienKind, type HumanKind, type Weapon } from '../game/units';
@@ -651,10 +650,7 @@ export class Battle {
       sfx.shield();
     }
     if (dmg <= 0 || this.s.cities[i] <= 0) return;
-    // Civil defence: after CITY_FALL_CAP cities fall in one wave, the rest dig in and cannot fall.
-    const dugIn = this.result.citiesFallen.length >= CITY_FALL_CAP;
-    const floor = dugIn ? Math.min(this.s.cities[i], DUG_IN_HP) : 0;
-    this.s.cities[i] = Math.max(floor, this.s.cities[i] - dmg);
+    this.s.cities[i] = Math.max(0, this.s.cities[i] - dmg);
     this.th.burst(at, 0xff8844, 10, 1.5);
     if (this.s.cities[i] <= 0) {
       this.result.citiesFallen.push(CITIES[i].name);
@@ -662,7 +658,6 @@ export class Battle {
       sfx.bigBoom();
       this.th.flash(at, 0xff6633, 5, 1);
       for (const e of this.ents) if (e.city === i) e.city = -1;
-      if (this.result.citiesFallen.length === CITY_FALL_CAP) this.ev.onAlert?.(`${CITY_FALL_CAP} CITIES LOST: CIVIL DEFENCE, THE REST DIG IN AND NONE CAN FALL THIS WAVE`);
     }
     this.th.paintCities(this.s.cities);
   }

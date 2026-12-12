@@ -68,20 +68,13 @@ export interface SectorThreat {
    * enough to strip a sector's satellites, unless a battle station draws them.
    */
   fire: number;
-  /**
-   * Hull of the ships here that hunt our units (swarmers, raiders, gunships,
-   * cruisers, a brood's swarm): if the sector is razed, or
-   * its defence falls short, these roam to the nearest defended sector.
-   */
-  roam: number;
 }
 
 /**
  * The radar's rule of thumb, measured in the battle simulation: a sector's
  * cities hold when what is over it can burn the incoming hull in about this
  * many seconds. A third more firepower keeps most of the satellites alive too;
- * much less and the sector is razed. The hunters of a sector that is razed or
- * falls short roam to the nearest defended one (state.ts spillover).
+ * much less and the sector is razed. Hunters from other sectors still roam.
  */
 export const HOLD_SECONDS = 4;
 /** Swarmers a brood carrier pours out before it is usually killed. */
@@ -95,21 +88,19 @@ export function threats(p: BattlePlan): SectorThreat[] {
   const by = new Map<SectorId, SectorThreat>();
   for (const g of p.groups) {
     let t = by.get(g.sector);
-    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {}, hull: 0, need: 0, fire: 0, roam: 0 }));
+    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {}, hull: 0, need: 0, fire: 0 }));
     for (const k of g.ships) {
       t.ships++;
       if (isHunter(k)) t.hunters++;
       t.kinds[k] = (t.kinds[k] ?? 0) + 1;
       t.hull += hullOf(k) * p.toughness;
       if (isStripper(k)) t.fire += ALIEN[k].dmg * ALIEN[k].rate;
-      if (ALIEN[k].goes === 'units' || ALIEN[k].goes === 'both' || k === 'brood') t.roam += hullOf(k) * p.toughness;
     }
   }
   for (const t of by.values()) {
     t.hull = Math.round(t.hull);
     t.need = Math.round(t.hull / HOLD_SECONDS);
     t.fire = Math.round(t.fire);
-    t.roam = Math.round(t.roam);
   }
   return [...by.values()];
 }

@@ -1,5 +1,5 @@
-import { BROOD_SWARM, HOLD_SECONDS, frontScale, type BattlePlan, type SectorThreat } from './waves';
-import { CITIES_TO_LOSE, CITY_FALL_CAP, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, MOVE_FUEL, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { BROOD_SWARM, frontScale, type BattlePlan } from './waves';
+import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { ALIEN, HUMAN, SLOTS, type AlienKind, type HumanKind } from './units';
@@ -13,9 +13,6 @@ export interface Unit {
   /** Satellites and platforms: their place in the sector's layer. */
   slot: number;
   hp: number;
-  /** Satellites and platforms: the sector it began this turn in, and the fuel already paid to move it this turn. */
-  from?: SectorId;
-  paid?: number;
 }
 
 /** One war, saved to the browser after every wave and purchase. */
@@ -215,47 +212,19 @@ export function refitCandidates(s: Save, to: HumanKind): Unit[] {
   return [...s.orbit, ...s.fleet].filter((u) => refitOptions(s, u).includes(to));
 }
 
-/**
- * Sectors apart, the way a satellite flies: a step east or west along its
- * hemisphere, or across the equator. Neighbours are 1 apart; the far side of the world is 3.
- */
-export function sectorSteps(a: SectorId, b: SectorId): number {
-  const d = Math.abs((a % 4) - (b % 4));
-  return Math.min(d, 4 - d) + (a < 4 === b < 4 ? 0 : 1);
-}
-
-/**
- * Fuel to move a satellite or platform this turn: free to a neighbouring
- * sector of where it began the turn, then MOVE_FUEL of its cost for every
- * sector farther. Paid once per turn per unit, measured from where it began.
- */
-export function moveCost(s: Save, id: number, to: SectorId): number {
-  const u = s.orbit.find((x) => x.id === id);
-  if (!u) return 0;
-  const steps = sectorSteps(u.from ?? u.sector, to);
-  const fuel = Math.round(unitCost(s, u.kind) * MOVE_FUEL * Math.max(0, steps - 1));
-  return Math.max(0, fuel - (u.paid ?? 0));
-}
-
 /** Why a satellite or platform can't move to a sector (null: it can). */
 export function moveLock(s: Save, id: number, to: SectorId): string | null {
   const u = s.orbit.find((x) => x.id === id);
   if (!u) return 'NOT IN ORBIT';
   if (u.sector === to) return 'ALREADY THERE';
   if (freeSlot(s, u.kind, to) < 0) return HUMAN[u.kind].layer === 'low' ? 'LOW ORBIT FULL' : 'HIGH ORBIT FULL';
-  const c = moveCost(s, id, to);
-  if (s.days < c) return `FUEL: NEEDS ${c} DAYS`;
   return null;
 }
 
-/** Move a satellite or platform to another sector's orbit, paying its fuel (see moveCost). */
+/** Move a satellite or platform to another sector's orbit, free. */
 export function moveUnit(s: Save, id: number, to: SectorId): Unit | null {
   if (moveLock(s, id, to)) return null;
   const u = s.orbit.find((x) => x.id === id)!;
-  const c = moveCost(s, id, to);
-  s.days -= c;
-  u.from ??= u.sector;
-  u.paid = (u.paid ?? 0) + c;
   u.slot = freeSlot(s, u.kind, to);
   u.sector = to;
   return u;
@@ -302,47 +271,6 @@ export function hunterRisk(s: Save, sector: SectorId, fire: number): { ring: boo
   const ring = here.some((u) => u.kind === 'station');
   const satHp = here.filter((u) => HUMAN[u.kind].layer === 'low').reduce((a, u) => a + maxHp(s, u.kind), 0);
   return { ring, satHp, life: fire > 0 && satHp > 0 ? Math.round(satHp / fire) : null };
-}
-
-/**
- * The attackers that will roam into a sector. When a forecast sector is razed
- * already, or what is over it falls short of its 'to hold' figure, the ships
- * there that hunt units (in the share it falls short by) leave it and go for
- * the nearest defended sector, stripping its satellites while its own wave
- * comes in. A battle station only draws the hunters of its own sector, not
- * roamers. This is what each forecast sector must hold on top of its own.
- */
-export interface Spill {
-  /** Sectors the roamers come from. */
-  from: SectorId[];
-  /** Hull roaming in, and the damage a second it adds to 'to hold'. */
-  hull: number;
-  need: number;
-}
-
-export function spillover(s: Save, ts: SectorThreat[]): Map<SectorId, Spill> {
-  const out = new Map<SectorId, Spill>();
-  const defended = [...new Set([...s.orbit, ...s.fleet].map((u) => u.sector))];
-  for (const t of ts) {
-    if (!t.roam) continue;
-    const short = 1 - Math.min(1, firepowerIn(s, t.sector) / Math.max(1, t.need));
-    if (short <= 0) continue;
-    const near = defended.filter((x) => x !== t.sector);
-    if (!near.length) continue;
-    const d = Math.min(...near.map((x) => sectorSteps(t.sector, x)));
-    const to = near.filter((x) => sectorSteps(t.sector, x) === d);
-    for (const x of to) {
-      const sp = out.get(x) ?? { from: [], hull: 0, need: 0 };
-      sp.from.push(t.sector);
-      sp.hull += (t.roam * short) / to.length;
-      out.set(x, sp);
-    }
-  }
-  for (const sp of out.values()) {
-    sp.hull = Math.round(sp.hull);
-    sp.need = Math.round(sp.hull / HOLD_SECONDS);
-  }
-  return out;
 }
 
 // -------------------------------------------------------- unit numbers
@@ -439,12 +367,10 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   const news: string[] = [];
   const w = world(m.world);
   const last = m.kind === 'assault' && m.stage === w.stages - 1;
-  // A lost assault earns no mission pay and no mobilisation: only what it killed.
-  const failed = m.kind === 'assault' && !r.won;
-  const base = m.kind === 'defend' ? 40 : failed ? 0 : last ? 100 : 60;
-  const lines: [string, number][] = [[failed ? 'MISSION PAY (ASSAULT LOST)' : 'MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
+  const base = m.kind === 'defend' ? 40 : last ? 100 : 60;
+  const lines: [string, number][] = [['MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
   if (m.kind === 'defend') lines.push([`CITIES STANDING: ${citiesLeft(s)}`, citiesLeft(s) * 2]);
-  const mob = failed ? 0 : mobilisation(s);
+  const mob = mobilisation(s);
   // Earth's war economy runs on whether the fleet is out or the orbit is fighting.
   if (mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
   // Wrecks are hauled in and rebuilt: half of what was lost comes back, from
@@ -464,7 +390,6 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   s.wave++;
 
   for (const c of r.citiesFallen) news.push(`${c} HAS FALLEN`);
-  if (m.kind === 'defend' && r.citiesFallen.length >= CITY_FALL_CAP) news.push(`CIVIL DEFENCE: AFTER ${CITY_FALL_CAP} CITIES FELL THE REST DUG IN. NO WAVE CAN TAKE MORE THAN ${CITY_FALL_CAP}`);
   if (r.unitsLost) news.push(`${r.unitsLost} UNIT${r.unitsLost > 1 ? 'S' : ''} LOST IN BATTLE`);
   if (m.kind === 'defend') {
     if (s.raid) s.raid = false;
@@ -490,22 +415,10 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
         }
       } else news.push(`${w.name}: STAGE ${st.progress} OF ${w.stages} WON`);
       if (m.world === 'moon' || m.world === 'mars') news.push(`THEIR STAGING IS SHAKEN: WAVES ON EARTH ARE NOW ${Math.round(frontScale(s) * 100)}% OF FULL SIZE`);
-    } else {
-      news.push(`THE FLEET FELL BACK FROM ${w.name}`);
-      // A beaten fleet invites a counterstroke: the next turn is a raid on Earth.
-      if (!s.over) {
-        s.raid = true;
-        news.push('THEY PRESS THE ADVANTAGE: A WAVE IS HEADING FOR EARTH. DEFEND IT NEXT.');
-      }
-    }
+    } else news.push(`THE FLEET FELL BACK FROM ${w.name}`);
   }
   // Survivors are repaired between battles, and standing cities rebuild.
-  for (const u of [...s.orbit, ...s.fleet]) {
-    u.hp = maxHp(s, u.kind);
-    // A new turn: every satellite's fuel is measured from where it now sits.
-    delete u.from;
-    delete u.paid;
-  }
+  for (const u of [...s.orbit, ...s.fleet]) u.hp = maxHp(s, u.kind);
   if (s.cities.some((h) => h > 0 && h < CITY_HP)) {
     s.cities = s.cities.map((h) => (h > 0 ? Math.min(CITY_HP, h + CITY_REPAIR) : 0));
     news.push(`STANDING CITIES REBUILT: +${CITY_REPAIR} HEALTH EACH`);
@@ -519,7 +432,7 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   for (const [lvl, text] of ALIEN_NEWS) if (before < lvl && s.alienTech >= lvl) news.push(text);
 
   // Once the offensive starts, every fourth wave they come for Earth.
-  if (!s.over && !s.raid && s.wave > DEFENCE_WAVES && (s.wave - DEFENCE_WAVES) % 3 === 0 && targets({ ...s, raid: false }).length) {
+  if (!s.over && s.wave > DEFENCE_WAVES && (s.wave - DEFENCE_WAVES) % 3 === 0 && targets({ ...s, raid: false }).length) {
     s.raid = true;
     news.push('WARNING: A WAVE IS HEADING FOR EARTH. DEFEND IT NEXT.');
   }
