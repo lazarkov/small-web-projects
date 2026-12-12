@@ -21,7 +21,7 @@ await page.click('[data-a="normal"]');
 await page.keyboard.press('Space');
 await page.keyboard.press('Space');
 await page.waitForSelector('.tutorial:not([hidden])');
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 10; i++) {
   await note(`1-${i}`);
   if (await page.$eval('.tutorial', (e) => !/^EARTH HAS/.test(e.querySelector('p').textContent))) await page.click('.tut-glow');
   else break;

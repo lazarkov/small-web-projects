@@ -55,7 +55,7 @@ export const FIELDS: Field[] = [
   {
     id: 'propulsion', name: 'PROPULSION', color: '#ff77ff',
     tiers: [
-      { name: 'LUNAR TRANSIT', text: 'Fleets reach the Moon' },
+      { name: 'LUNAR TRANSIT', text: 'Your fleet can attack the Moon, once Earth has held 5 waves' },
       { name: 'ION DRIVE', text: 'Reach Mars, Venus, Mercury' },
       { name: 'FUSION TORCH', text: 'Reach Ceres and Jupiter' },
       { name: 'ANTIMATTER', text: 'Reach Saturn and Neptune' },
@@ -75,8 +75,8 @@ export const FIELDS: Field[] = [
   {
     id: 'intel', name: 'INTEL', color: '#cc77ff',
     tiers: [
-      { name: 'DEEP RADAR', text: 'See when each group arrives; earlier warning in battle' },
-      { name: 'SIGNAL ANALYSIS', text: 'See alien tech and wave make-up' },
+      { name: 'DEEP RADAR', text: 'See which sectors the next wave will come over. Research this first' },
+      { name: 'SIGNAL ANALYSIS', text: 'See when each group arrives, the wave make-up and alien tech' },
       { name: 'WEAK SPOTS', text: '+20% damage to everything alien' },
       { name: 'CODEBREAK', text: 'Alien tech grows 30% slower' },
       { name: 'SCHEMATICS', text: 'Station and Mothership cores take +50%' },

@@ -1,4 +1,4 @@
-import { CITIES_TO_LOSE, DAYS_PER_WAVE, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { HUMAN, SLOTS, type HumanKind } from './units';
@@ -98,7 +98,8 @@ const station = (s: Save, w: WorldId) => s.worlds[w].human && s.worlds[w].statio
 export function researchCost(s: Save, f: FieldId): number | null {
   const t = s.research[f];
   if (t >= 5) return null;
-  return Math.round(TIER_COST[t] * (station(s, 'venus') ? 0.85 : 1));
+  const base = f === 'intel' && t === 0 ? RADAR_COST : TIER_COST[t];
+  return Math.round(base * (station(s, 'venus') ? 0.85 : 1));
 }
 
 /** Why a field can't be researched now (null: it can). */

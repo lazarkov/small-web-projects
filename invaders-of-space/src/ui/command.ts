@@ -44,6 +44,8 @@ export class Command {
   private panelKey = '';
   /** A satellite or platform picked up to move: the next sector clicked is where it goes. */
   private moving = -1;
+  /** The sector panel's list of units in other sectors, to move here. */
+  private pullOpen = false;
   private topHtml = '';
   private barHtml = '';
   private actHtml = '';
@@ -193,14 +195,20 @@ export class Command {
 
   /** Between waves: where the next wave will come from. */
   private expected(): Set<SectorId> {
-    if (this.th.worldId !== 'earth') return new Set();
+    // Only Deep Radar shows where the next wave comes from.
+    if (this.th.worldId !== 'earth' || this.s.research.intel < 1) return new Set();
     return new Set(expectedSectors(planBattle(this.s, { kind: 'defend', world: 'earth', stage: 0 })));
   }
 
   /** The forecast line: which sectors, and with Deep Radar, when. */
   private forecast(): string {
     const plan = planBattle(this.s, { kind: 'defend', world: 'earth', stage: 0 });
-    const radar = this.s.research.intel >= 1;
+    if (this.s.research.intel < 1) {
+      const c = researchCost(this.s, 'intel')!;
+      return `<div class="forecast"><span class="dim">NO RADAR: THE WAVE COULD COME FROM ANY SIDE.</span> <button type="button" class="buy" data-research="intel" data-cost="${c}" ${this.s.days < c ? 'disabled' : ''}>RESEARCH DEEP RADAR · ${c} D</button></div>`;
+    }
+    // Signal Analysis adds when each group arrives.
+    const radar = this.s.research.intel >= 2;
     const by = new Map<SectorId, number>();
     for (const g of plan.groups) if (!by.has(g.sector)) by.set(g.sector, g.at);
     // Each tag counts what is up there against the suggested two.
@@ -239,7 +247,7 @@ export class Command {
       info = `<div class="hint">${hint}</div>${this.forecast()}${intel}`;
       act = `<div class="row">
         <button type="button" class="go ${s.raid ? 'red' : ''}" data-act="start">▶ ${s.raid ? 'DEFEND EARTH' : `START WAVE ${s.wave + 1}`}<small>${s.raid ? 'A WAVE IS COMING' : 'ALIENS INBOUND WHEN READY'}</small></button>
-        ${s.wave >= DEFENCE_WAVES ? `<button type="button" class="go alt" data-act="solar">◎ SOLAR SYSTEM<small>${ts.length && s.fleet.length ? `${ts.length} TARGET${ts.length > 1 ? 'S' : ''} IN REACH` : 'PLAN AN ASSAULT'}</small></button>` : ''}
+        <button type="button" class="go alt ${ts.length && s.fleet.length ? '' : 'locked'}" data-act="solar">◎ SOLAR SYSTEM<small>${this.strikeStatus()}</small></button>
       </div>`;
     } else {
       const b = this.battle;
@@ -258,11 +266,26 @@ export class Command {
     if (this.actHtml !== act) this.barAct.innerHTML = this.actHtml = act;
   }
 
+  /** Under the Solar System button: what the fleet can hit, or the first thing in the way. */
+  private strikeStatus(): string {
+    const s = this.s;
+    const ts = targets(s);
+    if (ts.length && s.fleet.length) return `${ts.length} TARGET${ts.length > 1 ? 'S' : ''} IN REACH`;
+    const left = DEFENCE_WAVES - s.wave;
+    if (left > 0) return `HOLD EARTH ${left} MORE WAVE${left > 1 ? 'S' : ''} TO STRIKE BACK`;
+    if (s.raid) return 'DEFEND EARTH FIRST';
+    if (!s.fleet.length) return s.research.fleet ? 'BUILD A WARSHIP (GEN 3) FIRST' : 'RESEARCH GEN 3: FLEET FIRST';
+    if (!s.research.propulsion) return 'RESEARCH LUNAR TRANSIT FIRST';
+    return 'RESEARCH MORE PROPULSION';
+  }
+
   private hint(): string {
     const s = this.s;
     const thin = [...this.expected()].filter((sec) => defenceIn(s, sec) < SUGGESTED_DEFENCE);
     if (thin.length) return `PUT AT LEAST ${SUGGESTED_DEFENCE} SATELLITES IN EACH RED SECTOR. STILL THIN: ${thin.map((x) => SECTOR_DEFS[x].short).join(', ')}.`;
     if (s.raid) return '<span class="red blink">WARNING</span> A WAVE IS COMING FOR EARTH. BUILD UP AND DEFEND.';
+    // From the third wave, a nudge (not an order) toward the first upgrade.
+    if (s.wave >= 2 && s.research.orbital === 0) return 'TIP: LASER SATS ARE WORTH IT NOW. RESEARCH GEN 1: ORBITAL, THEN PRESS ▲ ON A KINETIC SAT TO UPGRADE IT.';
     if (s.wave < DEFENCE_WAVES) return `HOLD EARTH ${DEFENCE_WAVES - s.wave} MORE WAVE${DEFENCE_WAVES - s.wave > 1 ? 'S' : ''}. RESEARCH THE NEXT GENERATION.`;
     if (!s.fleet.length) return s.research.fleet ? 'BUILD SHIPS (GEN 3) IN ANY SECTOR TO FORM A FLEET.' : 'RESEARCH GEN 3: FLEET TO BUILD WARSHIPS AND STRIKE BACK.';
     const ts = targets(s);
@@ -273,7 +296,7 @@ export class Command {
   // ------------------------------------------------------------- panel
 
   private renderPanel(force: boolean): void {
-    const key = `${this.moving}|${[...this.th.threatened].join('')}|${this.tab}|${this.sector}|${this.mode}|${this.s.orbit.length}|${this.s.fleet.length}|${this.s.cities.map((h) => (h > 0 ? 1 : 0)).join('')}|${JSON.stringify(this.s.research)}|${this.s.news.length}`;
+    const key = `${this.moving}|${this.pullOpen}|${this.s.orbit.map((u) => `${u.sector}${u.kind}`).join(',')}|${this.s.fleet.map((u) => u.sector).join('')}|${[...this.th.threatened].join('')}|${this.tab}|${this.sector}|${this.mode}|${this.s.orbit.length}|${this.s.fleet.length}|${this.s.cities.map((h) => (h > 0 ? 1 : 0)).join('')}|${JSON.stringify(this.s.research)}|${this.s.news.length}`;
     // Health changes all through a wave: those bars are updated in place, not redrawn.
     if (!force && key === this.panelKey) return this.refreshBars();
     this.panelKey = key;
@@ -329,7 +352,7 @@ export class Command {
     const earth = this.th.worldId === 'earth';
     const mv = this.moving >= 0 ? s.orbit.find((u) => u.id === this.moving) : undefined;
     // While moving a unit, the sectors it can go to are marked.
-    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}">${x.short}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
+    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}" data-tip="${this.sectorTip(x.id)}">${x.short}${this.sectorCount(x.id)}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
     if (!earth) {
       return `${grid}<h2>${d.name}</h2><p class="dim">IN AN ASSAULT ONLY THE FLEET FIGHTS. SEND IT FROM THE FLEET TAB, OR:</p>
         <button type="button" class="buy wide plain" data-act="fleet-here">▲ MOVE THE FLEET HERE</button>`;
@@ -354,9 +377,46 @@ export class Command {
     return `${grid}<h2>${d.name}</h2>${warn}
       <div class="cities">${cities.map(({ c, i }) => `<div class="unit"><span class="${s.cities[i] <= 0 ? 'red' : ''}">${s.cities[i] <= 0 ? '✖ ' : ''}${c.name}</span>${this.bar10(s.cities[i] / CITY_HP, `data-hp="c:${i}"`)}</div>`).join('')}
       ${shMax ? `<div class="unit"><span>SHIELD</span>${this.bar10(sh / shMax, 'data-hp="s:0"')}</div>` : ''}</div>
-      ${this.bulkHtml(units)}${list('low')}${list('high')}
+      ${this.bulkHtml(units)}${list('low')}${list('high')}${this.pullHtml()}
       ${ships.length ? `<h3>FLEET HERE</h3>${ships.map((u) => this.unitRow(u, false)).join('')}` : ''}
       <h3 class="deploy-h">DEPLOY HERE ${this.mode === 'battle' ? '<span class="dim">(ARRIVES IN SECONDS)</span>' : ''}</h3>${buy}`;
+  }
+
+  /** Under a sector's code in the grid: what is there, as low · high orbit and ▲ ships. */
+  private sectorCount(sec: SectorId): string {
+    const ships = this.s.fleet.filter((u) => u.sector === sec).length;
+    // Away from Earth only the fleet is there.
+    if (this.th.worldId !== 'earth') return `<small class="${ships ? '' : 'none'}">${ships ? `▲${ships}` : 'EMPTY'}</small>`;
+    const low = this.s.orbit.filter((u) => u.sector === sec && HUMAN[u.kind].layer === 'low').length;
+    const high = this.s.orbit.filter((u) => u.sector === sec && HUMAN[u.kind].layer === 'high').length;
+    if (!low && !high && !ships) return '<small class="none">EMPTY</small>';
+    return `<small>${low}·${high}${ships ? ` ▲${ships}` : ''}</small>`;
+  }
+
+  /** The grid button's hover: every unit in the sector, by name. */
+  private sectorTip(sec: SectorId): string {
+    const count = new Map<string, number>();
+    for (const u of [...this.s.orbit, ...this.s.fleet]) if (u.sector === sec) count.set(HUMAN[u.kind].name, (count.get(HUMAN[u.kind].name) ?? 0) + 1);
+    const head = `${SECTOR_DEFS[sec].name}: LOW · HIGH ORBIT${this.s.fleet.length ? ' ▲ SHIPS' : ''}`;
+    return count.size ? `${head}&#10;${[...count].map(([n, k]) => `${k} × ${n}`).join('&#10;')}` : `${head}&#10;NOTHING HERE YET`;
+  }
+
+  /**
+   * Bring satellites and platforms over from other sectors: closed it is one
+   * button, open it lists them by sector, each one click away.
+   */
+  private pullHtml(): string {
+    const others = this.s.orbit.filter((u) => u.sector !== this.sector);
+    if (!others.length) return '';
+    if (!this.pullOpen) return `<button type="button" class="buy wide plain" data-act="pull-open">⇄ MOVE UNITS HERE FROM OTHER SECTORS (${others.length})</button>`;
+    const by = new Map<SectorId, Unit[]>();
+    for (const u of others) by.set(u.sector, [...(by.get(u.sector) ?? []), u]);
+    const here = SECTOR_DEFS[this.sector].short;
+    const rows = [...by].sort(([a], [b]) => a - b).map(([sec, us]) => `<div class="pull-sec"><span class="dim">FROM ${SECTOR_DEFS[sec].short}${this.th.threatened.has(sec) ? ' <i class="red">▲ UNDER THREAT</i>' : ''}</span>${us.map((u) => {
+      const lock = moveLock(this.s, u.id, this.sector);
+      return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}<button type="button" class="x pull" data-pull="${u.id}" ${lock ? 'disabled' : ''} data-tip="${lock ?? `MOVE TO ${here}`}">TO ${here}</button></div>`;
+    }).join('')}</div>`).join('');
+    return `<h3>MOVE UNITS HERE <button type="button" class="x" data-act="pull-close">CLOSE</button></h3>${rows}`;
   }
 
   /** A unit's line: name, health, a one-click upgrade (cost on hover) and scrap. */
@@ -470,6 +530,14 @@ export class Command {
       sfx.click();
       const id = Number(ds.move);
       this.moving = this.moving === id ? -1 : id;
+      this.renderPanel(true);
+    } else if (ds.pull) {
+      // Pull a unit from another sector into this one.
+      this.moving = Number(ds.pull);
+      this.moveTo(this.sector);
+    } else if (ds.act === 'pull-open' || ds.act === 'pull-close') {
+      sfx.click();
+      this.pullOpen = ds.act === 'pull-open';
       this.renderPanel(true);
     } else if (ds.act === 'move-cancel') {
       sfx.click();

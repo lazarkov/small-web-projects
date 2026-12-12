@@ -47,7 +47,14 @@ function prep(s: Save, c: Command): Prep {
 
 const STEPS: Step[] = [
   {
-    // Defences first: two satellites into each sector the wave will come over.
+    // Radar first: without it nobody knows where the wave will come from.
+    mode: 'plan',
+    target: (_, c) => (c.view.tab === 'research' ? ['[data-research="intel"]'] : ['.forecast [data-research="intel"]']),
+    text: (s) => `ALIENS ARE COMING FOR EARTH. YOU DO NOT SHOOT: YOU BUILD DEFENCES AND THEY FIGHT ON THEIR OWN. FIRST, FIND OUT WHERE THEY WILL COME FROM: PRESS <b class="green">RESEARCH DEEP RADAR</b>. IT COSTS ${researchCost(s, 'intel')} OF YOUR ${Math.floor(s.days)} DAYS: TIME IS YOUR MONEY.`,
+    done: (s) => s.research.intel >= 1,
+  },
+  {
+    // Defences next: two satellites into each sector the wave will come over.
     mode: 'plan',
     target: (s, c) => {
       const left = thin(s, c);
@@ -59,9 +66,9 @@ const STEPS: Step[] = [
       const sec = c.view.sector;
       if (left.includes(sec)) {
         const n = defenceIn(s, sec);
-        return `${n ? 'ONE MORE. ' : ''}PRESS THE GREEN <b class="green">30 D</b> BUTTON TO PUT A KINETIC SAT OVER ${SECTOR_DEFS[sec].short} (${n}/${SUGGESTED_DEFENCE}). IT COSTS 30 OF YOUR ${Math.floor(s.days)} DAYS: TIME IS YOUR MONEY.`;
+        return `${n ? 'ONE MORE. ' : ''}PRESS THE GREEN <b class="green">30 D</b> BUTTON TO PUT A KINETIC SAT OVER ${SECTOR_DEFS[sec].short} (${n}/${SUGGESTED_DEFENCE}). YOU HAVE ${Math.floor(s.days)} DAYS.`;
       }
-      if (!s.orbit.length) return `ALIENS ARE COMING FOR EARTH. YOU DO NOT SHOOT: YOU BUILD DEFENCES AND THEY FIGHT ON THEIR OWN. THE WAVE WILL COME OVER ${names(left)}. PUT AT LEAST ${SUGGESTED_DEFENCE} SATELLITES IN EACH. CLICK A GLOWING SECTOR ON THE LEFT.`;
+      if (!s.orbit.length) return `THE RADAR SEES THE WAVE COMING OVER ${names(left)}, IN RED. PUT AT LEAST ${SUGGESTED_DEFENCE} SATELLITES IN EACH: CLICK A GLOWING SECTOR ON THE LEFT.`;
       return `GOOD. NOW ${names(left)}: CLICK THE GLOWING SECTOR ON THE LEFT AND PUT ${SUGGESTED_DEFENCE} SATELLITES THERE TOO.`;
     },
     done: (s, c) => c.view.expected.size > 0 && thin(s, c).length === 0,
@@ -79,16 +86,6 @@ const STEPS: Step[] = [
     done: (_, c) => c.view.mode === 'battle' && c.view.speed >= 2,
   },
   {
-    mode: 'plan',
-    target: (_, c) => (c.view.tab === 'research' ? ['[data-research="orbital"]'] : ['[data-tab="research"]']),
-    text: (s, c) => c.view.tab === 'research'
-      ? (s.days < researchCost(s, 'orbital')!
-        ? `LASER SATS COST ${researchCost(s, 'orbital')} DAYS AND YOU HAVE ${Math.floor(s.days)}. WIN THE NEXT WAVE FOR MORE, THEN COME BACK HERE.`
-        : 'PRESS THE GREEN BUTTON BY <b>GEN 1: ORBITAL</b> TO RESEARCH LASER SATS.')
-      : 'WAVE SURVIVED, AND KILLS EARNED YOU DAYS. SPEND THEM ON RESEARCH: CLICK THE <b>RESEARCH</b> TAB.',
-    done: (s) => s.research.orbital >= 1,
-  },
-  {
     // Ready for the next wave: cover any new red sector, upgrade where it hits again, start.
     mode: 'plan',
     target: (s, c) => {
@@ -102,13 +99,13 @@ const STEPS: Step[] = [
     text: (s, c) => {
       const p = prep(s, c);
       const name = p.kind === 'start' ? '' : SECTOR_DEFS[p.sector].short;
-      if (p.kind !== 'start' && c.view.tab !== 'sector') return `NOW GET READY FOR THE NEXT WAVE. CLICK THE <b>SECTOR</b> TAB.`;
+      if (p.kind !== 'start' && c.view.tab !== 'sector') return `WAVE SURVIVED, AND KILLS EARNED YOU DAYS. GET READY FOR THE NEXT ONE: CLICK THE <b>SECTOR</b> TAB.`;
       const short = thin(s, c);
       if (p.kind === 'start' && short.length) return `OUT OF DAYS: ${names(short)} HAS LESS THAN ${SUGGESTED_DEFENCE}. PRESS <b class="green">START WAVE</b>; EVERY KILL PAYS FOR MORE, AND YOU CAN DEPLOY DURING THE WAVE.`;
-      if (p.kind === 'start') return `EARTH IS READY. PRESS <b class="green">START WAVE</b>. HOLD ${Math.max(1, DEFENCE_WAVES - s.wave)} MORE WAVES, THEN STRIKE BACK ACROSS THE SOLAR SYSTEM.`;
+      if (p.kind === 'start') return `EARTH IS READY. PRESS <b class="green">START WAVE</b>. FROM WAVE 3, RESEARCH LASER SATS IF YOU LIKE AND UPGRADE WITH ▲. HOLD ${Math.max(1, DEFENCE_WAVES - s.wave)} MORE WAVES, THEN STRIKE BACK.`;
       if (c.view.sector !== p.sector) {
         return p.kind === 'deploy'
-          ? `THIS WAVE ALSO COMES OVER ${name}, AND IT HAS ${defenceIn(s, p.sector)}/${SUGGESTED_DEFENCE} SATELLITES. CLICK THE GLOWING <b>${name}</b> ON THE LEFT.`
+          ? `WAVE SURVIVED. THIS ONE ALSO COMES OVER ${name}, AND IT HAS ${defenceIn(s, p.sector)}/${SUGGESTED_DEFENCE} SATELLITES. CLICK THE GLOWING <b>${name}</b> ON THE LEFT.`
           : `THE WAVE HITS ${name} AGAIN. UPGRADE ITS DEFENCES: CLICK THE GLOWING <b>${name}</b> ON THE LEFT.`;
       }
       if (p.kind === 'deploy') return `PRESS THE GREEN <b class="green">30 D</b> BUTTON FOR A KINETIC SAT OVER ${name} (${defenceIn(s, p.sector)}/${SUGGESTED_DEFENCE}).`;
@@ -169,11 +166,11 @@ export class Tutorial {
     const view = this.cmd.el.hidden || document.querySelector('.screen') ? null : this.cmd.view;
     if (!s || !step || !view) return this.hide();
     // The wave ended before its note was read: on to research.
-    if (s.tut === 2 && view.mode === 'plan' && s.wave > 0) return this.set(3);
+    if (s.tut === 3 && view.mode === 'plan' && s.wave > 0) return this.set(4);
     // The research note waits for the first wave to be over.
-    if (s.tut === 3 && s.wave === 0) return this.hide();
+    if (s.tut === 4 && s.wave === 0) return this.hide();
     // Defences gone thin again before the wave (scrapped)? Back to building them.
-    if (s.tut === 1 && view.mode === 'plan' && thin(s, this.cmd).length) return this.set(0);
+    if (s.tut === 2 && view.mode === 'plan' && thin(s, this.cmd).length) return this.set(1);
     if (step.done?.(s, this.cmd)) {
       sfx.coin();
       return this.set(s.tut! + 1);

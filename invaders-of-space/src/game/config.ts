@@ -37,3 +37,6 @@ export function formatDate(ms: number): string {
 
 /** Satellites we suggest in each sector a wave will come over. */
 export const SUGGESTED_DEFENCE = 2;
+
+/** Deep Radar, the first thing to research: cheap, so it can come before any defence. */
+export const RADAR_COST = 50;
