@@ -1,8 +1,8 @@
-import { frontScale } from './waves';
+import { BROOD_SWARM, frontScale, type BattlePlan } from './waves';
 import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
-import { HUMAN, SLOTS, type HumanKind } from './units';
+import { ALIEN, HUMAN, SLOTS, type AlienKind, type HumanKind } from './units';
 import { WORLDS, world, type WorldId } from './worlds';
 
 /** One of our units: a satellite or platform in Earth orbit, or a fleet ship. */
@@ -457,3 +457,98 @@ const ALIEN_NEWS: [number, string][] = [
 
 /** For the HUD: how many sectors exist. */
 export const SECTOR_COUNT = SECTORS;
+
+// ------------------------------------------------------- the strike forecast
+
+/**
+ * The scouts' read of an assault against the fleet as it stands, measured in
+ * the battle simulation. The garrison's fire takes our ships one by one, the
+ * fastest first (they close first); each deals its damage for as long as it
+ * lives. `odds` is that damage over the hull in the way (the spires and core,
+ * the swarmers the core launches, and the defenders that arrive before they
+ * fall), scaled so that 1 is about even: from STRIKE_SURE the fleet should
+ * take the stage, under STRIKE_CLOSE it is wiped out.
+ */
+export interface StrikeOdds {
+  /** The fleet's damage a second and hull. */
+  dps: number;
+  hp: number;
+  /** The hull in the way, and the damage a second it returns. */
+  hull: number;
+  fire: number;
+  odds: number;
+}
+
+export const STRIKE_SURE = 1.4;
+export const STRIKE_CLOSE = 0.8;
+/** What the scale of `odds` is: in the simulation a fleet takes a stage when its damage dealt reaches about this share of the hull in the way. */
+const STRIKE_EVEN = 0.2;
+
+export function strikeOdds(s: Save, p: BattlePlan, extra: HumanKind[] = []): StrikeOdds {
+  const m = mods(s);
+  const ships = [...s.fleet.map((u) => u.kind), ...extra]
+    .map((k) => ({ k, dps: HUMAN[k].dmg * HUMAN[k].rate * m.dmg(k) * m.rate(k) * m.vsAlien, hp: maxHp(s, k) }))
+    .sort((a, b) => HUMAN[b.k].speed - HUMAN[a.k].speed || a.hp - b.hp);
+  const dps = ships.reduce((a, x) => a + x.dps, 0);
+  const hp = ships.reduce((a, x) => a + x.hp, 0);
+  const hullOf = (k: AlienKind) => ALIEN[k].hp * p.toughness * (k === 'core' ? p.coreScale : 1) / (k === 'core' || k === 'mother' ? m.vsCore : 1);
+  const fireOf = (k: AlienKind) => ALIEN[k].dmg * ALIEN[k].rate;
+  // The fixed defences: the spires and core the fleet must destroy, and the swarmers the core launches.
+  let objective = 0;
+  let fixedFire = 0;
+  for (const _ of p.spires) {
+    objective += hullOf('turret');
+    fixedFire += fireOf('turret');
+  }
+  if (p.core) {
+    objective += hullOf(p.core) + hullOf('swarmer') * 6;
+    fixedFire += fireOf(p.core) + fireOf('swarmer') * 6;
+  }
+  // The defenders come in groups through the fight: only those that arrive before the targets fall count.
+  let hull = objective;
+  let fire = fixedFire;
+  for (let pass = 0; pass < 4; pass++) {
+    const t = dps > 0 ? hull / dps : Infinity;
+    hull = objective;
+    fire = fixedFire;
+    for (const g of p.groups) {
+      if (g.at > t) continue;
+      for (const k of g.ships) {
+        hull += hullOf(k) + (k === 'brood' ? hullOf('swarmer') * BROOD_SWARM : 0);
+        fire += fireOf(k) + (k === 'brood' ? fireOf('swarmer') * BROOD_SWARM : 0);
+      }
+    }
+  }
+  let alive = 0;
+  let dealt = 0;
+  for (const x of ships) {
+    alive += x.hp;
+    dealt += (x.dps * alive) / Math.max(1, fire);
+  }
+  return { dps: Math.round(dps), hp: Math.round(hp), hull: Math.round(hull), fire: Math.round(fire), odds: dealt / Math.max(1, hull) / STRIKE_EVEN };
+}
+
+/** The warship the scouts size a strike in: the heaviest line ship researched. */
+export function lineShip(s: Save): HumanKind | null {
+  return (['destroyer', 'ion', 'frigate', 'wing'] as HumanKind[]).find((k) => unlocked(s, k)) ?? null;
+}
+
+/** How many more of the line ship the fleet wants to be sure of a stage (0: it already is; null: no warship researched, or more than 30). */
+export function strikeShort(s: Save, p: BattlePlan): number | null {
+  const k = lineShip(s);
+  if (!k) return null;
+  for (let n = 0; n <= 30; n++) if (strikeOdds(s, p, Array(n).fill(k)).odds >= STRIKE_SURE) return n;
+  return null;
+}
+
+/** The scouts' verdict, in a line. */
+export function strikeText(s: Save, p: BattlePlan): string {
+  const o = strikeOdds(s, p);
+  const k = lineShip(s);
+  const n = strikeShort(s, p);
+  const verdict = !s.fleet.length ? 'NO FLEET YET' : o.odds >= STRIKE_SURE ? 'SHOULD WIN' : o.odds >= STRIKE_CLOSE ? 'CLOSE: A COIN TOSS' : 'SHORT: THE FLEET WOULD BE LOST';
+  const want = !k ? 'RESEARCH GEN 3: FLEET FOR WARSHIPS'
+    : n === null ? `MORE THAN 30 MORE ${HUMAN[k].name}S: BETTER WARSHIPS NEEDED`
+    : n === 0 ? 'ENOUGH' : `TO BE SURE: ${n} MORE ${HUMAN[k].name}${n > 1 ? 'S' : ''} (${n * unitCost(s, k)} DAYS)`;
+  return `ODDS ${o.odds.toFixed(1)} (1 = EVEN): ${verdict} · YOUR FLEET ${o.dps} DMG/S, ${o.hp} HULL VS ${o.hull} HULL IN THE WAY FIRING ${o.fire} DMG/S · ${want}`;
+}

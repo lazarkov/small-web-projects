@@ -1,4 +1,4 @@
-import { DIFFICULTY, FRONT_RELIEF, MOON_GARRISON } from './config';
+import { DIFFICULTY, FRONT_RELIEF, MOON_CORE, MOON_GARRISON } from './config';
 import { SECTOR_DEFS, SECTORS, type SectorId } from './sectors';
 import type { Mission, Save } from './state';
 import { ALIEN, WAVE_KINDS, type AlienKind } from './units';
@@ -29,6 +29,8 @@ export interface BattlePlan {
   coreSector: SectorId;
   /** Hit points multiplier for every alien. */
   toughness: number;
+  /** And for the station core on top of it: the Moon's is a forward base, lighter than the fortresses beyond. */
+  coreScale: number;
   /** Seconds the battle may last. */
   limit: number;
 }
@@ -175,7 +177,7 @@ export function planBattle(s: Save, m: Mission): BattlePlan {
     return {
       title: s.raid ? 'EARTH UNDER ATTACK' : `WAVE ${s.wave + 1}`,
       subtitle: s.wave === 0 ? 'THEY ARE HERE' : 'DEFEND EARTH',
-      mission: m, groups, spires: [], core: null, coreSector: 0, toughness, limit: 190,
+      mission: m, groups, spires: [], core: null, coreSector: 0, toughness, coreScale: 1, limit: 190,
     };
   }
   const w = world(m.world);
@@ -193,6 +195,7 @@ export function planBattle(s: Save, m: Mission): BattlePlan {
     core: last ? (m.world === 'mothership' ? 'mother' : 'core') : null,
     coreSector: spires[0] ?? 0,
     toughness: toughness * (1 + w.reach * 0.12) * (m.world === 'mothership' && s.worlds.pluto.station ? 0.8 : 1),
+    coreScale: m.world === 'moon' ? MOON_CORE : 1,
     limit: 240,
   };
 }

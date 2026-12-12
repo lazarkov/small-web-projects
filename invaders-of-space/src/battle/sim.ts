@@ -321,6 +321,7 @@ export class Battle {
     const d = SECTOR_DEFS[sector];
     const at = onSphere(d.lat, d.lon, R * 1.0);
     const e = this.addAlien(kind, at, sector);
+    if (kind === 'core') e.hp = e.max = e.max * (this.plan?.coreScale ?? 1);
     // Stand up off the surface.
     e.obj.lookAt(this.th.toWorld(at.clone().multiplyScalar(2)));
     e.obj.rotateX(Math.PI / 2);

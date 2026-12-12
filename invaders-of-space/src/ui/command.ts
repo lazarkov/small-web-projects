@@ -5,7 +5,7 @@ import type { Theater } from '../battle/theater';
 import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -304,6 +304,13 @@ export class Command {
     if (s.wave < DEFENCE_WAVES) return `HOLD EARTH ${DEFENCE_WAVES - s.wave} MORE WAVE${DEFENCE_WAVES - s.wave > 1 ? 'S' : ''}. RESEARCH THE NEXT GENERATION.`;
     if (!s.fleet.length) return s.research.fleet ? 'BUILD AN INTERCEPTOR WING OR FRIGATE IN ANY SECTOR TO FORM A FLEET. EVERY ASSAULT STAGE WON REBUILDS A FALLEN CITY; EVERY STAGE WON ON THE MOON SHRINKS LATER WAVES (FREE IT: 25% SMALLER).' : 'RESEARCH GEN 3: FLEET (SHIPYARDS) TO BUILD WARSHIPS AND STRIKE BACK. EVERY ASSAULT STAGE WON REBUILDS A FALLEN CITY; EVERY STAGE WON ON THE MOON SHRINKS LATER WAVES (FREE IT: 25% SMALLER).';
     const ts = targets(s);
+    if (ts.length) {
+      const m = ts.find((t) => !world(t.world).optional) ?? ts[0];
+      const o = strikeOdds(s, planBattle(s, m));
+      const n = strikeShort(s, planBattle(s, m));
+      const k = lineShip(s);
+      if (o.odds < STRIKE_SURE && n !== null && k) return `STRIKE FORECAST, ${world(m.world).name} STAGE ${m.stage + 1}: ODDS ${o.odds.toFixed(1)} (1 = EVEN). ${n} MORE ${HUMAN[k].name}${n > 1 ? 'S' : ''} MAKE IT SURE; A LOST ASSAULT SALVAGES NOTHING.`;
+    }
     if (ts.length) return `THE FLEET CAN REACH ${ts.map((t) => world(t.world).name).join(', ')}. OPEN THE SOLAR SYSTEM. THE MOON AND MARS STAGE THEIR RAIDS: EVERY STAGE WON SHRINKS LATER WAVES ON EARTH; EACH FREED: 25% SMALLER. ASSAULTS EARN MOBILISATION PAY, AND A WON STAGE SALVAGES ITS WRECKS.`;
     return 'RESEARCH PROPULSION TO TAKE THE FLEET FURTHER.';
   }

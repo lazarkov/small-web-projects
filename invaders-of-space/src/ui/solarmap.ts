@@ -1,7 +1,7 @@
 import { AdditiveBlending, Group, Mesh, MeshStandardMaterial, SphereGeometry, Sprite, SpriteMaterial, TorusGeometry, Vector3 } from 'three';
 
 import { sfx } from '../audio';
-import { dateOf, lockedBecause, targets, type Mission, type Save } from '../game/state';
+import { dateOf, lockedBecause, strikeText, targets, type Mission, type Save } from '../game/state';
 import { HUMAN } from '../game/units';
 import { assaultIntel, planBattle } from '../game/waves';
 import { WORLDS, WORLD_OF_PLANET, world, type WorldId } from '../game/worlds';
@@ -151,6 +151,8 @@ export class SolarMap {
     const st = this.status(id);
     const lock = lockedBecause(s, id);
     const m = targets(s).find((t) => t.world === id);
+    // The scouts size up the next stage of a world on the road to victory even before the fleet can reach it.
+    const next: Mission | null = m ?? (id !== 'earth' && !w.optional && !s.worlds[id].human && (!w.after || s.worlds[w.after].human) ? { kind: 'assault', world: id, stage: s.worlds[id].progress } : null);
     const fleet = s.fleet.reduce((a, u) => a + HUMAN[u.kind].cost, 0);
     const action = m && s.fleet.length
       ? `<button type="button" class="go" data-act="go">▶ SEND THE FLEET<small>${s.fleet.length} SHIPS · STAGE ${m.stage + 1} OF ${w.stages}</small></button>`
@@ -161,6 +163,7 @@ export class SolarMap {
       ${id !== 'earth' && id !== 'mothership' ? `<p><span class="dim">FREE IT FOR:</span> ${w.station}</p>` : ''}
       ${w.stages ? `<p><span class="dim">ASSAULT:</span> ${w.stages} BATTLE${w.stages > 1 ? 'S' : ''}${w.optional ? ' (OPTIONAL)' : ''}</p>` : ''}
       ${m ? `<p><span class="dim">SCOUTS:</span> ${assaultIntel(planBattle(s, m))}</p>` : ''}
+      ${next ? `<p><span class="dim">STRIKE FORECAST, STAGE ${next.stage + 1}:</span> ${strikeText(s, planBattle(s, next))}</p>` : ''}
       ${id === 'mothership' || !w.optional ? '' : '<p class="dim">A SIDE WAR: THE ROAD TO VICTORY IS THE MOON, MARS, THEN THE MOTHERSHIP.</p>'}
       <p class="dim">FLEET STRENGTH: ${fleet} · ONLY THE FLEET TRAVELS. EARTH KEEPS ITS SATELLITES AND PLATFORMS.</p>
       ${action}

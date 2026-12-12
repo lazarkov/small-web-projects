@@ -37,7 +37,7 @@ import { CITIES_TO_LOSE, CITY_REPAIR, FRONT_RELIEF, LIBERATED_CITY_HP, DEFENCE_W
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
   DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
-  newGame, refit, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  newGame, refit, refitCost, researchCost, researchLock, scrap, STRIKE_CLOSE, STRIKE_SURE, strikeText, targets, unitCost, unlocked,
   type BattleResult, type Mission, type Save,
 } from '../../src/game/state';
 import { FIELDS, type FieldId } from '../../src/game/tech';
@@ -266,7 +266,7 @@ function status(g: Game): string {
   L.push('');
   const ts = targets(s);
   const front = Math.round(FRONT_RELIEF * 100);
-  L.push(`THE FRONT: waves on Earth are at ${Math.round(frontScale(s) * 100)}% of full size. Every raid is staged from the Moon and fed by Mars: freeing the Moon makes every later wave ${front}% smaller, and Mars another ${front}%; each assault stage won against them counts its share at once (Moon: ${front / 2}% per stage, Mars: ${Math.round(front / 3)}% per stage). The Moon's garrison is light (an assault needs GEN 3: FLEET for warships and PROPULSION: LUNAR TRANSIT); an assault turn faces no defence wave, but every third turn after wave ${DEFENCE_WAVES} is a raid on Earth.`);
+  L.push(`THE FRONT: waves on Earth are at ${Math.round(frontScale(s) * 100)}% of full size. Every raid is staged from the Moon and fed by Mars: freeing the Moon makes every later wave ${front}% smaller, and Mars another ${front}%; each assault stage won against them counts its share at once (Moon: ${front / 2}% per stage, Mars: ${Math.round(front / 3)}% per stage). The Moon's garrison is light (an assault needs GEN 3: FLEET for warships and PROPULSION: LUNAR TRANSIT); an assault turn faces no defence wave, but every third turn after wave ${DEFENCE_WAVES} is a raid on Earth. Each world's 'strike forecast' gives the odds of its next stage against the fleet you have now (1 = even, from ${STRIKE_SURE} it should win, under ${STRIKE_CLOSE} the fleet is lost) and how many more line ships make it sure; a lost assault salvages nothing.`);
   if (s.wave < DEFENCE_WAVES) L.push(`OFFENSIVE: not yet. Hold Earth ${DEFENCE_WAVES - s.wave} more wave(s), then the fleet can strike.`);
   else {
     L.push('SOLAR SYSTEM (victory: free the Moon, then Mars, then destroy the Mothership; the other worlds are optional side wars for their stations):');
@@ -278,6 +278,8 @@ function status(g: Game): string {
       const m = ts.find((t) => t.world === w.id);
       L.push(`  ${w.id.padEnd(10)} ${st.human ? 'FREED' : inReach && s.fleet.length ? `IN REACH (stage ${st.progress + 1}/${w.stages})` : `locked: ${lock ?? 'no fleet'}`}${st.human ? '' : ` · free it for: ${w.station}`}${w.optional ? ' (optional)' : ''}`);
       if (m) L.push(`      scouts: ${assaultIntel(planBattle(s, m))}`);
+      const next: Mission | null = m ?? (!w.optional && !st.human && (!w.after || s.worlds[w.after].human) ? { kind: 'assault', world: w.id, stage: st.progress } : null);
+      if (next) L.push(`      strike forecast, stage ${next.stage + 1}: ${strikeText(s, planBattle(s, next))}`);
     }
   }
   if (s.news.length) L.push(`\nNEWS: ${s.news.slice(0, 4).join(' / ')}`);

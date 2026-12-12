@@ -61,3 +61,5 @@ export const SALVAGE = 0.5;
 export const FRONT_RELIEF = 0.25;
 /** The Moon's garrison, against a full assault force: the first strike is meant to be reachable. */
 export const MOON_GARRISON = 0.6;
+/** The Moon's station core, against the fortresses' beyond: a forward base, so freeing it is a step up from its first stage, not a wall. */
+export const MOON_CORE = 0.45;
