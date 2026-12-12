@@ -36,7 +36,9 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
-import { CITIES, ORBIT, SECTOR_DEFS, latLonOf, onSphere, sectorAt, type SectorId } from '../game/sectors';
+import { CITIES, ORBIT, R, SECTOR_DEFS, latLonOf, onSphere, sectorAt, type SectorId } from '../game/sectors';
+
+export { R };
 import { world, type WorldId } from '../game/worlds';
 import { MOBILE_QUERY } from '../mobile';
 import { AIR, REAL_MAPS, atmosphere, corona, photo } from '../solar/realism';
@@ -58,7 +60,6 @@ import { dotTexture, glowTexture, rockyTexture } from '../solar/textures';
 const SUN_DIR = new Vector3(-0.8, 0.25, 0.55).normalize();
 const SUN_FAR = 3000;
 /** Every world is drawn this big; orbits are multiples of it. */
-export const R = 10;
 
 const GLOW = glowTexture();
 const DOT = dotTexture();

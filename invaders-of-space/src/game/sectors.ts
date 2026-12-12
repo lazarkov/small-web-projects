@@ -7,6 +7,9 @@ import { Vector3 } from 'three';
  * below them, and each has three cities to protect.
  */
 
+/** A world's radius in the battle's units: every orbit and range is measured against it. */
+export const R = 10;
+
 export const SECTORS = 8;
 export type SectorId = number;
 

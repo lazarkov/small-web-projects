@@ -1,0 +1,509 @@
+/**
+ * Earth Invaders without the screen: the real rules and the real battle
+ * simulation, driven from the command line, for playtests. A war is a file;
+ * each call reads it, does what it is told, and writes it back.
+ *
+ *   npx tsx scripts/sim/play.ts new   <game> [normal|hard] [seed]
+ *   npx tsx scripts/sim/play.ts status <game>
+ *   npx tsx scripts/sim/play.ts act   <game> "<cmd>; <cmd>; ..."
+ *   npx tsx scripts/sim/play.ts rate  <game> key=value ...
+ *   npx tsx scripts/sim/play.ts help
+ *
+ * Commands for `act` (sectors are A1..D2 or 0..7; units are by id, see status):
+ *   research <field>              orbital platforms fleet propulsion industry intel
+ *   deploy <kind> <sector> [n]    e.g. deploy ksat B1 2
+ *   upgrade <unitId>              the one-click ▲ upgrade
+ *   upgradeall <sector>           every unit in a sector that ▲ can upgrade
+ *   move <unitId> <sector>        a satellite or platform to another sector
+ *   scrap <unitId>                half its cost back
+ *   fleet <sector>                all warships to hold over a sector
+ *   wave [@<sec> <cmd> ...]       fight the next defence wave; @60 deploy ksat B1
+ *                                 runs that command 60 s into the wave
+ *   assault <world> [@<sec> ...]  send the fleet to a world in reach
+ *
+ * Games live in $EI_GAMES (default /tmp/ei-games) as <game>.json, with the
+ * save, a seeded random state (the same seed plays the same war) and a log
+ * of every turn for scripts/sim/metrics.ts.
+ */
+import './env';
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Group, Vector3 } from 'three';
+
+import { Battle } from '../../src/battle/sim';
+import type { Theater } from '../../src/battle/theater';
+import { CITIES_TO_LOSE, DEFENCE_WAVES, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
+import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
+import {
+  DEFEND, bestRefit, buyResearch, citiesLeft, citiesLost, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
+  newGame, refit, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  type BattleResult, type Mission, type Save,
+} from '../../src/game/state';
+import { FIELDS, type FieldId } from '../../src/game/tech';
+import { ALIEN, HUMAN, HUMAN_KINDS, SLOTS, type AlienKind, type HumanKind } from '../../src/game/units';
+import { planBattle } from '../../src/game/waves';
+import { WORLDS, world, type WorldId } from '../../src/game/worlds';
+
+const DIR = process.env.EI_GAMES ?? '/tmp/ei-games';
+/** A war that has not ended by now has stalled. */
+const MAX_WAVES = 90;
+
+// ------------------------------------------------------------ the file
+
+interface PlanLog {
+  t: 'plan';
+  wave: number;
+  daysBefore: number;
+  daysAfter: number;
+  /** Distinct things the player could have afforded to do at the start of the turn. */
+  options: number;
+  /** Of those, kinds of thing (deploy / research / upgrade / assault). */
+  optionKinds: string[];
+  actions: string[];
+  /** Affordable options the player wanted but could not all buy (they spent and some remained unaffordable). */
+  leftWanting: boolean;
+}
+
+interface BattleLog {
+  t: 'battle';
+  wave: number;
+  mission: string;
+  world: string;
+  won: boolean;
+  kills: number;
+  unitsLost: number;
+  citiesFallen: number;
+  citiesLeft: number;
+  /** Lowest share of all city health seen during the battle. */
+  lowestCities: number;
+  /** Lowest share of our units' total health seen during the battle. */
+  lowestForces: number;
+  daysEarned: number;
+  alienTech: number;
+  enemyKinds: string[];
+  seconds: number;
+  midActions: number;
+}
+
+interface Game {
+  name: string;
+  seed: number;
+  rng: number;
+  save: Save;
+  log: (PlanLog | BattleLog)[];
+  ratings: Record<string, string>;
+  /** The turn being planned: actions so far, and what was on offer at its start. */
+  pending: PlanLog | null;
+  created: number;
+}
+
+const file = (name: string) => join(DIR, `${name.replace(/[^\w.-]/g, '_')}.json`);
+
+function load(name: string): Game {
+  if (!existsSync(file(name))) die(`No game "${name}". Start one: new ${name} normal`);
+  return JSON.parse(readFileSync(file(name), 'utf8')) as Game;
+}
+
+function saveGame(g: Game): void {
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(file(g.name), JSON.stringify(g));
+}
+
+function die(msg: string): never {
+  console.log(`ERROR: ${msg}`);
+  process.exit(1);
+}
+
+/** The battle uses Math.random: seed it from the war's own state, so a war replays the same. */
+function seedRandom(g: Game): void {
+  let a = g.rng >>> 0;
+  Math.random = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    g.rng = a;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ------------------------------------------------------------ a stage that draws nothing
+
+function stage(worldId: WorldId): Theater {
+  const units = new Group();
+  const th = {
+    worldId,
+    units,
+    center: new Vector3(),
+    threatened: new Set<SectorId>(),
+    selected: 0,
+    touched: 0,
+    bars: { begin() {}, add() {}, end() {} },
+    flash() {},
+    burst() {},
+    line() {},
+    paintCities() {},
+    toWorld: (v: Vector3) => v,
+    toScreen: () => null,
+    clearUnits() {
+      for (const c of [...units.children]) units.remove(c);
+    },
+  };
+  return th as unknown as Theater;
+}
+
+// ------------------------------------------------------------ reading the war
+
+function sectorOf(arg: string | undefined): SectorId {
+  if (arg === undefined) die('Which sector? A1..D2 or 0..7');
+  const n = Number(arg);
+  if (Number.isInteger(n) && n >= 0 && n < SECTORS) return n;
+  const d = SECTOR_DEFS.find((x) => x.short === arg.toUpperCase());
+  if (!d) die(`No sector "${arg}". Use A1 B1 C1 D1 (north) A2 B2 C2 D2 (south)`);
+  return d.id;
+}
+
+const short = (sec: SectorId) => SECTOR_DEFS[sec].short;
+
+/** Where the next defence wave comes from, as the radar shows it (empty without radar). */
+function forecast(s: Save): { sector: SectorId; at: number; ships: number }[] {
+  if (s.research.intel < 1) return [];
+  const plan = planBattle(s, DEFEND);
+  const seen = new Map<SectorId, { at: number; ships: number }>();
+  for (const g of plan.groups) {
+    const x = seen.get(g.sector);
+    if (x) x.ships += g.ships.length;
+    else seen.set(g.sector, { at: g.at, ships: g.ships.length });
+  }
+  return [...seen].map(([sector, v]) => ({ sector, ...v }));
+}
+
+/** Everything the player could afford to do right now, one entry per distinct choice. */
+function options(s: Save): { kind: string; what: string }[] {
+  const out: { kind: string; what: string }[] = [];
+  for (const k of HUMAN_KINDS) {
+    if (!unlocked(s, k) || s.days < unitCost(s, k)) continue;
+    if (HUMAN[k].layer === 'fleet' || SECTOR_DEFS.some((d) => !deployLock(s, k, d.id))) out.push({ kind: 'deploy', what: k });
+  }
+  for (const f of FIELDS) {
+    const c = researchCost(s, f.id);
+    if (c !== null && !researchLock(s, f.id) && s.days >= c) out.push({ kind: 'research', what: f.id });
+  }
+  const ups = new Set<string>();
+  for (const u of [...s.orbit, ...s.fleet]) {
+    const to = bestRefit(s, u);
+    if (to && s.days >= refitCost(s, u, to)) ups.add(`${u.kind}>${to}`);
+  }
+  for (const x of ups) out.push({ kind: 'upgrade', what: x });
+  if (s.fleet.length) for (const t of targets(s)) out.push({ kind: 'assault', what: t.world });
+  return out;
+}
+
+function status(g: Game): string {
+  const s = g.save;
+  const L: string[] = [];
+  const d = new Date(dateOf(s));
+  L.push(`=== ${g.name} · ${s.difficulty.toUpperCase()} · ${formatDate(d.getTime())} · WAVE ${s.wave + 1} ===`);
+  if (s.over) L.push(`THE WAR IS OVER: ${s.over === 'won' ? 'YOU WON' : 'EARTH FELL'}. Score ${s.score}.`);
+  L.push(`DAYS ${Math.floor(s.days)} · CITIES ${citiesLeft(s)}/${CITIES.length} (game over at ${CITIES_TO_LOSE} lost) · ALIEN TECH ${s.research.intel >= 2 ? Math.floor(s.alienTech) : '??? (needs Signal Analysis)'} · SCORE ${s.score}`);
+  if (s.raid) L.push('!! RAID: the aliens are coming for Earth. The next battle must be a defence wave (no assaults).');
+  const fc = forecast(s);
+  if (s.research.intel < 1) L.push('FORECAST: none. Without Deep Radar (intel) you do not know where the next wave comes from.');
+  else {
+    const timed = s.research.intel >= 2;
+    L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => `${short(f.sector)}${timed ? ` (at ${Math.round(f.at)}s, ${f.ships} ships)` : ''}`).join(', ')}. Suggested: at least ${SUGGESTED_DEFENCE} satellites in each.`);
+  }
+  L.push('');
+  L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
+  for (const sd of SECTOR_DEFS) {
+    const here = s.orbit.filter((u) => u.sector === sd.id);
+    const ships = s.fleet.filter((u) => u.sector === sd.id);
+    const cities = CITIES.map((c, i) => ({ c, i })).filter(({ c }) => c.sector === sd.id).map(({ c, i }) => `${c.name.split(' ')[0]} ${Math.round(s.cities[i])}`).join(', ');
+    const hot = fc.some((f) => f.sector === sd.id) ? ' <-- NEXT WAVE' : '';
+    const units = here.map((u) => `#${u.id} ${u.kind}`).join(' ') || '-';
+    L.push(`  ${sd.short} ${sd.name.padEnd(12)} low ${here.filter((u) => HUMAN[u.kind].layer === 'low').length}/${SLOTS.low} high ${here.filter((u) => HUMAN[u.kind].layer === 'high').length}/${SLOTS.high} | ${units}${ships.length ? ` | fleet: ${ships.map((u) => `#${u.id} ${u.kind}`).join(' ')}` : ''} | cities: ${cities}${hot}`);
+  }
+  L.push('');
+  L.push('RESEARCH (tier now/5 -> next tier, cost):');
+  for (const f of FIELDS) {
+    const t = s.research[f.id];
+    const next = f.tiers[t];
+    const c = researchCost(s, f.id);
+    const lock = researchLock(s, f.id);
+    L.push(`  ${f.id.padEnd(10)} ${t}/5  ${next ? `next: ${next.name} - ${next.text} · ${c} days${lock && lock !== 'COMPLETE' ? ` [LOCKED: ${lock}]` : ''}` : 'complete'}`);
+  }
+  L.push('');
+  L.push('UNITS YOU CAN BUILD (cost in days · hp · damage/s · range):');
+  for (const k of HUMAN_KINDS) {
+    if (!unlocked(s, k)) continue;
+    const h = HUMAN[k];
+    L.push(`  ${k.padEnd(9)} ${h.name.padEnd(16)} ${String(unitCost(s, k)).padStart(4)} d · hp ${h.hp} · ${h.dmg ? `${(h.dmg * h.rate).toFixed(1)}/s · rng ${h.range}` : 'support'} · ${h.layer} · ${h.text}`);
+  }
+  const ups = new Map<string, number[]>();
+  for (const u of [...s.orbit, ...s.fleet]) {
+    const to = bestRefit(s, u);
+    if (to) ups.set(`${u.kind} -> ${to} (${refitCost(s, u, to)} d each)`, [...(ups.get(`${u.kind} -> ${to} (${refitCost(s, u, to)} d each)`) ?? []), u.id]);
+  }
+  if (ups.size) L.push(`UPGRADES (▲): ${[...ups].map(([k, ids]) => `${k}: #${ids.join(' #')}`).join('; ')}`);
+  L.push('');
+  const ts = targets(s);
+  if (s.wave < DEFENCE_WAVES) L.push(`OFFENSIVE: not yet. Hold Earth ${DEFENCE_WAVES - s.wave} more wave(s), then the fleet can strike.`);
+  else {
+    L.push('SOLAR SYSTEM:');
+    for (const w of WORLDS) {
+      if (w.id === 'earth') continue;
+      const st = s.worlds[w.id];
+      const lock = lockedBecause(s, w.id);
+      const inReach = ts.some((t) => t.world === w.id);
+      L.push(`  ${w.id.padEnd(10)} ${st.human ? 'FREED' : inReach && s.fleet.length ? `IN REACH (stage ${st.progress + 1}/${w.stages})` : `locked: ${lock ?? 'no fleet'}`}${st.human ? '' : ` · free it for: ${w.station}`}`);
+    }
+  }
+  if (s.news.length) L.push(`\nNEWS: ${s.news.slice(0, 4).join(' / ')}`);
+  return L.join('\n');
+}
+
+// ------------------------------------------------------------ doing things
+
+/** One planning command; returns what happened, in a line. */
+function run(g: Game, cmd: string, battle: Battle | null): string {
+  const s = g.save;
+  const [verb, ...a] = cmd.trim().split(/\s+/);
+  switch (verb) {
+    case 'research': {
+      const f = a[0] as FieldId;
+      if (!FIELDS.some((x) => x.id === f)) return `research: no field "${a[0]}"`;
+      if (battle?.running) return 'research: labs only work between waves';
+      const cost = researchCost(s, f);
+      if (!buyResearch(s, f)) return `research ${f}: refused (${researchLock(s, f) ?? `needs ${cost} days, have ${Math.floor(s.days)}`})`;
+      return `research ${f}: now tier ${s.research[f]} (${FIELDS.find((x) => x.id === f)!.tiers[s.research[f] - 1].name}), -${cost} d`;
+    }
+    case 'deploy': {
+      const k = a[0] as HumanKind;
+      if (!HUMAN[k]) return `deploy: no unit "${a[0]}" (${HUMAN_KINDS.join(' ')})`;
+      const sec = sectorOf(a[1]);
+      const n = Math.max(1, Number(a[2] ?? 1));
+      const done: number[] = [];
+      for (let i = 0; i < n; i++) {
+        const u = deploy(s, k, sec);
+        if (!u) {
+          if (!done.length) return `deploy ${k} ${short(sec)}: refused (${deployLock(s, k, sec)})`;
+          break;
+        }
+        battle?.deployed(u);
+        done.push(u.id);
+      }
+      return `deploy ${k} ${short(sec)} x${done.length}: #${done.join(' #')} (${Math.floor(s.days)} d left)`;
+    }
+    case 'upgrade': {
+      const id = Number(a[0]);
+      const u = [...s.orbit, ...s.fleet].find((x) => x.id === id);
+      if (!u) return `upgrade: no unit #${a[0]}`;
+      const to = bestRefit(s, u);
+      if (!to) return `upgrade #${id}: nothing to upgrade it to yet`;
+      const was = u.kind;
+      const c = refitCost(s, u, to);
+      if (!refit(s, id, to)) return `upgrade #${id}: refused (needs ${c} d)`;
+      battle?.refitted(u);
+      return `upgrade #${id}: ${was} -> ${to}, -${c} d`;
+    }
+    case 'upgradeall': {
+      const sec = sectorOf(a[0]);
+      const out: string[] = [];
+      for (const u of s.orbit.filter((x) => x.sector === sec)) {
+        const to = bestRefit(s, u);
+        if (to && refit(s, u.id, to)) {
+          battle?.refitted(u);
+          out.push(`#${u.id}->${to}`);
+        }
+      }
+      return `upgradeall ${short(sec)}: ${out.join(' ') || 'nothing upgraded'} (${Math.floor(s.days)} d left)`;
+    }
+    case 'move': {
+      const id = Number(a[0]);
+      const sec = sectorOf(a[1]);
+      const lock = moveLock(s, id, sec);
+      if (lock) return `move #${id}: refused (${lock})`;
+      const u = moveUnit(s, id, sec)!;
+      battle?.moved(u);
+      return `move #${id} ${u.kind} -> ${short(sec)}`;
+    }
+    case 'scrap': {
+      const id = Number(a[0]);
+      if (!s.orbit.some((u) => u.id === id) && !s.fleet.some((u) => u.id === id)) return `scrap: no unit #${a[0]}`;
+      battle?.scrapped(id);
+      scrap(s, id);
+      return `scrap #${id} (${Math.floor(s.days)} d now)`;
+    }
+    case 'fleet': {
+      const sec = sectorOf(a[0]);
+      if (!s.fleet.length) return 'fleet: no warships yet';
+      if (battle) battle.moveFleet(sec);
+      else for (const u of s.fleet) u.sector = sec;
+      return `fleet -> ${short(sec)} (${s.fleet.length} ships)`;
+    }
+    default:
+      return `unknown command "${verb}"`;
+  }
+}
+
+/** Scheduled mid-battle commands: "@60 deploy ksat B1 @90 move 12 C2". */
+function schedule(tokens: string[]): { at: number; cmd: string }[] {
+  const out: { at: number; cmd: string }[] = [];
+  for (const tok of tokens) {
+    const m = /^@(\d+(?:\.\d+)?)$/.exec(tok);
+    if (m) out.push({ at: Number(m[1]), cmd: '' });
+    else if (out.length) out[out.length - 1].cmd += ` ${tok}`;
+  }
+  return out.filter((x) => x.cmd.trim());
+}
+
+function fight(g: Game, m: Mission, mid: { at: number; cmd: string }[]): string {
+  const s = g.save;
+  const plan = planBattle(s, m);
+  if (m.kind === 'assault') for (const u of s.fleet) u.sector = (plan.coreSector + 4) % SECTORS;
+  const th = stage(m.world);
+  const alerts: string[] = [];
+  const fallen: string[] = [];
+  let result: BattleResult | null = null;
+  const b = new Battle(th, s, plan, {
+    onAlert: (t) => alerts.push(t),
+    onCity: (n) => fallen.push(n),
+    onEnd: (r) => void (result = r),
+  });
+  const kinds = new Set<string>();
+  for (const grp of plan.groups) for (const k of grp.ships) kinds.add(k);
+  const forcesMax = () => [...s.orbit, ...s.fleet].reduce((a, u) => a + HUMAN[u.kind].hp, 0) || 1;
+  let lowestCities = 1;
+  let lowestForces = 1;
+  const queue = [...mid].sort((x, y) => x.at - y.at);
+  const midLog: string[] = [];
+  const startMax = forcesMax();
+  for (let i = 0; i < 40000 && !result; i++) {
+    while (queue.length && b.elapsed >= queue[0].at) {
+      const q = queue.shift()!;
+      midLog.push(`@${Math.round(b.elapsed)}s ${run(g, q.cmd, b)}`);
+    }
+    b.update(0.05);
+    if (i % 20 === 0) {
+      lowestCities = Math.min(lowestCities, s.cities.reduce((a, h) => a + Math.max(0, h), 0) / (CITY_HP * CITIES.length));
+      const hp = [...s.orbit, ...s.fleet].reduce((a, u) => a + Math.max(0, b.unitHp(u.id) ?? 1) * HUMAN[u.kind].hp, 0);
+      lowestForces = Math.min(lowestForces, hp / Math.max(startMax, 1));
+    }
+  }
+  if (!result) die('the battle did not end');
+  const r = result as BattleResult;
+  const seconds = Math.round(b.elapsed);
+  b.dispose();
+  const wave = s.wave + 1;
+  const d = finishBattle(s, m, r);
+  g.log.push({
+    t: 'battle', wave, mission: m.kind, world: m.world, won: r.won, kills: r.kills, unitsLost: r.unitsLost,
+    citiesFallen: r.citiesFallen.length, citiesLeft: citiesLeft(s), lowestCities, lowestForces, daysEarned: d.total,
+    alienTech: s.alienTech, enemyKinds: [...kinds], seconds, midActions: midLog.length,
+  });
+  const lost = alerts.filter((x) => /LOST/.test(x));
+  const L = [
+    `--- ${plan.title}: ${plan.subtitle} ---`,
+    `Enemies: ${[...kinds].map((k) => `${plan.groups.reduce((a, gr) => a + gr.ships.filter((x) => x === k).length, 0)} ${ALIEN[k as AlienKind].name}`).join(', ')} over ${[...new Set(plan.groups.map((gr) => short(gr.sector)))].join(', ')}`,
+    ...midLog,
+    `Result: ${r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')})` : ''}`,
+    `Cities fallen this battle: ${fallen.length ? fallen.join(', ') : 'none'} · cities left ${citiesLeft(s)}/${CITIES.length} · lowest city health in battle ${Math.round(lowestCities * 100)}%`,
+    `Debrief: ${d.lines.map(([t, n]) => `${t} ${n >= 0 ? '+' : ''}${n}`).join(' · ')} = +${d.total} days`,
+    ...d.news.map((n) => `News: ${n}`),
+  ];
+  return L.join('\n');
+}
+
+function closePlan(g: Game): void {
+  if (!g.pending) return;
+  g.pending.daysAfter = Math.floor(g.save.days);
+  g.pending.leftWanting = g.pending.options > 0 && options(g.save).length > 0 && g.pending.daysAfter < g.pending.daysBefore;
+  g.log.push(g.pending);
+  g.pending = null;
+}
+
+function openPlan(g: Game): void {
+  if (g.pending) return;
+  const o = options(g.save);
+  g.pending = {
+    t: 'plan', wave: g.save.wave + 1, daysBefore: Math.floor(g.save.days), daysAfter: 0,
+    options: o.length, optionKinds: [...new Set(o.map((x) => x.kind))], actions: [], leftWanting: false,
+  };
+}
+
+function act(g: Game, line: string): string {
+  const out: string[] = [];
+  for (const raw of line.split(';')) {
+    const cmd = raw.trim();
+    if (!cmd) continue;
+    if (g.save.over) {
+      out.push(`The war is over (${g.save.over}). Start a new game.`);
+      break;
+    }
+    seedRandom(g);
+    openPlan(g);
+    const [verb, ...rest] = cmd.split(/\s+/);
+    if (verb === 'wave' || verb === 'assault') {
+      let m: Mission = DEFEND;
+      let tokens = rest;
+      if (verb === 'assault') {
+        const w = rest[0] as WorldId;
+        tokens = rest.slice(1);
+        const t = targets(g.save).find((x) => x.world === w);
+        if (!t || !g.save.fleet.length) {
+          out.push(`assault ${w}: refused (${WORLDS.some((x) => x.id === w) ? lockedBecause(g.save, w) ?? 'no fleet' : 'no such world'})`);
+          continue;
+        }
+        m = t;
+      }
+      g.pending!.actions.push(verb === 'assault' ? `assault ${m.world}` : 'wave');
+      closePlan(g);
+      out.push(fight(g, m, schedule(tokens)));
+      if (g.save.wave >= MAX_WAVES && !g.save.over) out.push(`STALLED: ${MAX_WAVES} waves and the war goes on. Treat this as a loss.`);
+    } else {
+      const r = run(g, cmd, null);
+      g.pending!.actions.push(cmd);
+      out.push(r);
+    }
+  }
+  return out.join('\n');
+}
+
+// ------------------------------------------------------------ the command line
+
+const [verb, name, ...args] = process.argv.slice(2);
+if (!verb || verb === 'help') {
+  console.log(readFileSync(new URL(import.meta.url), 'utf8').split('*/')[0]);
+  process.exit(0);
+}
+if (!name) die('Name the game: e.g. new alice normal');
+
+if (verb === 'new') {
+  const diff = (args[0] === 'hard' ? 'hard' : 'normal') as Difficulty;
+  const seed = Number(args[1] ?? Math.floor(Math.random() * 1e9));
+  const save = newGame(diff);
+  save.tut = -1;
+  // A fixed calendar start keeps replays identical whatever the day.
+  save.start = Date.UTC(2026, 11, 12);
+  const g: Game = { name, seed, rng: seed, save, log: [], ratings: {}, pending: null, created: Date.now() };
+  saveGame(g);
+  console.log(status(g));
+} else if (verb === 'status') {
+  console.log(status(load(name)));
+} else if (verb === 'act') {
+  const g = load(name);
+  const res = act(g, args.join(' '));
+  saveGame(g);
+  console.log(res);
+  console.log('');
+  console.log(status(g));
+} else if (verb === 'rate') {
+  const g = load(name);
+  for (const kv of args) {
+    const i = kv.indexOf('=');
+    if (i > 0) g.ratings[kv.slice(0, i)] = kv.slice(i + 1);
+  }
+  saveGame(g);
+  console.log(`ratings: ${JSON.stringify(g.ratings)}`);
+} else die(`unknown verb "${verb}" (new status act rate help)`);

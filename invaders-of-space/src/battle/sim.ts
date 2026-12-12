@@ -1,12 +1,12 @@
 import { type Group, Quaternion, Vector3 } from 'three';
 
 import { sfx } from '../audio';
-import { CITIES, ORBIT, SECTOR_DEFS, onSphere, type SectorId } from '../game/sectors';
+import { CITIES, ORBIT, R, SECTOR_DEFS, onSphere, type SectorId } from '../game/sectors';
 import { maxHp, mods, type BattleResult, type Mods, type Save, type Unit } from '../game/state';
 import { ALIEN, HUMAN, type AlienKind, type HumanKind, type Weapon } from '../game/units';
 import type { BattlePlan } from '../game/waves';
 import { alienModel, droneModel, humanModel } from './models';
-import { R, type Theater } from './theater';
+import type { Theater } from './theater';
 
 /**
  * A battle round a world, played out in real time. Our satellites and
