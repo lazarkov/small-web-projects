@@ -35,6 +35,13 @@ export function formatDate(ms: number): string {
   return `${String(d.getDate()).padStart(2, '0')} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
+/** Health every standing city rebuilds between waves (of 100). Fallen cities stay fallen. */
+export const CITY_REPAIR = 20;
+
+/** Earth mobilises: extra days of mission pay for each defence wave held, up to a cap. */
+export const MOBILISATION = 15;
+export const MOBILISATION_CAP = 12;
+
 /** Satellites we suggest in each sector a wave will come over. */
 export const SUGGESTED_DEFENCE = 2;
 

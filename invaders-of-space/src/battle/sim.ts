@@ -121,6 +121,8 @@ export class Battle {
   private result: BattleResult = { won: false, killDays: 0, points: 0, kills: 0, citiesFallen: [], unitsLost: 0 };
   /** Shield left over each sector's cities. */
   private shields = new Array(8).fill(0);
+  /** Sectors whose cities have all fallen, announced once. */
+  private razed = new Set<SectorId>();
   private shieldsMax = new Array(8).fill(0);
   /** Fleet order: where each ship should hold. */
   private fleetIndex = new Map<number, number>();
@@ -529,7 +531,7 @@ export class Battle {
     if (e.target && (!e.target.alive || e.target.arriving > 0)) e.target = null;
     if (wantsUnits && !e.target) e.target = this.nearest(e.pos, 'us', fixed ? e.range : d.goes === 'both' ? 9 : 40);
     if (!e.target && wantsCities && e.city < 0) e.city = this.pickCity(e);
-    if (!e.target && !wantsCities && wantsUnits && !fixed) e.target = this.nearest(e.pos, 'us', 999);
+    if (!e.target && (!wantsCities || e.city < 0) && wantsUnits && !fixed) e.target = this.nearest(e.pos, 'us', 999);
 
     if (!fixed) {
       if (e.target) {
@@ -557,13 +559,21 @@ export class Battle {
     }
   }
 
-  /** A standing city to attack: in the alien's own sector if any stand there. */
+  /**
+   * A standing city to attack, only ever in the sector the alien came in
+   * over: a wave cannot reach cities in sectors it was not sent to. Once
+   * a sector is razed, its attackers turn on our satellites or hang back.
+   */
   private pickCity(e: Ent): number {
-    const alive = CITIES.map((c, i) => ({ c, i })).filter(({ i }) => this.s.cities[i] > 0);
-    if (!alive.length) return -1;
-    const here = alive.filter(({ c }) => c.sector === e.sector);
-    const pool = here.length ? here : alive;
-    return pool[Math.floor(Math.random() * pool.length)].i;
+    const here = CITIES.map((c, i) => ({ c, i })).filter(({ c, i }) => c.sector === e.sector && this.s.cities[i] > 0);
+    if (!here.length) {
+      if (!this.razed.has(e.sector)) {
+        this.razed.add(e.sector);
+        this.ev.onAlert?.(`${SECTOR_DEFS[e.sector].name} IS RAZED: ITS ATTACKERS TURN ON OUR SATELLITES`);
+      }
+      return -1;
+    }
+    return here[Math.floor(Math.random() * here.length)].i;
   }
 
   /** Fly toward a point at the ship's speed, never through the planet. */

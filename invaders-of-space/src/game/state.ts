@@ -1,4 +1,4 @@
-import { CITIES_TO_LOSE, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, CITY_REPAIR, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { HUMAN, SLOTS, type HumanKind } from './units';
@@ -320,6 +320,9 @@ export function income(s: Save): number {
   return n;
 }
 
+/** Extra mission pay for a defence wave: Earth's war economy grows with every wave held. */
+export const mobilisation = (s: Save): number => Math.min(s.wave, MOBILISATION_CAP) * MOBILISATION;
+
 export function incomeMult(s: Save): number {
   const i = s.research.industry;
   return (1 + (i >= 1 ? 0.15 : 0) + (i >= 4 ? 0.25 : 0) + (i >= 5 ? 0.3 : 0)) * DIFFICULTY[s.difficulty].income;
@@ -333,6 +336,8 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   const base = m.kind === 'defend' ? 40 : last ? 100 : 60;
   const lines: [string, number][] = [['MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
   if (m.kind === 'defend') lines.push([`CITIES STANDING: ${citiesLeft(s)}`, citiesLeft(s) * 2]);
+  const mob = mobilisation(s);
+  if (m.kind === 'defend' && mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
   if (m.kind === 'assault' && r.won) lines.push(['TARGET DESTROYED', 50]);
   const inc = income(s);
   if (inc) lines.push(['FROM FREED WORLDS', inc]);
@@ -366,8 +371,12 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
       } else news.push(`${w.name}: STAGE ${st.progress} OF ${w.stages} WON`);
     } else news.push(`THE FLEET FELL BACK FROM ${w.name}`);
   }
-  // Survivors are repaired between battles.
+  // Survivors are repaired between battles, and standing cities rebuild.
   for (const u of [...s.orbit, ...s.fleet]) u.hp = maxHp(s, u.kind);
+  if (s.cities.some((h) => h > 0 && h < CITY_HP)) {
+    s.cities = s.cities.map((h) => (h > 0 ? Math.min(CITY_HP, h + CITY_REPAIR) : 0));
+    news.push(`STANDING CITIES REBUILT: +${CITY_REPAIR} HEALTH EACH`);
+  }
 
   const before = s.alienTech;
   let pace = DIFFICULTY[s.difficulty].alienPace;

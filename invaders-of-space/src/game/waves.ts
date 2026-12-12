@@ -79,7 +79,7 @@ export function planBattle(s: Save, m: Mission): BattlePlan {
   if (m.kind === 'defend') {
     // The first waves are a gentle start: small, slow to come, from two sides.
     const ease = EASE[s.wave] ?? 1;
-    const budget = Math.round((22 + s.wave * 9 + t * 2) * size * ease);
+    const budget = Math.round((22 + s.wave * 6 + t * 2) * size * ease);
     const nGroups = groupsIn(s.wave);
     const lead = s.wave < EASE.length ? 20 : 8;
     const groups: Group[] = [];

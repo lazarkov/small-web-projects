@@ -33,10 +33,10 @@ import { Group, Vector3 } from 'three';
 
 import { Battle } from '../../src/battle/sim';
 import type { Theater } from '../../src/battle/theater';
-import { CITIES_TO_LOSE, DEFENCE_WAVES, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
-  DEFEND, bestRefit, buyResearch, citiesLeft, citiesLost, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
+  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
   newGame, refit, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type BattleResult, type Mission, type Save,
 } from '../../src/game/state';
@@ -214,6 +214,7 @@ function status(g: Game): string {
     const timed = s.research.intel >= 2;
     L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => `${short(f.sector)}${timed ? ` (at ${Math.round(f.at)}s, ${f.ships} ships)` : ''}`).join(', ')}. Suggested: at least ${SUGGESTED_DEFENCE} satellites in each.`);
   }
+  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Defence pay grows +${MOBILISATION} days per wave held (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}).`);
   L.push('');
   L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
   for (const sd of SECTOR_DEFS) {
@@ -407,7 +408,8 @@ function fight(g: Game, m: Mission, mid: { at: number; cmd: string }[]): string 
     `--- ${plan.title}: ${plan.subtitle} ---`,
     `Enemies: ${[...kinds].map((k) => `${plan.groups.reduce((a, gr) => a + gr.ships.filter((x) => x === k).length, 0)} ${ALIEN[k as AlienKind].name}`).join(', ')} over ${[...new Set(plan.groups.map((gr) => short(gr.sector)))].join(', ')}`,
     ...midLog,
-    `Result: ${r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')})` : ''}`,
+    `Result: ${m.kind === 'defend' ? (s.over === 'lost' ? 'EARTH FELL' : fallen.length ? `SURVIVED, ${fallen.length} CIT${fallen.length > 1 ? 'IES' : 'Y'} LOST` : 'HELD, NO CITY LOST') : r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')})` : ''}`,
+    ...alerts.filter((x) => /RAZED/.test(x)).map((x) => `Alert: ${x}`),
     `Cities fallen this battle: ${fallen.length ? fallen.join(', ') : 'none'} · cities left ${citiesLeft(s)}/${CITIES.length} · lowest city health in battle ${Math.round(lowestCities * 100)}%`,
     `Debrief: ${d.lines.map(([t, n]) => `${t} ${n >= 0 ? '+' : ''}${n}`).join(' · ')} = +${d.total} days`,
     ...d.news.map((n) => `News: ${n}`),

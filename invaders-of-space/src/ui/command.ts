@@ -2,7 +2,7 @@ import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
-import { CITIES_TO_LOSE, DEFENCE_WAVES, MONTHS, SUGGESTED_DEFENCE } from '../game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
   buyResearch, citiesLeft, citiesLost, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
@@ -217,7 +217,7 @@ export class Command {
       const ok = n >= SUGGESTED_DEFENCE;
       return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${ok ? 'Defended' : `Put at least ${SUGGESTED_DEFENCE} satellites here`}">${SECTOR_DEFS[sec].short} ${ok ? 'OK' : `${n}/${SUGGESTED_DEFENCE}`}${radar ? ` · ${Math.floor(at / 60)}:${String(Math.floor(at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
-    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list}</div>`;
+    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }
 
   private renderTop(): void {
