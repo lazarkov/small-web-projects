@@ -1,5 +1,5 @@
 import { BROOD_SWARM, frontScale, type BattlePlan } from './waves';
-import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, MOVE_FUEL, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { ALIEN, HUMAN, SLOTS, type AlienKind, type HumanKind } from './units';
@@ -13,6 +13,9 @@ export interface Unit {
   /** Satellites and platforms: their place in the sector's layer. */
   slot: number;
   hp: number;
+  /** Satellites and platforms: the sector it began this turn in, and the fuel already paid to move it this turn. */
+  from?: SectorId;
+  paid?: number;
 }
 
 /** One war, saved to the browser after every wave and purchase. */
@@ -212,19 +215,47 @@ export function refitCandidates(s: Save, to: HumanKind): Unit[] {
   return [...s.orbit, ...s.fleet].filter((u) => refitOptions(s, u).includes(to));
 }
 
+/**
+ * Sectors apart, the way a satellite flies: a step east or west along its
+ * hemisphere, or across the equator. Neighbours are 1 apart; the far side of the world is 3.
+ */
+export function sectorSteps(a: SectorId, b: SectorId): number {
+  const d = Math.abs((a % 4) - (b % 4));
+  return Math.min(d, 4 - d) + (a < 4 === b < 4 ? 0 : 1);
+}
+
+/**
+ * Fuel to move a satellite or platform this turn: free to a neighbouring
+ * sector of where it began the turn, then MOVE_FUEL of its cost for every
+ * sector farther. Paid once per turn per unit, measured from where it began.
+ */
+export function moveCost(s: Save, id: number, to: SectorId): number {
+  const u = s.orbit.find((x) => x.id === id);
+  if (!u) return 0;
+  const steps = sectorSteps(u.from ?? u.sector, to);
+  const fuel = Math.round(unitCost(s, u.kind) * MOVE_FUEL * Math.max(0, steps - 1));
+  return Math.max(0, fuel - (u.paid ?? 0));
+}
+
 /** Why a satellite or platform can't move to a sector (null: it can). */
 export function moveLock(s: Save, id: number, to: SectorId): string | null {
   const u = s.orbit.find((x) => x.id === id);
   if (!u) return 'NOT IN ORBIT';
   if (u.sector === to) return 'ALREADY THERE';
   if (freeSlot(s, u.kind, to) < 0) return HUMAN[u.kind].layer === 'low' ? 'LOW ORBIT FULL' : 'HIGH ORBIT FULL';
+  const c = moveCost(s, id, to);
+  if (s.days < c) return `FUEL: NEEDS ${c} DAYS`;
   return null;
 }
 
-/** Move a satellite or platform to another sector's orbit, free. */
+/** Move a satellite or platform to another sector's orbit, paying its fuel (see moveCost). */
 export function moveUnit(s: Save, id: number, to: SectorId): Unit | null {
   if (moveLock(s, id, to)) return null;
   const u = s.orbit.find((x) => x.id === id)!;
+  const c = moveCost(s, id, to);
+  s.days -= c;
+  u.from ??= u.sector;
+  u.paid = (u.paid ?? 0) + c;
   u.slot = freeSlot(s, u.kind, to);
   u.sector = to;
   return u;
@@ -418,7 +449,12 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
     } else news.push(`THE FLEET FELL BACK FROM ${w.name}`);
   }
   // Survivors are repaired between battles, and standing cities rebuild.
-  for (const u of [...s.orbit, ...s.fleet]) u.hp = maxHp(s, u.kind);
+  for (const u of [...s.orbit, ...s.fleet]) {
+    u.hp = maxHp(s, u.kind);
+    // A new turn: every satellite's fuel is measured from where it now sits.
+    delete u.from;
+    delete u.paid;
+  }
   if (s.cities.some((h) => h > 0 && h < CITY_HP)) {
     s.cities = s.cities.map((h) => (h > 0 ? Math.min(CITY_HP, h + CITY_REPAIR) : 0));
     news.push(`STANDING CITIES REBUILT: +${CITY_REPAIR} HEALTH EACH`);

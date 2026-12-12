@@ -14,7 +14,8 @@
  *   deploy <kind> <sector> [n]    e.g. deploy ksat B1 2
  *   upgrade <unitId>              the one-click ▲ upgrade
  *   upgradeall <sector>           every unit in a sector that ▲ can upgrade
- *   move <unitId> <sector>        a satellite or platform to another sector
+ *   move <unitId> <sector>        a satellite or platform to another sector (free to a
+ *                                 neighbour of where it began the turn, else fuel)
  *   scrap <unitId>                half its cost back
  *   fleet <sector>                all warships to hold over a sector
  *   wave [@<sec> <cmd> ...]       fight the next defence wave; @60 deploy ksat B1
@@ -33,10 +34,10 @@ import { Group, Vector3 } from 'three';
 
 import { Battle } from '../../src/battle/sim';
 import type { Theater } from '../../src/battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, FRONT_RELIEF, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, FRONT_RELIEF, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
-  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
+  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveCost, moveLock, moveUnit, sectorSteps,
   newGame, refit, refitCost, researchCost, researchLock, scrap, STRIKE_CLOSE, STRIKE_SURE, strikeText, targets, unitCost, unlocked,
   type BattleResult, type Mission, type Save,
 } from '../../src/game/state';
@@ -230,7 +231,7 @@ function status(g: Game): string {
   else {
     L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Rule of thumb: a sector's cities hold when the dmg/s over it (its satellites, platforms and fleet) reaches the 'to hold' figure; a third more keeps most satellites alive; much less and it is razed. Gunships and swarmers, and the attackers of a razed sector, roam to other sectors, except that a sector's gunships, cruisers and swarmers go for a battle station over it first. 'To hold' is about the cities: gunships and cruisers live long enough to strip a sector's satellites, which the forecast flags. Wave 1: at least ${SUGGESTED_DEFENCE} satellites in each.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
   }
-  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. A battle station draws the fire of the gunships, cruisers and swarmers over its sector (they go for it before the satellites), so it and the satellites under it can live to the next wave. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Mission pay (defence or assault) grows +${MOBILISATION} days per wave (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth, or in an assault stage that is won, comes back after the battle (a lost assault salvages nothing). Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
+  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. A battle station draws the fire of the gunships, cruisers and swarmers over its sector (they go for it before the satellites), so it and the satellites under it can live to the next wave. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Mission pay (defence or assault) grows +${MOBILISATION} days per wave (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth, or in an assault stage that is won, comes back after the battle (a lost assault salvages nothing). Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp). Moving satellites and platforms burns fuel: free to a neighbouring sector of where the unit began the turn (east or west in its hemisphere, or across the equator), then ${Math.round(MOVE_FUEL * 100)}% of its cost per sector farther (paid once per turn, measured from where it began; the far side of the world is 3 sectors away). The fleet moves anywhere free.`);
   L.push('');
   L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
   for (const sd of SECTOR_DEFS) {
@@ -239,7 +240,7 @@ function status(g: Game): string {
     const cities = CITIES.map((c, i) => ({ c, i })).filter(({ c }) => c.sector === sd.id).map(({ c, i }) => `${c.name.split(' ')[0]} ${Math.round(s.cities[i])}`).join(', ');
     const hot = fc.some((f) => f.sector === sd.id) ? ' <-- NEXT WAVE' : '';
     const units = here.map((u) => `#${u.id} ${u.kind}`).join(' ') || '-';
-    L.push(`  ${sd.short} ${sd.name.padEnd(12)} ${String(firepowerIn(s, sd.id)).padStart(3)} dmg/s · low ${here.filter((u) => HUMAN[u.kind].layer === 'low').length}/${SLOTS.low} high ${here.filter((u) => HUMAN[u.kind].layer === 'high').length}/${SLOTS.high} | ${units}${ships.length ? ` | fleet: ${ships.map((u) => `#${u.id} ${u.kind}`).join(' ')}` : ''} | cities: ${cities}${hot}`);
+    L.push(`  ${sd.short} ${sd.name.padEnd(12)} ${String(firepowerIn(s, sd.id)).padStart(3)} dmg/s · low ${here.filter((u) => HUMAN[u.kind].layer === 'low').length}/${SLOTS.low} high ${here.filter((u) => HUMAN[u.kind].layer === 'high').length}/${SLOTS.high} | ${units}${ships.length ? ` | fleet: ${ships.map((u) => `#${u.id} ${u.kind}`).join(' ')}` : ''} | cities: ${cities} | free moves from: ${SECTOR_DEFS.filter((x) => sectorSteps(x.id, sd.id) === 1).map((x) => x.short).join(' ')}${hot}`);
   }
   L.push('');
   L.push('RESEARCH (tier now/5 -> next tier, cost):');
@@ -305,7 +306,8 @@ function run(g: Game, cmd: string, battle: Battle | null): string {
       const k = a[0] as HumanKind;
       if (!HUMAN[k]) return `deploy: no unit "${a[0]}" (${HUMAN_KINDS.join(' ')})`;
       const sec = sectorOf(a[1]);
-      const n = Math.max(1, Number(a[2] ?? 1));
+      const n = Math.floor(Number(a[2] ?? 1));
+      if (!(n >= 1)) return `deploy ${k} ${short(sec)}: nothing deployed (n=${a[2]})`;
       const done: number[] = [];
       for (let i = 0; i < n; i++) {
         const u = deploy(s, k, sec);
@@ -347,9 +349,10 @@ function run(g: Game, cmd: string, battle: Battle | null): string {
       const sec = sectorOf(a[1]);
       const lock = moveLock(s, id, sec);
       if (lock) return `move #${id}: refused (${lock})`;
+      const fuel = moveCost(s, id, sec);
       const u = moveUnit(s, id, sec)!;
       battle?.moved(u);
-      return `move #${id} ${u.kind} -> ${short(sec)}`;
+      return `move #${id} ${u.kind} -> ${short(sec)}${fuel ? `, fuel -${fuel} d (${Math.floor(s.days)} d left)` : ' (free)'}`;
     }
     case 'scrap': {
       const id = Number(a[0]);

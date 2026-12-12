@@ -2,10 +2,10 @@ import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, dateOf, defenceIn, deploy, deployLock, bestRefit, moveCost, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -138,12 +138,13 @@ export class Command {
       return;
     }
     const from = this.s.orbit.find((x) => x.id === id)!.sector;
+    const fuel = moveCost(this.s, id, to);
     const u = moveUnit(this.s, id, to)!;
     track('move_unit', { unit: u.kind, from: SECTOR_DEFS[from].short, to: SECTOR_DEFS[to].short, in_battle: this.mode === 'battle' });
     this.moving = -1;
     sfx.launch();
     this.battle.moved(u);
-    this.alert(`${HUMAN[u.kind].name} MOVING TO ${SECTOR_DEFS[to].name}`);
+    this.alert(`${HUMAN[u.kind].name} MOVING TO ${SECTOR_DEFS[to].name}${fuel ? ` · FUEL ${fuel} D` : ''}`);
     this.changed();
   }
 
@@ -374,7 +375,7 @@ export class Command {
     const earth = this.th.worldId === 'earth';
     const mv = this.moving >= 0 ? s.orbit.find((u) => u.id === this.moving) : undefined;
     // While moving a unit, the sectors it can go to are marked.
-    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}" data-tip="${this.sectorTip(x.id)}">${x.short}${this.sectorCount(x.id)}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
+    const grid = `<div class="sectors ${mv ? 'picking' : ''}">${SECTOR_DEFS.map((x) => `<button type="button" data-sector="${x.id}" class="${x.id === this.sector ? 'on' : ''} ${this.th.threatened.has(x.id) ? 'hot' : ''} ${mv && !moveLock(s, mv.id, x.id) ? 'can' : ''}" data-tip="${this.sectorTip(x.id)}">${x.short}${this.sectorCount(x.id)}</button>`).join('')}</div>${mv ? `<div class="moving">MOVING ${HUMAN[mv.kind].name}: CLICK THE SECTOR TO SEND IT TO, HERE OR ON THE GLOBE. FREE TO A NEIGHBOUR OF WHERE IT BEGAN THE TURN; EACH SECTOR FARTHER BURNS ${Math.round(unitCost(s, mv.kind) * MOVE_FUEL)} DAYS OF FUEL. <button type="button" class="x" data-act="move-cancel">CANCEL</button></div>` : ''}`;
     if (!earth) {
       return `${grid}<h2>${d.name}</h2><p class="dim">IN AN ASSAULT ONLY THE FLEET FIGHTS. SEND IT FROM THE FLEET TAB, OR:</p>
         <button type="button" class="buy wide plain" data-act="fleet-here">▲ MOVE THE FLEET HERE</button>`;
@@ -436,7 +437,8 @@ export class Command {
     const here = SECTOR_DEFS[this.sector].short;
     const rows = [...by].sort(([a], [b]) => a - b).map(([sec, us]) => `<div class="pull-sec"><span class="dim">FROM ${SECTOR_DEFS[sec].short}${this.th.threatened.has(sec) ? ' <i class="red">▲ UNDER THREAT</i>' : ''}</span>${us.map((u) => {
       const lock = moveLock(this.s, u.id, this.sector);
-      return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}<button type="button" class="x pull" data-pull="${u.id}" ${lock ? 'disabled' : ''} data-tip="${lock ?? `MOVE TO ${here}`}">TO ${here}</button></div>`;
+      const fuel = moveCost(this.s, u.id, this.sector);
+      return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}<button type="button" class="x pull" data-pull="${u.id}" ${lock ? 'disabled' : ''} data-tip="${lock ?? `MOVE TO ${here}${fuel ? `: ${fuel} DAYS OF FUEL` : ': FREE, A NEIGHBOUR'}`}">TO ${here}${fuel ? ` · ${fuel} D` : ''}</button></div>`;
     }).join('')}</div>`).join('');
     return `<h3>MOVE UNITS HERE <button type="button" class="x" data-act="pull-close">CLOSE</button></h3>${rows}`;
   }
@@ -446,7 +448,7 @@ export class Command {
     const to = bestRefit(this.s, u);
     const c = to ? refitCost(this.s, u, to) : 0;
     const up = to ? `<button type="button" class="x up" data-refit="${u.id}" data-to="${to}" data-cost="${c}" data-tip="UPGRADE TO ${HUMAN[to].name} · ${c} D" ${this.s.days < c ? 'disabled' : ''}>▲</button>` : '';
-    return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}${up}${canScrap ? `<button type="button" class="x mv ${this.moving === u.id ? 'on' : ''}" data-move="${u.id}" data-tip="MOVE TO ANOTHER SECTOR">⇄</button>` : ''}${extra}${canScrap ? `<button type="button" class="x" data-scrap="${u.id}" data-tip="SCRAP: HALF ITS COST BACK">✖</button>` : ''}</div>`;
+    return `<div class="unit"><span>${HUMAN[u.kind].name}</span>${this.bar10(this.battle.unitHp(u.id) ?? u.hp / HUMAN[u.kind].hp, `data-hp="u:${u.id}"`)}${up}${canScrap ? `<button type="button" class="x mv ${this.moving === u.id ? 'on' : ''}" data-move="${u.id}" data-tip="MOVE TO ANOTHER SECTOR: FREE TO A NEIGHBOUR, FARTHER BURNS FUEL">⇄</button>` : ''}${extra}${canScrap ? `<button type="button" class="x" data-scrap="${u.id}" data-tip="SCRAP: HALF ITS COST BACK">✖</button>` : ''}</div>`;
   }
 
   /** One button for an upgrade that several units in the sector can take. */
