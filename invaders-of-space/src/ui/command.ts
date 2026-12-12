@@ -2,7 +2,7 @@ import { track } from '../analytics';
 import { sfx } from '../audio';
 import type { Battle } from '../battle/sim';
 import type { Theater } from '../battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
+import { CITIES_TO_LOSE, CITY_FALL_CAP, CITY_REPAIR, DUG_IN_HP, DEFENCE_WAVES, MONTHS, MOVE_FUEL, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
   STRIKE_SURE, lineShip, strikeOdds, strikeShort, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, hunterRisk, spillover, dateOf, defenceIn, deploy, deployLock, bestRefit, moveCost, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
@@ -232,7 +232,7 @@ export class Command {
       const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${need} damage a second over it (satellites, platforms, fleet)${sp && !razed ? `, of which ${sp.need} is for hunters ROAMING IN from ${sp.from.map((x) => SECTOR_DEFS[x].short).join('/')} (razed or short there; a battle station does not draw roamers)` : ''}; a third more keeps most satellites alive. You have ${have}: ${verdict}.${strip}${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
       return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${need} DPS`}${sp && !razed ? ' <i>+ROAM</i>' : ''} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${t.fire && !razed && !risk.ring ? ' <i>GUNSHIPS</i>' : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
-    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
+    return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Civil defence: once ${CITY_FALL_CAP} cities fall in one wave, the rest dig in and none can fall until it is over (down to ${DUG_IN_HP} health at worst). Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK, AT MOST ${CITY_FALL_CAP} CAN FALL</span></div>`;
   }
 
   private renderTop(): void {

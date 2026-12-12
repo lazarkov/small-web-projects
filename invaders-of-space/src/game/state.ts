@@ -1,5 +1,5 @@
 import { BROOD_SWARM, HOLD_SECONDS, frontScale, type BattlePlan, type SectorThreat } from './waves';
-import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, MOVE_FUEL, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, CITY_FALL_CAP, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, MOVE_FUEL, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { ALIEN, HUMAN, SLOTS, type AlienKind, type HumanKind } from './units';
@@ -462,6 +462,7 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   s.wave++;
 
   for (const c of r.citiesFallen) news.push(`${c} HAS FALLEN`);
+  if (m.kind === 'defend' && r.citiesFallen.length >= CITY_FALL_CAP) news.push(`CIVIL DEFENCE: AFTER ${CITY_FALL_CAP} CITIES FELL THE REST DUG IN. NO WAVE CAN TAKE MORE THAN ${CITY_FALL_CAP}`);
   if (r.unitsLost) news.push(`${r.unitsLost} UNIT${r.unitsLost > 1 ? 'S' : ''} LOST IN BATTLE`);
   if (m.kind === 'defend') {
     if (s.raid) s.raid = false;
