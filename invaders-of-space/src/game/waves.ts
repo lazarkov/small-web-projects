@@ -1,4 +1,4 @@
-import { DIFFICULTY } from './config';
+import { DIFFICULTY, FRONT_RELIEF, MOON_GARRISON } from './config';
 import { SECTOR_DEFS, SECTORS, type SectorId } from './sectors';
 import type { Mission, Save } from './state';
 import { ALIEN, WAVE_KINDS, type AlienKind } from './units';
@@ -97,7 +97,12 @@ export function assaultIntel(p: BattlePlan): string {
   const sh = (x: SectorId) => SECTOR_DEFS[x].short;
   const ships = p.groups.reduce((a, g) => a + g.ships.length, 0);
   const core = p.core ? ` · ${p.core === 'mother' ? 'MOTHERSHIP' : 'STATION'} CORE OVER ${sh(p.coreSector)}` : '';
-  return `${p.spires.length} SPIRES OVER ${p.spires.map(sh).join(', ')}${core} · ${ships} DEFENDERS IN ${p.groups.length} GROUPS · THE FLEET ARRIVES OVER ${sh((p.coreSector + 4) % SECTORS)}: SEND IT TO THE TARGETS`;
+  return `${p.spires.length} SPIRES OVER ${p.spires.map(sh).join(', ')}${core} · ${ships} DEFENDERS IN ${p.groups.length} GROUPS · THE FLEET ARRIVES OVER ${sh((p.coreSector + 4) % SECTORS)} AND CLOSES ON THE NEAREST TARGET (OR SEND IT WHERE YOU WANT)`;
+}
+
+/** How big waves on Earth are now: freeing the Moon and Mars cuts them (1 = full size). */
+export function frontScale(s: Save): number {
+  return 1 - (s.worlds.moon.human ? FRONT_RELIEF : 0) - (s.worlds.mars.human ? FRONT_RELIEF : 0);
 }
 
 function rng(seed: number) {
@@ -138,7 +143,7 @@ export function planBattle(s: Save, m: Mission): BattlePlan {
   if (m.kind === 'defend') {
     // The first waves are a gentle start: small, slow to come, from two sides.
     const ease = EASE[s.wave] ?? 1;
-    const budget = Math.round((22 + s.wave * 6 + t * 2) * size * ease);
+    const budget = Math.round((22 + s.wave * 6 + t * 2) * size * ease * frontScale(s));
     const nGroups = groupsIn(s.wave);
     const lead = s.wave < EASE.length ? 20 : 8;
     const groups: Group[] = [];
@@ -159,7 +164,7 @@ export function planBattle(s: Save, m: Mission): BattlePlan {
   }
   const w = world(m.world);
   const last = m.stage === w.stages - 1;
-  const budget = Math.round((18 + w.reach * 10 + t * 2) * size);
+  const budget = Math.round((18 + w.reach * 10 + t * 2) * size * (m.world === 'moon' ? MOON_GARRISON : 1));
   const groups: Group[] = [];
   for (let i = 0; i < 3 + w.reach; i++) {
     groups.push({ at: 10 + i * 32, sector: Math.floor(rand() * SECTORS), tilt: (rand() - 0.5) * 0.8, ships: fill(Math.round(budget / 3), t + 2, rand, 'heavy') });

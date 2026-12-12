@@ -441,7 +441,9 @@ export class Battle {
       // Close with anything near our station, or dive on the ground targets
       // (spires, a core) under it; otherwise hold the formation.
       const foe = this.nearest(e.home, 'them', e.range + 9)
-        ?? this.nearest(e.home, 'them', R * 2.4, (x) => x.kind === 'turret' || x.kind === 'core' || x.kind === 'mother');
+        ?? this.nearest(e.home, 'them', R * 2.4, (x) => x.kind === 'turret' || x.kind === 'core' || x.kind === 'mother')
+        // On an assault a fleet with nothing near it goes for the nearest target still standing.
+        ?? (this.plan.mission.kind === 'assault' ? this.nearest(e.pos, 'them', 999, (x) => x.kind === 'turret' || x.kind === 'core' || x.kind === 'mother') : null);
       if (foe) {
         const to = foe.pos.clone().sub(e.pos);
         const want = foe.pos.clone().addScaledVector(to.normalize(), -e.range * 0.75);

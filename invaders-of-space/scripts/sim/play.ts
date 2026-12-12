@@ -33,7 +33,7 @@ import { Group, Vector3 } from 'three';
 
 import { Battle } from '../../src/battle/sim';
 import type { Theater } from '../../src/battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, FRONT_RELIEF, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
   DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
@@ -42,7 +42,7 @@ import {
 } from '../../src/game/state';
 import { FIELDS, type FieldId } from '../../src/game/tech';
 import { ALIEN, HUMAN, HUMAN_KINDS, SLOTS, type AlienKind, type HumanKind } from '../../src/game/units';
-import { assaultIntel, planBattle, threats, type SectorThreat } from '../../src/game/waves';
+import { assaultIntel, frontScale, planBattle, threats, type SectorThreat } from '../../src/game/waves';
 import { WORLDS, world, type WorldId } from '../../src/game/worlds';
 
 const DIR = process.env.EI_GAMES ?? '/tmp/ei-games';
@@ -260,6 +260,8 @@ function status(g: Game): string {
   if (ups.size) L.push(`UPGRADES (▲): ${[...ups].map(([k, ids]) => `${k}: #${ids.join(' #')}`).join('; ')}`);
   L.push('');
   const ts = targets(s);
+  const front = Math.round(FRONT_RELIEF * 100);
+  L.push(`THE FRONT: waves on Earth are at ${Math.round(frontScale(s) * 100)}% of full size. Every raid is staged from the Moon and fed by Mars: freeing the Moon makes every later wave ${front}% smaller, and Mars another ${front}%. The Moon's garrison is light (an assault needs GEN 3: FLEET for warships and PROPULSION: LUNAR TRANSIT); an assault turn faces no defence wave, but every third turn after wave ${DEFENCE_WAVES} is a raid on Earth.`);
   if (s.wave < DEFENCE_WAVES) L.push(`OFFENSIVE: not yet. Hold Earth ${DEFENCE_WAVES - s.wave} more wave(s), then the fleet can strike.`);
   else {
     L.push('SOLAR SYSTEM (victory: free the Moon, then Mars, then destroy the Mothership; the other worlds are optional side wars for their stations):');

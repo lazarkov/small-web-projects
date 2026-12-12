@@ -395,6 +395,7 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
           news.push('THE MOTHERSHIP IS DESTROYED. THE WAR IS OVER.');
         } else {
           news.push(`${w.name} IS FREE`);
+          if (m.world === 'moon' || m.world === 'mars') news.push('THEIR STAGING IS BROKEN: EVERY WAVE ON EARTH IS NOW 25% SMALLER');
           s.alienTech += 2;
         }
       } else news.push(`${w.name}: STAGE ${st.progress} OF ${w.stages} WON`);
