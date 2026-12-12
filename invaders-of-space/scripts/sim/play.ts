@@ -42,7 +42,7 @@ import {
 } from '../../src/game/state';
 import { FIELDS, type FieldId } from '../../src/game/tech';
 import { ALIEN, HUMAN, HUMAN_KINDS, SLOTS, type AlienKind, type HumanKind } from '../../src/game/units';
-import { planBattle, threats, type SectorThreat } from '../../src/game/waves';
+import { assaultIntel, planBattle, threats, type SectorThreat } from '../../src/game/waves';
 import { WORLDS, world, type WorldId } from '../../src/game/worlds';
 
 const DIR = process.env.EI_GAMES ?? '/tmp/ei-games';
@@ -211,7 +211,8 @@ function status(g: Game): string {
   L.push(`DAYS ${Math.floor(s.days)} · CITIES ${citiesLeft(s)}/${CITIES.length} (game over at ${CITIES_TO_LOSE} lost) · ALIEN TECH ${s.research.intel >= 2 ? Math.floor(s.alienTech) : '??? (needs Signal Analysis)'} · SCORE ${s.score}`);
   if (s.raid) L.push('!! RAID: the aliens are coming for Earth. The next battle must be a defence wave (no assaults).');
   const fc = forecast(s);
-  if (s.research.intel < 1) L.push('FORECAST: none. Without Deep Radar (intel) you do not know where the next wave comes from.');
+  if (s.over) L.push('(No more waves: the status below is how the war ended.)');
+  else if (s.research.intel < 1) L.push('FORECAST: none. Without Deep Radar (intel) you do not know where the next wave comes from.');
   else {
     L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Suggested: at least ${SUGGESTED_DEFENCE} satellites in each, more where the ships are many.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
   }
@@ -252,13 +253,15 @@ function status(g: Game): string {
   const ts = targets(s);
   if (s.wave < DEFENCE_WAVES) L.push(`OFFENSIVE: not yet. Hold Earth ${DEFENCE_WAVES - s.wave} more wave(s), then the fleet can strike.`);
   else {
-    L.push('SOLAR SYSTEM:');
+    L.push('SOLAR SYSTEM (victory: free the Moon, then Mars, then destroy the Mothership; the other worlds are optional side wars for their stations):');
     for (const w of WORLDS) {
       if (w.id === 'earth') continue;
       const st = s.worlds[w.id];
       const lock = lockedBecause(s, w.id);
       const inReach = ts.some((t) => t.world === w.id);
-      L.push(`  ${w.id.padEnd(10)} ${st.human ? 'FREED' : inReach && s.fleet.length ? `IN REACH (stage ${st.progress + 1}/${w.stages})` : `locked: ${lock ?? 'no fleet'}`}${st.human ? '' : ` · free it for: ${w.station}`}`);
+      const m = ts.find((t) => t.world === w.id);
+      L.push(`  ${w.id.padEnd(10)} ${st.human ? 'FREED' : inReach && s.fleet.length ? `IN REACH (stage ${st.progress + 1}/${w.stages})` : `locked: ${lock ?? 'no fleet'}`}${st.human ? '' : ` · free it for: ${w.station}`}${w.optional ? ' (optional)' : ''}`);
+      if (m) L.push(`      scouts: ${assaultIntel(planBattle(s, m))}`);
     }
   }
   if (s.news.length) L.push(`\nNEWS: ${s.news.slice(0, 4).join(' / ')}`);
@@ -383,11 +386,13 @@ function fight(g: Game, m: Mission, mid: { at: number; cmd: string }[]): string 
   const queue = [...mid].sort((x, y) => x.at - y.at);
   const midLog: string[] = [];
   const startMax = forcesMax();
+  let standingObj: ReturnType<Battle['objectives']> = [];
   for (let i = 0; i < 40000 && !result; i++) {
     while (queue.length && b.elapsed >= queue[0].at) {
       const q = queue.shift()!;
       midLog.push(`@${Math.round(b.elapsed)}s ${run(g, q.cmd, b)}`);
     }
+    if (m.kind === 'assault') standingObj = b.objectives();
     b.update(0.05);
     if (i % 20 === 0) {
       lowestCities = Math.min(lowestCities, s.cities.reduce((a, h) => a + Math.max(0, h), 0) / (CITY_HP * CITIES.length));
@@ -414,6 +419,7 @@ function fight(g: Game, m: Mission, mid: { at: number; cmd: string }[]): string 
     ...midLog,
     `Result: ${m.kind === 'defend' ? (s.over === 'lost' ? 'EARTH FELL' : fallen.length ? `SURVIVED, ${fallen.length} CIT${fallen.length > 1 ? 'IES' : 'Y'} LOST` : 'HELD, NO CITY LOST') : r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')})` : ''}`,
     ...alerts.filter((x) => /RAZED/.test(x)).map((x) => `Alert: ${x}`),
+    ...(m.kind === 'assault' ? [`Targets: ${r.won ? 'all destroyed' : `still standing: ${standingObj.map((o) => `${o.kind === 'turret' ? 'spire' : 'core'} over ${short(o.sector)} ${Math.round(o.hp * 100)}% hull`).join(', ') || 'none'}`} · the fleet ended over ${[...new Set(s.fleet.map((u) => short(u.sector)))].join(', ') || '-'}`] : []),
     `Cities fallen this battle: ${fallen.length ? fallen.join(', ') : 'none'} · cities left ${citiesLeft(s)}/${CITIES.length} · weakest city in battle ${Math.round(weakestCity * 100)}% (0% = fell) · Earth's total city health at its lowest ${Math.round(lowestCities * 100)}%`,
     `Debrief: ${d.lines.map(([t, n]) => `${t} ${n >= 0 ? '+' : ''}${n}`).join(' · ')} = +${d.total} days`,
     ...d.news.map((n) => `News: ${n}`),

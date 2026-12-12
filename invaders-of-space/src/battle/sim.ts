@@ -438,8 +438,10 @@ export class Battle {
       }
     }
     if (fleet) {
-      // Close with anything near our station; otherwise hold the formation.
-      const foe = this.nearest(e.home, 'them', e.range + 9);
+      // Close with anything near our station, or dive on the ground targets
+      // (spires, a core) under it; otherwise hold the formation.
+      const foe = this.nearest(e.home, 'them', e.range + 9)
+        ?? this.nearest(e.home, 'them', R * 2.4, (x) => x.kind === 'turret' || x.kind === 'core' || x.kind === 'mother');
       if (foe) {
         const to = foe.pos.clone().sub(e.pos);
         const want = foe.pos.clone().addScaledVector(to.normalize(), -e.range * 0.75);
@@ -708,7 +710,10 @@ export class Battle {
       const ours = this.ents.some((e) => e.alive && e.side === 'us' && e.unit);
       if (!targets.length) return this.finish(true, 'TARGET DESTROYED');
       if (!ours) return this.finish(false, 'THE FLEET IS LOST');
-      if (this.time >= this.plan.limit) return this.finish(false, 'OUT OF TIME: FALLING BACK');
+      if (this.time >= this.plan.limit) {
+        const left = this.objectives().map((o) => `${o.kind === 'turret' ? 'SPIRE' : 'CORE'} ${SECTOR_DEFS[o.sector].short} ${Math.round(o.hp * 100)}%`);
+        return this.finish(false, `OUT OF TIME: FALLING BACK. STILL STANDING: ${left.join(', ')}`);
+      }
       return;
     }
     const done = this.groupIdx >= this.plan.groups.length;
@@ -760,6 +765,13 @@ export class Battle {
     }
     bars.end();
     void dt;
+  }
+
+  /** An assault's targets still standing: kind, sector, share of hull left. */
+  objectives(): { kind: AlienKind; sector: SectorId; hp: number }[] {
+    return this.ents
+      .filter((e) => e.alive && e.side === 'them' && (e.kind === 'turret' || e.kind === 'core' || e.kind === 'mother'))
+      .map((e) => ({ kind: e.kind as AlienKind, sector: e.sector, hp: e.hp / e.max }));
   }
 
   /** Health of our units, for the panels. */

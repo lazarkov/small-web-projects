@@ -3,6 +3,7 @@ import { AdditiveBlending, Group, Mesh, MeshStandardMaterial, SphereGeometry, Sp
 import { sfx } from '../audio';
 import { dateOf, lockedBecause, targets, type Mission, type Save } from '../game/state';
 import { HUMAN } from '../game/units';
+import { assaultIntel, planBattle } from '../game/waves';
 import { WORLDS, WORLD_OF_PLANET, world, type WorldId } from '../game/worlds';
 import { drawDistance, SolarStage } from '../solar/stage';
 import { glowTexture } from '../solar/textures';
@@ -159,6 +160,8 @@ export class SolarMap {
       <p>${w.story.toUpperCase()}</p>
       ${id !== 'earth' && id !== 'mothership' ? `<p><span class="dim">FREE IT FOR:</span> ${w.station}</p>` : ''}
       ${w.stages ? `<p><span class="dim">ASSAULT:</span> ${w.stages} BATTLE${w.stages > 1 ? 'S' : ''}${w.optional ? ' (OPTIONAL)' : ''}</p>` : ''}
+      ${m ? `<p><span class="dim">SCOUTS:</span> ${assaultIntel(planBattle(s, m))}</p>` : ''}
+      ${id === 'mothership' || !w.optional ? '' : '<p class="dim">A SIDE WAR: THE ROAD TO VICTORY IS THE MOON, MARS, THEN THE MOTHERSHIP.</p>'}
       <p class="dim">FLEET STRENGTH: ${fleet} · ONLY THE FLEET TRAVELS. EARTH KEEPS ITS SATELLITES AND PLATFORMS.</p>
       ${action}
       <h3>WORLDS</h3>

@@ -1,6 +1,8 @@
 /**
  * Research: six fields of five tiers. Orbital, Platforms and Fleet are
- * humanity's three generations of defence: each needs the one before.
+ * humanity's three generations of defence: each opens with the first tier
+ * of the one before (Laser Sats open Platforms, Battle Stations the Fleet),
+ * so a player who commits can reach the Moon by wave 6-8.
  */
 
 export type FieldId = 'orbital' | 'platforms' | 'fleet' | 'propulsion' | 'industry' | 'intel';
@@ -33,7 +35,7 @@ export const FIELDS: Field[] = [
     ],
   },
   {
-    id: 'platforms', name: 'GEN 2: PLATFORMS', color: '#55ccff', after: ['orbital', 2],
+    id: 'platforms', name: 'GEN 2: PLATFORMS', color: '#55ccff', after: ['orbital', 1],
     tiers: [
       { name: 'BATTLE STATIONS', text: 'Unlocks Battle Station' },
       { name: 'RAILGUNS', text: 'Unlocks Rail Platform' },
@@ -43,7 +45,7 @@ export const FIELDS: Field[] = [
     ],
   },
   {
-    id: 'fleet', name: 'GEN 3: FLEET', color: '#ffcc33', after: ['platforms', 2],
+    id: 'fleet', name: 'GEN 3: FLEET', color: '#ffcc33', after: ['platforms', 1],
     tiers: [
       { name: 'SHIPYARDS', text: 'Unlocks Interceptor Wings' },
       { name: 'FRIGATES', text: 'Unlocks Assault Frigates' },
@@ -57,9 +59,9 @@ export const FIELDS: Field[] = [
     tiers: [
       { name: 'LUNAR TRANSIT', text: 'Your fleet can attack the Moon, once Earth has held 5 waves' },
       { name: 'ION DRIVE', text: 'Reach Mars, Venus, Mercury' },
-      { name: 'FUSION TORCH', text: 'Reach Ceres and Jupiter' },
-      { name: 'ANTIMATTER', text: 'Reach Saturn and Neptune' },
-      { name: 'WARP LANCE', text: 'Reach Pluto and the Mothership' },
+      { name: 'FUSION TORCH', text: 'Reach Ceres, Jupiter and, once Mars is free, the Mothership' },
+      { name: 'ANTIMATTER', text: 'Reach Saturn and Neptune (optional worlds)' },
+      { name: 'WARP LANCE', text: 'Reach Pluto (its base weakens the Mothership)' },
     ],
   },
   {

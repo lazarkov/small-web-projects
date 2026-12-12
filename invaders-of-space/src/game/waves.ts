@@ -1,5 +1,5 @@
 import { DIFFICULTY } from './config';
-import { SECTORS, type SectorId } from './sectors';
+import { SECTOR_DEFS, SECTORS, type SectorId } from './sectors';
 import type { Mission, Save } from './state';
 import { ALIEN, WAVE_KINDS, type AlienKind } from './units';
 import { world } from './worlds';
@@ -68,6 +68,14 @@ export function threats(p: BattlePlan): SectorThreat[] {
     }
   }
   return [...by.values()];
+}
+
+/** What a scout sees of an assault before the fleet goes: where the targets stand, where the fleet comes in. */
+export function assaultIntel(p: BattlePlan): string {
+  const sh = (x: SectorId) => SECTOR_DEFS[x].short;
+  const ships = p.groups.reduce((a, g) => a + g.ships.length, 0);
+  const core = p.core ? ` · ${p.core === 'mother' ? 'MOTHERSHIP' : 'STATION'} CORE OVER ${sh(p.coreSector)}` : '';
+  return `${p.spires.length} SPIRES OVER ${p.spires.map(sh).join(', ')}${core} · ${ships} DEFENDERS IN ${p.groups.length} GROUPS · THE FLEET ARRIVES OVER ${sh((p.coreSector + 4) % SECTORS)}: SEND IT TO THE TARGETS`;
 }
 
 function rng(seed: number) {

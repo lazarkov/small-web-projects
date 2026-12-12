@@ -58,40 +58,43 @@ export const WORLDS: WorldDef[] = [
     story: 'A furnace world. Their solar collectors power the whole fleet.',
   },
   {
-    id: 'ceres', name: 'CERES', near: 'belt', reach: 3, stages: 2, after: 'mars',
+    id: 'ceres', name: 'CERES', near: 'belt', reach: 3, stages: 2, after: 'mars', optional: true,
     station: 'MINING: +15 days a wave',
     ground: { colors: ['#4a4744', '#6b6761', '#36332f', '#85807a'], radius: 0.07 }, sky: { planet: 'sun', size: 0.4 },
     story: 'A dwarf planet in the asteroid belt, hollowed into a mine.',
   },
   {
-    id: 'ganymede', name: 'GANYMEDE', near: 'jupiter', reach: 3, stages: 3, after: 'ceres',
+    id: 'ganymede', name: 'GANYMEDE', near: 'jupiter', reach: 3, stages: 3, after: 'ceres', optional: true,
     station: 'DEEP ARRAY: +1 ship every wave',
     ground: { colors: ['#5d564c', '#8a8174', '#3f3a33', '#a79d8f'], radius: 0.41 }, sky: { planet: 'jupiter', size: 3 },
     story: "Jupiter's largest moon. Their shipyard for the outer fleet.",
   },
   {
-    id: 'titan', name: 'TITAN', near: 'saturn', reach: 4, stages: 3, after: 'ganymede',
+    id: 'titan', name: 'TITAN', near: 'saturn', reach: 4, stages: 3, after: 'ganymede', optional: true,
     station: 'FUEL DEPOT: ship +15% speed, +10 days',
     ground: { colors: ['#a8742c', '#c9913f', '#7d5520', '#e0ad5c'], radius: 0.4 }, sky: { planet: 'saturn', size: 2.6 },
     story: "Saturn's hazy moon, where their ships drink methane.",
   },
   {
-    id: 'triton', name: 'TRITON', near: 'neptune', reach: 4, stages: 2, after: 'titan',
+    id: 'triton', name: 'TRITON', near: 'neptune', reach: 4, stages: 2, after: 'titan', optional: true,
     station: 'LISTENING POST: alien tech grows 15% slower',
     ground: { colors: ['#c7b8b2', '#e3d6d0', '#9e8d87', '#f2e9e4'], radius: 0.21 }, sky: { planet: 'neptune', size: 2.2 },
     story: "Neptune's backwards moon. Their relay to the mothership.",
   },
   {
-    id: 'pluto', name: 'PLUTO', near: 'pluto', reach: 5, stages: 2, after: 'triton',
+    id: 'pluto', name: 'PLUTO', near: 'pluto', reach: 5, stages: 2, after: 'triton', optional: true,
     station: 'FORWARD BASE: Mothership -20% hull',
     ground: { colors: ['#b39b7f', '#e0cdb4', '#7a604a', '#efe4d4'], radius: 0.19 }, sky: { planet: 'sun', size: 0.15 },
     story: 'The last gate. Beyond it, the mothership waits.',
   },
   {
-    id: 'mothership', name: 'MOTHERSHIP', near: 'beyond', reach: 5, stages: 3, after: 'pluto',
+    // Once the Moon and Mars are lost, the Mothership comes in to finish Earth
+    // itself: the war is won through the Moon, Mars and it. The outer worlds are
+    // side wars for their stations.
+    id: 'mothership', name: 'MOTHERSHIP', near: 'beyond', reach: 3, stages: 3, after: 'mars',
     station: 'VICTORY',
     ground: { colors: ['#1a1d22', '#2b3038', '#0e1013', '#3b414b'], radius: 4 },
-    story: 'A ship the size of a planet, parked beyond the Kuiper belt.',
+    story: 'A ship the size of a planet. When Mars falls it leaves the Kuiper belt to finish Earth itself: destroy it and the war is won.',
   },
 ];
 
