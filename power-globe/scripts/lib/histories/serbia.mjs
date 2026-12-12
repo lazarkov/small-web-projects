@@ -3,7 +3,15 @@ export default {
   id: 'serbia',
   // Polities that are this country in the historical border snapshots (by name or 'part of').
   // Yugoslavia (1918-1992) is included: Serbia was its largest part and Belgrade its capital.
-  polities: ['Serbia', 'Yugoslavia'],
+  // 'Raška' is the 1300 snapshot's name for the Serbian kingdom.
+  polities: ['Serbia', 'Raška', 'Yugoslavia'],
+  // The snapshots have no Serbia in 1200 (the Bulgarian state is drawn over the
+  // whole Balkans) nor in 1400 (Bosnia and the Ottomans): the Grand Principality
+  // under the Nemanjići, and the Serbian Despotate, drawn in approximately.
+  areas: [
+    { snapshots: [1200], within: [[18.4, 42.9], [19.0, 43.4], [19.6, 43.6], [20.3, 43.9], [21.0, 43.8], [21.6, 43.4], [21.7, 42.9], [21.2, 42.5], [20.5, 42.2], [19.6, 41.9], [19.1, 41.9], [18.5, 42.3], [18.2, 42.6]] },
+    { snapshots: [1400], within: [[19.3, 44.9], [20.4, 44.85], [21.5, 44.7], [22.4, 44.3], [22.2, 43.6], [21.9, 43.1], [21.5, 42.6], [21.0, 42.3], [20.4, 42.6], [19.9, 43.0], [19.4, 43.6], [19.2, 44.3]] },
+  ],
   title: 'History of Serbia',
   iso: 'SRB',
   view: [20.9, 44.0],

@@ -85,10 +85,23 @@ const normName = (s: string | undefined) => (s ?? '').toLowerCase().trim();
  * polities `home` names - a country history's own state, softly highlighted.
  * Before the first border snapshot loads, `home.iso` picks the modern country.
  */
+/**
+ * Where the snapshots don't draw the country as its own state, a region of it
+ * inside a larger one: medieval northern Italy within the Holy Roman Empire,
+ * the Low Countries, Serbia's medieval kingdom where the data has none. In
+ * those snapshots, the part of `states` (by name; any land if omitted) inside
+ * `within` is tinted as the country too.
+ */
+export interface HomeArea {
+  snapshots: number[];
+  within: [number, number][];
+  states?: string[];
+}
+
 export function paintBorders(
   painter: SurfacePainter,
   globe: Globe,
-  home?: { polities: string[]; iso: string; tint: string },
+  home?: { polities: string[]; iso: string; tint: string; areas?: HomeArea[] },
   only?: 'fill' | 'lines'
 ): void {
   const names = new Set((home?.polities ?? []).map(normName));
@@ -107,7 +120,41 @@ export function paintBorders(
     noDataAlpha: 0,
     lines: only !== 'fill',
   });
+  if (home?.areas && only !== 'lines') {
+    for (const area of home.areas) if (painter.snapshot != null && area.snapshots.includes(painter.snapshot)) tintArea(painter, area, home.tint);
+    // The borders go back over the added tint.
+    if (only !== 'fill') painter.restrokeBorders();
+  }
   globe.refreshSurface();
+}
+
+/** Tint the part of some states (any land if none named) inside an area, as the country is tinted. */
+function tintArea(painter: SurfacePainter, area: HomeArea, tint: string): void {
+  const names = area.states && new Set(area.states.map(normName));
+  const ids = painter.regionIds().filter((id) => !names || names.has(normName(painter.stateInfo(id)?.n)) || names.has(normName(painter.stateInfo(id)?.p)));
+  if (!ids.length) return;
+  const ctx = painter.canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  painter.trace(painter.shapeOf(ids));
+  ctx.clip();
+  ctx.beginPath();
+  area.within.forEach(([lon, lat], i) => {
+    const x = ((lon + 180) / 360) * painter.canvas.width;
+    const y = ((90 - lat) / 180) * painter.canvas.height;
+    if (i) ctx.lineTo(x, y);
+    else ctx.moveTo(x, y);
+  });
+  ctx.closePath();
+  ctx.clip();
+  // Replace, not stack: where the country is tinted already, the same tint.
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillRect(0, 0, painter.canvas.width, painter.canvas.height);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 0.34;
+  ctx.fillStyle = tint;
+  ctx.fillRect(0, 0, painter.canvas.width, painter.canvas.height);
+  ctx.restore();
 }
 
 /** Hovering the globe names the historical state under the pointer. */

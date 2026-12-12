@@ -16,6 +16,7 @@ import { TerritorySpread } from './spread';
 import {
   $, bindStateTooltip, paintBorders, placeTooltip, renderKey, renderLegend, renderSources, SHARED_SOURCES,
 } from './common';
+import type { HomeArea } from './common';
 import type { TimelineDef } from './types';
 
 /** A country's history: who held power, and what happened. See scripts/lib/histories.mjs. */
@@ -32,6 +33,8 @@ interface HistoryMeta {
   start: number;
   /** Names of the polities that are this country in the border snapshots. */
   polities: string[];
+  /** Regions of the country inside larger states, where the snapshots draw none of its own. */
+  areas?: HomeArea[];
   /**
    * How to speak of the people on the lifelines, for timelines whose people
    * are not rulers (explorers, activists): "In power in 1867" by default.
@@ -169,7 +172,7 @@ function makeHistory(meta: HistoryMeta): TimelineDef {
 
       // The country in focus, within the borders of the time: the polities
       // that were this country softly tinted, every other state outlined.
-      const home = { polities: meta.polities, iso: meta.iso, tint: HOME_TINT };
+      const home = { polities: meta.polities, iso: meta.iso, tint: HOME_TINT, areas: meta.areas };
       // World War II colours the two sides instead: the Allies blue, the Axis
       // and what it held red, by the date - and shows the armies on the fronts.
       const warDef = WARS[meta.id];

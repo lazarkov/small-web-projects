@@ -226,9 +226,13 @@ export class SurfacePainter {
     this.hatch = makeHatch();
   }
 
+  /** The border snapshot's year being drawn (null: today's countries). */
+  snapshot: number | null = null;
+
   /** Draw and pick a historical border snapshot from now on. */
-  setBorders(topology: Topology): void {
+  setBorders(topology: Topology, year: number | null = null): void {
     this.current = new Layer(topology, 'states');
+    this.snapshot = year;
   }
 
   /** Polygon id under a coordinate in what is drawn, or null over ocean. */

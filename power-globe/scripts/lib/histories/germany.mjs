@@ -5,7 +5,7 @@ export default {
   // the Frankish and Holy Roman empires, the German states between 1648 and 1871, the Reich and
   // its colonies (1884-1919), the occupation zones and the two German states.
   polities: [
-    'Germanic tribes', 'Franks', 'Frankish Kingdom', 'Carolingian Empire', 'Holy Roman Empire',
+    'Germanic tribes', 'Carolingian Empire', 'Holy Roman Empire',
     'Brandenburg', 'Prussia', 'East Prussia', 'Bavaria', 'Saxony', 'Hanover', 'Württemberg', 'Baden',
     'Electoral Hesse', 'Grand Duchy of Hesse', 'Nassau', 'Palatinate', 'Thuringia', 'Anhalt', 'Brunswick',
     'Oldenburg', 'Holstein', 'Mecklenburg-Schwerin', 'Mecklenburg-Strelitz', 'Lippe-Detmold', 'Schaumburg-Lippe',

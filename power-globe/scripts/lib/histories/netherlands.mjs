@@ -8,6 +8,14 @@ export default {
     'Dutch Brazil', 'New Amsterdam', 'Dutch Formosa', 'Dutch Guiana', 'Guyana (Netherlands)', 'Dutch Guinea',
     'Dutch settlements', 'Netherlands Antilles', 'Batavian Republic', 'United Kingdom of Netherlands', 'Netherlands',
   ],
+  // Until the Habsburg Netherlands the snapshots draw the Low Countries only as
+  // part of the Carolingian and Holy Roman empires: the provinces of the later
+  // Netherlands are tinted within them - with Flanders and Brabant from the
+  // Burgundian union of the late 1300s.
+  areas: [
+    { snapshots: [800, 900, 1000, 1100, 1200, 1279, 1300], within: [[3.3, 51.4], [4.2, 51.4], [5.0, 51.2], [5.9, 50.8], [6.1, 51.2], [6.2, 51.8], [7.1, 52.3], [7.2, 53.3], [6.8, 53.5], [4.8, 53.3], [4.0, 52.0]], states: ['Carolingian Empire', 'Holy Roman Empire', 'Frisians'] },
+    { snapshots: [1400, 1492, 1500], within: [[2.5, 51.1], [2.6, 50.8], [4.0, 50.3], [5.7, 49.6], [6.1, 50.2], [6.0, 51.0], [6.2, 51.8], [7.1, 52.3], [7.2, 53.3], [6.8, 53.5], [4.8, 53.3], [4.0, 52.0], [3.3, 51.4]] },
+  ],
   title: 'History of the Netherlands',
   iso: 'NLD',
   view: [5.3, 52.2],

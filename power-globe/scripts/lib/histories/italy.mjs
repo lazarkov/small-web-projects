@@ -9,6 +9,10 @@ export default {
     'Sardinia-Piedmont', 'Savoy', 'Kingdom of the Two Sicilies', 'Tuscany', 'Lombardy', 'Modena', 'Parma', 'Lucca',
     'Italy', 'Kingdom of Italy', 'Italian Somaliland', 'Eritrea (Italy)', 'Ethiopia (Italy)', 'Libya (IT)', 'Dodecanese Islands',
   ],
+  // From Charlemagne to the Italian Wars the snapshots draw northern and central
+  // Italy only as part of the Carolingian and Holy Roman empires: the Kingdom of
+  // Italy - Lombardy, Tuscany, the Veneto - is tinted within them.
+  areas: [{ snapshots: [800, 900, 1000, 1100, 1200, 1279, 1300, 1400, 1492, 1500], within: [[6.6, 43.6], [6.7, 45.1], [7.0, 45.9], [7.9, 45.9], [8.4, 46.4], [9.3, 46.5], [10.4, 46.6], [12.4, 46.6], [13.7, 46.5], [13.9, 45.6], [12.6, 44.3], [13.6, 43.6], [14.0, 42.5], [12.4, 41.7], [10.5, 42.3], [9.0, 43.6]], states: ['Carolingian Empire', 'Holy Roman Empire'] }],
   title: 'History of Italy',
   iso: 'ITA',
   view: [12.5, 42.5],

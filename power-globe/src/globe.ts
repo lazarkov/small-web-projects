@@ -193,7 +193,7 @@ export class Globe {
           uEra: eraUniform,
           uDrift: { value: 0 },
           // Light enough that the power tint beneath stays readable.
-          uOpacity: { value: 0.55 },
+          uOpacity: { value: 0.4 },
         },
         vertexShader: EARTH_VERTEX,
         fragmentShader: CLOUDS_FRAGMENT,

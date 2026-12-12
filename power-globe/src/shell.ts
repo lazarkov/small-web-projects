@@ -124,7 +124,7 @@ async function main(): Promise<void> {
     const topo = await cachedJson<Topology>(`borders-${snap}`, `data/borders/${snap}.json`);
     // A later year may have asked for another snapshot while this one loaded.
     if (wantedSnapshot !== snap || shownSnapshot === snap) return;
-    painter.setBorders(topo);
+    painter.setBorders(topo, snap);
     shownSnapshot = snap;
     for (const cb of borderListeners) cb();
   }

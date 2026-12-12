@@ -3,7 +3,7 @@ export default {
   id: 'spain',
   // Polities that are this country (or its empire) in the historical border snapshots (by name or 'part of').
   polities: [
-    'Visigothic Kingdom', 'Asturias', 'Caliphate of Córdoba', 'Castilla', 'Castile', 'Castille', 'Navarre', 'Granada',
+    'Visigothic Kingdom', 'Asturias', 'León', 'Kingdom of León', 'Aragón', 'Aragon', 'Crown of Aragon', 'Emirate of Córdoba', 'Caliphate of Córdoba', 'Castilla', 'Castile', 'Castille', 'Navarre', 'Granada',
     'Spain', 'Spanish Habsburg', 'Viceroyalty of New Spain', 'Vice Royalty of New Spain', 'Vice-Royalty of New Spain',
     'Viceroyalty of Peru', 'Vice Royalty of Peru', 'Vice-Royalty of Peru', 'Viceroyalty of New Granada',
     'Vice-Royalty of New Granada', 'Viceroyalty of the Río de la Plata', 'Florida (Spain)', 'Cuba (Spain)',

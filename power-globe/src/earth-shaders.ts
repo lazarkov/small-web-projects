@@ -66,8 +66,8 @@ export const EARTH_FRAGMENT = /* glsl */ `
     vec3 color = day * (0.025 + 1.15 * max(ndl, 0.0));
 
     // The clouds' shadows on the sunlit ground, just beside the clouds themselves.
-    float shade = smoothstep(0.2, 0.9, texture2D(uBrc, vec2(fract(vUv.x + uDrift + 0.0015), vUv.y + 0.001)).b);
-    color *= 1.0 - 0.22 * shade * dayMix;
+    float shade = smoothstep(0.45, 0.95, texture2D(uBrc, vec2(fract(vUv.x + uDrift + 0.0015), vUv.y + 0.001)).b);
+    color *= 1.0 - 0.18 * shade * dayMix;
 
     // Sun glint on water: roughness is low over the oceans.
     float rough = texture2D(uBrc, vUv).g;
@@ -111,7 +111,8 @@ export const CLOUDS_FRAGMENT = /* glsl */ `
   void main() {
     vec3 n = normalize(vNormal);
     float cover = texture2D(uBrc, vec2(fract(vUv.x + uDrift), vUv.y)).b;
-    cover = smoothstep(0.2, 0.9, cover);
+    // Only the thicker cloud: lighter skies, more of the map showing through.
+    cover = smoothstep(0.45, 0.95, cover);
     float ndl = dot(n, normalize(uSun));
     float lit = smoothstep(-0.15, 0.35, ndl);
     vec3 c = ageTone(vec3(1.0, 0.98, 0.96), uEra) * (0.03 + lit);

@@ -12,7 +12,7 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { geoArea } from 'd3-geo';
+import { geoArea, geoContains } from 'd3-geo';
 import { quantize } from 'topojson-client';
 import { topology } from 'topojson-server';
 import { presimplify, simplify, quantile } from 'topojson-simplify';
@@ -52,6 +52,30 @@ function rewind(geometry) {
 }
 
 const norm = (s) => (s ?? '').toLowerCase().replace(/_/g, ' ').trim();
+/** Whether a feature (rewound) covers a point. */
+const geoContainsPoint = (f, pt) => geoContains({ ...f, geometry: rewind(f.geometry) }, pt);
+
+/**
+ * Fixes to the source data, by snapshot year. The 1930 file has no USSR: its
+ * whole territory is labelled "White Russia" (Belarus), so the Soviet Union
+ * vanished from the globe from 1930 to 1937. It gets the 1938 USSR instead
+ * (its borders barely moved between the two), Belarus inside it as it was.
+ */
+async function patch(year, geo) {
+  // 1920 carries the 1938 USSR as well as its own (which leaves out the Far
+  // Eastern Republic, separate until 1922): the two overlap, and merged into one
+  // region they cancel out - the Soviet Union went blank. Keep the 1920 one.
+  if (year === 1920) {
+    const ussr = geo.features.filter((f) => f.properties?.NAME === 'USSR');
+    const far = ussr.find((f) => JSON.stringify(f.geometry.coordinates).includes('131.9') || geoContainsPoint(f, [131.9, 43.1]));
+    if (far && ussr.length > 1) geo.features = geo.features.filter((f) => f !== far);
+    return;
+  }
+  if (year !== 1930) return;
+  const later = JSON.parse(await readFile(join(RAW, fileName(1938)), 'utf8'));
+  const ussr = later.features.filter((f) => f.properties?.NAME === 'USSR');
+  geo.features = geo.features.filter((f) => f.properties?.NAME !== 'White Russia').concat(ussr);
+}
 
 async function main() {
   await mkdir(RAW, { recursive: true });
@@ -83,6 +107,7 @@ async function main() {
       await writeFile(raw, Buffer.from(await res.arrayBuffer()));
     }
     const geo = JSON.parse(await readFile(raw, 'utf8'));
+    await patch(year, geo);
     const features = geo.features
       .filter((f) => f.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon'))
       .map((f, k) => {
