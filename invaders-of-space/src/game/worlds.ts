@@ -35,13 +35,13 @@ export const WORLDS: WorldDef[] = [
   },
   {
     id: 'moon', name: 'THE MOON', near: 'moon', reach: 1, stages: 2,
-    station: 'STAGING BASE: every later wave on Earth 25% smaller, and warships cost 15% less',
+    station: 'STAGING BASE: every later wave on Earth 25% smaller (half of it after stage 1), and warships cost 15% less',
     ground: { map: 'textures/moon_1024.jpg', colors: [], radius: 0.27 }, sky: { planet: 'earth', size: 1 },
-    story: 'Their nearest base, dug into the craters. Every raid on Earth starts here: free it and the waves shrink by a quarter.',
+    story: 'Their nearest base, dug into the craters. Every raid on Earth starts here: every stage won shrinks the waves, freeing it by a quarter.',
   },
   {
     id: 'mars', name: 'MARS', near: 'mars', reach: 2, stages: 3, after: 'moon',
-    station: 'TERRAFORM: every later wave on Earth another 25% smaller, and +25 days a wave',
+    station: 'TERRAFORM: every later wave on Earth another 25% smaller (a third of it per stage won), and +25 days a wave',
     ground: { map: 'textures/solar/mars.jpg', colors: [], radius: 0.53 }, sky: { planet: 'sun', size: 0.6 },
     story: 'The red fortress. Their factories run under Olympus Mons.',
   },

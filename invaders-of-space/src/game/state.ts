@@ -1,3 +1,4 @@
+import { frontScale } from './waves';
 import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
@@ -357,9 +358,11 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
   const lines: [string, number][] = [['MISSION PAY', base], [`ALIENS DESTROYED: ${r.kills}`, Math.round(r.killDays)]];
   if (m.kind === 'defend') lines.push([`CITIES STANDING: ${citiesLeft(s)}`, citiesLeft(s) * 2]);
   const mob = mobilisation(s);
-  if (m.kind === 'defend' && mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
-  // Wrecks over Earth are hauled down and rebuilt: half of what was lost comes back.
-  const salvage = m.kind === 'defend' ? Math.round((r.lostValue ?? 0) * SALVAGE) : 0;
+  // Earth's war economy runs on whether the fleet is out or the orbit is fighting.
+  if (mob) lines.push([`EARTH MOBILISED (WAVE ${s.wave + 1})`, mob]);
+  // Wrecks are hauled in and rebuilt: half of what was lost comes back, from
+  // over Earth always, from an assault only when the field was won.
+  const salvage = m.kind === 'defend' || r.won ? Math.round((r.lostValue ?? 0) * SALVAGE) : 0;
   if (salvage) lines.push([`SALVAGE: ${r.unitsLost} WRECK${r.unitsLost > 1 ? 'S' : ''} RECOVERED`, salvage]);
   if (m.kind === 'assault' && r.won) lines.push(['TARGET DESTROYED', 50]);
   const inc = income(s);
@@ -395,10 +398,10 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
           news.push('THE MOTHERSHIP IS DESTROYED. THE WAR IS OVER.');
         } else {
           news.push(`${w.name} IS FREE`);
-          if (m.world === 'moon' || m.world === 'mars') news.push('THEIR STAGING IS BROKEN: EVERY WAVE ON EARTH IS NOW 25% SMALLER');
           s.alienTech += 2;
         }
       } else news.push(`${w.name}: STAGE ${st.progress} OF ${w.stages} WON`);
+      if (m.world === 'moon' || m.world === 'mars') news.push(`THEIR STAGING IS SHAKEN: WAVES ON EARTH ARE NOW ${Math.round(frontScale(s) * 100)}% OF FULL SIZE`);
     } else news.push(`THE FLEET FELL BACK FROM ${w.name}`);
   }
   // Survivors are repaired between battles, and standing cities rebuild.

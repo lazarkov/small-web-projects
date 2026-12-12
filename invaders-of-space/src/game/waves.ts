@@ -100,9 +100,14 @@ export function assaultIntel(p: BattlePlan): string {
   return `${p.spires.length} SPIRES OVER ${p.spires.map(sh).join(', ')}${core} · ${ships} DEFENDERS IN ${p.groups.length} GROUPS · THE FLEET ARRIVES OVER ${sh((p.coreSector + 4) % SECTORS)} AND CLOSES ON THE NEAREST TARGET (OR SEND IT WHERE YOU WANT)`;
 }
 
-/** How big waves on Earth are now: freeing the Moon and Mars cuts them (1 = full size). */
+/**
+ * How big waves on Earth are now (1 = full size): the Moon and Mars stage
+ * every raid, and each assault stage won against them breaks part of it.
+ * Freeing either one in full cuts FRONT_RELIEF; each stage won counts its share.
+ */
 export function frontScale(s: Save): number {
-  return 1 - (s.worlds.moon.human ? FRONT_RELIEF : 0) - (s.worlds.mars.human ? FRONT_RELIEF : 0);
+  const part = (id: 'moon' | 'mars') => (s.worlds[id].human ? 1 : s.worlds[id].progress / world(id).stages);
+  return 1 - FRONT_RELIEF * (part('moon') + part('mars'));
 }
 
 function rng(seed: number) {

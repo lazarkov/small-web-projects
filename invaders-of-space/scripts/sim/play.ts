@@ -225,7 +225,7 @@ function status(g: Game): string {
   else {
     L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Rule of thumb: a sector's cities hold when the dmg/s over it (its satellites, platforms and fleet) reaches the 'to hold' figure; a third more keeps most satellites alive; much less and it is razed. Gunships and swarmers, and the attackers of a razed sector, roam to other sectors. Wave 1: at least ${SUGGESTED_DEFENCE} satellites in each.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
   }
-  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Defence pay grows +${MOBILISATION} days per wave held (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth comes back after the wave. Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
+  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Mission pay (defence or assault) grows +${MOBILISATION} days per wave (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth, or in an assault stage that is won, comes back after the battle (a lost assault salvages nothing). Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
   L.push('');
   L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
   for (const sd of SECTOR_DEFS) {
@@ -261,7 +261,7 @@ function status(g: Game): string {
   L.push('');
   const ts = targets(s);
   const front = Math.round(FRONT_RELIEF * 100);
-  L.push(`THE FRONT: waves on Earth are at ${Math.round(frontScale(s) * 100)}% of full size. Every raid is staged from the Moon and fed by Mars: freeing the Moon makes every later wave ${front}% smaller, and Mars another ${front}%. The Moon's garrison is light (an assault needs GEN 3: FLEET for warships and PROPULSION: LUNAR TRANSIT); an assault turn faces no defence wave, but every third turn after wave ${DEFENCE_WAVES} is a raid on Earth.`);
+  L.push(`THE FRONT: waves on Earth are at ${Math.round(frontScale(s) * 100)}% of full size. Every raid is staged from the Moon and fed by Mars: freeing the Moon makes every later wave ${front}% smaller, and Mars another ${front}%; each assault stage won against them counts its share at once (Moon: ${front / 2}% per stage, Mars: ${Math.round(front / 3)}% per stage). The Moon's garrison is light (an assault needs GEN 3: FLEET for warships and PROPULSION: LUNAR TRANSIT); an assault turn faces no defence wave, but every third turn after wave ${DEFENCE_WAVES} is a raid on Earth.`);
   if (s.wave < DEFENCE_WAVES) L.push(`OFFENSIVE: not yet. Hold Earth ${DEFENCE_WAVES - s.wave} more wave(s), then the fleet can strike.`);
   else {
     L.push('SOLAR SYSTEM (victory: free the Moon, then Mars, then destroy the Mothership; the other worlds are optional side wars for their stations):');

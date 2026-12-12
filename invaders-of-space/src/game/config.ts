@@ -55,7 +55,8 @@ export const SALVAGE = 0.5;
 
 /**
  * The front: every raid on Earth is staged from the Moon and fed by Mars.
- * Each of them freed makes every later wave on Earth this much smaller.
+ * Each of them freed makes every later wave on Earth this much smaller, and
+ * every assault stage won against them counts its share at once.
  */
 export const FRONT_RELIEF = 0.25;
 /** The Moon's garrison, against a full assault force: the first strike is meant to be reachable. */
