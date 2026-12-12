@@ -1,4 +1,4 @@
-import { CITIES_TO_LOSE, CITY_REPAIR, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
+import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, SALVAGE, MOBILISATION, MOBILISATION_CAP, DAYS_PER_WAVE, RADAR_COST, DEFENCE_WAVES, DIFFICULTY, HISCORE_KEY, SAVE_KEY, type Difficulty } from './config';
 import { CITIES, CITY_HP, SECTORS, type SectorId } from './sectors';
 import { FIELDS, TIER_COST, field, type FieldId } from './tech';
 import { HUMAN, SLOTS, type HumanKind } from './units';
@@ -91,6 +91,8 @@ export function hiScore(score = 0): number {
 export const dateOf = (s: Save): number => s.start + s.wave * DAYS_PER_WAVE * 86_400_000;
 export const citiesLost = (s: Save) => s.cities.filter((h) => h <= 0).length;
 export const citiesLeft = (s: Save) => s.cities.length - citiesLost(s);
+/** Cities that can still fall before the war is lost (0: the next one ends it). */
+export const citiesToSpare = (s: Save) => Math.max(0, CITIES_TO_LOSE - 1 - citiesLost(s));
 const station = (s: Save, w: WorldId) => s.worlds[w].human && s.worlds[w].station;
 
 // ------------------------------------------------------------- research
@@ -241,6 +243,22 @@ export function scrap(s: Save, id: number): void {
 /** Satellites and platforms in a sector's orbit. */
 export const defenceIn = (s: Save, sector: SectorId): number => s.orbit.filter((u) => u.sector === sector).length;
 
+/**
+ * Damage a second our units bring to a sector's fight: its satellites and
+ * platforms, and fleet ships holding over it. The radar sets this against
+ * each forecast sector's need (see waves.ts HOLD_SECONDS).
+ */
+export function firepowerIn(s: Save, sector: SectorId): number {
+  const m = mods(s);
+  let n = 0;
+  for (const u of [...s.orbit, ...s.fleet]) {
+    if (u.sector !== sector) continue;
+    const d = HUMAN[u.kind];
+    n += d.dmg * d.rate * m.dmg(u.kind) * m.rate(u.kind) * m.vsAlien;
+  }
+  return Math.round(n);
+}
+
 // -------------------------------------------------------- unit numbers
 
 export function maxHp(s: Save, k: HumanKind): number {
@@ -290,7 +308,7 @@ export function lockedBecause(s: Save, id: WorldId): string | null {
   if (s.wave < DEFENCE_WAVES) return `HOLD EARTH ${DEFENCE_WAVES - s.wave} MORE WAVE${DEFENCE_WAVES - s.wave === 1 ? '' : 'S'}`;
   if (s.research.propulsion < w.reach) return `NEEDS ${FIELDS[3].tiers[w.reach - 1].name}`;
   if (w.after && !s.worlds[w.after].human) return `FREE ${world(w.after).name} FIRST`;
-  if (!s.fleet.length) return 'BUILD A FLEET FIRST (GEN 3)';
+  if (!s.fleet.length) return s.research.fleet ? 'BUILD A WARSHIP FIRST (AN INTERCEPTOR WING OR FRIGATE, IN ANY SECTOR)' : 'BUILD A WARSHIP FIRST (RESEARCH GEN 3: FLEET, SHIPYARDS)';
   if (s.raid) return 'EARTH IS UNDER THREAT: DEFEND FIRST';
   return null;
 }
@@ -364,6 +382,12 @@ export function finishBattle(s: Save, m: Mission, r: BattleResult): Debrief {
     const st = s.worlds[m.world];
     if (r.won) {
       st.progress++;
+      // Every stage won drives them back: survivors return and a fallen city is rebuilt.
+      const i = s.cities.findIndex((h) => h <= 0);
+      if (i >= 0) {
+        s.cities[i] = LIBERATED_CITY_HP;
+        news.push(`SURVIVORS RETURN: ${CITIES[i].name} IS REBUILT`);
+      }
       if (st.progress >= w.stages) {
         st.human = true;
         if (m.world === 'mothership') {

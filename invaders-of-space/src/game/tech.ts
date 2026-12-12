@@ -77,7 +77,7 @@ export const FIELDS: Field[] = [
   {
     id: 'intel', name: 'INTEL', color: '#cc77ff',
     tiers: [
-      { name: 'DEEP RADAR', text: 'See which sectors the next wave will come over, how many ships, and how many hunt satellites. Research this first' },
+      { name: 'DEEP RADAR', text: 'See which sectors the next wave will come over, how many ships, how many hunt satellites, and the damage a second each sector needs to hold. Without it wave 1 comes in blind: research this first' },
       { name: 'SIGNAL ANALYSIS', text: "See when each group arrives, each sector's make-up by kind, and alien tech" },
       { name: 'WEAK SPOTS', text: '+20% damage to everything alien' },
       { name: 'CODEBREAK', text: 'Alien tech grows 30% slower' },

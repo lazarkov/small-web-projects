@@ -33,10 +33,10 @@ import { Group, Vector3 } from 'three';
 
 import { Battle } from '../../src/battle/sim';
 import type { Theater } from '../../src/battle/theater';
-import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
+import { CITIES_TO_LOSE, CITY_REPAIR, LIBERATED_CITY_HP, DEFENCE_WAVES, MOBILISATION, MOBILISATION_CAP, SALVAGE, SUGGESTED_DEFENCE, formatDate, type Difficulty } from '../../src/game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, SECTORS, type SectorId } from '../../src/game/sectors';
 import {
-  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
+  DEFEND, bestRefit, mobilisation, buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, dateOf, deploy, deployLock, finishBattle, lockedBecause, moveLock, moveUnit,
   newGame, refit, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type BattleResult, type Mission, type Save,
 } from '../../src/game/state';
@@ -176,9 +176,18 @@ function forecast(s: Save): SectorThreat[] {
 function threatText(s: Save, f: SectorThreat): string {
   if (s.research.intel >= 2) {
     const mix = Object.entries(f.kinds).map(([k, n]) => `${n} ${k}`).join(', ');
-    return `${short(f.sector)} (at ${Math.round(f.at)}s: ${mix})`;
+    return `${short(f.sector)} (at ${Math.round(f.at)}s: ${mix}; ${holdText(s, f)})`;
   }
-  return `${short(f.sector)} (${f.ships} ships${f.hunters ? `, ${f.hunters} hunt satellites` : ''})`;
+  return `${short(f.sector)} (${f.ships} ships${f.hunters ? `, ${f.hunters} hunt satellites` : ''}; ${holdText(s, f)})`;
+}
+
+/** The radar's verdict for a sector: the firepower it needs to hold against what it has. */
+function holdText(s: Save, f: SectorThreat): string {
+  const have = firepowerIn(s, f.sector);
+  const verdict = !s.cities.some((h, i) => h > 0 && CITIES[i].sector === f.sector)
+    ? 'RAZED: no cities left, its attackers will hunt satellites elsewhere'
+    : have >= f.need * 1.33 ? 'SAFE' : have >= f.need ? 'SHOULD HOLD, satellites at risk' : have >= f.need * 0.75 ? 'CLOSE: cities at risk' : 'SHORT: likely razed';
+  return `hull ${f.hull}, to hold ~${f.need} dmg/s, you have ${have}: ${verdict}`;
 }
 
 /** Everything the player could afford to do right now, one entry per distinct choice. */
@@ -208,15 +217,15 @@ function status(g: Game): string {
   const d = new Date(dateOf(s));
   L.push(`=== ${g.name} · ${s.difficulty.toUpperCase()} · ${formatDate(d.getTime())} · WAVE ${s.wave + 1} ===`);
   if (s.over) L.push(`THE WAR IS OVER: ${s.over === 'won' ? 'YOU WON' : 'EARTH FELL'}. Score ${s.score}.`);
-  L.push(`DAYS ${Math.floor(s.days)} · CITIES ${citiesLeft(s)}/${CITIES.length} (game over at ${CITIES_TO_LOSE} lost) · ALIEN TECH ${s.research.intel >= 2 ? Math.floor(s.alienTech) : '??? (needs Signal Analysis)'} · SCORE ${s.score}`);
+  L.push(`DAYS ${Math.floor(s.days)} · CITIES ${citiesLeft(s)}/${CITIES.length} (game over at ${CITIES_TO_LOSE} lost: ${citiesToSpare(s) ? `${citiesToSpare(s)} more can fall` : 'the next city lost ends the war'}) · ALIEN TECH ${s.research.intel >= 2 ? Math.floor(s.alienTech) : '??? (needs Signal Analysis)'} · SCORE ${s.score}`);
   if (s.raid) L.push('!! RAID: the aliens are coming for Earth. The next battle must be a defence wave (no assaults).');
   const fc = forecast(s);
   if (s.over) L.push('(No more waves: the status below is how the war ended.)');
   else if (s.research.intel < 1) L.push('FORECAST: none. Without Deep Radar (intel) you do not know where the next wave comes from.');
   else {
-    L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Suggested: at least ${SUGGESTED_DEFENCE} satellites in each, more where the ships are many.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
+    L.push(`FORECAST for wave ${s.wave + 1}: ${fc.map((f) => threatText(s, f)).join(', ')}. Rule of thumb: a sector's cities hold when the dmg/s over it (its satellites, platforms and fleet) reaches the 'to hold' figure; a third more keeps most satellites alive; much less and it is razed. Gunships and swarmers, and the attackers of a razed sector, roam to other sectors. Wave 1: at least ${SUGGESTED_DEFENCE} satellites in each.${s.research.intel < 2 ? ' (Signal Analysis adds arrival times and the make-up by kind.)' : ''}`);
   }
-  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Defence pay grows +${MOBILISATION} days per wave held (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth comes back after the wave.`);
+  L.push(`RULES: a wave only hits cities in the sectors it comes over; a razed sector's attackers turn on satellites. Standing cities rebuild +${CITY_REPAIR} hp after each wave. Defence pay grows +${MOBILISATION} days per wave held (now +${mobilisation(s)}, cap +${MOBILISATION * MOBILISATION_CAP}). Salvage: ${Math.round(SALVAGE * 100)}% of the cost of units lost defending Earth comes back after the wave. Fallen cities stay fallen, except that every assault stage won rebuilds one (at ${LIBERATED_CITY_HP} hp).`);
   L.push('');
   L.push('SECTORS (low orbit slots 6, high orbit slots 3; cities hp of 100):');
   for (const sd of SECTOR_DEFS) {
@@ -225,7 +234,7 @@ function status(g: Game): string {
     const cities = CITIES.map((c, i) => ({ c, i })).filter(({ c }) => c.sector === sd.id).map(({ c, i }) => `${c.name.split(' ')[0]} ${Math.round(s.cities[i])}`).join(', ');
     const hot = fc.some((f) => f.sector === sd.id) ? ' <-- NEXT WAVE' : '';
     const units = here.map((u) => `#${u.id} ${u.kind}`).join(' ') || '-';
-    L.push(`  ${sd.short} ${sd.name.padEnd(12)} low ${here.filter((u) => HUMAN[u.kind].layer === 'low').length}/${SLOTS.low} high ${here.filter((u) => HUMAN[u.kind].layer === 'high').length}/${SLOTS.high} | ${units}${ships.length ? ` | fleet: ${ships.map((u) => `#${u.id} ${u.kind}`).join(' ')}` : ''} | cities: ${cities}${hot}`);
+    L.push(`  ${sd.short} ${sd.name.padEnd(12)} ${String(firepowerIn(s, sd.id)).padStart(3)} dmg/s · low ${here.filter((u) => HUMAN[u.kind].layer === 'low').length}/${SLOTS.low} high ${here.filter((u) => HUMAN[u.kind].layer === 'high').length}/${SLOTS.high} | ${units}${ships.length ? ` | fleet: ${ships.map((u) => `#${u.id} ${u.kind}`).join(' ')}` : ''} | cities: ${cities}${hot}`);
   }
   L.push('');
   L.push('RESEARCH (tier now/5 -> next tier, cost):');
@@ -417,7 +426,7 @@ function fight(g: Game, m: Mission, mid: { at: number; cmd: string }[]): string 
     `--- ${plan.title}: ${plan.subtitle} ---`,
     `Enemies: ${[...kinds].map((k) => `${plan.groups.reduce((a, gr) => a + gr.ships.filter((x) => x === k).length, 0)} ${ALIEN[k as AlienKind].name}`).join(', ')} over ${[...new Set(plan.groups.map((gr) => short(gr.sector)))].join(', ')}`,
     ...midLog,
-    `Result: ${m.kind === 'defend' ? (s.over === 'lost' ? 'EARTH FELL' : fallen.length ? `SURVIVED, ${fallen.length} CIT${fallen.length > 1 ? 'IES' : 'Y'} LOST` : 'HELD, NO CITY LOST') : r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')})` : ''}`,
+    `Result: ${m.kind === 'defend' ? (s.over === 'lost' ? 'EARTH FELL' : fallen.length ? `SURVIVED, ${fallen.length} CIT${fallen.length > 1 ? 'IES' : 'Y'} LOST` : 'HELD, NO CITY LOST') : r.won ? 'WON' : 'LOST'} in ${seconds}s · kills ${r.kills} · our units lost ${r.unitsLost}${lost.length ? ` (${lost.slice(0, 8).join('; ')}${lost.length > 8 ? `; and ${lost.length - 8} more` : ''})` : ''}`,
     ...alerts.filter((x) => /RAZED/.test(x)).map((x) => `Alert: ${x}`),
     ...(m.kind === 'assault' ? [`Targets: ${r.won ? 'all destroyed' : `still standing: ${standingObj.map((o) => `${o.kind === 'turret' ? 'spire' : 'core'} over ${short(o.sector)} ${Math.round(o.hp * 100)}% hull`).join(', ') || 'none'}`} · the fleet ended over ${[...new Set(s.fleet.map((u) => short(u.sector)))].join(', ') || '-'}`] : []),
     `Cities fallen this battle: ${fallen.length ? fallen.join(', ') : 'none'} · cities left ${citiesLeft(s)}/${CITIES.length} · weakest city in battle ${Math.round(weakestCity * 100)}% (0% = fell) · Earth's total city health at its lowest ${Math.round(lowestCities * 100)}%`,

@@ -37,6 +37,8 @@ export function formatDate(ms: number): string {
 
 /** Health every standing city rebuilds between waves (of 100). Fallen cities stay fallen. */
 export const CITY_REPAIR = 20;
+/** Every assault stage won rebuilds one fallen city, at this health: the offensive is the way back. */
+export const LIBERATED_CITY_HP = 50;
 
 /** Earth mobilises: extra days of mission pay for each defence wave held, up to a cap. */
 export const MOBILISATION = 15;

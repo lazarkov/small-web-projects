@@ -5,7 +5,7 @@ import type { Theater } from '../battle/theater';
 import { CITIES_TO_LOSE, CITY_REPAIR, DEFENCE_WAVES, MONTHS, SALVAGE, SUGGESTED_DEFENCE } from '../game/config';
 import { CITIES, CITY_HP, SECTOR_DEFS, type SectorId } from '../game/sectors';
 import {
-  buyResearch, citiesLeft, citiesLost, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
+  buyResearch, citiesLeft, citiesLost, citiesToSpare, firepowerIn, dateOf, defenceIn, deploy, deployLock, bestRefit, moveLock, moveUnit, refit, refitCandidates, refitCost, researchCost, researchLock, scrap, targets, unitCost, unlocked,
   type Unit,
   type Save,
 } from '../game/state';
@@ -209,14 +209,18 @@ export class Command {
     }
     // Deep Radar counts the ships and the hunters; Signal Analysis adds when each arrives and the make-up.
     const radar = this.s.research.intel >= 2;
-    // Each tag counts what is up there against the suggested two.
+    // Each tag sets the firepower over the sector against what the radar says it needs to hold.
     const list = threats(plan).map((t) => {
       const sec = t.sector;
       const n = defenceIn(this.s, sec);
-      const ok = n >= SUGGESTED_DEFENCE;
+      const have = firepowerIn(this.s, sec);
+      const razed = !this.s.cities.some((h, i) => h > 0 && CITIES[i].sector === sec);
+      const ok = razed || (n >= SUGGESTED_DEFENCE && have >= t.need);
+      const verdict = razed ? 'RAZED: NO CITIES LEFT, ITS ATTACKERS WILL HUNT SATELLITES ELSEWHERE'
+        : have >= t.need * 1.33 ? 'SAFE' : have >= t.need ? 'SHOULD HOLD, SATELLITES AT RISK' : have >= t.need * 0.75 ? 'CLOSE: CITIES AT RISK' : 'SHORT: LIKELY RAZED';
       const mix = Object.entries(t.kinds).map(([k, c]) => `${c} ${ALIEN[k as AlienKind].name}`).join(', ');
-      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. ${ok ? 'Defended' : `Put at least ${SUGGESTED_DEFENCE} satellites here`}`;
-      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${ok ? 'OK' : `${n}/${SUGGESTED_DEFENCE}`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
+      const tip = `${t.ships} ships${t.hunters ? `, ${t.hunters} that hunt satellites` : ''}${radar ? `: ${mix}` : ' (Signal Analysis shows the make-up)'}. Hull ${t.hull}: to hold its cities, about ${t.need} damage a second over it (satellites, platforms, fleet); a third more keeps most satellites alive. You have ${have}: ${verdict}.${n < SUGGESTED_DEFENCE ? ` Put at least ${SUGGESTED_DEFENCE} satellites here.` : ''}`;
+      return `<button type="button" class="tag ${ok ? 'ok' : ''}" data-sector="${sec}" title="${tip}">${SECTOR_DEFS[sec].short} ${razed ? 'RAZED' : n < SUGGESTED_DEFENCE ? `${n}/${SUGGESTED_DEFENCE}` : `${have}/${t.need} DPS`} · ${t.ships}${t.hunters ? ` <i>⚠${t.hunters}</i>` : ''}${radar ? ` · ${Math.floor(t.at / 60)}:${String(Math.floor(t.at % 60)).padStart(2, '0')}` : ''}</button>`;
     }).join(' ');
     return `<div class="forecast"><span class="dim">EXPECTED FROM</span> ${list} <span class="dim" title="Cities outside these sectors are safe this wave. Standing cities rebuild +${CITY_REPAIR} health after every wave.">· ONLY THESE SECTORS' CITIES ARE AT RISK</span></div>`;
   }
@@ -229,7 +233,7 @@ export class Command {
       <button type="button" class="menu-btn" data-act="menu" aria-label="Menu">≡</button>
       <div><span class="dim">DATE</span><b>${MONTHS[d.getMonth()]} ${d.getFullYear()}</b></div>
       <div><span class="dim">TIME</span><b>${Math.floor(s.days)} DAYS</b></div>
-      <div><span class="dim">CITIES</span><b class="${citiesLost(s) >= CITIES_TO_LOSE - 3 ? 'red' : ''}">${citiesLeft(s)}/${CITIES.length}</b></div>
+      <div title="The war is lost when ${CITIES_TO_LOSE} cities have fallen. Every assault stage won rebuilds one."><span class="dim">CITIES</span><b class="${citiesLost(s) >= CITIES_TO_LOSE - 3 ? 'red' : ''}">${citiesLeft(s)}/${CITIES.length} <small>${citiesToSpare(s) ? `${citiesToSpare(s)} TO SPARE` : 'LAST STAND'}</small></b></div>
       <div><span class="dim">ALIEN TECH</span><b>${intel ? `LV ${Math.floor(s.alienTech)}` : '???'}</b></div>
       <div class="r"><span class="dim">WAVE</span><b>${s.wave + 1}</b></div>`;
     // Compare with what was drawn, not the live DOM: the tutorial adds classes to it.
@@ -277,7 +281,7 @@ export class Command {
     const left = DEFENCE_WAVES - s.wave;
     if (left > 0) return `HOLD EARTH ${left} MORE WAVE${left > 1 ? 'S' : ''} TO STRIKE BACK`;
     if (s.raid) return 'DEFEND EARTH FIRST';
-    if (!s.fleet.length) return s.research.fleet ? 'BUILD A WARSHIP (GEN 3) FIRST' : 'RESEARCH GEN 3: FLEET FIRST';
+    if (!s.fleet.length) return s.research.fleet ? 'BUILD A WING OR FRIGATE FIRST' : 'RESEARCH GEN 3: FLEET (SHIPYARDS) FIRST';
     if (!s.research.propulsion) return 'RESEARCH LUNAR TRANSIT FIRST';
     return 'RESEARCH MORE PROPULSION';
   }
@@ -290,7 +294,7 @@ export class Command {
     // From the third wave, a nudge (not an order) toward the first upgrade.
     if (s.wave >= 2 && s.research.orbital === 0) return 'TIP: LASER SATS ARE WORTH IT NOW. RESEARCH GEN 1: ORBITAL, THEN PRESS ▲ ON A KINETIC SAT TO UPGRADE IT.';
     if (s.wave < DEFENCE_WAVES) return `HOLD EARTH ${DEFENCE_WAVES - s.wave} MORE WAVE${DEFENCE_WAVES - s.wave > 1 ? 'S' : ''}. RESEARCH THE NEXT GENERATION.`;
-    if (!s.fleet.length) return s.research.fleet ? 'BUILD SHIPS (GEN 3) IN ANY SECTOR TO FORM A FLEET.' : 'RESEARCH GEN 3: FLEET TO BUILD WARSHIPS AND STRIKE BACK.';
+    if (!s.fleet.length) return s.research.fleet ? 'BUILD AN INTERCEPTOR WING OR FRIGATE IN ANY SECTOR TO FORM A FLEET. EVERY ASSAULT STAGE WON REBUILDS A FALLEN CITY.' : 'RESEARCH GEN 3: FLEET (SHIPYARDS) TO BUILD WARSHIPS AND STRIKE BACK. EVERY ASSAULT STAGE WON REBUILDS A FALLEN CITY.';
     const ts = targets(s);
     if (ts.length) return `THE FLEET CAN REACH ${ts.map((t) => world(t.world).name).join(', ')}. OPEN THE SOLAR SYSTEM.`;
     return 'RESEARCH PROPULSION TO TAKE THE FLEET FURTHER.';

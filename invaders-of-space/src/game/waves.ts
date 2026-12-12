@@ -53,19 +53,41 @@ export interface SectorThreat {
   hunters: number;
   /** How many of each kind. */
   kinds: Partial<Record<AlienKind, number>>;
+  /** Alien hull coming over it (toughness included; a brood carrier counts the swarm it pours out). */
+  hull: number;
+  /** Damage a second our units over this sector need to hold its cities: hull / HOLD_SECONDS. */
+  need: number;
 }
+
+/**
+ * The radar's rule of thumb, measured in the battle simulation: a sector's
+ * cities hold when what is over it can burn the incoming hull in about this
+ * many seconds. A third more firepower keeps most of the satellites alive too;
+ * much less and the sector is razed. Hunters from other sectors still roam.
+ */
+export const HOLD_SECONDS = 4;
+/** Swarmers a brood carrier pours out before it is usually killed. */
+export const BROOD_SWARM = 10;
+
+/** Hull one alien of a kind brings to a sector, before toughness. */
+export const hullOf = (k: AlienKind) => ALIEN[k].hp + (k === 'brood' ? BROOD_SWARM * ALIEN.swarmer.hp : 0);
 
 /** What the radar sees of a defence wave, sector by sector, in the order it arrives. */
 export function threats(p: BattlePlan): SectorThreat[] {
   const by = new Map<SectorId, SectorThreat>();
   for (const g of p.groups) {
     let t = by.get(g.sector);
-    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {} }));
+    if (!t) by.set(g.sector, (t = { sector: g.sector, at: g.at, ships: 0, hunters: 0, kinds: {}, hull: 0, need: 0 }));
     for (const k of g.ships) {
       t.ships++;
       if (isHunter(k)) t.hunters++;
       t.kinds[k] = (t.kinds[k] ?? 0) + 1;
+      t.hull += hullOf(k) * p.toughness;
     }
+  }
+  for (const t of by.values()) {
+    t.hull = Math.round(t.hull);
+    t.need = Math.round(t.hull / HOLD_SECONDS);
   }
   return [...by.values()];
 }
