@@ -2846,6 +2846,18 @@ body.scene-playing .timeline {
   gap: 16px;
 }
 
+.home-featured {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.home-featured .home-choice {
+  grid-column: span 2;
+}
+
+.home-featured .home-choice:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
 .home-choice {
   display: flex;
   flex-direction: column;
@@ -2886,6 +2898,14 @@ body.scene-playing .timeline {
 
 .home-choice:nth-child(3) .home-pic img {
   animation-delay: -9s;
+}
+
+.home-choice:nth-child(4) .home-pic img {
+  animation-delay: -3s;
+}
+
+.home-choice:nth-child(5) .home-pic img {
+  animation-delay: -11s;
 }
 
 @keyframes home-drift {
@@ -3101,6 +3121,10 @@ body.scene-playing .timeline {
   .home-today-list {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+  .home-featured .home-choice,
+  .home-featured .home-choice:nth-child(-n + 2) {
+    grid-column: auto;
   }
   .home-choice {
     flex-direction: row;
@@ -3538,4 +3562,321 @@ body.scene-playing .army-labels {
 .lang-menu a[aria-current='true'] {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+/* Tokyo: the city stage, faded in over the globe at the end of the intro. */
+.tokyo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.tokyo-canvas.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.tokyo-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.tokyo-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.72);
+  color: #f3f4f6;
+  font-size: 12px;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+/* ===================================================================== Tokyo
+   The city view's interface (src/tokyo/panel.ts, ui-*.ts, layers/labels.ts):
+   the "Tokyo in {year}" panel, the names on the city, and its controls. */
+
+/* ----- the panel: label left, value right, a line of detail, a sparkline */
+.tokyo-panel {
+  gap: 0;
+}
+.tokyo-stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 8px 2px;
+  border-top: 1px solid var(--gridline);
+}
+.tokyo-stat[hidden] {
+  display: none;
+}
+.tokyo-stat:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.tokyo-stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.tokyo-stat-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tokyo-stat-sub {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: right;
+  min-height: 0;
+}
+.tokyo-stat-sub:empty {
+  display: none;
+}
+.tokyo-stat .tokyo-spark {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+}
+.tokyo-spark .spark {
+  height: 40px;
+}
+.tokyo-spark-plot {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.tokyo-spark-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--seq-400);
+  /* A 2px surface ring, so it reads over the line. */
+  box-shadow: 0 0 0 2px var(--surface-1);
+  pointer-events: none;
+}
+.tokyo-spark-axis {
+  margin-top: 2px;
+  font-size: 9px;
+  opacity: 0.8;
+}
+.tokyo-panel .territory-note {
+  padding-top: 8px;
+  border-top: 1px solid var(--gridline);
+  line-height: 1.4;
+}
+
+/* ----- names on the city */
+.tokyo-names {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tokyo-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease, visibility 0.35s;
+  will-change: transform;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.tokyo-name.is-on {
+  visibility: visible;
+  opacity: 1;
+}
+.tokyo-name-ward {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+.tokyo-name-district {
+  font-size: 12px;
+  font-weight: 500;
+}
+.tokyo-name-landmark {
+  padding: 2px 8px 2px 18px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.72);
+  backdrop-filter: blur(6px);
+  text-shadow: none;
+  font-size: 12px;
+}
+.tokyo-name-landmark::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--seq-400);
+}
+.tokyo-name-river {
+  font-style: italic;
+  font-size: 12px;
+  color: #cfe6ff;
+  text-shadow: 0 0 3px rgba(6, 22, 44, 0.95), 0 1px 2px rgba(6, 22, 44, 0.8);
+}
+
+/* ----- the city controls: compass, day/night, whole city */
+.tokyo-ctl,
+.tokyo-mini,
+.tokyo-hint {
+  display: none;
+}
+.tokyo-on .tokyo-ctl {
+  position: absolute;
+  right: 24px;
+  bottom: 176px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tokyo-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.tokyo-btn:hover,
+.tokyo-btn:focus-visible {
+  background: rgba(50, 50, 48, 0.9);
+  border-color: rgba(255, 255, 255, 0.25);
+  outline: none;
+}
+.tokyo-btn[aria-pressed='true'] {
+  color: #ffd98a;
+}
+.tokyo-compass .tokyo-needle {
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s linear;
+}
+.tokyo-compass .tokyo-n {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.tokyo-compass.is-north .tokyo-n {
+  color: var(--text-muted);
+}
+
+/* ----- the first-view hint */
+.tokyo-on .tokyo-hint:not([hidden]) {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 186px;
+  z-index: 6;
+  transform: translate(-50%, 8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.tokyo-on .tokyo-hint.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ----- phones: the panel gives way to a single line; the controls sit right */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .tokyo-on .tokyo-ctl {
+    right: calc(10px + env(safe-area-inset-right));
+    top: calc(118px + env(safe-area-inset-top));
+    bottom: auto;
+    gap: 10px;
+  }
+  .tokyo-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .tokyo-on .tokyo-mini:not(:empty) {
+    display: block;
+    position: absolute;
+    left: calc(12px + env(safe-area-inset-left));
+    top: calc(70px + env(safe-area-inset-top));
+    z-index: 6;
+    max-width: calc(100vw - 24px);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .tokyo-on .tokyo-hint:not([hidden]) {
+    top: 42%;
+    bottom: auto;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+    text-align: center;
+    font-size: 12px;
+  }
+  .tokyo-name {
+    font-size: 11px;
+  }
+  .tokyo-name-ward {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-name,
+  .tokyo-hint,
+  .tokyo-compass .tokyo-needle {
+    transition: none;
+  }
+}
+
+/* The city stage keeps its own look: no era veil over Tokyo. */
+.tokyo-on .era-veil {
+  display: none;
 }

@@ -3,20 +3,24 @@ import { track, trackBeforeLeaving } from './analytics';
 import { leaveTo, plainClick } from './leave';
 import { formatYear } from './timescale';
 import { PICKER_ORDER } from './timelines/meta';
+import { recommended } from './recommend';
 import type { TimelineDef } from './timelines/types';
 
 /**
- * The home page: a choice, not a menu. Three timelines to watch or to quiz
+ * The home page: a choice, not a menu. Five timelines, picked for where the visitor is, to watch or to quiz
  * on, each with a still from its scenes; what happened on this day; and the
  * full list behind one button. Nothing of a timeline loads until one is
  * chosen - this page reads only data/on-this-day.json.
  */
 
+type Pic = { image: string; alt: string; credit: string };
+
 /**
- * Each with a historical picture from its own cards - freely licensed on
- * Wikimedia Commons, credited on the picture.
+ * Hand-picked pictures and lines for the best-known timelines - freely
+ * licensed on Wikimedia Commons, credited on the picture. The others take
+ * their picture from data/timeline-cards.json and their summary as the line.
  */
-const CHOICES: { id: string; blurb: string; image: string; alt: string; credit: string }[] = [
+const CHOICES: (Pic & { id: string; blurb: string })[] = [
   {
     id: 'usa', blurb: t('From Jamestown to the Moon'),
     image: 'history/usa/1773-the-boston-tea-party.jpg', alt: t('The Boston Tea Party, a historical lithograph'),
@@ -31,6 +35,11 @@ const CHOICES: { id: string; blurb: string; image: string; alt: string; credit: 
     id: 'rome', blurb: t('A city that became an empire'),
     image: 'history/rome/80-the-colosseum.jpg', alt: t('The Colosseum in Rome'),
     credit: t('Photo via Wikimedia Commons (FeaturedPics) · CC BY-SA 4.0'),
+  },
+  {
+    id: 'tokyo', blurb: t('From a castle town to the largest city on Earth'),
+    image: 'history/tokyo/1958-tokyo-tower.jpg', alt: t('Tokyo Tower'),
+    credit: 'Akonnchiroll · CC BY-SA 4.0',
   },
 ];
 
@@ -51,6 +60,27 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   if (text != null) e.textContent = text;
   return e;
 };
+
+/** Each timeline's picture (data/timeline-cards.json), fetched once. */
+let cardsP: Promise<Map<string, Pic>> | null = null;
+function cards(): Promise<Map<string, Pic>> {
+  cardsP ??= fetch(new URL(localUrl('data/timeline-cards.json'), document.baseURI))
+    .then((res) => (res.ok ? res.json() : []))
+    .then((list: (Pic & { id: string })[]) => new Map(list.map((x) => [x.id, x])))
+    .catch(() => new Map());
+  return cardsP;
+}
+
+/** Put a picture (and its credit) into a card's picture box. */
+function fillPic(box: HTMLElement, pic: Pic): void {
+  const img = el('img');
+  img.src = pic.image;
+  img.alt = pic.alt;
+  img.decoding = 'async';
+  img.loading = 'lazy';
+  box.prepend(img);
+  if (pic.credit) box.append(el('span', 'home-credit', pic.credit));
+}
 
 export function setupHome(opts: {
   timelines: TimelineDef[];
@@ -76,15 +106,10 @@ export function setupHome(opts: {
     a.href = timelineHref(tl);
     a.setAttribute('aria-label', t('Watch {title}', { title: tl.title }));
     const picture = el('span', 'home-pic');
-    const img = el('img');
-    img.src = pic.image;
-    img.alt = pic.alt;
-    img.decoding = 'async';
-    img.loading = 'lazy';
     const play = el('span', 'home-play');
     play.setAttribute('aria-hidden', 'true');
-    picture.append(img, play);
-    if (pic.credit) picture.append(el('span', 'home-credit', pic.credit));
+    picture.append(play);
+    if (pic.image) fillPic(picture, pic);
     const text = el('span', 'home-text');
     text.append(el('strong', 'home-name', tl.title), el('span', 'home-span', line));
     a.append(picture, text);
@@ -98,10 +123,25 @@ export function setupHome(opts: {
     return li;
   };
 
-  for (const c of CHOICES) {
-    const t = byId.get(c.id);
-    if (t) grid.append(card(t, c, `${c.blurb} · ${t.span}`, 'featured'));
+  // Five for where the visitor is (src/recommend.ts): two large, three below.
+  const { ids: picks, audience } = recommended(new Set(byId.keys()));
+  grid.classList.add('home-featured');
+  const waiting: { id: string; pic: HTMLElement }[] = [];
+  for (const id of picks) {
+    const tl = byId.get(id)!;
+    const c = CHOICES.find((x) => x.id === id);
+    const li = card(tl, c ?? { image: '', alt: '', credit: '' }, c ? `${c.blurb} · ${tl.span}` : `${tl.span} · ${tl.summary}`, 'featured');
+    if (!c) waiting.push({ id, pic: li.querySelector('.home-pic')! });
+    grid.append(li);
   }
+  track('home_recommend', { audience, picks: picks.join(',') });
+  if (waiting.length)
+    void cards().then((m) => {
+      for (const w of waiting) {
+        const p = m.get(w.id);
+        if (p) fillPic(w.pic, p);
+      }
+    });
 
   const today = el('section', 'home-today');
   today.hidden = true;
@@ -109,39 +149,30 @@ export function setupHome(opts: {
   // The rest, six at a time, with pictures from data/timeline-cards.json (fetched on the first press).
   const more = el('ul', 'home-choices home-more');
   more.hidden = true;
-  const rest = timelines.filter((t) => !CHOICES.some((c) => c.id === t.id));
+  const rest = timelines.filter((t) => !picks.includes(t.id));
   let shown = 0;
-  let pictures: Map<string, { image: string; alt: string; credit: string }> | null = null;
   const all = el('button', 'home-all', t('Load more'));
   all.type = 'button';
   all.addEventListener('click', async () => {
     all.disabled = true;
-    if (!pictures) {
-      try {
-        const res = await fetch(new URL(localUrl('data/timeline-cards.json'), document.baseURI));
-        const list: { id: string; image: string; alt: string; credit: string }[] = res.ok ? await res.json() : [];
-        pictures = new Map(list.map((x) => [x.id, x]));
-      } catch {
-        pictures = new Map();
-      }
-    }
+    const pictures = await cards();
     const next = rest.slice(shown, shown + 6);
     for (const t of next) {
-      const pic = pictures.get(t.id) ?? { image: '', alt: '', credit: '' };
+      const pic = CHOICES.find((c) => c.id === t.id) ?? pictures.get(t.id) ?? { image: '', alt: '', credit: '' };
       const li = card(t, pic, `${t.span} · ${t.summary}`, 'more');
       li.classList.add('is-new');
       more.append(li);
     }
     more.hidden = false;
     shown += next.length;
-    track('home_load_more', { shown: CHOICES.length + shown, total: timelines.length });
+    track('home_load_more', { shown: picks.length + shown, total: timelines.length });
     all.disabled = false;
     all.hidden = shown >= rest.length;
     all.textContent = t('Load more ({n} left)', { n: num(rest.length - shown) });
   });
   all.textContent = t('Load more ({n} more timelines)', { n: num(rest.length) });
 
-  // The three, on this day, then the rest as they are loaded, with Load more below them.
+  // The five, on this day, then the rest as they are loaded, with Load more below them.
   home.append(head, grid, today, more, all);
   document.getElementById('app')!.append(home);
   void fillToday(today, byId, eventHref);

@@ -243,8 +243,11 @@ async function main(): Promise<void> {
   // A quiz link (?quiz) wins over an event page's card. A shared event's
   // link plays from its card: the flight there, its scene, then on.
   const quiz = document.body.classList.contains('quiz-mode');
-  setupCardShare(tour, def, quiz ? null : PAGE_EVENT, motionOk());
-  if (!quiz && !PAGE_EVENT && motionOk()) autoplay(tour);
+  // After the timeline's intro, if it has one: the tour and a shared card wait for it.
+  void (def.intro ?? Promise.resolve()).then(() => {
+    setupCardShare(tour, def, quiz ? null : PAGE_EVENT, motionOk());
+    if (!quiz && !PAGE_EVENT && motionOk()) autoplay(tour);
+  });
   progress(t('Ready'), 1);
   track('timeline_load', {
     load_ms: Math.round(performance.now() - started),
@@ -259,6 +262,8 @@ async function main(): Promise<void> {
  * has already reached for the globe, the slider or a key.
  */
 function autoplay(tour: Tour): void {
+  // Tests open Tokyo with ?nointro: no tour either.
+  if (new URLSearchParams(location.search).has('nointro')) return;
   let touched = false;
   const touch = () => (touched = true);
   const events = ['pointerdown', 'keydown', 'wheel'] as const;

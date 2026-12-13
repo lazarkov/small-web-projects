@@ -1,0 +1,222 @@
+{
+ "id": "tokyo",
+ "title": "History of Tokyo",
+ "span": "1457 – today",
+ "summary": "From Ōta Dōkan’s castle and the Tokugawa capital of Edo to the fires, the earthquake, the war, the Olympics and the world’s largest metropolis - in 3D.",
+ "keywords": "tokyo edo history japan city shogun tokugawa castle meiji ginza earthquake 1923 air raid 1945 olympics 1964 shinkansen tokyo tower skytree skyline",
+ "seo": {
+  "slug": "history-of-tokyo",
+  "titleTag": "History of Tokyo: Interactive 3D City Timeline from Edo to Today",
+  "description": "Watch Tokyo grow in 3D, from Edo Castle and the Tokugawa city through Meiji, the 1923 earthquake and the war to the 1964 Olympics, the Skytree and the skyline of today.",
+  "about": {
+   "name": "History of Tokyo",
+   "wikipedia": "https://en.wikipedia.org/wiki/History_of_Tokyo"
+  },
+  "intro": "An interactive 3D history of Tokyo. It starts with the castle Ōta Dōkan built above a marshy inlet in 1457 and follows the Tokugawa capital of Edo, a city of a million people, through fire, earthquake and war to the megacity of 37 million."
+ },
+ "panel": {
+  "population": [
+   [
+    1457,
+    10000
+   ],
+   [
+    1590,
+    30000
+   ],
+   [
+    1600,
+    150000
+   ],
+   [
+    1657,
+    500000
+   ],
+   [
+    1695,
+    800000
+   ],
+   [
+    1721,
+    1000000
+   ],
+   [
+    1800,
+    1150000
+   ],
+   [
+    1850,
+    1150000
+   ],
+   [
+    1873,
+    600000
+   ],
+   [
+    1880,
+    1100000
+   ],
+   [
+    1900,
+    1500000
+   ],
+   [
+    1920,
+    2170000
+   ],
+   [
+    1932,
+    5300000
+   ],
+   [
+    1940,
+    6780000
+   ],
+   [
+    1945,
+    3490000
+   ],
+   [
+    1950,
+    6280000
+   ],
+   [
+    1955,
+    8040000
+   ],
+   [
+    1960,
+    9680000
+   ],
+   [
+    1970,
+    11410000
+   ],
+   [
+    1980,
+    11620000
+   ],
+   [
+    1990,
+    11860000
+   ],
+   [
+    2000,
+    12060000
+   ],
+   [
+    2010,
+    13160000
+   ],
+   [
+    2020,
+    14050000
+   ],
+   [
+    2025,
+    14200000
+   ]
+  ],
+  "area": [
+   [
+    1590,
+    2
+   ],
+   [
+    1640,
+    30
+   ],
+   [
+    1670,
+    44
+   ],
+   [
+    1720,
+    70
+   ],
+   [
+    1818,
+    79
+   ],
+   [
+    1889,
+    81
+   ],
+   [
+    1920,
+    81
+   ],
+   [
+    1932,
+    551
+   ],
+   [
+    1936,
+    571
+   ],
+   [
+    1947,
+    570
+   ],
+   [
+    1970,
+    577
+   ],
+   [
+    1990,
+    617
+   ],
+   [
+    2025,
+    628
+   ]
+  ],
+  "tallest": [
+   [
+    1457,
+    15,
+    "Edo Castle tower"
+   ],
+   [
+    1607,
+    48,
+    "Edo Castle keep (Keichō)"
+   ],
+   [
+    1638,
+    58,
+    "Edo Castle keep (Kan’ei), on its stone base"
+   ],
+   [
+    1657,
+    36,
+    "Kan’ei-ji five-storey pagoda, Ueno"
+   ],
+   [
+    1890,
+    52,
+    "Ryōunkaku, Asakusa"
+   ],
+   [
+    1923,
+    36,
+    "Kan’ei-ji five-storey pagoda, Ueno"
+   ],
+   [
+    1936,
+    65,
+    "National Diet Building"
+   ],
+   [
+    1958,
+    333,
+    "Tokyo Tower"
+   ],
+   [
+    2012,
+    634,
+    "Tokyo Skytree"
+   ]
+  ]
+ }
+}

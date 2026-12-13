@@ -44,6 +44,8 @@ export interface TimelineDef {
    * satellites, event scenes - and the clock's day and hour.
    */
   ownStage?: boolean;
+  /** Set by mount when the timeline opens with an intro (Tokyo's flight down from space): the tour waits for it. */
+  intro?: Promise<void>;
   /** Which border snapshot to draw for a year, where the usual (latest on or before it) is wrong for this story. */
   bordersAt?(year: number): number | null;
   mount(ctx: TimelineContext): Promise<void>;

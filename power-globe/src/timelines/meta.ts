@@ -1,5 +1,6 @@
 import HISTORY_INDEX from './history-index.json';
 import SOLAR_INDEX from './solar-index.json';
+import TOKYO_INDEX from './tokyo-index.json';
 
 /**
  * What each timeline is called and how it is found: the picker reads it, and
@@ -54,6 +55,8 @@ export const SCIENCE_META: TimelineMeta = {
 
 /** The Solar System: deep time, drawn as a solar system, not a globe (src/timelines/solar.ts). */
 export const SOLAR_META = SOLAR_INDEX as unknown as TimelineMeta & { seo: TimelineSeo };
+/** Tokyo: a city in 3D, grown through the years (src/timelines/tokyo.ts). */
+export const TOKYO_META = TOKYO_INDEX as unknown as TimelineMeta & { seo: TimelineSeo };
 
 export const HISTORY_META = HISTORY_INDEX as unknown as (TimelineMeta & {
   iso: string;
@@ -88,7 +91,7 @@ export const byPickerOrder = <T extends { id: string }>(list: T[]): T[] => {
   return [...list].sort((a, b) => rank(a.id) - rank(b.id));
 };
 
-export const ALL_META: TimelineMeta[] = byPickerOrder([POWER_META, SCIENCE_META, SOLAR_META, ...HISTORY_META]);
+export const ALL_META: TimelineMeta[] = byPickerOrder([POWER_META, SCIENCE_META, SOLAR_META, TOKYO_META, ...HISTORY_META]);
 
 export const SITE = {
   name: 'Timelines',
@@ -178,6 +181,7 @@ export const SEO: Record<string, TimelineSeo> = {
 // Thematic timelines bring their own search fields.
 for (const m of HISTORY_META) if (m.seo) SEO[m.id] = m.seo;
 SEO.solar = SOLAR_META.seo;
+SEO.tokyo = TOKYO_META.seo;
 
 /**
  * Each event's path under its timeline: /world-war-2/1941-attack-on-pearl-harbor/.
