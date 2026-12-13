@@ -9,7 +9,9 @@ import { Globe } from './globe';
 import { LabelLayer } from './labels';
 import { SurfacePainter } from './texture';
 import { DEEP_TIME, formatYear, linearScale, type TimeScale } from './timescale';
-import { FEATURED, SEO } from './timelines/meta';
+import { eventSlugs, FEATURED, SEO } from './timelines/meta';
+import { probeFrameRate, QUALITY, setReturnTo } from './quality';
+import { setupSettings } from './settings';
 import { TIMELINES } from './timelines/registry';
 import type { TimelineContext, TimelineDef } from './timelines/types';
 import { setupHome } from './home';
@@ -69,6 +71,7 @@ async function main(): Promise<void> {
   }
   if (redirectToChosenLanguage()) return;
   setupLanguagePicker();
+  setupSettings();
   const started = performance.now();
   void initAnalytics(def?.id ?? null);
   trackAllClicks();
@@ -148,6 +151,14 @@ async function main(): Promise<void> {
   };
 
   const tour = new Tour({ globe, fx, clock, getYear: () => year, setYear, scale: () => scale });
+  // A change of graphics quality reloads the page: back to the card on show, if one is.
+  setReturnTo(() => {
+    const stop = tour.openStop;
+    if (!def || !stop) return null;
+    const slugs = eventSlugs(tour.allStops.map((s) => ({ ...s, title: s.en ?? s.title })));
+    const slug = slugs[tour.allStops.indexOf(stop)];
+    return slug ? eventHref(def.id, slug) : null;
+  });
 
   slider.addEventListener('input', () => {
     tour.stop();
@@ -253,6 +264,7 @@ async function main(): Promise<void> {
     load_ms: Math.round(performance.now() - started),
     start_year: Math.round(year),
     via_alias: id !== def.id,
+    quality: QUALITY,
   });
   finishLoading(loading);
 }
@@ -277,6 +289,8 @@ function autoplay(tour: Tour): void {
 }
 
 function finishLoading(loading: HTMLElement): void {
+  // The first visit measures how the device copes, for the graphics quality.
+  probeFrameRate((fps, next) => track('quality_probe', { fps, picked: QUALITY, next }));
   loading.classList.add('done');
   setTimeout(() => loading.remove(), 500);
 }

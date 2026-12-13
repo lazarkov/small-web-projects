@@ -4,6 +4,8 @@
  * rather than snap.
  */
 
+import { pixelRatio } from './quality';
+
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class TravelFx {
@@ -34,7 +36,7 @@ export class TravelFx {
   }
 
   private resize(): void {
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = pixelRatio();
     this.streaks.width = innerWidth * dpr;
     this.streaks.height = innerHeight * dpr;
   }

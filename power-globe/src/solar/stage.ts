@@ -49,6 +49,7 @@ function photo(url: string): Texture {
   return t;
 }
 import { dotTexture, earthTexture, glowTexture, marsTexture, ringTexture, rockyTexture } from './textures';
+import { GFX, pixelRatio } from '../quality';
 
 /**
  * The Solar System timeline's stage: the Sun, the planets on their orbits,
@@ -116,7 +117,7 @@ export class SolarStage {
   readonly scene = new Scene();
   private readonly composer: EffectComposer;
   private readonly bloom: UnrealBloomPass;
-  private readonly lite = matchMedia(MOBILE_QUERY).matches;
+  private readonly lite = !GFX.post;
   private readonly earthClouds: Mesh<SphereGeometry, MeshStandardMaterial>;
   private readonly earthLights: Mesh<SphereGeometry, ShaderMaterial>;
   private readonly rocks: InstancedMesh;
@@ -165,8 +166,8 @@ export class SolarStage {
   onPick: ((id: BodyId) => void) | null = null;
 
   constructor(private readonly host: HTMLElement) {
-    this.renderer = new WebGLRenderer({ antialias: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer = new WebGLRenderer({ antialias: GFX.antialias });
+    this.renderer.setPixelRatio(pixelRatio());
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.domElement.className = 'solar-canvas';
     host.append(this.renderer.domElement);

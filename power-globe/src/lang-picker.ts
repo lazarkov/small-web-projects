@@ -23,14 +23,9 @@ function hrefFor(code: string): string {
   return `${location.origin}/${path}${path ? '/' : ''}${location.search}`;
 }
 
-export function setupLanguagePicker(): void {
-  const btn = document.getElementById('lang-btn') as HTMLButtonElement | null;
-  const menu = document.getElementById('lang-menu');
-  if (!btn || !menu) return;
-  btn.textContent = LANG === 'sh' ? 'SH' : LANG.toUpperCase();
-  btn.setAttribute('aria-label', LANGUAGES.find((l) => l.code === LANG)!.name);
-  for (const l of LANGUAGES) {
-    const li = document.createElement('li');
+/** A link to this page in each language (the choice is remembered). */
+export function languageLinks(): HTMLAnchorElement[] {
+  return LANGUAGES.map((l) => {
     const a = document.createElement('a');
     a.href = hrefFor(l.code);
     a.lang = l.tags[0];
@@ -45,6 +40,18 @@ export function setupLanguagePicker(): void {
       }
       track('language_change', { from: LANG, to: l.code });
     });
+    return a;
+  });
+}
+
+export function setupLanguagePicker(): void {
+  const btn = document.getElementById('lang-btn') as HTMLButtonElement | null;
+  const menu = document.getElementById('lang-menu');
+  if (!btn || !menu) return;
+  btn.textContent = LANG === 'sh' ? 'SH' : LANG.toUpperCase();
+  btn.setAttribute('aria-label', LANGUAGES.find((l) => l.code === LANG)!.name);
+  for (const a of languageLinks()) {
+    const li = document.createElement('li');
     li.append(a);
     menu.append(li);
   }

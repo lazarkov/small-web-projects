@@ -1,3 +1,4 @@
+import { pixelRatio } from './quality';
 import { INK, POWER_RED } from './palette';
 import type { TimeScale } from './timescale';
 
@@ -104,7 +105,7 @@ export class Lifelines {
   }
 
   draw(): void {
-    const dpr = Math.min(devicePixelRatio, 2);
+    const dpr = pixelRatio();
     const w = this.canvas.clientWidth;
     if (!w) return;
     const h = LANES * (LANE_H + LANE_GAP);

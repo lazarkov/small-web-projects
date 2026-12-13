@@ -43,6 +43,7 @@ import {
   EARTH_VERTEX,
 } from './earth-shaders';
 import { SurfacePainter } from './texture';
+import { GFX, pixelRatio } from './quality';
 
 const RADIUS = 1;
 const DEG = Math.PI / 180;
@@ -100,7 +101,7 @@ export class Globe {
   private readonly clouds: Mesh<SphereGeometry, ShaderMaterial>;
   private readonly composer: EffectComposer;
   /** Phones (and coarse pointers on small screens) draw without the bloom. */
-  private readonly lite = matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches;
+  private readonly lite = !GFX.post;
   private readonly atmosphere: Mesh<SphereGeometry, ShaderMaterial>;
   private readonly sun: Sprite;
   private readonly sunGlow: Sprite;
@@ -119,8 +120,8 @@ export class Globe {
     private readonly container: HTMLElement,
     private readonly painter: SurfacePainter
   ) {
-    this.renderer = new WebGLRenderer({ antialias: true, alpha: false });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer = new WebGLRenderer({ antialias: GFX.antialias, alpha: false });
+    this.renderer.setPixelRatio(pixelRatio());
     this.renderer.setClearColor(new Color('#03040a'));
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
@@ -155,15 +156,15 @@ export class Globe {
       t.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
       return t;
     };
-    const day = load('textures/earth_day_4096.jpg', true);
-    const night = load('textures/earth_night_4096.jpg', true);
-    const brc = load('textures/earth_bump_roughness_clouds_4096.jpg', false);
+    const day = load(`textures/earth_day_${GFX.earth}.jpg`, true);
+    const night = load(`textures/earth_night_${GFX.earth}.jpg`, true);
+    const brc = load(`textures/earth_bump_roughness_clouds_${GFX.earth}.jpg`, false);
 
     const sunUniform = { value: this.sunDir };
     const eraUniform = { value: 0 };
 
     this.sphere = new Mesh(
-      new SphereGeometry(RADIUS, 160, 100),
+      new SphereGeometry(RADIUS, GFX.lite ? 112 : 160, GFX.lite ? 72 : 100),
       new ShaderMaterial({
         uniforms: {
           uDay: { value: day },
@@ -173,7 +174,7 @@ export class Globe {
           uSun: sunUniform,
           uNightLights: { value: 0 },
           uEra: eraUniform,
-          uTexel: { value: new Vector2(1 / 4096, 1 / 2048) },
+          uTexel: { value: new Vector2(1 / GFX.earth, 2 / GFX.earth) },
           uDrift: { value: 0 },
         },
         vertexShader: EARTH_VERTEX,

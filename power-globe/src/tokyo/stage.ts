@@ -17,6 +17,7 @@ import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 import { toLonLat, toXZ } from './geo';
 import { LAYERS } from './layers';
 import type { CityContext, CityLayer, CityView } from './types';
+import { GFX, pixelRatio } from '../quality';
 
 /**
  * The Tokyo stage: the city in 3D, from Edo's castle town to the megacity,
@@ -25,7 +26,6 @@ import type { CityContext, CityLayer, CityView } from './types';
  * camera orbits, pans and zooms like a map - or flies to a card's view.
  */
 
-const MOBILE_QUERY = '(max-width: 700px), (pointer: coarse) and (max-height: 500px)';
 const TRAVEL_MS = 2200;
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
 
@@ -43,7 +43,7 @@ export class TokyoStage {
   readonly controls: MapControls;
   readonly sun = new DirectionalLight(0xfff1dc, 2.6);
   readonly sky = new HemisphereLight(0xcfe2ff, 0x5a5146, 1.1);
-  readonly lite = matchMedia(MOBILE_QUERY).matches;
+  readonly lite = GFX.lite;
   private readonly layers: CityLayer[] = [];
   private readonly labels: Label[] = [];
   private readonly labelHost: HTMLElement;
@@ -63,11 +63,11 @@ export class TokyoStage {
   readonly ready: Promise<void>;
 
   constructor(private readonly host: HTMLElement) {
-    this.renderer = new WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.lite ? 1.5 : 2));
+    this.renderer = new WebGLRenderer({ antialias: GFX.antialias, logarithmicDepthBuffer: true });
+    this.renderer.setPixelRatio(pixelRatio());
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = ACESFilmicToneMapping;
-    this.renderer.shadowMap.enabled = !this.lite;
+    this.renderer.shadowMap.enabled = GFX.shadows;
     this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.renderer.domElement.className = 'tokyo-canvas';
     host.append(this.renderer.domElement);
@@ -75,8 +75,8 @@ export class TokyoStage {
     this.scene.background = new Color(0xa9c4e0);
     this.scene.fog = new Fog(0xa9c4e0, 6000, 26000);
     this.sun.position.set(-3000, 4000, 2000);
-    this.sun.castShadow = !this.lite;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.castShadow = GFX.shadows;
+    this.sun.shadow.mapSize.set(GFX.shadowSize, GFX.shadowSize);
     this.scene.add(this.sun, this.sun.target, this.sky);
 
     this.camera.position.set(0, 2600, 2600);

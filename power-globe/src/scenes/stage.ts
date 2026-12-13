@@ -9,6 +9,7 @@ import { enrich } from './env';
 import { dispose } from './kit';
 import { sceneFor, type SceneEntry } from './index';
 import type { EventScene } from './types';
+import { GFX, pixelRatio } from '../quality';
 
 /**
  * Plays an event's scene over the globe. When a card that has one opens, the
@@ -97,12 +98,12 @@ export function setupScenes(globe: Globe, tour: Tour): void {
 
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const renderer = new WebGLRenderer({ antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const renderer = new WebGLRenderer({ antialias: GFX.antialias });
+    renderer.setPixelRatio(pixelRatio());
     renderer.setSize(w, h);
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = GFX.shadows;
     renderer.shadowMap.type = PCFSoftShadowMap;
     canvasHost.replaceChildren(renderer.domElement);
     const event = entry.build(w / h);
