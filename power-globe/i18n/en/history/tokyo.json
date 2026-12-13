@@ -1,0 +1,352 @@
+{
+ "leaders": [
+  [
+   "Ōta Dōkan",
+   "Lord of Edo Castle"
+  ],
+  [
+   "The Later Hōjō clan",
+   "Lords of Edo (ruling from Odawara)"
+  ],
+  [
+   "Tokugawa Ieyasu",
+   "Lord of Edo, shōgun from 1603"
+  ],
+  [
+   "Tokugawa Hidetada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemitsu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsuna",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Tsunayoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienobu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsugu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshimune",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieshige",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieharu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienari",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieyoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iesada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemochi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshinobu",
+   "Shōgun"
+  ],
+  [
+   "Matsuda Hideo",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Ozaki Yukio",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Sakatani Yoshirō",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Okuda Yoshito",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Tajiri Inajirō",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Gotō Shinpei",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Nagata Hidejirō",
+   "Mayor of Tokyo City"
+  ],
+  [
+   "Ōdachi Shigeo",
+   "Governor of Tokyo (appointed)"
+  ],
+  [
+   "Seiichirō Yasui",
+   "Governor of Tokyo"
+  ],
+  [
+   "Ryōtarō Azuma",
+   "Governor of Tokyo"
+  ],
+  [
+   "Ryōkichi Minobe",
+   "Governor of Tokyo"
+  ],
+  [
+   "Shunichi Suzuki",
+   "Governor of Tokyo"
+  ],
+  [
+   "Yukio Aoshima",
+   "Governor of Tokyo"
+  ],
+  [
+   "Shintaro Ishihara",
+   "Governor of Tokyo"
+  ],
+  [
+   "Naoki Inose",
+   "Governor of Tokyo"
+  ],
+  [
+   "Yōichi Masuzoe",
+   "Governor of Tokyo"
+  ],
+  [
+   "Yuriko Koike",
+   "Governor of Tokyo"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Ōta Dōkan builds Edo Castle",
+   "place": "Edo",
+   "story": "The samurai and poet Ōta Dōkan built a castle on a bluff above the marshy Hibiya inlet, where a fishing village called Edo, \"estuary\", stood at the mouth of the rivers."
+  },
+  {
+   "title": "Tokugawa Ieyasu enters Edo",
+   "place": "Edo Castle",
+   "story": "Toyotomi Hideyoshi gave Tokugawa Ieyasu the eight provinces of the Kantō. He chose the run-down castle of Edo as his seat and began draining marshes and cutting canals."
+  },
+  {
+   "title": "Filling the Hibiya inlet",
+   "place": "Hibiya",
+   "story": "Ieyasu’s men cut down the Kanda hill and dumped the earth into the Hibiya inlet below the castle. The new flat land became the merchant and samurai quarters of the growing town."
+  },
+  {
+   "title": "The Tokugawa shogunate",
+   "place": "Edo",
+   "story": "The emperor named Ieyasu shōgun. From Edo the Tokugawa ruled Japan in peace for 265 years, while the emperor stayed in Kyoto."
+  },
+  {
+   "title": "Nihonbashi",
+   "place": "Nihonbashi",
+   "story": "A wooden bridge was thrown over the new Nihonbashi canal. It became the point from which all distances in Japan were measured and the start of the Tōkaidō and the other Five Routes."
+  },
+  {
+   "title": "The great keep of Edo Castle",
+   "place": "Edo Castle",
+   "story": "A towering keep rose over the castle in 1607; the third shōgun, Iemitsu, raised a new one in 1638, the tallest keep in Japan, in the middle of the largest castle in the world."
+  },
+  {
+   "title": "The Yoshiwara",
+   "place": "Nihonbashi",
+   "story": "The shogunate licensed a walled pleasure quarter, the Yoshiwara. After the fire of 1657 it moved north of Asakusa, where its teahouses, courtesans and fashions inspired a century of prints and plays."
+  },
+  {
+   "title": "Sankin-kōtai",
+   "place": "Edo",
+   "story": "Iemitsu ordered every daimyō to live in Edo every other year and to leave his family there. Their great walled mansions around the castle and their processions filled the city with samurai."
+  },
+  {
+   "title": "Sensō-ji and Asakusa",
+   "place": "Asakusa",
+   "story": "Iemitsu rebuilt the main hall of Sensō-ji, Edo’s oldest temple, founded in 645. Pilgrims, stalls and theatres made Asakusa the city’s favourite place of fun."
+  },
+  {
+   "title": "The Great Fire of Meireki",
+   "place": "Edo",
+   "story": "Over three days a wind-driven fire burned most of Edo and its castle. Tens of thousands died, perhaps 100,000. The keep was never rebuilt; the city was replanned with firebreaks and spread across the Sumida."
+  },
+  {
+   "title": "A city of a million",
+   "place": "Edo",
+   "story": "The shogunate’s first census counted about 500,000 townspeople; with the samurai, Edo had a million people, likely the largest city in the world."
+  },
+  {
+   "title": "Hokusai’s Great Wave",
+   "place": "Honjo",
+   "story": "Katsushika Hokusai, born in Honjo across the Sumida, published his Thirty-six Views of Mount Fuji. Cheap colour woodblock prints of actors, beauties and landscapes were Edo’s popular art."
+  },
+  {
+   "title": "The Black Ships",
+   "place": "Uraga, mouth of Edo Bay",
+   "story": "Commodore Perry’s four American warships anchored off Uraga and demanded that Japan open its ports. He returned with more ships in 1854, and the shogunate signed a treaty at Kanagawa."
+  },
+  {
+   "title": "The Odaiba batteries",
+   "place": "Shinagawa",
+   "story": "To keep foreign ships away from Edo, the shogunate built square island forts, the daiba, off Shinagawa in months. Two survive today among the reclaimed land of Odaiba."
+  },
+  {
+   "title": "The Ansei Edo earthquake",
+   "place": "Edo",
+   "story": "A strong earthquake struck at night under Edo. Fires broke out across the low-lying east of the city, and some 7,000 to 10,000 people died."
+  },
+  {
+   "title": "Edo becomes Tokyo",
+   "place": "Edo Castle",
+   "story": "The last shōgun gave up power and Edo Castle was surrendered without a fight. In September the new government renamed the city Tokyo, \"eastern capital\"."
+  },
+  {
+   "title": "The emperor moves to Tokyo",
+   "place": "Imperial Palace",
+   "story": "The young Emperor Meiji left Kyoto and made the shōgun’s castle his palace. Tokyo became the capital of modern Japan."
+  },
+  {
+   "title": "Japan’s first railway",
+   "place": "Shinbashi",
+   "story": "Steam trains built and run with British help began running the 29 km between Shinbashi and Yokohama, cutting the trip from a day’s walk to under an hour."
+  },
+  {
+   "title": "Ginza Bricktown",
+   "place": "Ginza",
+   "story": "After a fire burned Ginza, the government rebuilt it in brick, with Western-style arcades, gaslights and a wide avenue - the showcase of the new Japan."
+  },
+  {
+   "title": "The Rokumeikan",
+   "place": "Hibiya",
+   "story": "A European-style hall for balls and banquets opened near Hibiya, where Japan’s leaders hosted foreign diplomats in Western dress to win equal treaties."
+  },
+  {
+   "title": "The Ryōunkaku",
+   "place": "Asakusa",
+   "story": "Asakusa’s \"Twelve Storeys\", a brick tower with Japan’s first electric lift, became the city’s tallest building and best view. It was wrecked in the 1923 earthquake."
+  },
+  {
+   "title": "Tokyo Station",
+   "place": "Marunouchi",
+   "story": "Tatsuno Kingo’s red-brick station opened facing the palace, at the heart of the new Marunouchi business district on former daimyō land."
+  },
+  {
+   "title": "The Great Kantō earthquake",
+   "place": "Tokyo",
+   "story": "A magnitude-7.9 earthquake struck just before noon, as fires were lit for lunch. The fires that followed burned for two days and destroyed much of Tokyo and Yokohama; about 105,000 people died."
+  },
+  {
+   "title": "Asia’s first subway",
+   "place": "Ueno to Asakusa",
+   "story": "A 2.2 km underground line opened between Ueno and Asakusa; it grew into today’s Ginza Line. Crowds queued for hours to ride it."
+  },
+  {
+   "title": "Greater Tokyo",
+   "place": "Tokyo",
+   "story": "Tokyo City absorbed 82 surrounding towns and villages, growing from 15 wards to 35 and from 2 million people to more than 5 million."
+  },
+  {
+   "title": "The National Diet Building",
+   "place": "Nagatachō",
+   "story": "Japan’s parliament moved into its granite building with a stepped central tower, finished after 17 years of work."
+  },
+  {
+   "title": "The air raids on Tokyo",
+   "place": "Shitamachi",
+   "story": "On the night of 9-10 March, US bombers dropped incendiaries on the wooden east of the city. About 100,000 people were killed and a million left homeless; further raids by August burned half of Tokyo."
+  },
+  {
+   "title": "The occupation",
+   "place": "Hibiya",
+   "story": "After Japan’s surrender, General MacArthur ran the Allied occupation from the Dai-ichi building facing the palace. A new constitution in 1947 made the emperor a symbol and the people sovereign."
+  },
+  {
+   "title": "Tokyo Tower",
+   "place": "Shiba",
+   "story": "An orange-and-white lattice tower, 333 m tall, opened in Shiba Park to broadcast television across the Kantō plain - a symbol of postwar recovery."
+  },
+  {
+   "title": "The Shuto Expressway",
+   "place": "Kyōbashi",
+   "story": "The first elevated expressway opened. To build fast for the Olympics, roads were run over rivers and canals - even above the Nihonbashi bridge."
+  },
+  {
+   "title": "The first shinkansen",
+   "place": "Tokyo Station",
+   "story": "The world’s first high-speed line opened between Tokyo and Osaka, nine days before the Olympics, at 210 km/h."
+  },
+  {
+   "title": "The Tokyo Olympics",
+   "place": "Kasumigaoka",
+   "story": "The first Olympics in Asia opened at the National Stadium, with Tange Kenzō’s Yoyogi gymnasium nearby. They showed the world a rebuilt, modern Japan."
+  },
+  {
+   "title": "The first skyscraper",
+   "place": "Kasumigaseki",
+   "story": "New engineering for earthquakes let the 147 m Kasumigaseki Building rise far above the old 31 m height limit, opening the way for Tokyo’s towers."
+  },
+  {
+   "title": "The bubble",
+   "place": "Kabutochō",
+   "story": "Share prices peaked on the last trading day of 1989, and land in central Tokyo was said to be worth more than all of California. The crash that followed brought a \"lost decade\"."
+  },
+  {
+   "title": "The Metropolitan Government Building",
+   "place": "Nishi-Shinjuku",
+   "story": "The city government moved to Tange Kenzō’s twin-towered 243 m city hall, the tallest of the skyscrapers that had risen in Nishi-Shinjuku since 1971."
+  },
+  {
+   "title": "The Rainbow Bridge",
+   "place": "Odaiba",
+   "story": "A suspension bridge linked the city to the new waterfront on reclaimed land at Odaiba, planned as a new city centre in the bay."
+  },
+  {
+   "title": "The subway sarin attack",
+   "place": "Kasumigaseki",
+   "story": "Members of the Aum Shinrikyo cult released nerve gas on five rush-hour trains converging on Kasumigaseki, killing 14 people and injuring thousands."
+  },
+  {
+   "title": "Roppongi Hills",
+   "place": "Roppongi",
+   "story": "Mori Building opened a \"city within a city\" of offices, homes, shops and a museum around the 238 m Mori Tower, built over a district of small lanes."
+  },
+  {
+   "title": "The Tōhoku earthquake",
+   "place": "Tokyo",
+   "story": "The magnitude-9.0 earthquake off northeast Japan swayed Tokyo’s towers for minutes. Trains stopped, millions walked home, and the nuclear disaster brought months of power saving."
+  },
+  {
+   "title": "Tokyo Skytree",
+   "place": "Oshiage",
+   "story": "The 634 m broadcasting tower opened in the old east of the city, the tallest tower in the world."
+  },
+  {
+   "title": "The Tokyo Olympics",
+   "place": "Kasumigaoka",
+   "story": "Postponed a year by the COVID-19 pandemic, the Games opened in Kuma Kengo’s new National Stadium, with almost no spectators."
+  },
+  {
+   "title": "Tokyo today",
+   "place": "Greater Tokyo",
+   "story": "About 37 million people live in Greater Tokyo, long counted the largest metropolitan area in the world, linked by the busiest rail network on Earth."
+  }
+ ]
+}

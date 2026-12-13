@@ -1,0 +1,352 @@
+{
+ "leaders": [
+  [
+   "Ōta Dōkan",
+   "Herr der Burg Edo"
+  ],
+  [
+   "Die Späteren Hōjō",
+   "Herren von Edo (mit Sitz in Odawara)"
+  ],
+  [
+   "Tokugawa Ieyasu",
+   "Herr von Edo, ab 1603 Shōgun"
+  ],
+  [
+   "Tokugawa Hidetada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemitsu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsuna",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Tsunayoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienobu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ietsugu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshimune",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieshige",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieharu",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ienari",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Ieyoshi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iesada",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Iemochi",
+   "Shōgun"
+  ],
+  [
+   "Tokugawa Yoshinobu",
+   "Shōgun"
+  ],
+  [
+   "Matsuda Hideo",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Ozaki Yukio",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Sakatani Yoshirō",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Okuda Yoshito",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Tajiri Inajirō",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Gotō Shinpei",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Nagata Hidejirō",
+   "Bürgermeister der Stadt Tokio"
+  ],
+  [
+   "Ōdachi Shigeo",
+   "Gouverneur von Tokio (ernannt)"
+  ],
+  [
+   "Seiichirō Yasui",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Ryōtarō Azuma",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Ryōkichi Minobe",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Shunichi Suzuki",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Yukio Aoshima",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Shintaro Ishihara",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Naoki Inose",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Yōichi Masuzoe",
+   "Gouverneur von Tokio"
+  ],
+  [
+   "Yuriko Koike",
+   "Gouverneurin von Tokio"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Ōta Dōkan baut die Burg Edo",
+   "place": "Edo",
+   "story": "Der Samurai und Dichter Ōta Dōkan baute eine Burg auf einer Anhöhe über der sumpfigen Hibiya-Bucht, wo an der Mündung der Flüsse ein Fischerdorf namens Edo, „Flussmündung“, lag."
+  },
+  {
+   "title": "Tokugawa Ieyasu zieht in Edo ein",
+   "place": "Burg Edo",
+   "story": "Toyotomi Hideyoshi gab Tokugawa Ieyasu die acht Provinzen der Kantō-Region. Er wählte die verfallene Burg Edo als seinen Sitz und begann, Sümpfe trockenzulegen und Kanäle zu graben."
+  },
+  {
+   "title": "Die Hibiya-Bucht wird aufgeschüttet",
+   "place": "Hibiya",
+   "story": "Ieyasus Leute trugen den Kanda-Hügel ab und schütteten die Erde in die Hibiya-Bucht unterhalb der Burg. Das neue flache Land wurde zu den Vierteln der Kaufleute und Samurai der wachsenden Stadt."
+  },
+  {
+   "title": "Das Tokugawa-Shogunat",
+   "place": "Edo",
+   "story": "Der Kaiser ernannte Ieyasu zum Shōgun. Von Edo aus regierten die Tokugawa Japan 265 Jahre lang in Frieden, während der Kaiser in Kyōto blieb."
+  },
+  {
+   "title": "Nihonbashi",
+   "place": "Nihonbashi",
+   "story": "Über den neuen Nihonbashi-Kanal wurde eine Holzbrücke geschlagen. Sie wurde zu dem Punkt, von dem aus alle Entfernungen in Japan gemessen wurden, und zum Ausgangspunkt des Tōkaidō und der übrigen Fünf Straßen."
+  },
+  {
+   "title": "Der große Hauptturm der Burg Edo",
+   "place": "Burg Edo",
+   "story": "1607 erhob sich ein gewaltiger Hauptturm über der Burg; der dritte Shōgun, Iemitsu, ließ 1638 einen neuen errichten, den höchsten Burgturm Japans, inmitten der größten Burg der Welt."
+  },
+  {
+   "title": "Das Yoshiwara",
+   "place": "Nihonbashi",
+   "story": "Das Shogunat genehmigte ein ummauertes Vergnügungsviertel, das Yoshiwara. Nach dem Brand von 1657 zog es nördlich von Asakusa, wo seine Teehäuser, Kurtisanen und Moden ein Jahrhundert lang Holzschnitte und Theaterstücke inspirierten."
+  },
+  {
+   "title": "Sankin-kōtai",
+   "place": "Edo",
+   "story": "Iemitsu befahl jedem Daimyō, jedes zweite Jahr in Edo zu leben und seine Familie dort zu lassen. Ihre großen ummauerten Residenzen rund um die Burg und ihre Prozessionen füllten die Stadt mit Samurai."
+  },
+  {
+   "title": "Sensō-ji und Asakusa",
+   "place": "Asakusa",
+   "story": "Iemitsu ließ die Haupthalle des Sensō-ji wiederaufbauen, des ältesten Tempels von Edo, gegründet 645. Pilger, Stände und Theater machten Asakusa zum beliebtesten Vergnügungsort der Stadt."
+  },
+  {
+   "title": "Der Große Meireki-Brand",
+   "place": "Edo",
+   "story": "Drei Tage lang verbrannte ein vom Wind getriebenes Feuer den größten Teil von Edo und seiner Burg. Zehntausende starben, vielleicht 100.000. Der Hauptturm wurde nie wieder aufgebaut; die Stadt wurde mit Brandschneisen neu geplant und dehnte sich über den Sumida aus."
+  },
+  {
+   "title": "Eine Stadt mit einer Million",
+   "place": "Edo",
+   "story": "Die erste Zählung des Shogunats ergab etwa 500.000 Stadtbürger; mit den Samurai hatte Edo eine Million Einwohner und war wohl die größte Stadt der Welt."
+  },
+  {
+   "title": "Hokusais Große Welle",
+   "place": "Honjo",
+   "story": "Katsushika Hokusai, geboren in Honjo jenseits des Sumida, veröffentlichte seine 36 Ansichten des Berges Fuji. Billige Farbholzschnitte von Schauspielern, Schönheiten und Landschaften waren die Volkskunst von Edo."
+  },
+  {
+   "title": "Die Schwarzen Schiffe",
+   "place": "Uraga, Einfahrt der Bucht von Edo",
+   "story": "Commodore Perrys vier amerikanische Kriegsschiffe ankerten vor Uraga und verlangten die Öffnung der japanischen Häfen. 1854 kehrte er mit mehr Schiffen zurück, und das Shogunat unterzeichnete einen Vertrag in Kanagawa."
+  },
+  {
+   "title": "Die Batterien von Odaiba",
+   "place": "Shinagawa",
+   "story": "Um fremde Schiffe von Edo fernzuhalten, baute das Shogunat binnen Monaten quadratische Inselforts, die Daiba, vor Shinagawa. Zwei sind heute inmitten des aufgeschütteten Landes von Odaiba erhalten."
+  },
+  {
+   "title": "Das Ansei-Edo-Erdbeben",
+   "place": "Edo",
+   "story": "Ein starkes Erdbeben erschütterte Edo in der Nacht. Im tief gelegenen Osten der Stadt brachen überall Brände aus, und etwa 7.000 bis 10.000 Menschen starben."
+  },
+  {
+   "title": "Edo wird Tokio",
+   "place": "Burg Edo",
+   "story": "Der letzte Shōgun gab die Macht ab, und die Burg Edo wurde kampflos übergeben. Im September benannte die neue Regierung die Stadt in Tokio um, „östliche Hauptstadt“."
+  },
+  {
+   "title": "Der Kaiser zieht nach Tokio",
+   "place": "Kaiserpalast",
+   "story": "Der junge Kaiser Meiji verließ Kyōto und machte die Burg des Shōgun zu seinem Palast. Tokio wurde die Hauptstadt des modernen Japan."
+  },
+  {
+   "title": "Japans erste Eisenbahn",
+   "place": "Shinbashi",
+   "story": "Mit britischer Hilfe gebaute und betriebene Dampfzüge fuhren die 29 km zwischen Shinbashi und Yokohama und verkürzten die Reise von einem Tagesmarsch auf weniger als eine Stunde."
+  },
+  {
+   "title": "Die Ziegelstadt Ginza",
+   "place": "Ginza",
+   "story": "Nachdem ein Brand Ginza zerstört hatte, ließ die Regierung es in Ziegelbauweise wiederaufbauen, mit Arkaden im westlichen Stil, Gaslaternen und einer breiten Allee – das Schaufenster des neuen Japan."
+  },
+  {
+   "title": "Der Rokumeikan",
+   "place": "Hibiya",
+   "story": "Nahe Hibiya wurde ein Saalbau im europäischen Stil für Bälle und Bankette eröffnet, in dem Japans Führung ausländische Diplomaten in westlicher Kleidung empfing, um gleichberechtigte Verträge zu erreichen."
+  },
+  {
+   "title": "Der Ryōunkaku",
+   "place": "Asakusa",
+   "story": "Asakusas „Zwölf Stockwerke“, ein Ziegelturm mit Japans erstem elektrischem Aufzug, wurde zum höchsten Gebäude der Stadt mit der besten Aussicht. Beim Erdbeben von 1923 wurde er zerstört."
+  },
+  {
+   "title": "Der Bahnhof Tokio",
+   "place": "Marunouchi",
+   "story": "Tatsuno Kingos Bahnhof aus rotem Backstein wurde gegenüber dem Palast eröffnet, im Herzen des neuen Geschäftsviertels Marunouchi auf ehemaligem Land der Daimyō."
+  },
+  {
+   "title": "Das Große Kantō-Erdbeben",
+   "place": "Tokio",
+   "story": "Ein Erdbeben der Stärke 7,9 ereignete sich kurz vor Mittag, als die Feuer für das Mittagessen entzündet wurden. Die folgenden Brände wüteten zwei Tage lang und zerstörten große Teile von Tokio und Yokohama; etwa 105.000 Menschen starben."
+  },
+  {
+   "title": "Asiens erste U-Bahn",
+   "place": "Ueno bis Asakusa",
+   "story": "Zwischen Ueno und Asakusa wurde eine 2,2 km lange unterirdische Linie eröffnet; aus ihr wurde die heutige Ginza-Linie. Die Menschen standen stundenlang Schlange, um mitzufahren."
+  },
+  {
+   "title": "Groß-Tokio",
+   "place": "Tokio",
+   "story": "Die Stadt Tokio gliederte 82 umliegende Städte und Dörfer ein und wuchs von 15 auf 35 Bezirke und von 2 Millionen auf mehr als 5 Millionen Einwohner."
+  },
+  {
+   "title": "Das Parlamentsgebäude",
+   "place": "Nagatachō",
+   "story": "Japans Parlament zog in sein Granitgebäude mit gestuftem Mittelturm, das nach 17 Jahren Bauzeit fertiggestellt war."
+  },
+  {
+   "title": "Die Luftangriffe auf Tokio",
+   "place": "Shitamachi",
+   "story": "In der Nacht vom 9. auf den 10. März warfen US-Bomber Brandbomben über dem hölzernen Osten der Stadt ab. Etwa 100.000 Menschen kamen ums Leben, eine Million wurden obdachlos; weitere Angriffe bis August brannten halb Tokio nieder."
+  },
+  {
+   "title": "Die Besatzung",
+   "place": "Hibiya",
+   "story": "Nach der Kapitulation Japans leitete General MacArthur die alliierte Besatzung vom Dai-ichi-Gebäude gegenüber dem Palast aus. Eine neue Verfassung machte 1947 den Kaiser zum Symbol und das Volk zum Souverän."
+  },
+  {
+   "title": "Der Tokyo Tower",
+   "place": "Shiba",
+   "story": "Ein orange-weißer, 333 m hoher Gitterturm wurde im Shiba-Park eröffnet, um Fernsehen über die Kantō-Ebene zu senden – ein Symbol des Wiederaufbaus nach dem Krieg."
+  },
+  {
+   "title": "Die Shuto-Stadtautobahn",
+   "place": "Kyōbashi",
+   "story": "Die erste aufgeständerte Stadtautobahn wurde eröffnet. Um rechtzeitig für Olympia fertig zu werden, führte man die Straßen über Flüsse und Kanäle – sogar über die Nihonbashi-Brücke."
+  },
+  {
+   "title": "Der erste Shinkansen",
+   "place": "Bahnhof Tokio",
+   "story": "Die erste Hochgeschwindigkeitsstrecke der Welt wurde neun Tage vor den Olympischen Spielen zwischen Tokio und Ōsaka eröffnet, mit 210 km/h."
+  },
+  {
+   "title": "Die Olympischen Spiele in Tokio",
+   "place": "Kasumigaoka",
+   "story": "Die ersten Olympischen Spiele in Asien wurden im Nationalstadion eröffnet, mit Tange Kenzōs Yoyogi-Sporthalle in der Nähe. Sie zeigten der Welt ein wiederaufgebautes, modernes Japan."
+  },
+  {
+   "title": "Der erste Wolkenkratzer",
+   "place": "Kasumigaseki",
+   "story": "Neue erdbebensichere Bautechnik ließ das 147 m hohe Kasumigaseki Building weit über die alte Höhengrenze von 31 m hinauswachsen und machte den Weg frei für Tokios Hochhäuser."
+  },
+  {
+   "title": "Die Blase",
+   "place": "Kabutochō",
+   "story": "Die Aktienkurse erreichten am letzten Handelstag 1989 ihren Höhepunkt, und der Boden im Zentrum Tokios soll mehr wert gewesen sein als ganz Kalifornien. Der folgende Absturz brachte ein „verlorenes Jahrzehnt“."
+  },
+  {
+   "title": "Das Rathaus von Tokio",
+   "place": "Nishi-Shinjuku",
+   "story": "Die Stadtregierung zog in Tange Kenzōs 243 m hohes Rathaus mit Zwillingstürmen, das höchste der Hochhäuser, die seit 1971 in Nishi-Shinjuku entstanden waren."
+  },
+  {
+   "title": "Die Rainbow Bridge",
+   "place": "Odaiba",
+   "story": "Eine Hängebrücke verband die Stadt mit dem neuen Hafenviertel auf dem aufgeschütteten Land von Odaiba, das als neues Stadtzentrum in der Bucht geplant war."
+  },
+  {
+   "title": "Der Sarin-Anschlag auf die U-Bahn",
+   "place": "Kasumigaseki",
+   "story": "Mitglieder der Aum-Sekte setzten in fünf Zügen der Hauptverkehrszeit, die auf Kasumigaseki zufuhren, Nervengas frei; 14 Menschen starben, Tausende wurden verletzt."
+  },
+  {
+   "title": "Roppongi Hills",
+   "place": "Roppongi",
+   "story": "Mori Building eröffnete eine „Stadt in der Stadt“ mit Büros, Wohnungen, Geschäften und einem Museum rund um den 238 m hohen Mori Tower, erbaut über einem Viertel kleiner Gassen."
+  },
+  {
+   "title": "Das Tōhoku-Erdbeben",
+   "place": "Tokio",
+   "story": "Das Erdbeben der Stärke 9,0 vor der Küste Nordostjapans ließ Tokios Hochhäuser minutenlang schwanken. Züge standen still, Millionen gingen zu Fuß nach Hause, und die Atomkatastrophe brachte monatelanges Stromsparen."
+  },
+  {
+   "title": "Der Tokyo Skytree",
+   "place": "Oshiage",
+   "story": "Der 634 m hohe Sendeturm wurde im alten Osten der Stadt eröffnet, der höchste Turm der Welt."
+  },
+  {
+   "title": "Die Olympischen Spiele in Tokio",
+   "place": "Kasumigaoka",
+   "story": "Wegen der COVID-19-Pandemie um ein Jahr verschoben, wurden die Spiele in Kuma Kengos neuem Nationalstadion eröffnet, fast ohne Zuschauer."
+  },
+  {
+   "title": "Tokio heute",
+   "place": "Großraum Tokio",
+   "story": "Im Großraum Tokio leben etwa 37 Millionen Menschen; er gilt seit Langem als größter Ballungsraum der Welt, verbunden durch das verkehrsreichste Bahnnetz der Erde."
+  }
+ ]
+}

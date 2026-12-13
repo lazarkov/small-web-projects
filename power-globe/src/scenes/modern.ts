@@ -291,9 +291,13 @@ export function september11(aspect: number): EventScene {
       beamMat.opacity = 0.32 * tribute * (0.92 + 0.08 * Math.sin(t * 7));
       tileMat.opacity = 0.9 * tribute;
       const c = smooth(0, 8.5, t);
-      // Close, from across the Hudson, the skyline filling the frame.
-      camera.position.set(-24 + 6 * c, 7 + 4 * c, 18 - 4 * c);
-      camera.lookAt(2, 11 + 8 * tribute, -24);
+      // Close, from across the Hudson, the skyline filling the frame; for the
+      // Tribute the camera settles low by the water, the lit skyline along the
+      // bottom of the frame and the beams rising over it.
+      // The move starts in the dark between morning and night, so it eases rather than jumps.
+      const low = smooth(4.2, 8.0, t);
+      camera.position.set(-24 + 6 * c + 6 * low, 7 + 4 * c - 8.5 * low, 18 - 4 * c + 30 * low);
+      camera.lookAt(2, 11 + 7.5 * low, -24);
     },
   };
 }

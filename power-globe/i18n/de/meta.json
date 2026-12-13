@@ -1032,5 +1032,15 @@
    "description": "Die Geschichte Spaniens auf einem 3D-Globus: römisches Hispanien, al-Andalus, Reconquista, 1492, die Armada, das Goldene Zeitalter, Bürgerkrieg, Franco und Demokratie.",
    "intro": "Verfolgen Sie die Geschichte Spaniens auf einem 3D-Globus, mit Königreichen und Weltreich im Wandel der Jahrhunderte: das römische Hispanien und das Aquädukt von Segovia, die Westgoten, die muslimische Eroberung von 711 und das Kalifat von Córdoba, Covadonga und die Reconquista, El Cid, Las Navas de Tolosa und die Alhambra, Ferdinand und Isabella, der Fall Granadas und die Reise des Kolumbus 1492, Karl V. und ein Reich, in dem die Sonne nie unterging, die Spanische Armada, Cervantes, Velázquez und das Goldene Zeitalter, die Bourbonen, Goya und der Unabhängigkeitskrieg gegen Napoleon, der Verlust Amerikas, die Zweite Republik und der Spanische Bürgerkrieg, Francos Diktatur, der Übergang zur Demokratie und die Olympischen Spiele in Barcelona – mit seinen Königen, Kalifen, Diktatoren und Ministerpräsidenten."
   }
+ },
+ "tokyo": {
+  "title": "Geschichte Tokios",
+  "summary": "Von Ōta Dōkans Burg und der Tokugawa-Hauptstadt Edo über die Brände, das Erdbeben, den Krieg und die Olympischen Spiele bis zur größten Metropole der Welt – in 3D.",
+  "span": "1457 – heute",
+  "seo": {
+   "titleTag": "Geschichte Tokios: interaktive 3D-Stadt von Edo bis heute",
+   "description": "Sehen Sie Tokio in 3D wachsen: von der Burg Edo und der Stadt der Tokugawa über Meiji, das Erdbeben 1923 und den Krieg bis zu Olympia 1964, Skytree und Skyline.",
+   "intro": "Eine interaktive 3D-Geschichte Tokios. Sie beginnt mit der Burg, die Ōta Dōkan 1457 über einer sumpfigen Bucht errichtete, und folgt der Tokugawa-Hauptstadt Edo, einer Stadt mit einer Million Menschen, durch Brände, Erdbeben und Krieg bis zur Megastadt mit 37 Millionen Einwohnern."
+  }
  }
 }

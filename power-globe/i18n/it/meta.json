@@ -1032,5 +1032,15 @@
    "description": "La storia della Spagna in 3D: la Hispania romana, al-Andalus, la Reconquista, il 1492, l'Armada, il Siglo de Oro, la guerra civile, Franco e la democrazia.",
    "intro": "Segui la storia della Spagna su un globo 3D, con i suoi regni e il suo impero che cambiano nei secoli: la Hispania romana e l'acquedotto di Segovia, i Visigoti, la conquista musulmana del 711 e il Califfato di Cordova, Covadonga e la Reconquista, il Cid, Las Navas de Tolosa e l'Alhambra, Ferdinando e Isabella, la caduta di Granada e il viaggio di Colombo del 1492, Carlo V e un impero su cui non tramontava mai il sole, l'Invincibile Armata, Cervantes, Velázquez e il Siglo de Oro, i Borbone, Goya e la guerra contro Napoleone, la perdita delle Americhe, la Seconda Repubblica e la guerra civile spagnola, la dittatura di Franco, la transizione alla democrazia e le Olimpiadi di Barcellona - con i suoi re, califfi, dittatori e primi ministri."
   }
+ },
+ "tokyo": {
+  "title": "Storia di Tokyo",
+  "summary": "Dal castello di Ōta Dōkan e dalla Edo capitale dei Tokugawa agli incendi, al terremoto, alla guerra, alle Olimpiadi e alla più grande metropoli del mondo - in 3D.",
+  "span": "1457 – oggi",
+  "seo": {
+   "titleTag": "Storia di Tokyo: la città in 3D da Edo a oggi",
+   "description": "Guarda Tokyo crescere in 3D: dal castello di Edo e la città dei Tokugawa all'era Meiji, al terremoto del 1923 e alla guerra, alle Olimpiadi del 1964 e allo Skytree.",
+   "intro": "Una storia interattiva di Tokyo in 3D. Comincia con il castello che Ōta Dōkan costruì sopra un'insenatura paludosa nel 1457 e segue Edo, la capitale dei Tokugawa e città di un milione di abitanti, attraverso incendi, terremoti e guerre fino alla megalopoli di 37 milioni di persone."
+  }
  }
 }

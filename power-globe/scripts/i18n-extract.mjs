@@ -57,6 +57,10 @@ for (const f of [...sourceFiles(join(ROOT, 'src')), join(ROOT, 'scripts', 'seo-p
 }
 // The sciences' names (a discovery's field, a scientist's), shown through t().
 for (const p of ['public/data/science/discoveries.json', 'public/data/science/people.json']) for (const x of read(p)) if (x.field) ui.add(x.field);
+// Tokyo's map labels (wards, districts, landmarks, rivers), shown through t() by its label layer.
+for (const m of readFileSync(join(ROOT, 'src', 'tokyo', 'layers', 'labels.ts'), 'utf8').matchAll(/\bname: '([^']+)'/g)) ui.add(m[1]);
+for (const x of read('public/data/tokyo/districts.json')) ui.add(x.name);
+for (const r of read('public/data/tokyo/land.json').rivers ?? []) if (r.name) ui.add(r.name);
 write('ui.json', Object.fromEntries([...ui].filter(Boolean).sort().map((s) => [s, s])));
 
 // ------------------------------------------------------------ timeline metadata
@@ -80,7 +84,7 @@ for (const m of metaMod.ALL_META) {
 write('meta.json', meta);
 
 // ------------------------------------------------------------ content
-for (const h of read('src/timelines/history-index.json')) {
+for (const h of [...read('src/timelines/history-index.json'), read('src/timelines/tokyo-index.json')]) {
   const d = read(`public/data/history/${h.id}.json`);
   write(`history/${h.id}.json`, {
     leaders: d.leaders.map(([name, role]) => [name, role]),

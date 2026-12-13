@@ -1032,5 +1032,15 @@
    "description": "Historia de España en un globo 3D: la Hispania romana, al-Ándalus, la Reconquista, 1492, la Armada, el Siglo de Oro, la Guerra Civil, Franco y la democracia.",
    "intro": "Sigue la historia de España en un globo 3D, con sus reinos y su imperio cambiando a lo largo de los siglos: la Hispania romana y el acueducto de Segovia, los visigodos, la conquista musulmana de 711 y el Califato de Córdoba, Covadonga y la Reconquista, el Cid, las Navas de Tolosa y la Alhambra, los Reyes Católicos, la caída de Granada y el viaje de Colón de 1492, Carlos V y un imperio donde nunca se ponía el sol, la Armada Invencible, Cervantes, Velázquez y el Siglo de Oro, los Borbones, Goya y la guerra contra Napoleón, la pérdida de América, la Segunda República y la Guerra Civil española, la dictadura de Franco, la Transición a la democracia y los Juegos Olímpicos de Barcelona, con sus reyes, califas, dictadores y presidentes del Gobierno."
   }
+ },
+ "tokyo": {
+  "title": "Historia de Tokio",
+  "summary": "Del castillo de Ōta Dōkan y Edo, la capital de los Tokugawa, a los incendios, el terremoto, la guerra, los Juegos Olímpicos y la mayor metrópolis del mundo, en 3D.",
+  "span": "1457 – hoy",
+  "seo": {
+   "titleTag": "Historia de Tokio: la ciudad en 3D, de Edo a hoy",
+   "description": "Mira crecer Tokio en 3D: del castillo de Edo y la ciudad Tokugawa a la era Meiji, el terremoto de 1923, la guerra, los Juegos de 1964 y el Skytree de hoy.",
+   "intro": "Una historia interactiva de Tokio en 3D. Empieza con el castillo que Ōta Dōkan construyó en 1457 sobre una ensenada pantanosa y sigue a Edo, la capital de los Tokugawa y una ciudad de un millón de habitantes, a través de incendios, terremotos y guerras hasta la megaciudad de 37 millones de personas."
+  }
  }
 }

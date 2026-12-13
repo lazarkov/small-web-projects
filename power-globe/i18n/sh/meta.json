@@ -1032,5 +1032,15 @@
    "description": "Pratite samuraje na 3D globusu: Taira i Minamoto, šoguni, mongolske invazije, zaraćene države, Sekigahara, 47 ronina i Sacumska pobuna.",
    "intro": "Hronologija samuraja na 3D globusu, od prvih provincijskih ratnika iz doba Hejan i suparništva Taire i Minamota u ratu Genpei, kod Iči-no-Tanija i Dan-no-ure, do Minamota no Joritoma, prvog šoguna, i šogunata Kamakura koji se suočio s mongolskim invazijama. Pratite Ašikage, rat Onin i daimjoe doba Sengoku - Takedu Šingena i Uesugija Kenšina kod Kavanakadžime, puške Ode Nobunage kod Nagašina, incident u Honno-džiju, Hidejošijev lov na mačeve i pobedu Tokugave Iejasua kod Sekigahare - zatim dugi mir doba Edo, 47 ronina, Musašija i Hagakure, sve do rata Bošin, zabrane mačeva 1876. i poslednjeg otpora Saiga Takamorija na Široijami 1877."
   }
+ },
+ "tokyo": {
+  "title": "Istorija Tokija",
+  "summary": "Od zamka Ote Dokana i Eda, prestonice Tokugava, preko požara, zemljotresa, rata i Olimpijskih igara do najveće metropole sveta - u 3D.",
+  "span": "1457 – danas",
+  "seo": {
+   "titleTag": "Istorija Tokija: interaktivna 3D lenta vremena od Eda do danas",
+   "description": "Gledajte kako Tokio raste u 3D, od zamka Edo i grada Tokugava preko doba Meidži, zemljotresa 1923. i rata do Olimpijskih igara 1964, Skajtrija i današnjih nebodera.",
+   "intro": "Interaktivna 3D istorija Tokija. Počinje zamkom koji je Ota Dokan 1457. podigao iznad močvarnog zaliva i prati Edo, prestonicu Tokugava i grad od milion ljudi, kroz požare, zemljotrese i rat sve do megalopolisa od 37 miliona stanovnika."
+  }
  }
 }

@@ -656,6 +656,16 @@
    "intro": "An interactive timeline of German history: the Germanic tribes and Rome, Charlemagne and the Holy Roman Empire, the Reformation and the Thirty Years’ War, Prussia and Frederick the Great, unification under Bismarck, the First World War, the Weimar Republic, Nazi Germany and the Second World War, the Berlin Wall and reunification. Its emperors, kings and chancellors are shown across their years in power."
   }
  },
+ "tokyo": {
+  "title": "History of Tokyo",
+  "summary": "From Ōta Dōkan’s castle and the Tokugawa capital of Edo to the fires, the earthquake, the war, the Olympics and the world’s largest metropolis - in 3D.",
+  "span": "1457 – today",
+  "seo": {
+   "titleTag": "History of Tokyo: Interactive 3D City Timeline from Edo to Today",
+   "description": "Watch Tokyo grow in 3D, from Edo Castle and the Tokugawa city through Meiji, the 1923 earthquake and the war to the 1964 Olympics, the Skytree and the skyline of today.",
+   "intro": "An interactive 3D history of Tokyo. It starts with the castle Ōta Dōkan built above a marshy inlet in 1457 and follows the Tokugawa capital of Edo, a city of a million people, through fire, earthquake and war to the megacity of 37 million."
+  }
+ },
  "france": {
   "title": "History of France",
   "summary": "From Greek Massalia and Roman Gaul through Charlemagne, Joan of Arc, Versailles, the Revolution and Napoleon to two world wars and the Fifth Republic - with its kings, emperors and presidents.",

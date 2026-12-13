@@ -1,4 +1,4 @@
-import { isEnglish, num, t } from '../i18n';
+import { isEnglish, LANG, num, t } from '../i18n';
 
 /**
  * The numbers behind the Tokyo panel: population, built-up area, the tallest
@@ -87,6 +87,8 @@ export function at(s: Series, year: number): number {
 
 /** 14,180,000 -> "14.2 million"; 600,000 -> "600,000". */
 export function people(n: number): string {
+  // Chinese and Japanese count in 万 (10^4): 1420万, not 14.2百万.
+  if ((LANG === 'zh' || LANG === 'ja') && n >= 1e4) return `${num(Math.round(n / (n >= 1e7 ? 1e5 : 1e4)) * (n >= 1e7 ? 10 : 1))}万`;
   if (n >= 1e6) return t('{n} million', { n: isEnglish ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) : num(n / 1e6, n >= 1e7 ? 1 : 2) });
   const r = n >= 1e5 ? Math.round(n / 1e4) * 1e4 : n >= 1e4 ? Math.round(n / 1e3) * 1e3 : Math.round(n / 100) * 100;
   return num(r);
