@@ -41,6 +41,36 @@ const CHOICES: (Pic & { id: string; blurb: string })[] = [
     image: 'history/tokyo/1958-tokyo-tower.jpg', alt: t('Tokyo Tower'),
     credit: 'Akonnchiroll · CC BY-SA 4.0',
   },
+  {
+    id: 'new-york', blurb: t('From a Dutch fort to the city of skyscrapers'),
+    image: 'history/new-york/1931-the-empire-state-building.jpg', alt: t('The Empire State Building'),
+    credit: 'Sam Valadi · Public domain',
+  },
+  {
+    id: 'paris', blurb: t('From Roman Lutetia to the Eiffel Tower'),
+    image: 'history/paris/1889-the-eiffel-tower.jpg', alt: t('The Eiffel Tower'),
+    credit: 'Benh LIEU SONG · Public domain',
+  },
+  {
+    id: 'london', blurb: t('Two thousand years on the Thames'),
+    image: 'history/london/1894-tower-bridge.jpg', alt: t('Tower Bridge at dawn'),
+    credit: 'Fuzzypiggy · CC BY-SA 3.0',
+  },
+  {
+    id: 'san-francisco', blurb: t('From the Gold Rush to the Golden Gate'),
+    image: 'history/san-francisco/1937-the-golden-gate-bridge.jpg', alt: t('The Golden Gate Bridge'),
+    credit: 'Frank Schulenburg · CC BY-SA 4.0',
+  },
+  {
+    id: 'los-angeles', blurb: t('From a Spanish pueblo to a city of 4 million'),
+    image: 'history/los-angeles/1935-griffith-observatory.jpg', alt: t('Griffith Observatory'),
+    credit: 'Matthew Field · CC BY 2.5',
+  },
+  {
+    id: 'shanghai', blurb: t('From a walled town to the towers of Pudong'),
+    image: 'history/shanghai/2025-shanghai-today.jpg', alt: t('The Pudong skyline across the Huangpu'),
+    credit: 'xiquinhosilva · CC BY 2.0',
+  },
 ];
 
 /** [month, day, year, title, timeline id, event slug, image] - see scripts/on-this-day.ts. */
