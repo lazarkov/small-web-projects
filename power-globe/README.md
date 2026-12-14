@@ -492,7 +492,7 @@ works the same.
 | Event | When | Parameters |
 | --- | --- | --- |
 | `page_view` | each load (automatic) | |
-| `timeline_load` / `timeline_load_failed` | a timeline is ready / fails | `load_ms`, `start_year` |
+| `timeline_load` / `timeline_load_failed` | a timeline is ready / fails | `load_ms`, `start_year`, `quality` |
 | `picker_landing`, `picker_open`, `picker_close` | the timeline picker | |
 | `search` | typing pauses in the picker | `search_term`, `results` |
 | `timeline_select` | a timeline is chosen | `selected_timeline`, `from_timeline`, `method`, `search_term` |
@@ -504,6 +504,10 @@ works the same.
 | `story_person_click`, `image_credit_click` | links on a card | `person`, `license` |
 | `country_select`, `person_select`, `leader_select`, `detail_close` | choosing in each timeline | name, `year`, `from` |
 | `info_open`, `info_close`, `table_view`, `auto_rotate`, `key_shortcut` | controls | |
+| `home_recommend`, `home_load_more` | the home page's five picks for the visitor's country, and "more" | `audience`, `picks`, `shown` |
+| `settings_open`, `language_change` | the gear menu | `from`, `to` |
+| `quality_change`, `quality_probe` | low / medium / high graphics: chosen, or stepped down on the first visit | `from`, `to`, `auto`, `fps` |
+| `city_night`, `city_north`, `city_reset_view` | the 3D cities' controls (`timeline_id` says which city) | `on`, `year`, `heading` |
 | `ui_click` | every button, link or input clicked | `control`, `link_url` |
 | `exception` | uncaught errors | `description` |
 

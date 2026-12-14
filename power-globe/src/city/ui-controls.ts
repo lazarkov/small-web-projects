@@ -69,7 +69,7 @@ export function setupCityControls(opts: { stage: CityStage; overview?: CityView 
     night.setAttribute('aria-label', label);
     night.title = label;
     night.setAttribute('aria-pressed', String(isNight));
-    track('tokyo_night', { on: isNight ? 1 : 0, year: Math.round(stage.shownYear) });
+    track('city_night', { on: isNight ? 1 : 0, year: Math.round(stage.shownYear) });
   });
 
   // ------------------------------------------------ camera
@@ -83,12 +83,12 @@ export function setupCityControls(opts: { stage: CityStage; overview?: CityView 
     return { at: toLonLat(tg.x, tg.z), distance, heading, pitch };
   };
   home.addEventListener('click', () => {
-    track('tokyo_reset_view', { year: Math.round(stage.shownYear) });
+    track('city_reset_view', { year: Math.round(stage.shownYear) });
     void stage.fly(opts.overview ?? { at: ORIGIN, distance: 2600, heading: 330, pitch: 48 }, 1800);
   });
   compass.addEventListener('click', () => {
     const v = view();
-    track('tokyo_north', { heading: Math.round(v.heading) });
+    track('city_north', { heading: Math.round(v.heading) });
     void stage.fly({ ...v, heading: 0 }, 800);
   });
 

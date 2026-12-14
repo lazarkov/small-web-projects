@@ -55,9 +55,10 @@ export interface CityLayer {
   update?(t: number, dt: number): void;
   /**
    * A card's moment, if this layer acts it out (e.g. 'meireki-fire'): start it.
-   * Returns true if handled. The stage calls every layer with the card's moment id.
+   * Returns true if handled - or, better, how many seconds it runs, so the tour keeps the card up until it
+   * has finished. The stage calls every layer with the card's moment id.
    */
-  moment?(id: string): boolean;
+  moment?(id: string): boolean | number;
   /** End a running moment (a card without one is showing). */
   endMoment?(): void;
   dispose?(): void;

@@ -121,7 +121,11 @@ export function cityTimeline(cfg: CityTimelineConfig): TimelineDef {
         if (isNight) easeNight(1);
         else if (stop && nightCard) easeNight(0);
         if (stop) nightCard = isNight;
-        if (m) stage.moment(m);
+        if (m) {
+          // The card stays up until the moment has played out (the tour arms its timer just after this).
+          const secs = stage.moment(m);
+          if (secs > 0) setTimeout(() => tour.holdAtLeast(Math.min(secs, 25) * 1000 + 1500));
+        }
         else if (stop) stage.endMoment();
       };
       tour.setStops(

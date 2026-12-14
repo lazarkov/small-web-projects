@@ -712,7 +712,7 @@ export function momentsLayer(opts: MomentsOptions): CityLayer {
       run = make(kit);
       runT0 = clock;
       runYear = year;
-      return true;
+      return run.end;
     },
     endMoment() {
       stop();

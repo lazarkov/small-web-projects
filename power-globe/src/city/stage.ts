@@ -209,10 +209,14 @@ export class CityStage {
     this.nightLevel = Math.max(0, Math.min(1, v));
   }
 
-  /** A card's moment: whichever layer knows it acts it out. */
-  moment(id: string): void {
+  /** A card's moment: whichever layer knows it acts it out. Returns how many seconds it runs (0 if unknown). */
+  moment(id: string): number {
     this.endMoment();
-    for (const l of this.layers) if (l.moment?.(id)) return;
+    for (const l of this.layers) {
+      const r = l.moment?.(id);
+      if (r) return typeof r === 'number' ? r : 0;
+    }
+    return 0;
   }
   /** End whatever moment is running (the next card has none). */
   endMoment(): void {
