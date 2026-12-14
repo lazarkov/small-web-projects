@@ -1,0 +1,414 @@
+{
+ "leaders": [
+  [
+   "José Joaquín Moraga",
+   "Commander, founder of the Presidio"
+  ],
+  [
+   "Francisco Palóu",
+   "Founding priest of Mission Dolores"
+  ],
+  [
+   "Francisco de Haro",
+   "First alcalde of Yerba Buena"
+  ],
+  [
+   "Washington Allon Bartlett",
+   "Alcalde (renamed the town San Francisco)"
+  ],
+  [
+   "John W. Geary",
+   "Alcalde, then first mayor"
+  ],
+  [
+   "Charles James Brenham",
+   "Mayor"
+  ],
+  [
+   "Stephen Randall Harris",
+   "Mayor"
+  ],
+  [
+   "Charles James Brenham",
+   "Mayor"
+  ],
+  [
+   "Cornelius Kingsland Garrison",
+   "Mayor"
+  ],
+  [
+   "Stephen Palfrey Webb",
+   "Mayor"
+  ],
+  [
+   "James Van Ness",
+   "Mayor"
+  ],
+  [
+   "Ephraim Willard Burr",
+   "President of the Board of Supervisors"
+  ],
+  [
+   "Henry F. Teschemacher",
+   "President of the Board of Supervisors"
+  ],
+  [
+   "Henry P. Coon",
+   "President of the Board of Supervisors"
+  ],
+  [
+   "Frank McCoppin",
+   "Mayor"
+  ],
+  [
+   "Thomas H. Selby",
+   "Mayor"
+  ],
+  [
+   "William Alvord",
+   "Mayor"
+  ],
+  [
+   "James Otis",
+   "Mayor"
+  ],
+  [
+   "Andrew Jackson Bryant",
+   "Mayor"
+  ],
+  [
+   "Isaac Smith Kalloch",
+   "Mayor"
+  ],
+  [
+   "Maurice Carey Blake",
+   "Mayor"
+  ],
+  [
+   "Washington Bartlett",
+   "Mayor"
+  ],
+  [
+   "Edward B. Pond",
+   "Mayor"
+  ],
+  [
+   "George Henry Sanderson",
+   "Mayor"
+  ],
+  [
+   "Levi Richard Ellert",
+   "Mayor"
+  ],
+  [
+   "Adolph Sutro",
+   "Mayor"
+  ],
+  [
+   "James D. Phelan",
+   "Mayor"
+  ],
+  [
+   "Eugene Schmitz",
+   "Mayor"
+  ],
+  [
+   "Edward Robeson Taylor",
+   "Mayor"
+  ],
+  [
+   "P. H. McCarthy",
+   "Mayor"
+  ],
+  [
+   "James Rolph",
+   "Mayor"
+  ],
+  [
+   "Angelo Rossi",
+   "Mayor"
+  ],
+  [
+   "Roger Lapham",
+   "Mayor"
+  ],
+  [
+   "Elmer Robinson",
+   "Mayor"
+  ],
+  [
+   "George Christopher",
+   "Mayor"
+  ],
+  [
+   "John Shelley",
+   "Mayor"
+  ],
+  [
+   "Joseph Alioto",
+   "Mayor"
+  ],
+  [
+   "George Moscone",
+   "Mayor"
+  ],
+  [
+   "Dianne Feinstein",
+   "Mayor"
+  ],
+  [
+   "Art Agnos",
+   "Mayor"
+  ],
+  [
+   "Frank Jordan",
+   "Mayor"
+  ],
+  [
+   "Willie Brown",
+   "Mayor"
+  ],
+  [
+   "Gavin Newsom",
+   "Mayor"
+  ],
+  [
+   "Ed Lee",
+   "Mayor"
+  ],
+  [
+   "Mark Farrell",
+   "Mayor"
+  ],
+  [
+   "London Breed",
+   "Mayor"
+  ],
+  [
+   "Daniel Lurie",
+   "Mayor"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Anza at the Golden Gate",
+   "place": "The Golden Gate",
+   "story": "For thousands of years the Yelamu, a people of the Ohlone, lived by the bay in small villages, fishing and gathering shellfish, acorns and seeds. In March 1776 Juan Bautista de Anza, leading settlers overland from Mexico, climbed the white cliff at the mouth of the bay and chose it for a fort, and a spot by a lagoon inland for a mission."
+  },
+  {
+   "title": "Mission Dolores",
+   "place": "Mission Dolores",
+   "story": "Father Francisco Palóu said the first mass beside the Laguna de los Dolores five days before the Declaration of Independence. The mission, dedicated to Saint Francis, drew in the Ohlone of the bay, many of whom died of new diseases. Its adobe church, finished in 1791, is the oldest building in the city."
+  },
+  {
+   "title": "The Presidio",
+   "place": "The Presidio",
+   "story": "Lieutenant José Joaquín Moraga founded the Presidio, a walled square of adobe and timber, the northernmost outpost of the Spanish empire on the Pacific. It stayed a fort under Spain, Mexico and the United States for 218 years."
+  },
+  {
+   "title": "Yerba Buena",
+   "place": "Yerba Buena Cove",
+   "story": "Under Mexican rule, the English sailor William Richardson put up the first house, a tent of redwood posts and a ship’s sail, above a sheltered cove on the bay. A trading village named for the wild mint on its hills, Yerba Buena, grew around it."
+  },
+  {
+   "title": "The Stars and Stripes over Yerba Buena",
+   "place": "Portsmouth Square",
+   "story": "During the Mexican–American War, Captain John B. Montgomery of the USS Portsmouth landed and raised the American flag over the plaza without a shot. The plaza still bears his ship’s name."
+  },
+  {
+   "title": "Yerba Buena becomes San Francisco",
+   "place": "Yerba Buena",
+   "story": "The town’s alcalde, Washington Bartlett, renamed it after the bay, San Francisco. That spring the town census counted 459 people, and a surveyor laid out its first streets in a grid that ignored the hills."
+  },
+  {
+   "title": "“Gold from the American River!”",
+   "place": "Portsmouth Square",
+   "story": "Gold had been found at Sutter’s Mill in January. In May the merchant Samuel Brannan walked through the town holding up a bottle of gold dust. Within weeks most men had left for the diggings."
+  },
+  {
+   "title": "The Gold Rush",
+   "place": "Yerba Buena Cove",
+   "story": "Ships from all over the world crowded into the cove, and their crews deserted for the goldfields; hundreds of ships lay abandoned, a forest of masts. In a year the town of tents and shacks grew to some 25,000 people, and some of the ships became stores, a hotel and even a jail."
+  },
+  {
+   "title": "A city in a new state",
+   "place": "Portsmouth Square",
+   "story": "San Francisco was incorporated as a city, with John W. Geary as its first mayor, and in September California became the 31st state. The news arrived by steamer in October and the city celebrated for days."
+  },
+  {
+   "title": "The great fire of 1851",
+   "place": "Portsmouth Square",
+   "story": "The wooden city burned six times between 1849 and 1851. The worst fire broke out late on 3 May 1851 and burned through the night, destroying some 2,000 buildings in the heart of town. Each time the city was rebuilt, more and more in brick and iron."
+  },
+  {
+   "title": "Filling the cove",
+   "place": "Montgomery Street",
+   "story": "Sand from the dunes and hills was dumped into Yerba Buena Cove, between wharves built far out into the water. The shore moved east from Montgomery Street by several blocks, burying old ships under what became the Financial District."
+  },
+  {
+   "title": "Golden Gate Park",
+   "place": "Golden Gate Park",
+   "story": "The city set aside a strip of windswept sand dunes, the “Outside Lands”, for a park. William Hammond Hall and later John McLaren planted it with grass, trees and windbreaks until it became a green park larger than New York’s Central Park."
+  },
+  {
+   "title": "The first cable car",
+   "place": "Clay Street",
+   "story": "Andrew Hallidie’s cable car first ran down Clay Street from Jones at dawn on 2 August 1873, gripping a cable that ran under the street. Cable lines soon climbed Nob Hill, where the railroad and silver millionaires built their mansions."
+  },
+  {
+   "title": "The Palace Hotel",
+   "place": "Market Street",
+   "story": "The banker William Ralston’s Palace Hotel opened on Market Street, at seven storeys and 755 rooms one of the largest hotels in the world, with a glass-roofed court where carriages drove in. Ralston did not live to see it: his bank had failed weeks earlier."
+  },
+  {
+   "title": "Chinatown and the Exclusion Act",
+   "place": "Chinatown",
+   "story": "Chinese workers had come for the gold and built the railroads, and Chinatown was the largest Chinese community outside Asia. Amid anti-Chinese agitation in the city, Congress barred Chinese labourers from entering the United States; the law lasted until 1943."
+  },
+  {
+   "title": "The Victorian city",
+   "place": "Alamo Square",
+   "story": "Builders covered the western hills with rows of wooden Victorian houses, with bay windows and ornate trim made in the city’s mills. Matthew Kavanaugh’s row on Alamo Square, built in the 1890s, is now the most photographed of the “Painted Ladies”."
+  },
+  {
+   "title": "The Sutro Baths",
+   "place": "Lands End",
+   "story": "Adolph Sutro, the millionaire who was now mayor, opened a vast glass-roofed bathhouse on the ocean shore below his Cliff House, with seven pools filled by the tides. Steam trains and streetcars brought crowds out to the beach."
+  },
+  {
+   "title": "The Ferry Building",
+   "place": "The Embarcadero",
+   "story": "A new ferry terminal with a 75 m clock tower opened at the foot of Market Street. Before the bridges, some 50,000 people a day crossed the bay through it, making it one of the busiest terminals in the world."
+  },
+  {
+   "title": "The earthquake and fire",
+   "place": "San Francisco",
+   "story": "At 5:12 in the morning on 18 April a great earthquake on the San Andreas Fault shook the city for about a minute. Broken water mains left firefighters helpless, and fires burned for three days across 490 city blocks, from the waterfront to Van Ness Avenue. About 3,000 people died and more than half the city was left homeless."
+  },
+  {
+   "title": "The Muni",
+   "place": "Geary Street",
+   "story": "Mayor James Rolph drove the first streetcar of the Municipal Railway up Geary Street, the first big-city transit line in the United States owned by the public. The city had been rebuilt in six years."
+  },
+  {
+   "title": "The Panama–Pacific Exposition",
+   "place": "The Marina",
+   "story": "To celebrate the Panama Canal and its own rebirth, the city built a world’s fair on filled marshland by the bay. Nearly 19 million visitors came; at night floodlights lit the Tower of Jewels, hung with 100,000 glittering cut-glass gems. Only Bernard Maybeck’s Palace of Fine Arts was kept."
+  },
+  {
+   "title": "City Hall",
+   "place": "Civic Center",
+   "story": "The old City Hall had crumbled in 1906. The new one, by Arthur Brown Jr., opened in the Civic Center with a dome taller than the Capitol’s in Washington."
+  },
+  {
+   "title": "Coit Tower",
+   "place": "Telegraph Hill",
+   "story": "A fluted concrete tower rose on Telegraph Hill, paid for by Lillie Hitchcock Coit, who had loved the city’s firemen. Inside, artists painted murals of California life for a New Deal arts programme."
+  },
+  {
+   "title": "Alcatraz",
+   "place": "Alcatraz Island",
+   "story": "The army’s old island prison in the bay became a federal penitentiary for the most dangerous prisoners, among them Al Capone. Cold currents made escape all but impossible; it closed in 1963."
+  },
+  {
+   "title": "The waterfront strike",
+   "place": "The Embarcadero",
+   "story": "Dockworkers led by Harry Bridges struck the ports of the West Coast. After a day of clashes with police on the waterfront, the city’s unions held a four-day general strike. The dockers won union hiring halls."
+  },
+  {
+   "title": "The Bay Bridge",
+   "place": "Yerba Buena Island",
+   "story": "The longest bridge in the world opened between San Francisco and Oakland, two suspension spans, a tunnel through Yerba Buena Island and a cantilever to the east shore. Trains of the Key System ran across it until 1958."
+  },
+  {
+   "title": "The Golden Gate Bridge",
+   "place": "The Golden Gate",
+   "story": "Joseph Strauss’s bridge spanned the Golden Gate, its 1,280 m main span the longest in the world. On opening day 200,000 people walked across, and it was painted in “International Orange” to stand out in the fog."
+  },
+  {
+   "title": "Treasure Island",
+   "place": "Treasure Island",
+   "story": "A flat island was built in the bay from dredged sand next to Yerba Buena Island, for a world’s fair celebrating the two new bridges. It was meant to become the city’s airport; instead the navy took it over in the war."
+  },
+  {
+   "title": "The United Nations Charter",
+   "place": "War Memorial, Civic Center",
+   "story": "Delegates of fifty nations met in the War Memorial Opera House for two months as the war in Europe ended. On 26 June they signed the Charter of the United Nations in the Veterans Building next door."
+  },
+  {
+   "title": "The Beats and “Howl”",
+   "place": "North Beach",
+   "story": "Lawrence Ferlinghetti, of the City Lights bookstore in North Beach, was tried for publishing Allen Ginsberg’s poem “Howl”. The judge ruled it was not obscene, and North Beach’s coffee houses became the home of the Beat Generation."
+  },
+  {
+   "title": "The Embarcadero Freeway",
+   "place": "The Embarcadero",
+   "story": "A double-decked freeway was built along the waterfront, cutting the Ferry Building off from Market Street. Angry residents stopped the city’s other planned freeways in the “freeway revolt”."
+  },
+  {
+   "title": "The Summer of Love",
+   "place": "Haight-Ashbury",
+   "story": "After the Human Be-In in Golden Gate Park that January, some 100,000 young people came to Haight-Ashbury for music, protest and a new counterculture. The Grateful Dead and Jefferson Airplane played in the neighbourhood."
+  },
+  {
+   "title": "The occupation of Alcatraz",
+   "place": "Alcatraz Island",
+   "story": "Eighty-nine Native American activists, calling themselves Indians of All Tribes, landed on the empty prison island and claimed it by treaty. They stayed 19 months, and the protest helped to change federal policy towards tribes."
+  },
+  {
+   "title": "The Transamerica Pyramid",
+   "place": "Financial District",
+   "story": "William Pereira’s 260 m pyramid, much criticised at first, rose on the site of the old Montgomery Block. It became the symbol of the city’s new skyline of towers, the “Manhattanization” many residents fought."
+  },
+  {
+   "title": "BART under the bay",
+   "place": "Embarcadero to West Oakland",
+   "story": "Trains of the new Bay Area Rapid Transit began running through the Transbay Tube, laid in sections in a trench on the floor of the bay. It linked the city’s Market Street subway with Oakland and the East Bay."
+  },
+  {
+   "title": "Moscone and Milk",
+   "place": "City Hall",
+   "story": "Harvey Milk of the Castro, one of the first openly gay elected officials in the country, and Mayor George Moscone were assassinated in City Hall by a former supervisor. That night tens of thousands marched by candlelight from the Castro to City Hall."
+  },
+  {
+   "title": "The Loma Prieta earthquake",
+   "place": "The Marina",
+   "story": "At 5:04 pm on 17 October, as the World Series was about to begin at Candlestick Park, an earthquake south of the city shook the bay. In the Marina, built on fill, houses sank and burned, part of the Bay Bridge fell in, and the city went dark that night. 63 people died in the region."
+  },
+  {
+   "title": "The waterfront reopens",
+   "place": "The Embarcadero",
+   "story": "The earthquake had damaged the Embarcadero Freeway, and the city tore it down. The waterfront became a palm-lined boulevard with a streetcar, and the Ferry Building was restored as a food market."
+  },
+  {
+   "title": "The dot-com boom",
+   "place": "South of Market",
+   "story": "Internet start-ups filled the old warehouses South of Market, rents soared and the new Pacific Bell Park opened on the bay. The bubble burst in 2000-01, but the next tech boom made the city the home of companies like Twitter, Uber and Salesforce."
+  },
+  {
+   "title": "Weddings at City Hall",
+   "place": "City Hall",
+   "story": "Mayor Gavin Newsom had the city issue marriage licences to same-sex couples, and some 4,000 couples married at City Hall in a month before the courts stopped it. Same-sex marriage became law in California in 2013 and across the country in 2015."
+  },
+  {
+   "title": "The Bay Lights",
+   "place": "The Bay Bridge",
+   "story": "Leo Villareal’s 25,000 LED lights on the cables of the Bay Bridge’s western span were switched on, in ever-changing patterns visible from the city. That autumn the new eastern span, a single-tower suspension bridge, replaced the cantilever damaged in 1989."
+  },
+  {
+   "title": "Salesforce Tower",
+   "place": "Transbay",
+   "story": "The 326 m Salesforce Tower became the tallest building in the city, beside the new Salesforce Transit Center with its rooftop park. At night an LED artwork plays across its crown."
+  },
+  {
+   "title": "Shelter in place",
+   "place": "San Francisco",
+   "story": "San Francisco and five Bay Area counties issued the first stay-at-home order in the United States against COVID-19. Streets and offices emptied, and remote work kept many of them quiet for years."
+  },
+  {
+   "title": "San Francisco today",
+   "place": "San Francisco",
+   "story": "About 830,000 people live on the city’s 49 square miles of hills, and some 7.5 million in the Bay Area around it. The Gold Rush port has become a world centre of technology and, lately, of artificial intelligence."
+  }
+ ]
+}

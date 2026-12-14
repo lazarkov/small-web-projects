@@ -1,0 +1,236 @@
+{
+ "id": "shanghai",
+ "title": "History of Shanghai",
+ "span": "1291 – today",
+ "summary": "From a walled county town on the Huangpu to the treaty port, the Bund and the towers of Pudong - Shanghai grows through seven centuries, in 3D.",
+ "keywords": "shanghai china history city bund huangpu pudong concessions treaty port international settlement french concession lujiazui skyscrapers old city yu garden city god temple park hotel oriental pearl tower jin mao shanghai tower world financial center expo 2010 maglev metro suzhou creek",
+ "view": [
+  121.4855,
+  31.2324,
+  3
+ ],
+ "seo": {
+  "slug": "history-of-shanghai",
+  "titleTag": "History of Shanghai: Interactive 3D City Timeline from the Old City",
+  "description": "Watch Shanghai grow in 3D, from the walled county town on the Huangpu through the treaty port and the Bund to the skyline of Pudong today.",
+  "about": {
+   "name": "History of Shanghai",
+   "wikipedia": "https://en.wikipedia.org/wiki/History_of_Shanghai"
+  },
+  "intro": "An interactive 3D history of Shanghai, from a county town on the Huangpu River to one of the largest cities on Earth: the walled city and Yu Garden, the foreign settlements and the banks of the Bund, war and revolution, and the towers of Lujiazui rising on the farmland of Pudong."
+ },
+ "panel": {
+  "population": [
+   [
+    1291,
+    30000
+   ],
+   [
+    1400,
+    40000
+   ],
+   [
+    1553,
+    60000
+   ],
+   [
+    1600,
+    80000
+   ],
+   [
+    1700,
+    100000
+   ],
+   [
+    1800,
+    200000
+   ],
+   [
+    1843,
+    230000
+   ],
+   [
+    1853,
+    540000
+   ],
+   [
+    1865,
+    690000
+   ],
+   [
+    1880,
+    800000
+   ],
+   [
+    1900,
+    1000000
+   ],
+   [
+    1910,
+    1290000
+   ],
+   [
+    1920,
+    2000000
+   ],
+   [
+    1927,
+    2640000
+   ],
+   [
+    1935,
+    3700000
+   ],
+   [
+    1937,
+    3850000
+   ],
+   [
+    1942,
+    3920000
+   ],
+   [
+    1949,
+    5060000
+   ],
+   [
+    1953,
+    6200000
+   ],
+   [
+    1958,
+    9000000
+   ],
+   [
+    1964,
+    10800000
+   ],
+   [
+    1982,
+    11860000
+   ],
+   [
+    1990,
+    13340000
+   ],
+   [
+    2000,
+    16410000
+   ],
+   [
+    2010,
+    23020000
+   ],
+   [
+    2020,
+    24870000
+   ],
+   [
+    2025,
+    24800000
+   ]
+  ],
+  "area": [
+   [
+    1291,
+    0.3
+   ],
+   [
+    1400,
+    0.7
+   ],
+   [
+    1553,
+    1.8
+   ],
+   [
+    1700,
+    2.2
+   ],
+   [
+    1843,
+    3.7
+   ],
+   [
+    1860,
+    4.9
+   ],
+   [
+    1880,
+    7.9
+   ],
+   [
+    1900,
+    18
+   ],
+   [
+    1915,
+    30
+   ],
+   [
+    1937,
+    65
+   ],
+   [
+    1949,
+    68
+   ],
+   [
+    1965,
+    97
+   ],
+   [
+    1980,
+    126
+   ],
+   [
+    1990,
+    189
+   ],
+   [
+    2000,
+    494
+   ],
+   [
+    2010,
+    943
+   ],
+   [
+    2025,
+    1313
+   ]
+  ],
+  "tallest": [
+   [
+    1291,
+    40,
+    "Longhua Pagoda"
+   ],
+   [
+    1910,
+    57,
+    "St. Ignatius Cathedral, Xujiahui"
+   ],
+   [
+    1934,
+    84,
+    "Park Hotel"
+   ],
+   [
+    1994,
+    468,
+    "Oriental Pearl Tower"
+   ],
+   [
+    2008,
+    492,
+    "Shanghai World Financial Center"
+   ],
+   [
+    2015,
+    632,
+    "Shanghai Tower"
+   ]
+  ]
+ }
+}

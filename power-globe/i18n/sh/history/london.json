@@ -1,0 +1,435 @@
+{
+ "leaders": [
+  [
+   "Alfred Veliki",
+   "Kralj Anglosaksonaca, obnovitelj Londona"
+  ],
+  [
+   "Etelred, gospodar Mersijaca",
+   "Vladar Londona pod Alfredom i Edvardom"
+  ],
+  [
+   "Edvard Ispovednik",
+   "Kralj Engleske"
+  ],
+  [
+   "Harold II",
+   "Kralj Engleske"
+  ],
+  [
+   "Vilijam I",
+   "Kralj Engleske"
+  ],
+  [
+   "Vilijam II",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri I",
+   "Kralj Engleske"
+  ],
+  [
+   "Stiven",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri II",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri ficEjlvin",
+   "Prvi gradonačelnik Londona"
+  ],
+  [
+   "Ričard I",
+   "Kralj Engleske"
+  ],
+  [
+   "Džon",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri III",
+   "Kralj Engleske"
+  ],
+  [
+   "Edvard I",
+   "Kralj Engleske"
+  ],
+  [
+   "Edvard II",
+   "Kralj Engleske"
+  ],
+  [
+   "Edvard III",
+   "Kralj Engleske"
+  ],
+  [
+   "Ričard II",
+   "Kralj Engleske"
+  ],
+  [
+   "Ričard Vitington",
+   "Gradonačelnik Londona (1397, 1406. i 1419)"
+  ],
+  [
+   "Henri IV",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri V",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri VI",
+   "Kralj Engleske"
+  ],
+  [
+   "Edvard IV",
+   "Kralj Engleske"
+  ],
+  [
+   "Ričard III",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri VII",
+   "Kralj Engleske"
+  ],
+  [
+   "Henri VIII",
+   "Kralj Engleske"
+  ],
+  [
+   "Edvard VI",
+   "Kralj Engleske"
+  ],
+  [
+   "Marija I",
+   "Kraljica Engleske"
+  ],
+  [
+   "Elizabeta I",
+   "Kraljica Engleske"
+  ],
+  [
+   "Džejms I",
+   "Kralj Engleske i Škotske"
+  ],
+  [
+   "Čarls I",
+   "Kralj Engleske i Škotske"
+  ],
+  [
+   "Oliver Kromvel",
+   "Lord protektor"
+  ],
+  [
+   "Čarls II",
+   "Kralj Engleske i Škotske"
+  ],
+  [
+   "Džejms II",
+   "Kralj Engleske i Škotske"
+  ],
+  [
+   "Vilijam III i Marija II",
+   "Kralj i kraljica Engleske i Škotske"
+  ],
+  [
+   "Ana",
+   "Kraljica Velike Britanije od 1707."
+  ],
+  [
+   "Džordž I",
+   "Kralj Velike Britanije"
+  ],
+  [
+   "Džordž II",
+   "Kralj Velike Britanije"
+  ],
+  [
+   "Džordž III",
+   "Kralj Velike Britanije (od 1801. Ujedinjenog Kraljevstva)"
+  ],
+  [
+   "Džordž IV",
+   "Kralj Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Vilijam IV",
+   "Kralj Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Viktorija",
+   "Kraljica Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Edvard VII",
+   "Kralj Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Džordž V",
+   "Kralj Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Herbert Morison",
+   "Predsednik Saveta okruga London"
+  ],
+  [
+   "Džordž VI",
+   "Kralj Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Elizabeta II",
+   "Kraljica Ujedinjenog Kraljevstva"
+  ],
+  [
+   "Ken Livingston",
+   "Predsednik Saveta Velikog Londona"
+  ],
+  [
+   "Ken Livingston",
+   "Gradonačelnik Londona"
+  ],
+  [
+   "Boris Džonson",
+   "Gradonačelnik Londona"
+  ],
+  [
+   "Sadik Kan",
+   "Gradonačelnik Londona"
+  ],
+  [
+   "Čarls III",
+   "Kralj Ujedinjenog Kraljevstva"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Rimljani osnivaju Londinijum",
+   "place": "Londinijum",
+   "story": "Nekoliko godina posle rimskog osvajanja Britanije 43. godine n. e. vojnici su premostili Temzu tamo gde su se šljunkovita brda dizala iznad močvara i dokle je još sezala plima. Na severnom kraju mosta izrastao je trgovački grad kuća od drveta i gline, a uz njegove keje vezivali su se brodovi iz cele imperije."
+  },
+  {
+   "title": "Budika spaljuje Londinijum",
+   "place": "Londinijum",
+   "story": "Budika, kraljica Icena, povela je veliki ustanak Britanaca protiv rimske vlasti. Namesnik Svetonije procenio je da se mladi grad ne može odbraniti i povukao se, a Budikina vojska ga je spalila do temelja; sloj crvenog pepela i danas leži ispod Sitija. Londinijum je obnovljen za nekoliko godina."
+  },
+  {
+   "title": "Prestonica rimske Britanije",
+   "place": "Kornhil",
+   "story": "Obnovljen u kamenu, Londinijum je postao najveći grad Britanije i sedište njenih namesnika, sa možda 30.000 stanovnika. Na Kornhilu su stajali forum i bazilika veći od svih severno od Alpa; bilo je kupatila, hramova, namesnikove palate kraj reke i utvrđenja za posadu. Nad bazilikom se danas nalazi pijaca Ledenhol."
+  },
+  {
+   "title": "Amfiteatar",
+   "place": "Gildhol",
+   "story": "Ovalna arena s kamenim zidovima zamenila je raniju drvenu kraj utvrđenja i primala oko 7.000 gledalaca na priredbe i igre. Vekovima zaboravljena, pronađena je 1988. ispod dvorišta Gildhola, gde je njen obris danas obeležen tamnim kamenom."
+  },
+  {
+   "title": "Londonski zid",
+   "place": "Siti",
+   "story": "Oko 200. godine Rimljani su opasali grad kamenim zidom dugim oko 3 km i visokim 6 m, od mesta današnje Kule do Blekfrajersa, s kapijama čija imena i danas žive: Oldgejt, Bišopsgejt, Ladgejt, Njugejt. Više od hiljadu godina obeležavao je granice Londonskog Sitija."
+  },
+  {
+   "title": "Rimljani odlaze",
+   "place": "Londinijum",
+   "story": "Kako je imperija slabila, Rim je prestao da brani Britaniju, a trgovina duž Temze je zamrla. Za jednu ili dve generacije grad unutar zidina gotovo je opusteo, a njegove kamene građevine polako su se pretvarale u ruševine."
+  },
+  {
+   "title": "Prva crkva Svetog Pavla",
+   "place": "Ladgejt Hil",
+   "story": "Melit, misionar koga je iz Rima poslao papa Grgur Veliki, postao je prvi londonski biskup, a kralj Etelbert od Kenta sagradio mu je na Ladgejt Hilu crkvu posvećenu Svetom Pavlu. Od tada na brdu uvek stoji katedrala."
+  },
+  {
+   "title": "Lundenvik",
+   "place": "Oldvič i Kovent Garden",
+   "story": "Saksonci se nisu naselili u rimskim ruševinama, već zapadno od njih, duž Stranda, gde su se čamci mogli izvući na obalu. Lundenvik, „londonsko trgovište“, postao je jedna od najprometnijih luka severne Evrope; ime živi u Oldviču, „starom trgovištu“, a njegove kuće i radionice iskopane su ispod Kovent Gardena."
+  },
+  {
+   "title": "Alfred obnavlja London",
+   "place": "Siti",
+   "story": "Posle vikinških napada kralj Alfred Veliki zauzeo je London i vratio njegove stanovnike unutar starih rimskih zidina, koje su popravljene. Novi utvrđeni grad, Lundenburh, dobio je ulice koje su se spuštale do novih pristaništa u Kvinhajtu i Bilingsgejtu."
+  },
+  {
+   "title": "Vestminsterska opatija",
+   "place": "Vestminster",
+   "story": "Kralj Edvard Ispovednik sagradio je veliku romaničku opatijsku crkvu na ostrvu Torni, uzvodno od Sitija, pored svoje palate. Osveštana je 28. decembra 1065, nekoliko dana pre njegove smrti; Henri III ju je od 1245. obnovio u gotičkom stilu. Vestminster je izrastao u sedište kraljevske vlasti."
+  },
+  {
+   "title": "Krunisanje Vilijama",
+   "place": "Vestminsterska opatija",
+   "story": "Posle pobede kod Hejstingsa Vilijam Normandijski krunisan je za kralja Engleske u novoj opatiji na Božić 1066. Gotovo svaki engleski vladar od tada krunisan je tamo. Vilijam je Sitiju dodelio povelju, koju gradska korporacija i danas čuva."
+  },
+  {
+   "title": "Londonski toranj",
+   "place": "Tauer Hil",
+   "story": "Da bi zastrašio Londonce, Vilijam je u jugoistočnom uglu rimskog zida počeo da gradi veliku kulu od svetlog kamena iz Kana. Bela kula, visoka 27 m, završena je oko 1100; kasniji kraljevi opasali su je zidinama i jarkom, a služila je kao palata, tvrđava, zatvor, kovnica i riznica."
+  },
+  {
+   "title": "Stari Londonski most",
+   "place": "Temza",
+   "story": "Kameni most Pitera od Kolčerča, započet 1176, završen je posle 33 godine. Na njegovih devetnaest uskih lukova stajale su kuće i radnje visoke i do sedam spratova, kapela i kula s kapijom. Sve do 1750. bio je jedini most preko Temze u centralnom Londonu."
+  },
+  {
+   "title": "Stara katedrala Svetog Pavla",
+   "place": "Ladgejt Hil",
+   "story": "Posle više od dva veka gradnje završena je gotička katedrala na Ladgejt Hilu, jedna od najdužih crkava u Evropi, sa tornjem visokim oko 150 m. Njen brod, „Pavlova šetnja“, postao je mesto za sastanke, trgovinu i vesti."
+  },
+  {
+   "title": "Crna smrt",
+   "place": "London",
+   "story": "Kuga je stigla u London u jesen 1348. i za godinu i po ubila možda polovinu stanovnika grada. Otvorena su nova groblja u Smitfildu i Istočnom Smitfildu, a Londonu je trebalo više od jednog veka da se oporavi. Na smitfildskom groblju kasnije je osnovan kartuzijanski manastir Čarterhaus."
+  },
+  {
+   "title": "Pozorište Glob",
+   "place": "Benksajd, Sautvark",
+   "story": "Šekspirova trupa sagradila je pozorište Glob pod vedrim nebom na Benksajdu, izvan domašaja gradskih vlasti, među arenama za borbe s medvedima i krčmama. Tamo su prvi put izvedene mnoge njegove najveće drame. Rekonstrukcija je otvorena u blizini 1997."
+  },
+  {
+   "title": "Barutna zavera",
+   "place": "Vestminsterska palata",
+   "story": "Katolički zaverenici sakrili su burad baruta u podrumu ispod Doma lordova, s planom da dignu u vazduh kralja Džejmsa I na otvaranju parlamenta. Gaj Foks uhvaćen je kako ih čuva odmah posle ponoći 5. novembra; Londonci su u slavlju palili vatre, kao što to i danas čine svake godine."
+  },
+  {
+   "title": "Velika kuga",
+   "place": "London",
+   "story": "Poslednja velika epidemija kuge u Engleskoj ubila je oko 100.000 Londonaca, četvrtinu grada. Dvor i bogataši su pobegli; zaražene kuće su zatvarane i obeležavane crvenim krstom, a nedeljni spiskovi umrlih brojali su mrtve parohiju po parohiju."
+  },
+  {
+   "title": "Veliki londonski požar",
+   "place": "Puding Lejn",
+   "story": "Vatra je izbila u kući jednog pekara u Puding Lejnu u ranim satima nedelje, 2. septembra. Nošena jakim istočnim vetrom kroz drvene kuće, gorela je četiri dana i uništila 13.200 kuća, 87 crkava i staru katedralu Svetog Pavla - veći deo Sitija unutar zidina. Zabeleženo je malo žrtava, ali je desetine hiljada ljudi ostalo bez doma."
+  },
+  {
+   "title": "Spomenik",
+   "place": "Fiš Strit Hil",
+   "story": "Kristofer Ren i Robert Huk podigli su kanelirani kameni stub s pozlaćenom urnom plamenova na vrhu, blizu mesta gde je požar počeo. Visok je 61 m - tačno koliko je udaljen od mesta pekareve kuće u Puding Lejnu - a do vidikovca vodi 311 stepenika."
+  },
+  {
+   "title": "Veliki sajam na ledu",
+   "place": "Temza",
+   "story": "U najoštrijoj zabeleženoj zimi Temza se iznad uskih lukova Londonskog mosta zaledila na dva meseca. Preko leda se protezala ulica tezgi, „Sajam ćebadi“, s krčmama, štamparijama, vožnjama konjima i kočijama, kuglanjem i volom pečenim na reci. Pisac dnevnika Džon Ivlin opisao ga je 24. januara."
+  },
+  {
+   "title": "Engleska banka",
+   "place": "Trednidl Strit",
+   "story": "Grupa trgovaca iz Sitija pozajmila je kralju Vilijamu III 1,2 miliona funti za rat protiv Francuske i zauzvrat dobila povelju kao Engleska banka. Preselila se u Trednidl Strit 1734, a Siti je izrastao u finansijski centar sveta."
+  },
+  {
+   "title": "Renova katedrala Svetog Pavla",
+   "place": "Ladgejt Hil",
+   "story": "Trideset pet godina posle postavljanja kamena temeljca Renova katedrala proglašena je završenom; njena velika kupola uzdigla se 111 m iznad obnovljenog Sitija. Ren je obnovio i 51 crkvu u Sitiju, čiji su beli tornjevi dva veka stajali oko kupole."
+  },
+  {
+   "title": "Vestminsterski most",
+   "place": "Vestminster",
+   "story": "Drugi most preko Temze u centralnom Londonu otvoren je 18. novembra 1750, posle jedanaest godina gradnje i uprkos protestima lađara koji su prevozili ljude preko reke. Georgijanski grad se preko njega proširio na jug, u Lambet."
+  },
+  {
+   "title": "Zapadnoindijski dokovi",
+   "place": "Ajl of Dogs",
+   "story": "Prvi od velikih zatvorenih londonskih dokova otvoren je na poluostrvu Ajl of Dogs, ograđen zidovima od lopova, za šećer, rum i kafu iz Zapadne Indije. Tokom veka usledili su Londonski dokovi, dokovi Sent Katarin, Sari i Kraljevski dokovi, i London je postao najveća luka na svetu."
+  },
+  {
+   "title": "Novi Londonski most",
+   "place": "Temza",
+   "story": "Granitni most Džona Renija s pet lukova otvoren je odmah uzvodno od srednjovekovnog, koji je srušen 1832. Kada su nestali stubovi starog mosta, plima je slobodno tekla i Temza se u Londonu više nije zaleđivala. Renijev most danas stoji u Lejk Havasu Sitiju u Arizoni."
+  },
+  {
+   "title": "Velika izložba",
+   "place": "Hajd park",
+   "story": "Kraljica Viktorija otvorila je prvu svetsku izložbu u Kristalnoj palati Džozefa Pakstona, staklenoj dvorani dugoj 564 m, podignutoj u Hajd parku za nekoliko meseci. Šest miliona posetilaca došlo je da vidi čuda industrije; od zarade su plaćeni muzeji Južnog Kensingtona. Palata je ponovo podignuta u Sidnamu i izgorela 1936."
+  },
+  {
+   "title": "Big Ben",
+   "place": "Vestminsterska palata",
+   "story": "Pošto je požar 1834. uništio staru Vestminstersku palatu, Čarls Bari i Ogastus Pjudžin sagradili su novu gotičku palatu duž reke. Godine 1859. prvi put se oglasilo veliko zvono njene kule sa satom, Big Ben; kula je 2012. preimenovana u Kulu Elizabete."
+  },
+  {
+   "title": "Prva podzemna železnica",
+   "place": "Od Padingtona do Faringdona",
+   "story": "Metropoliten železnica otvorena je ispod Nju Rouda između Padingtona i Faringdona, kao prva podzemna železnica na svetu. Njeni parni vozovi vozili su kroz plitke tunele kopane i zatim pokrivane, a prvog dana se vozilo 38.000 putnika."
+  },
+  {
+   "title": "Nasip Viktorija",
+   "place": "Nasip Viktorija",
+   "story": "Posle „Velikog smrada“ 1858, kada je zadah Temze pune kanalizacije oterao poslanike iz parlamenta, Džozef Bazaldžet izgradio je 132 km zidane kanalizacije. Njegov nasip, podignut preko mulja na severnoj obali reke, nosio je glavni kanalizacioni kolektor, železnicu Distrikt i novu ulicu od Vestminstera do Blekfrajersa."
+  },
+  {
+   "title": "Prvi „tjub“",
+   "place": "Od Kralj Vilijam strita do Stokvela",
+   "story": "Železnica Siti i Južni London otvorila je prvu duboku električnu podzemnu liniju na svetu, u cevima obloženim gvožđem probijenim kroz londonsku glinu ispod Temze. „Tjub“ se narednih decenija proširio po Londonu i odvlačio predgrađa sve dalje."
+  },
+  {
+   "title": "Tauerski most",
+   "place": "Tauer Hil",
+   "story": "Pokretni most Horasa Džonsa i Džona Volfa Barija otvoren je 30. juna 1894, s čeličnom konstrukcijom obloženom gotičkim kamenom da se slaže s Kulom pored njega. Parne mašine podizale su kolovoz da bi visoki brodovi mogli da prođu do Londonskog bazena."
+  },
+  {
+   "title": "Blic",
+   "place": "Dokovi i Ist End",
+   "story": "U subotu, 7. septembra 1940, nemačko vazduhoplovstvo počelo je da bombarduje London i zapalilo dokove. Grad je bombardovan 57 noći zaredom; Londonci su se sklanjali u stanice metroa i baštenska skloništa, a do maja 1941. u Londonu je poginulo oko 20.000 ljudi. Milion domova je oštećeno ili uništeno."
+  },
+  {
+   "title": "Sveti Pavle odoleva",
+   "place": "Ladgejt Hil",
+   "story": "U noći 29. decembra zapaljive bombe izazvale su „Drugi veliki londonski požar“ oko katedrale. Dobrovoljni protivpožarni stražari spasli su katedralu Svetog Pavla, a fotografija njene kupole iznad dima postala je simbol izdržljivosti grada."
+  },
+  {
+   "title": "Festival Britanije",
+   "place": "Saut Benk",
+   "story": "Šest godina posle rata nacionalni festival na bombardovanom zemljištu Saut Benka prikazao je moderni britanski dizajn i nauku. Kupola otkrića i Skajlon u obliku cigare, koji kao da je lebdeo u vazduhu, uklonjeni su godinu dana kasnije; Kraljevska festivalska dvorana i danas stoji."
+  },
+  {
+   "title": "Veliki London",
+   "place": "London",
+   "story": "Savet okruga London, koji je od 1889. upravljao užim gradom, ustupio je mesto Savetu Velikog Londona, nadležnom za 32 opštine i Siti na 1.572 km². Iste godine donele su nove kule: Poštanska kula uzdigla se 177 m iznad Ficrovije."
+  },
+  {
+   "title": "Barbikan",
+   "place": "Barbikan",
+   "story": "Na zemljištu sravnjenom u Blicu Siti je izgradio Barbikan: betonske terase, jezero i tri stambene kule od 123 m, među najvišima u Evropi. Njegov kulturni centar, koji je kraljica otvorila 1982, zaokružio je jedno od velikih dela britanskog brutalizma."
+  },
+  {
+   "title": "Kanari Vorf",
+   "place": "Ajl of Dogs",
+   "story": "Londonski dokovi zatvarani su jedan za drugim između 1967. i 1981, kako su brodovi prelazili na kontejnere i u Tilberi. Na Zapadnoindijskim dokovima nikao je novi poslovni kvart, predvođen zgradom Uan Kanada Skver od 235 m, tada najvišom u Britaniji, koju je od 1987. opsluživala Doklendska laka železnica bez vozača."
+  },
+  {
+   "title": "Milenijum",
+   "place": "Temza",
+   "story": "U ponoć je vatromet planuo duž Temze od Tauerskog mosta do Vestminstera. Grad je obeležio novi milenijum Milenijumskom kupolom u Griniču, Londonskim okom od 135 m na Saut Benku i Milenijumskim mostom do Tejt moderne."
+  },
+  {
+   "title": "Krastavac",
+   "place": "30 St Mary Axe",
+   "story": "Kula Normana Fostera od 180 m, od stakla s rombastim šarama, otvorena je na mestu Baltičke berze, oštećene terorističkom bombom 1992. Prozvana „Krastavac“, pokrenula je novu grupu nebodera u Sitiju."
+  },
+  {
+   "title": "Bombaški napadi 7. jula",
+   "place": "Trg Tavistok",
+   "story": "Tokom jutarnje gužve četiri bombaša samoubice napala su tri voza metroa i jedan autobus i ubila 52 osobe. London je nastavio da živi; u Hajd parku stoji spomen-obeležje od 52 čelična stuba."
+  },
+  {
+   "title": "Šard",
+   "place": "London Bridž",
+   "story": "Stakleni šiljak Renca Pjana, visok 310 m, svečano je otvoren pored stanice London Bridž kao tada najviša zgrada u Zapadnoj Evropi. Gleda na mesto gde je most Londinijuma prvi put prešao reku."
+  },
+  {
+   "title": "Olimpijske igre u Londonu",
+   "place": "Olimpijski park Kraljica Elizabeta, Stratford",
+   "story": "London je postao prvi grad koji je tri puta bio domaćin modernih Olimpijskih igara, posle 1908. i 1948. Olimpijski park izgrađen je na starom industrijskom zemljištu duž reke Li u Stratfordu, a Igre su otvorene ceremonijom Denija Bojla 27. jula."
+  },
+  {
+   "title": "Linija Elizabeta",
+   "place": "Od Padingtona do Abi Vuda",
+   "story": "Posle 13 godina gradnje tuneli Krosrejla otvoreni su ispod centralnog Londona kao linija Elizabeta, koja povezuje Reding i Hitrou na zapadu sa Šenfildom i Abi Vudom na istoku. Za godinu dana postala je najprometnija železnica u Britaniji."
+  },
+  {
+   "title": "London danas",
+   "place": "Veliki London",
+   "story": "U Velikom Londonu živi oko 9 miliona ljudi, u jednom od najraznolikijih gradova sveta, gde se govori oko 300 jezika. Trasa rimskog zida, srednjovekovne ulice i Renova kupola i dalje oblikuju grad među staklenim kulama."
+  }
+ ]
+}

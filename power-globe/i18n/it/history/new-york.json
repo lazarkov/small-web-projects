@@ -1,0 +1,728 @@
+{
+ "leaders": [
+  [
+   "Cornelis Jacobsz May",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Willem Verhulst",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Peter Minuit",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Sebastiaen Jansen Krol",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Wouter van Twiller",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Willem Kieft",
+   "Direttore dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Peter Stuyvesant",
+   "Direttore generale dei Nuovi Paesi Bassi"
+  ],
+  [
+   "Richard Nicolls",
+   "Governatore inglese di New York"
+  ],
+  [
+   "Thomas Willett",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Thomas Delavall",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Thomas Willett",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Cornelius Steenwyck",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Thomas Delavall",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Matthias Nicoll",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "John Lawrence",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Matthias Nicoll",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "William Dervall",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Nicholas De Mayer",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Stephanus van Cortlandt",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Thomas Delavall",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Francis Rombouts",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "William Dyre",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Cornelius Steenwyck",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Gabriel Minvielle",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Nicholas Bayard",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Stephanus van Cortlandt",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Peter Delanoy",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "John Lawrence",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Abraham de Peyster",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Charles Lodwick",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "William Merritt",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Johannes de Peyster",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "David Provost",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Isaac De Riemer",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Thomas Noell",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Phillip French",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "William Peartree",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Ebenezer Wilson",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Jacobus van Cortlandt",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Caleb Heathcote",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "John Johnstone",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Jacobus van Cortlandt",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Robert Walters",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Johannes Jansen",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Robert Lurting",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Paul Richard",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "John Cruger",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Stephen Bayard",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Edward Holland",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "John Cruger Jr.",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "Whitehead Hicks",
+   "Sindaco di New York (nominato)"
+  ],
+  [
+   "David Mathews",
+   "Sindaco lealista (città in mano britannica)"
+  ],
+  [
+   "James Duane",
+   "Sindaco di New York"
+  ],
+  [
+   "Richard Varick",
+   "Sindaco di New York"
+  ],
+  [
+   "Edward Livingston",
+   "Sindaco di New York"
+  ],
+  [
+   "DeWitt Clinton",
+   "Sindaco di New York"
+  ],
+  [
+   "Marinus Willett",
+   "Sindaco di New York"
+  ],
+  [
+   "DeWitt Clinton",
+   "Sindaco di New York"
+  ],
+  [
+   "Jacob Radcliff",
+   "Sindaco di New York"
+  ],
+  [
+   "DeWitt Clinton",
+   "Sindaco di New York"
+  ],
+  [
+   "John Ferguson",
+   "Sindaco di New York"
+  ],
+  [
+   "Jacob Radcliff",
+   "Sindaco di New York"
+  ],
+  [
+   "Cadwallader D. Colden",
+   "Sindaco di New York"
+  ],
+  [
+   "Stephen Allen",
+   "Sindaco di New York"
+  ],
+  [
+   "William Paulding Jr.",
+   "Sindaco di New York"
+  ],
+  [
+   "Philip Hone",
+   "Sindaco di New York"
+  ],
+  [
+   "William Paulding Jr.",
+   "Sindaco di New York"
+  ],
+  [
+   "Walter Bowne",
+   "Sindaco di New York"
+  ],
+  [
+   "Gideon Lee",
+   "Sindaco di New York"
+  ],
+  [
+   "Cornelius Lawrence",
+   "Sindaco di New York"
+  ],
+  [
+   "Aaron Clark",
+   "Sindaco di New York"
+  ],
+  [
+   "Isaac L. Varian",
+   "Sindaco di New York"
+  ],
+  [
+   "Robert H. Morris",
+   "Sindaco di New York"
+  ],
+  [
+   "James Harper",
+   "Sindaco di New York"
+  ],
+  [
+   "William Frederick Havemeyer",
+   "Sindaco di New York"
+  ],
+  [
+   "Andrew H. Mickle",
+   "Sindaco di New York"
+  ],
+  [
+   "William V. Brady",
+   "Sindaco di New York"
+  ],
+  [
+   "William Frederick Havemeyer",
+   "Sindaco di New York"
+  ],
+  [
+   "Caleb Smith Woodhull",
+   "Sindaco di New York"
+  ],
+  [
+   "Ambrose Kingsland",
+   "Sindaco di New York"
+  ],
+  [
+   "Jacob Aaron Westervelt",
+   "Sindaco di New York"
+  ],
+  [
+   "Fernando Wood",
+   "Sindaco di New York"
+  ],
+  [
+   "Daniel F. Tiemann",
+   "Sindaco di New York"
+  ],
+  [
+   "Fernando Wood",
+   "Sindaco di New York"
+  ],
+  [
+   "George Opdyke",
+   "Sindaco di New York"
+  ],
+  [
+   "Charles Godfrey Gunther",
+   "Sindaco di New York"
+  ],
+  [
+   "John T. Hoffman",
+   "Sindaco di New York"
+  ],
+  [
+   "Thomas Coman",
+   "Sindaco di New York"
+  ],
+  [
+   "A. Oakey Hall",
+   "Sindaco di New York"
+  ],
+  [
+   "William Frederick Havemeyer",
+   "Sindaco di New York"
+  ],
+  [
+   "Samuel B. H. Vance",
+   "Sindaco di New York"
+  ],
+  [
+   "William H. Wickham",
+   "Sindaco di New York"
+  ],
+  [
+   "Smith Ely Jr.",
+   "Sindaco di New York"
+  ],
+  [
+   "Edward Cooper",
+   "Sindaco di New York"
+  ],
+  [
+   "William Russell Grace",
+   "Sindaco di New York"
+  ],
+  [
+   "Franklin Edson",
+   "Sindaco di New York"
+  ],
+  [
+   "William Russell Grace",
+   "Sindaco di New York"
+  ],
+  [
+   "Abram Hewitt",
+   "Sindaco di New York"
+  ],
+  [
+   "Hugh J. Grant",
+   "Sindaco di New York"
+  ],
+  [
+   "Thomas Francis Gilroy",
+   "Sindaco di New York"
+  ],
+  [
+   "William Lafayette Strong",
+   "Sindaco di New York"
+  ],
+  [
+   "Robert Anderson Van Wyck",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Seth Low",
+   "Sindaco della città di New York"
+  ],
+  [
+   "George B. McClellan Jr.",
+   "Sindaco della città di New York"
+  ],
+  [
+   "William Jay Gaynor",
+   "Sindaco della città di New York"
+  ],
+  [
+   "John Purroy Mitchel",
+   "Sindaco della città di New York"
+  ],
+  [
+   "John Francis Hylan",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Jimmy Walker",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Joseph V. McKee",
+   "Sindaco della città di New York"
+  ],
+  [
+   "John P. O'Brien",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Fiorello La Guardia",
+   "Sindaco della città di New York"
+  ],
+  [
+   "William O'Dwyer",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Vincent R. Impellitteri",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Robert F. Wagner Jr.",
+   "Sindaco della città di New York"
+  ],
+  [
+   "John Lindsay",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Abraham Beame",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Ed Koch",
+   "Sindaco della città di New York"
+  ],
+  [
+   "David Dinkins",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Rudy Giuliani",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Michael Bloomberg",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Bill de Blasio",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Eric Adams",
+   "Sindaco della città di New York"
+  ],
+  [
+   "Zohran Mamdani",
+   "Sindaco della città di New York"
+  ]
+ ],
+ "events": [
+  {
+   "title": "I primi coloni olandesi",
+   "place": "Noten Eylandt (Governors Island)",
+   "story": "Quindici anni dopo che Henry Hudson era entrato nel porto con la Half Moon, una trentina di famiglie vallone inviate dalla Compagnia olandese delle Indie Occidentali sbarcarono a Noten Eylandt, l'odierna Governors Island. Al di là dell'acqua c'era Manahatta, «l'isola dalle molte colline», dove i Lenape pescavano, coltivavano e cacciavano lungo la riva."
+  },
+  {
+   "title": "Fort Amsterdam",
+   "place": "Punta meridionale di Manhattan",
+   "story": "L'ingegnere della compagnia tracciò un forte di terra a quattro bastioni sulla punta meridionale di Manhattan, dove oggi si trovano Bowling Green e la vecchia Custom House. Intorno sorsero un mulino a vento, un magazzino e qualche casa: l'inizio di Nuova Amsterdam."
+  },
+  {
+   "title": "Peter Minuit «compra» Manhattan",
+   "place": "Fort Amsterdam",
+   "story": "Il direttore Peter Minuit scambiò con i Lenape merci per un valore di 60 fiorini in cambio dell'isola di Manhattan, come riferisce una lettera olandese del novembre di quell'anno. Probabilmente i Lenape intesero l'accordo come una condivisione della terra, non come una cessione per sempre."
+  },
+  {
+   "title": "Arriva Peter Stuyvesant",
+   "place": "Fort Amsterdam",
+   "story": "Il nuovo direttore generale dalla gamba di legno trovò una città rozza fatta di taverne, maiali allo stato brado e mura in rovina. Fece riparare le recinzioni, vietò di bere la domenica e governò con mano ferma, spesso contro la volontà degli abitanti."
+  },
+  {
+   "title": "Il muro di Wall Street",
+   "place": "Wall Street",
+   "story": "Temendo un attacco inglese, la città costruì una palizzata di legno e un terrapieno dall'Hudson all'East River lungo il margine settentrionale dell'abitato. Nello stesso anno Nuova Amsterdam ebbe un proprio governo cittadino. Il muro fu abbattuto nel 1699, ma la strada che lo costeggiava si chiama ancora Wall Street."
+  },
+  {
+   "title": "Nuova Amsterdam diventa New York",
+   "place": "Fort Amsterdam",
+   "story": "Quattro navi da guerra inglesi gettarono l'ancora nel porto e chiesero la resa. Con poca polvere da sparo e una città poco disposta a combattere, Stuyvesant cedette la colonia senza sparare un colpo, ed essa fu ribattezzata in onore del duca di York. Gli olandesi la ripresero per un anno nel 1673, poi la persero definitivamente."
+  },
+  {
+   "title": "La battaglia di Long Island",
+   "place": "Brooklyn",
+   "story": "La prima grande battaglia dopo la Dichiarazione d'indipendenza: un esercito britannico sbarcò a Long Island e aggirò le truppe di George Washington a Brooklyn. Due notti dopo Washington traghettò il suo esercito attraverso l'East River nella nebbia, e i britannici tennero New York fino al 1783."
+  },
+  {
+   "title": "Il grande incendio del 1776",
+   "place": "Whitehall Slip",
+   "story": "Pochi giorni dopo la presa della città da parte dei britannici, di notte scoppiò un incendio vicino a Whitehall Slip che, spinto da un forte vento, si propagò verso nord lungo il lato ovest. La Trinity Church fu tra i circa 500 edifici perduti, forse un quarto della città. La St. Paul's Chapel si salvò."
+  },
+  {
+   "title": "L'Evacuation Day",
+   "place": "The Battery",
+   "story": "Dopo sette anni di occupazione le ultime truppe britanniche salparono dalla Battery e George Washington entrò in città alla testa dell'Esercito continentale. Per più di un secolo i newyorkesi celebrarono il 25 novembre come Evacuation Day."
+  },
+  {
+   "title": "Washington si insedia alla Federal Hall",
+   "place": "Federal Hall, Wall Street",
+   "story": "New York fu la prima capitale degli Stati Uniti sotto la Costituzione. Sul balcone della Federal Hall, il vecchio municipio di Wall Street, George Washington prestò giuramento come primo presidente davanti a una folla che riempiva la strada."
+  },
+  {
+   "title": "La griglia",
+   "place": "Manhattan",
+   "story": "I commissari dello Stato guidati da Gouverneur Morris tracciarono una griglia di 12 avenue e 155 strade sopra le colline, le fattorie e i ruscelli di Manhattan, ben oltre il limite della città vicino a Houston Street. Ci volle gran parte del secolo per livellare e riempire il terreno."
+  },
+  {
+   "title": "Il City Hall",
+   "place": "City Hall Park",
+   "story": "Il nuovo municipio, in stile rinascimentale francese e federale, fu inaugurato all'estremità nord della città. Il retro era rivestito di arenaria bruna più economica, perché pochi si aspettavano che la città crescesse oltre."
+  },
+  {
+   "title": "Si apre il canale Erie",
+   "place": "Porto di New York",
+   "story": "Il governatore DeWitt Clinton arrivò su un battello dal lago Erie e versò in mare un barile della sua acqua, le «nozze delle acque». Il canale fece di New York la porta dell'interno americano e il porto più trafficato del paese."
+  },
+  {
+   "title": "Il grande incendio del 1835",
+   "place": "Merchant Street",
+   "story": "In una gelida notte di dicembre un incendio scoppiò in un magazzino e si propagò nel quartiere dei mercanti a sud di Wall Street. L'acqua gelò nelle manichette e nei pozzi, e i pompieri fecero saltare edifici per fermarlo. Andarono perduti circa 17 isolati e 600 edifici, ma il quartiere fu ricostruito in pietra nel giro di pochi anni."
+  },
+  {
+   "title": "L'acqua del Croton",
+   "place": "Bacino di Murray Hill",
+   "story": "Dopo il colera e l'incendio del 1835, la città costruì un acquedotto di 66 km dal fiume Croton. L'acqua pulita raggiunse un bacino cinto da mura sulla Fifth Avenue all'altezza della 42ª strada, dove oggi sorge la New York Public Library, e per festeggiare furono aperte le fontane."
+  },
+  {
+   "title": "La Trinity Church",
+   "place": "Broadway all'angolo con Wall Street",
+   "story": "La terza Trinity Church, in stile neogotico su progetto di Richard Upjohn, fu consacrata in cima a Wall Street. La sua guglia di 86 m fu il punto più alto di New York fino al 1890 e un punto di riferimento per le navi che entravano nel porto."
+  },
+  {
+   "title": "Central Park",
+   "place": "Central Park",
+   "story": "Frederick Law Olmsted e Calvert Vaux vinsero il concorso di progettazione con il loro Greensward Plan. Gli operai spostarono milioni di carrettate di terra e piantarono centinaia di migliaia di alberi per creare un paesaggio dall'aspetto naturale, e quell'inverno arrivarono i primi pattinatori."
+  },
+  {
+   "title": "La prima ferrovia sopraelevata",
+   "place": "Greenwich Street",
+   "story": "Charles Harvey fece correre una vettura di prova su un unico binario sostenuto da colonne di ferro sopra Greenwich Street, trainata da cavi. Le ferrovie sopraelevate, gli «el», corsero presto lungo la Second, la Third, la Sixth e la Ninth Avenue, rumorose e buie sotto, finché la metropolitana non le sostituì."
+  },
+  {
+   "title": "Si apre il ponte di Brooklyn",
+   "place": "East River",
+   "story": "Dopo 14 anni di lavori, il ponte sospeso più lungo del mondo collegò New York con la città, allora separata, di Brooklyn. Emily Warren Roebling, che aveva portato avanti il lavoro per il marito malato, fu la prima ad attraversarlo in carrozza, e quella notte i fuochi d'artificio esplosero sopra l'East River."
+  },
+  {
+   "title": "La Statua della Libertà",
+   "place": "Bedloe's Island",
+   "story": "Il dono della Francia, la statua di rame di Bartholdi sulla struttura di ferro di Gustave Eiffel, fu inaugurata in un giorno di pioggia davanti a un porto pieno di imbarcazioni. Alta 93 m dal suolo alla fiaccola, accoglieva le navi che portavano milioni di immigrati."
+  },
+  {
+   "title": "Ellis Island",
+   "place": "Ellis Island",
+   "story": "Aprì la stazione federale per l'immigrazione, e Annie Moore, una diciassettenne della contea di Cork, fu la prima a passarvi. Fino al 1954 qui furono esaminate circa 12 milioni di persone dirette negli Stati Uniti."
+  },
+  {
+   "title": "La Grande New York",
+   "place": "City Hall",
+   "story": "A mezzanotte Manhattan, Brooklyn, il Bronx, Queens e Staten Island divennero un'unica città di cinque borough, con più di tre milioni di abitanti: la seconda città del mondo dopo Londra. Robert Van Wyck ne divenne il primo sindaco, e Brooklyn, fino ad allora la quarta città del paese, diventò un borough."
+  },
+  {
+   "title": "Il Flatiron Building",
+   "place": "Madison Square",
+   "story": "La torre a struttura d'acciaio di Daniel Burnham occupò un isolato triangolare dove Broadway incrocia la Fifth Avenue. Era alta solo 87 m, ma la sua prua sottile ne fece uno degli edifici più fotografati del mondo."
+  },
+  {
+   "title": "La metropolitana",
+   "place": "Stazione di City Hall",
+   "story": "Il sindaco George McClellan guidò il primo treno fuori dalla stazione piastrellata di City Hall, e quella sera più di 100.000 persone viaggiarono sulla nuova metropolitana. Divenne una delle più grandi reti di trasporto rapido del mondo."
+  },
+  {
+   "title": "La Pennsylvania Station",
+   "place": "Seventh Avenue all'altezza della 33ª strada",
+   "story": "La Pennsylvania Railroad scavò un tunnel sotto l'Hudson e aprì un'immensa stazione di granito ispirata alle Terme di Caracalla. La sua demolizione nel 1963 scosse la città, che due anni dopo approvò la legge sulla tutela dei monumenti."
+  },
+  {
+   "title": "L'incendio della Triangle Shirtwaist",
+   "place": "Asch Building, Greenwich Village",
+   "story": "Un incendio ai piani alti di una fabbrica di abbigliamento vicino a Washington Square uccise 146 lavoratori, per lo più giovani donne immigrate, dietro porte chiuse a chiave. La città fu in lutto, e seguirono nuove leggi sulla sicurezza antincendio e sulle condizioni di lavoro."
+  },
+  {
+   "title": "Il Woolworth Building",
+   "place": "Broadway",
+   "story": "Il presidente Woodrow Wilson premette un pulsante a Washington e la «cattedrale del commercio», alta 241 m, si illuminò. Frank Woolworth la pagò in contanti con i ricavi dei suoi negozi a prezzo unico, e fu l'edificio più alto del mondo fino al 1930."
+  },
+  {
+   "title": "La legge sugli arretramenti",
+   "place": "Equitable Building, Broadway",
+   "story": "L'Equitable Building salì dritto per 40 piani e gettò la sua ombra sui vicini. In risposta la città approvò la prima legge urbanistica cittadina del paese: le torri dovevano arretrare man mano che salivano, dando a New York i suoi grattacieli a torta nuziale."
+  },
+  {
+   "title": "Il crollo di Wall Street",
+   "place": "New York Stock Exchange",
+   "story": "Nel martedì nero passarono di mano un record di 16 milioni di azioni mentre i prezzi crollavano, e la folla si radunò davanti alla Borsa. Il crollo aprì la Grande depressione, ma le torri già iniziate continuarono a salire."
+  },
+  {
+   "title": "Il Chrysler Building",
+   "place": "Lexington Avenue all'altezza della 42ª strada",
+   "story": "I costruttori di William Van Alen issarono in segreto una guglia d'acciaio attraverso la corona di acciaio inossidabile e batterono il 40 Wall Street nella corsa verso il cielo. Con 319 m fu l'edificio più alto del mondo, per undici mesi."
+  },
+  {
+   "title": "L'Empire State Building",
+   "place": "Fifth Avenue all'altezza della 34ª strada",
+   "story": "Costruita in soli 410 giorni, la torre di 102 piani fu inaugurata quando il presidente Hoover premette un pulsante a Washington per accenderne le luci. Rimase l'edificio più alto del mondo per quasi 40 anni, anche se durante la Depressione restò in gran parte vuota."
+  },
+  {
+   "title": "Il Rockefeller Center",
+   "place": "Midtown",
+   "story": "John D. Rockefeller Jr. piantò l'ultimo rivetto in un complesso di 14 edifici Art déco intorno a una piazza ribassata. Iniziato mentre la Depressione si aggravava, fu il più grande progetto edilizio privato del suo tempo e diede alla città un nuovo cuore a Midtown."
+  },
+  {
+   "title": "Le Nazioni Unite",
+   "place": "Turtle Bay",
+   "story": "Su un terreno donato dai Rockefeller lungo l'East River, una squadra internazionale guidata da Wallace Harrison, Le Corbusier e Oscar Niemeyer costruì la lastra del Segretariato e la sala dell'Assemblea generale. New York divenne il luogo d'incontro del mondo."
+  },
+  {
+   "title": "Il ponte di Verrazzano",
+   "place": "The Narrows",
+   "story": "Il ponte sospeso più lungo del mondo attraversò l'imboccatura del porto tra Brooklyn e Staten Island. Fu intitolato a Giovanni da Verrazzano, che nel 1524 fu il primo europeo a entrare nella baia di New York."
+  },
+  {
+   "title": "Il World Trade Center",
+   "place": "Lower Manhattan",
+   "story": "Le torri gemelle di Minoru Yamasaki, alte 417 e 415 m, furono inaugurate come gli edifici più alti del mondo. La terra scavata per le fondamenta divenne nuovo terreno nell'Hudson, dove sarebbe sorta Battery Park City."
+  },
+  {
+   "title": "Il blackout",
+   "place": "New York",
+   "story": "Alcuni fulmini sulle linee elettriche a nord della città tolsero la corrente in una calda notte di luglio, e lo skyline restò al buio per circa 25 ore. Saccheggi e incendi nei quartieri poveri, in una città vicina alla bancarotta, ne fecero uno dei momenti più bassi degli anni Settanta."
+  },
+  {
+   "title": "Battery Park City",
+   "place": "Lungofiume dell'Hudson",
+   "story": "Su 37 ettari di terreno nuovo, in gran parte il materiale di riporto del World Trade Center, aprirono i primi appartamenti di Battery Park City. Nei due decenni successivi seguirono il World Financial Center, una passeggiata lungo il fiume e diversi parchi."
+  },
+  {
+   "title": "Il millennio a Times Square",
+   "place": "Times Square",
+   "story": "Circa due milioni di persone riempirono Times Square per salutare l'anno 2000. A mezzanotte scese una nuova sfera di cristallo e i fuochi d'artificio si alzarono sopra l'incrocio dove si festeggia il Capodanno dal 1904."
+  },
+  {
+   "title": "L'11 settembre",
+   "place": "World Trade Center",
+   "story": "Alcuni terroristi lanciarono due aerei di linea dirottati contro le torri gemelle, che crollarono quella mattina; a New York furono uccise 2.753 persone, tra cui 343 vigili del fuoco. Nello skyline restò un vuoto, e la città pianse i suoi morti e lentamente ricostruì."
+  },
+  {
+   "title": "Il Tribute in Light",
+   "place": "Lower Manhattan",
+   "story": "Sei mesi dopo gli attacchi, due colonne di luce prodotte da 88 riflettori si alzarono nel cielo notturno vicino al sito delle torri. L'omaggio si ripete ogni 11 settembre da allora."
+  },
+  {
+   "title": "La High Line",
+   "place": "West Side",
+   "story": "Una ferrovia merci sopraelevata abbandonata nel West Side, salvata dalla demolizione dagli abitanti del quartiere, aprì come parco di giardini dall'aspetto selvatico. Il suo successo portò un'ondata di nuovi edifici lungo il percorso."
+  },
+  {
+   "title": "L'uragano Sandy",
+   "place": "Lower Manhattan",
+   "story": "L'acqua alla Battery salì al livello record di 14 piedi (4,2 m), allagando le gallerie della metropolitana, le strade e le rive di tutti e cinque i borough. Lower Manhattan rimase al buio per giorni, e la città cominciò a costruire difese contro l'innalzamento dei mari."
+  },
+  {
+   "title": "One World Trade Center",
+   "place": "World Trade Center",
+   "story": "La nuova torre aprì accanto alle vasche del memoriale nelle impronte delle torri. Con la sua guglia è alta 1.776 piedi (541 m), come l'anno della Dichiarazione d'indipendenza, ed è l'edificio più alto dell'emisfero occidentale."
+  },
+  {
+   "title": "Hudson Yards",
+   "place": "West Side",
+   "story": "Costruito su una piattaforma sopra uno scalo ferroviario in funzione, il più grande progetto immobiliare privato della storia americana aprì le sue prime torri, i negozi e il Vessel. Spinse lo skyline verso ovest fino all'Hudson."
+  },
+  {
+   "title": "La Billionaires' Row",
+   "place": "57ª strada",
+   "story": "Torri residenziali supertall sottili come matite sorsero lungo la 57ª strada, all'estremità sud di Central Park. La Central Park Tower, di 472 m, divenne l'edificio residenziale più alto del mondo, e nel 2021 seguì il 111 West 57th, il grattacielo più slanciato."
+  },
+  {
+   "title": "New York oggi",
+   "place": "New York",
+   "story": "Circa 8,5 milioni di persone vivono nei cinque borough, la città più grande degli Stati Uniti, e circa 20 milioni nell'area metropolitana. In una città costruita ancora dai nuovi arrivati si parlano più di 800 lingue."
+  }
+ ]
+}

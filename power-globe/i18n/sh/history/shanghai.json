@@ -1,0 +1,290 @@
+{
+ "leaders": [
+  [
+   "Čen Ji",
+   "Gradonačelnik"
+  ],
+  [
+   "Ke Ćingši",
+   "Gradonačelnik"
+  ],
+  [
+   "Cao Diću",
+   "Gradonačelnik"
+  ],
+  [
+   "Džang Čunćiao",
+   "Predsednik Revolucionarnog komiteta"
+  ],
+  [
+   "Su Ženhua",
+   "Predsednik Revolucionarnog komiteta"
+  ],
+  [
+   "Peng Čung",
+   "Gradonačelnik"
+  ],
+  [
+   "Vang Daohan",
+   "Gradonačelnik"
+  ],
+  [
+   "Đijang Cemin",
+   "Gradonačelnik"
+  ],
+  [
+   "Džu Žungđi",
+   "Gradonačelnik"
+  ],
+  [
+   "Huang Đu",
+   "Gradonačelnik"
+  ],
+  [
+   "Sju Kuangdi",
+   "Gradonačelnik"
+  ],
+  [
+   "Čen Ljangju",
+   "Gradonačelnik"
+  ],
+  [
+   "Han Dženg",
+   "Gradonačelnik"
+  ],
+  [
+   "Jang Sjung",
+   "Gradonačelnik"
+  ],
+  [
+   "Jing Jung",
+   "Gradonačelnik"
+  ],
+  [
+   "Gung Dženg",
+   "Gradonačelnik"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Šangaj postaje okrug",
+   "place": "Stari grad",
+   "story": "Trgovište na Huangpuu, sa carinarnicom za pomorsku trgovinu, postalo je pod dinastijom Juan sedište sopstvenog okruga: bio je to početak grada Šangaja. Njegovo ime znači „na moru“."
+  },
+  {
+   "title": "Hram Longhua i njegova pagoda",
+   "place": "Longhua",
+   "story": "Jugozapadno od grada stajao je budistički hram Longhua, najstariji u regionu, i njegova pagoda od cigle i drveta na sedam spratova, obnovljena 977. Šest stotina godina pagoda od 40 m bila je najviša građevina nadaleko u ravnoj delti."
+  },
+  {
+   "title": "Huangpu postaje glavna reka",
+   "place": "Huangpu",
+   "story": "Reka Vusong, stari odvod jezera Taj, se zamuljivala. Mingov činovnik Sja Juenđi dao je da se iskopaju kanali koji su vode skrenuli u Huangpu, koji je postao duboka reka šangajske luke i put do mora."
+  },
+  {
+   "title": "Gradski zid",
+   "place": "Stari grad",
+   "story": "Pošto su pirati poznati kao vokou iznova pljačkali i palili grad bez zidina, njegovi stanovnici su za tri meseca podigli zid obima 4,5 km, sa šest kapija i jarkom. Njegov kružni oblik i danas prate ulice Ženmin i Džunghua."
+  },
+  {
+   "title": "Vrt Ju",
+   "place": "Stari grad",
+   "story": "Pan Junduan, činovnik dinastije Ming, počeo je da za svoje roditelje uređuje klasični vrt sa stenjacima, jezercima i paviljonima pored Hrama boga grada. Trebalo mu je skoro dvadeset godina; cik-cak most i paviljon na jezeru postali su čajdžinica starog grada."
+  },
+  {
+   "title": "Sju Guangći",
+   "place": "Sjuđiahuej",
+   "story": "Sju Guangći, šangajski učenjak, kršten je kao hrišćanin i s jezuitom Mateom Ričijem preveo je Euklida na kineski. Selo njegove porodice zapadno od grada, Sjuđiahuej, postalo je jezuitski centar učenosti, s opservatorijom i bibliotekom."
+  },
+  {
+   "title": "Carinarnica Đijangnana",
+   "place": "Huangpu",
+   "story": "Car dinastije Ćing ponovo je otvorio obalu za trgovinu, a u Šangaju je osnovana carinarnica za Đijangsu. Džunke iz Fuđijena, Guangdunga i Šandunga zakrčile su Huangpu ispod gradskog zida, trgujući pamučnim platnom, svilom, pasuljem i šećerom."
+  },
+  {
+   "title": "Čajdžinica Husinting",
+   "place": "Vrt Ju",
+   "story": "Trgovci pamukom sagradili su paviljon na jezercetu starog vrta Ju, do kog vodi cik-cak most. Godine 1855. postao je čajdžinica, najstarija u gradu."
+  },
+  {
+   "title": "Opijumski rat stiže do Šangaja",
+   "place": "Vusong",
+   "story": "U junu su britanski ratni brodovi ućutkali utvrđenja u Vusongu, gde se Huangpu uliva u Jangce, i na nekoliko dana zauzeli Šangaj. U avgustu je Nankinški ugovor okončao Prvi opijumski rat i otvorio pet kineskih luka za stranu trgovinu, među njima i Šangaj."
+  },
+  {
+   "title": "Otvara se ugovorna luka",
+   "place": "Bund",
+   "story": "Šangaj je 17. novembra otvoren za stranu trgovinu. Britanski trgovci dobili su blatnjavo zemljište duž reke severno od grada sa zidinama, gde su na vučnoj stazi sagradili skladišta i kancelarije - početak Bunda."
+  },
+  {
+   "title": "Francuska koncesija",
+   "place": "Francuska koncesija",
+   "story": "Francuski konzul Šarl de Montinji izdejstvovao je posebnu koncesiju između britanskog naselja i grada sa zidinama. U 20. veku proširila se na zapad u kvart vila, platana i uličica."
+  },
+  {
+   "title": "Mali mačevi zauzimaju grad",
+   "place": "Stari grad",
+   "story": "Tajno društvo Mali mačevi zauzelo je grad sa zidinama i držalo ga sedamnaest meseci. Hiljade izbeglica pobeglo je u strano naselje, koje je počelo da dozvoljava Kinezima da tu žive i da samo sobom upravlja preko opštinskog veća."
+  },
+  {
+   "title": "Međunarodno naselje",
+   "place": "Hongkou",
+   "story": "Britansko naselje i američko preko potoka Sudžou u Hongkouu spojili su se u Međunarodno naselje, kojim je upravljalo sopstveno Opštinsko veće. Francuzi su ostali odvojeni. Tokom Tajpinškog ustanka izbeglice su uvećale grad."
+  },
+  {
+   "title": "Prva železnica u Kini",
+   "place": "Od Džabeja do Vusonga",
+   "story": "Britanski trgovci otvorili su uskotračnu prugu od Šangaja do Vusonga, prvu železnicu u Kini koja je prevozila putnike. Vlada dinastije Ćing otkupila ju je i godinu dana kasnije rasturila; železnica se vratila 1898, a do Nanđinga 1908."
+  },
+  {
+   "title": "Električno svetlo",
+   "place": "Bund",
+   "story": "Šangajska električna kompanija upalila je 26. jula 15 lučnih lampi duž Bunda i Nanđinške ulice, iz male elektrane: prvu električnu uličnu rasvetu u Kini, samo tri godine posle Edisonove sijalice."
+  },
+  {
+   "title": "Baštenski most",
+   "place": "Potok Sudžou",
+   "story": "Čelični rešetkasti Baštenski most zamenio je drveni most s naplatom na ušću potoka Sudžou i spojio Bund s Hongkouom. Bio je to prvi potpuno čelični most u Kini."
+  },
+  {
+   "title": "Tramvaji",
+   "place": "Nanđinška ulica",
+   "story": "Električni tramvaji počeli su da voze od Bunda duž Nanđinške ulice do hrama Đingan. Robne kuće - Sinsir (1917), Ving On (1918), San San i Da San - učinile su Nanđinšku ulicu velikom trgovačkom ulicom Kine."
+  },
+  {
+   "title": "Katedrala Svetog Ignacija",
+   "place": "Sjuđiahuej",
+   "story": "Jezuiti su u Sjuđiahueju završili gotičku katedralu od crvene cigle, s dva tornja visoka 57 m. Četvrt veka bila je najviša građevina u Šangaju."
+  },
+  {
+   "title": "Zid se ruši",
+   "place": "Stari grad",
+   "story": "Posle revolucije koja je okončala dinastiju Ćing gradski zid je srušen, a jarak zatrpan da bi se napravio kružni put za tramvaje. Sačuvani su samo paviljon Dađing i kratak deo zida."
+  },
+  {
+   "title": "Osnivanje Komunističke partije",
+   "place": "Sintjendi",
+   "story": "Trinaest delegata sastalo se u kući šikumen u jednoj uličici Francuske koncesije na prvom kongresu Komunističke partije Kine. Kuća od sive cigle s kamenim okvirima kapija danas je muzej."
+  },
+  {
+   "title": "Banke na Bundu",
+   "place": "Bund",
+   "story": "Hongkonška i šangajska banka otvorila je na Bundu svoje neoklasično sedište s kupolom, za koje se govorilo da je najlepša zgrada između Sueca i Beringovog moreuza. Pored nje podigle su se Carinarnica s kulom sa satom (1927) i Kuća Sasun (1929)."
+  },
+  {
+   "title": "Pokret 30. maja",
+   "place": "Nanđinška ulica",
+   "story": "Policija naselja otvorila je vatru na studente koji su na Nanđinškoj ulici protestovali zbog ubistva kineskog radnika u jednoj japanskoj predionici. Pucnjava je izazvala štrajkove i bojkote protiv strane vlasti širom Kine."
+  },
+  {
+   "title": "Kuća Sasun",
+   "place": "Bund",
+   "story": "Kuća Sasun Viktora Sasuna, s hotelom Katej i njegovim zelenim piramidalnim krovom, otvorena je na uglu Nanđinške ulice i Bunda. Noel Kauard je tu napisao Privatne živote. Danas je to hotel Fairmont Peace."
+  },
+  {
+   "title": "Incident 28. januara",
+   "place": "Džabej",
+   "story": "Japanske snage napale su kineski kvart Džabej severno od naselja. Kineska 19. armija izdržala je pet nedelja; izdavačka kuća Komercijalna štampa i njena velika biblioteka izgorele su. Primirje je potpisano uz međunarodno posredovanje u maju."
+  },
+  {
+   "title": "Park hotel",
+   "place": "Nanđinška ulica",
+   "story": "Park hotel Laslo Hudeca od tamne cigle, visok 84 m, otvoren je preko puta hipodroma. Bio je najviša zgrada u Aziji do 1963, a u Šangaju do 1983. Iste godine kraj Baštenskog mosta podigao se Brodvej mension."
+  },
+  {
+   "title": "Bitka za Šangaj",
+   "place": "Džabej",
+   "story": "U avgustu je rat stigao u grad. Tri meseca kineske armije borile su se s japanskim snagama u Džabeju, Hongkouu i duž Huangpua; poslednji branioci držali su skladište Sihang na potoku Sudžou naočigled naselja. Veliki deo kineskog grada je razoren."
+  },
+  {
+   "title": "Utočište za jevrejske izgnanike",
+   "place": "Tilanćiao, Hongkou",
+   "story": "Za Šangaj nije bila potrebna viza, i oko 20.000 jevrejskih izbeglica iz nacističke Nemačke i Austrije našlo je tu utočište. Od 1943. Japanci su ih zatvorili u deo Hongkoua oko Tilanćiaoa, gde je većina preživela rat."
+  },
+  {
+   "title": "Okupacija naselja",
+   "place": "Bund",
+   "story": "Dana 8. decembra, nekoliko sati posle Perl Harbura, japanske trupe umarširale su u Međunarodno naselje. Britanija i Sjedinjene Države odrekle su se 1943. svojih prava u Šangaju; strana naselja su posle rata zauvek nestala."
+  },
+  {
+   "title": "Oslobođenje",
+   "place": "Bund",
+   "story": "Narodnooslobodilačka armija zauzela je Šangaj 27. maja. Vojnici su spavali na trotoarima Nanđinške ulice umesto da ulaze u domove. Čen Ji postao je gradonačelnik grada od pet miliona ljudi, najvećeg u Kini."
+  },
+  {
+   "title": "Nova radnička naselja",
+   "place": "Caojang",
+   "story": "U Caojangu, zapadno od grada, izgrađeno je prvo novo radničko naselje: nizovi niskih stambenih blokova sa školama i prodavnicama za porodice radnika predionica duž potoka Sudžou. Usledile su stotine drugih širom grada."
+  },
+  {
+   "title": "Zgrada kinesko-sovjetskog prijateljstva",
+   "place": "Đingan",
+   "story": "Staljinistička palata s pozlaćenim šiljkom, Zgrada kinesko-sovjetskog prijateljstva, podignuta je za deset meseci u vrtu imanja Hardun. Danas je to Šangajski izložbeni centar."
+  },
+  {
+   "title": "Kulturna revolucija",
+   "place": "Narodni trg",
+   "story": "Šangaj je bio uporište radikala kasnije nazvanih Banda četvorice. U „Januarskoj oluji“ 1967. pobunjeni radnici preuzeli su vlast od gradske uprave; usledile su godine progona i nemira sve do 1976."
+  },
+  {
+   "title": "Šangajski komunike",
+   "place": "Hotel Đinđijang",
+   "story": "Na kraju posete Ričarda Niksona Kini Sjedinjene Države i Kina potpisale su zajednički komunike u hotelu Đinđijang u staroj Francuskoj koncesiji, otvorivši put odnosima između dve zemlje."
+  },
+  {
+   "title": "Pudong",
+   "place": "Luđiacuej",
+   "story": "Vlada je 18. aprila objavila razvoj Pudonga, oranica i skladišta preko Huangpua naspram Bunda, kao posebne zone. U decembru je u hotelu Astor haus otvorena Šangajska berza. Luđiacuej je postao šuma kranova."
+  },
+  {
+   "title": "Most Nanpu",
+   "place": "Huangpu",
+   "story": "Otvoren je prvi most preko Huangpua u gradu, raspon s kosim zategama od 423 m, do kog vodi velika spiralna rampa. Dve godine kasnije most Jangpu nizvodno oborio je svetski rekord za tu vrstu mostova."
+  },
+  {
+   "title": "Toranj Orijentalni biser",
+   "place": "Luđiacuej",
+   "story": "Televizijski toranj od 468 m, s ružičastim kuglama na tri stuba, završen je na vrhu Luđiacueja. Bio je najviša građevina u Kini i postao simbol novog Šangaja."
+  },
+  {
+   "title": "Metro",
+   "place": "Narodni trg",
+   "story": "Otvorena je linija 1 šangajskog metroa od Sindžuanga do Šangajske železničke stanice. Trideset godina kasnije sistem ima dvadeset linija i više od 800 km pruga, najduži na svetu."
+  },
+  {
+   "title": "Kula Đin Mao",
+   "place": "Luđiacuej",
+   "story": "Kula Đin Mao od 420 m, čija su stepenasta suženja oblikovana po uzoru na kinesku pagodu, otvorena je u Luđiacueju, s hotelom na gornjim spratovima oko atrijuma visokog 33 sprata. Iste godine kraj mora otvoren je Međunarodni aerodrom Pudong."
+  },
+  {
+   "title": "Maglev",
+   "place": "Longjang roud",
+   "story": "Prvi komercijalni voz na magnetnoj levitaciji na svetu počeo je redovno da saobraća od stanice Longjang roud do aerodroma Pudong: 30 km za manje od osam minuta, brzinom do 431 km/h."
+  },
+  {
+   "title": "Svetski finansijski centar",
+   "place": "Luđiacuej",
+   "story": "Šangajski svetski finansijski centar od 492 m, prozvan „otvarač za flaše“ zbog trapezastog otvora na vrhu, postao je najviša zgrada u Kini."
+  },
+  {
+   "title": "Ekspo 2010",
+   "place": "Prostor Ekspa",
+   "story": "„Bolji grad, bolji život“: najveća svetska izložba u istoriji privukla je 73 miliona posetilaca u stara brodogradilišta i fabrike na obe obale Huangpua. Crveni Kineski paviljon, kruna od drvenih konzola, i danas stoji."
+  },
+  {
+   "title": "Šangajska kula",
+   "place": "Luđiacuej",
+   "story": "Šangajska kula od 632 m, staklena spirala obavijena oko jezgra s vrtovima na nebu, završena je pored Đin Maoa i Svetskog finansijskog centra. To je najviša zgrada u Kini i druga po visini na svetu."
+  },
+  {
+   "title": "Šangajski Diznilend",
+   "place": "Čuanša, Pudong",
+   "story": "Prvi Diznijev park u kontinentalnoj Kini otvoren je na oranicama u Pudongu, 20 km od Luđiacueja, sa sopstvenom linijom metroa i dvorcem u središtu."
+  },
+  {
+   "title": "Šangaj danas",
+   "place": "Bund i Luđiacuej",
+   "story": "U Šangaju, najprometnijoj kontejnerskoj luci na Zemlji, živi oko 25 miliona ljudi. Noću se banke Bunda i kule Luđiacueja pale jedne naspram drugih preko Huangpua: stara ugovorna luka pred novim gradom."
+  }
+ ]
+}

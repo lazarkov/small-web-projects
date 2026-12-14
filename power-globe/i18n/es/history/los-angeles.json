@@ -1,0 +1,446 @@
+{
+ "leaders": [
+  [
+   "Felipe de Neve",
+   "Gobernador de las Californias, fundador del pueblo"
+  ],
+  [
+   "José Vicente Féliz",
+   "Comisionado del pueblo"
+  ],
+  [
+   "Abel Stearns",
+   "Primer alcalde bajo México"
+  ],
+  [
+   "Pío Pico",
+   "Gobernador de la Alta California (con capital en Los Ángeles)"
+  ],
+  [
+   "Stephen C. Foster",
+   "Alcalde bajo el dominio estadounidense"
+  ],
+  [
+   "Alpheus P. Hodges",
+   "Primer alcalde"
+  ],
+  [
+   "Benjamin D. Wilson",
+   "Alcalde"
+  ],
+  [
+   "John G. Nichols",
+   "Alcalde"
+  ],
+  [
+   "Antonio F. Coronel",
+   "Alcalde"
+  ],
+  [
+   "Stephen C. Foster",
+   "Alcalde"
+  ],
+  [
+   "Thomas Foster",
+   "Alcalde"
+  ],
+  [
+   "Stephen C. Foster",
+   "Alcalde"
+  ],
+  [
+   "John G. Nichols",
+   "Alcalde"
+  ],
+  [
+   "Damien Marchesseault",
+   "Alcalde"
+  ],
+  [
+   "Henry Mellus",
+   "Alcalde"
+  ],
+  [
+   "Damien Marchesseault",
+   "Alcalde"
+  ],
+  [
+   "José Mascarel",
+   "Alcalde"
+  ],
+  [
+   "Cristóbal Aguilar",
+   "Alcalde"
+  ],
+  [
+   "Joel Turner",
+   "Alcalde"
+  ],
+  [
+   "Cristóbal Aguilar",
+   "Alcalde"
+  ],
+  [
+   "James R. Toberman",
+   "Alcalde"
+  ],
+  [
+   "Prudent Beaudry",
+   "Alcalde"
+  ],
+  [
+   "Frederick A. MacDougall",
+   "Alcalde"
+  ],
+  [
+   "James R. Toberman",
+   "Alcalde"
+  ],
+  [
+   "Cameron E. Thom",
+   "Alcalde"
+  ],
+  [
+   "Edward F. Spence",
+   "Alcalde"
+  ],
+  [
+   "William H. Workman",
+   "Alcalde"
+  ],
+  [
+   "John Bryson",
+   "Alcalde"
+  ],
+  [
+   "Henry T. Hazard",
+   "Alcalde"
+  ],
+  [
+   "Thomas E. Rowan",
+   "Alcalde"
+  ],
+  [
+   "Frank Rader",
+   "Alcalde"
+  ],
+  [
+   "Meredith P. Snyder",
+   "Alcalde"
+  ],
+  [
+   "Fred Eaton",
+   "Alcalde"
+  ],
+  [
+   "Meredith P. Snyder",
+   "Alcalde"
+  ],
+  [
+   "Owen McAleer",
+   "Alcalde"
+  ],
+  [
+   "Arthur C. Harper",
+   "Alcalde"
+  ],
+  [
+   "William D. Stephens",
+   "Alcalde"
+  ],
+  [
+   "George Alexander",
+   "Alcalde"
+  ],
+  [
+   "Henry H. Rose",
+   "Alcalde"
+  ],
+  [
+   "Charles E. Sebastian",
+   "Alcalde"
+  ],
+  [
+   "Frederic T. Woodman",
+   "Alcalde"
+  ],
+  [
+   "Meredith P. Snyder",
+   "Alcalde"
+  ],
+  [
+   "George E. Cryer",
+   "Alcalde"
+  ],
+  [
+   "John C. Porter",
+   "Alcalde"
+  ],
+  [
+   "Frank L. Shaw",
+   "Alcalde"
+  ],
+  [
+   "Fletcher Bowron",
+   "Alcalde"
+  ],
+  [
+   "Norris Poulson",
+   "Alcalde"
+  ],
+  [
+   "Sam Yorty",
+   "Alcalde"
+  ],
+  [
+   "Tom Bradley",
+   "Alcalde"
+  ],
+  [
+   "Richard Riordan",
+   "Alcalde"
+  ],
+  [
+   "James Hahn",
+   "Alcalde"
+  ],
+  [
+   "Antonio Villaraigosa",
+   "Alcalde"
+  ],
+  [
+   "Eric Garcetti",
+   "Alcalde"
+  ],
+  [
+   "Karen Bass",
+   "Alcaldesa"
+  ],
+  [
+   "Nithya Raman",
+   "Alcaldesa"
+  ]
+ ],
+ "events": [
+  {
+   "title": "La expedición de Portolá en el río",
+   "place": "Río Los Ángeles",
+   "story": "Durante miles de años, los tongva vivieron en la cuenca, y su aldea de Yaanga se alzaba cerca del río, donde hoy está el centro. El 2 de agosto de 1769, una expedición española dirigida por Gaspar de Portolá acampó a orillas del río. Su fraile, Juan Crespí, elogió el valle verde y bien regado como un buen lugar para un asentamiento y dedicó el río a Nuestra Señora de los Ángeles."
+  },
+  {
+   "title": "La Misión San Gabriel",
+   "place": "San Gabriel",
+   "story": "Los frailes franciscanos fundaron una misión en el este del valle, la cuarta de California. Los tongva llevados a vivir y trabajar allí pasaron a llamarse gabrielinos, y muchos murieron de enfermedades traídas por los españoles. Su iglesia de piedra, terminada en 1805, sigue en pie."
+  },
+  {
+   "title": "La fundación del pueblo",
+   "place": "La Plaza",
+   "story": "Cuarenta y cuatro colonos, once familias reclutadas en Sonora y Sinaloa, en su mayoría de ascendencia indígena, africana y española, fundaron El Pueblo de la Reina de los Ángeles según el plan del gobernador Felipe de Neve. Alrededor de una plaza cuadrada trazaron solares y campos, regados por una acequia desde el río, la zanja madre, para cultivar alimentos para los soldados de California."
+  },
+  {
+   "title": "Los ranchos",
+   "place": "Rancho San Pedro",
+   "story": "La Corona española concedió unos 300 km² de tierra, desde el río hasta el mar en San Pedro, al soldado retirado Juan José Domínguez: uno de los primeros ranchos de California. En las décadas siguientes, toda la cuenca se dividió en grandes ranchos, donde pastaban miles de reses por su cuero y su sebo, que se vendían a los barcos en la bahía de San Pedro."
+  },
+  {
+   "title": "El Avila Adobe",
+   "place": "Olvera Street",
+   "story": "Francisco Ávila, ranchero y antiguo alcalde del pueblo, construyó en la plaza una larga casa de adobe, con muros de casi un metro de grosor y un techo sellado con brea de los pozos de alquitrán. Es la casa más antigua que se conserva en la ciudad, en el callejón que se convirtió en Olvera Street."
+  },
+  {
+   "title": "México y la iglesia de la Plaza",
+   "place": "La Plaza",
+   "story": "Llegó la noticia de que México había ganado su independencia de España, y el pueblo pasó a ser mexicano. Ese diciembre, los vecinos consagraron su iglesia de adobe en la plaza, construida con el trabajo de los indígenas de la misión. Reconstruida y ampliada, sigue siendo una parroquia muy concurrida."
+  },
+  {
+   "title": "La capital de Pío Pico",
+   "place": "La Plaza",
+   "story": "Pío Pico, un californio de ascendencia mestiza y uno de los grandes dueños de ranchos, se convirtió en el último gobernador mexicano de la Alta California. Hizo de Los Ángeles, ya la mayor población de California, su capital en lugar de Monterrey."
+  },
+  {
+   "title": "El Tratado de Cahuenga",
+   "place": "Campo de Cahuenga",
+   "story": "En la guerra entre México y Estados Unidos, las fuerzas estadounidenses tomaron la población en 1846, la perdieron ante un levantamiento californio y la recuperaron en enero de 1847. En una casa de rancho del paso de Cahuenga, el general californio Andrés Pico y John C. Frémont firmaron un tratado que puso fin a los combates en California."
+  },
+  {
+   "title": "Una ciudad estadounidense",
+   "place": "La Plaza",
+   "story": "Cinco meses antes de que California se convirtiera en estado, Los Ángeles se constituyó como ciudad, y en julio Alpheus Hodges fue su primer alcalde. El censo contó 1610 habitantes en un tosco pueblo ganadero de adobes de techo plano, con viñedos y huertos a lo largo del río."
+  },
+  {
+   "title": "La Pico House",
+   "place": "La Plaza",
+   "story": "Pío Pico vendió uno de sus ranchos para construir en la plaza el hotel más lujoso del sur de California: tres plantas de ladrillo estucado en torno a un patio interior, con luz de gas y bañeras. Marcó el paso de la ciudad del adobe al ladrillo."
+  },
+  {
+   "title": "La masacre de chinos",
+   "place": "Calle de los Negros",
+   "story": "Después de que un hombre blanco muriera en un tiroteo entre grupos chinos rivales, una turba de unas 500 personas cayó sobre el pequeño barrio chino junto a la plaza y linchó a 18 hombres y muchachos chinos. Fue uno de los peores linchamientos masivos de la historia de Estados Unidos, y casi nadie fue castigado. El callejón ha desaparecido desde entonces bajo las calles de la ciudad."
+  },
+  {
+   "title": "Llega el ferrocarril",
+   "place": "River Station",
+   "story": "Desde 1869 funcionaba una línea corta desde el puerto de Wilmington, y Los Ángeles pagó al Southern Pacific una gran subvención para que llevara su línea hacia el sur a través de las montañas. El 5 de septiembre de 1876, un clavo de oro en el cañón de Soledad unió la población con San Francisco y el ferrocarril transcontinental, y los trenes llegaban a una estación junto al río, al norte de la plaza."
+  },
+  {
+   "title": "El auge de los ochenta",
+   "place": "Downtown",
+   "story": "El Santa Fe llegó a Los Ángeles en 1885 y desató una guerra de tarifas con el Southern Pacific; durante un día de 1886, un billete desde el río Misuri costó un dólar. Los recién llegados acudieron en masa, los especuladores trazaron decenas de nuevas poblaciones por la cuenca y los solares cambiaban de manos varias veces al día, hasta que la burbuja estalló en 1888."
+  },
+  {
+   "title": "¡Petróleo!",
+   "place": "Westlake",
+   "story": "Casi arruinados, los buscadores Edward L. Doheny y Charles Canfield cavaron a mano un pozo donde el alquitrán brotaba del suelo al oeste del centro, y encontraron petróleo. En pocos años, cientos de torres de perforación abarrotaban los patios y calles del barrio, y en 1895 el yacimiento daba más de la mitad del petróleo de California."
+  },
+  {
+   "title": "Los Red Cars",
+   "place": "Sixth y Main",
+   "story": "El Pacific Electric de Henry E. Huntington inauguró su línea interurbana a Long Beach el 4 de julio de 1902. Sus grandes vagones rojos llegaron a formar el mayor ferrocarril eléctrico del mundo, con más de 1600 km de vías en la década de 1920, y a lo largo de las líneas surgieron nuevas poblaciones y suburbios por toda la cuenca."
+  },
+  {
+   "title": "La Venecia de América",
+   "place": "Venice",
+   "story": "El millonario del tabaco Abbot Kinney excavó canales en las marismas junto a la playa e inauguró su centro de recreo, Venice of America, el 4 de julio de 1905, con gondoleros traídos de Italia, calles porticadas y un muelle de atracciones. La mayoría de los canales se pavimentaron en 1929, pero quedan algunos residenciales."
+  },
+  {
+   "title": "El puerto de Los Ángeles",
+   "place": "Bahía de San Pedro",
+   "story": "Tras una larga lucha contra el Southern Pacific, que quería el puerto en Santa Mónica, el gobierno construyó un rompeolas en San Pedro, y el 9 de diciembre de 1907 la ciudad creó su departamento portuario. Para llegar al mar se anexionó una estrecha franja, el “cordón”, de 26 km de largo, y en 1909 se fusionó con San Pedro y Wilmington."
+  },
+  {
+   "title": "El primer estudio de Hollywood",
+   "place": "Sunset y Gower",
+   "story": "El 27 de octubre de 1911, la compañía Nestor abrió el primer estudio de cine de Hollywood en una vieja taberna de Sunset y Gower; el pueblo se había unido a Los Ángeles el año anterior. En pocos años, los estudios llenaron el distrito, atraídos por el sol, el suelo barato y los desiertos, montañas y mar a un día de viaje."
+  },
+  {
+   "title": "El acueducto",
+   "place": "The Cascades, Sylmar",
+   "story": "El acueducto de William Mulholland traía agua desde el valle de Owens, a 375 km, solo por gravedad, a través del desierto de Mojave y las montañas. El 5 de noviembre de 1913, mientras el agua caía por las Cascades hacia el valle de San Fernando, dijo a la multitud: “Ahí la tienen. Tómenla”. Las granjas del valle de Owens se secaron; Los Ángeles pudo crecer."
+  },
+  {
+   "title": "El valle de San Fernando se une a la ciudad",
+   "place": "Van Nuys",
+   "story": "El agua del acueducto solo podía usarse dentro de la ciudad, así que los pueblos agrícolas del valle de San Fernando votaron unirse a Los Ángeles, que duplicó con creces su superficie. En los quince años siguientes, la ciudad se anexionó decenas de distritos más, hasta extenderse desde las montañas hasta el mar en Venice y el puerto."
+  },
+  {
+   "title": "El Grauman’s Chinese Theatre",
+   "place": "Hollywood Boulevard",
+   "story": "Sid Grauman inauguró su Chinese Theatre en Hollywood Boulevard con el estreno de Rey de reyes, de Cecil B. DeMille. Desde entonces, las estrellas dejan las huellas de sus manos y pies en el cemento fresco de su atrio. Hollywood producía ya la mayor parte de las películas del mundo, y el cine sonoro llegó ese otoño."
+  },
+  {
+   "title": "El Ayuntamiento",
+   "place": "Civic Center",
+   "story": "Se inauguró el Ayuntamiento de 138 m, con su torre escalonada coronada por una pirámide inspirada en el Mausoleo de Halicarnaso. Su hormigón se mezcló con arena de todos los condados de California y agua de sus 21 misiones. Con un límite de altura de 150 pies (46 m), fue el único edificio autorizado a superarlo, y siguió siendo el más alto de la ciudad durante 40 años."
+  },
+  {
+   "title": "Los Juegos Olímpicos",
+   "place": "El Coliseo",
+   "story": "En plena Gran Depresión, los Juegos se inauguraron en el Coliseo, ampliado a más de 100 000 asientos. Acudieron atletas de 37 naciones; los hombres se alojaron en la primera Villa Olímpica, un pueblo de casitas en las Baldwin Hills, los ganadores subieron por primera vez a un podio y la texana Babe Didrikson ganó dos medallas de oro."
+  },
+  {
+   "title": "El Observatorio Griffith",
+   "place": "Monte Hollywood",
+   "story": "En una cresta del parque que Griffith J. Griffith había donado a la ciudad abrió un observatorio blanco con cúpulas de cobre, gratuito para todos, con un telescopio público y un planetario. Su terraza domina toda la cuenca, desde el centro hasta el mar."
+  },
+  {
+   "title": "La gran inundación",
+   "place": "Río Los Ángeles",
+   "story": "Días de lluvias torrenciales hicieron bajar crecidas de las montañas de San Gabriel en marzo de 1938; el río arrastró puentes, casas y granjas, y más de cien personas murieron en la región. El Cuerpo de Ingenieros del Ejército revistió entonces el río de hormigón y lo convirtió en un canal hasta el mar."
+  },
+  {
+   "title": "Union Station",
+   "place": "Union Station",
+   "story": "Junto a la vieja plaza se inauguró la última de las grandes estaciones de ferrocarril de Estados Unidos, con su torre de estilo neocolonial misional y salas de azulejos que mezclaban los estilos español, morisco y art déco. Medio millón de personas fueron a verla en tres días. Se construyó en el solar del antiguo barrio chino, cuyos vecinos habían sido trasladados."
+  },
+  {
+   "title": "La primera autopista",
+   "place": "El Arroyo Seco",
+   "story": "La Arroyo Seco Parkway se inauguró a lo largo de un cauce seco desde el centro hasta Pasadena, la primera autopista del oeste de Estados Unidos, a tiempo para el Desfile de las Rosas. En treinta años, las autopistas surcaban toda la cuenca, y el coche marcó el modo en que creció la ciudad."
+  },
+  {
+   "title": "Little Tokyo se vacía",
+   "place": "Little Tokyo",
+   "story": "Tras Pearl Harbor, el gobierno ordenó expulsar de la costa oeste a todas las personas de ascendencia japonesa. En la primavera de 1942, las familias de Little Tokyo, la mayor comunidad japonesa-estadounidense del país, fueron enviadas a campos del interior, y muchas perdieron sus casas y negocios. En 1988, Estados Unidos pidió perdón y pagó reparaciones."
+  },
+  {
+   "title": "Las fábricas de aviones",
+   "place": "Burbank",
+   "story": "Durante la guerra, las fábricas de Douglas, Lockheed, North American y Northrop en los alrededores de Los Ángeles construyeron buena parte de los aviones de guerra de Estados Unidos. La planta de Lockheed junto al aeropuerto de Burbank se ocultó bajo redes de camuflaje pintadas para parecer un suburbio de campos y casas. Cientos de miles de personas llegaron por los empleos, y muchas se quedaron."
+  },
+  {
+   "title": "El Four Level Interchange",
+   "place": "Downtown",
+   "story": "En el extremo norte del centro se terminó el primer enlace en varios niveles del mundo, que superponía las autopistas de Hollywood, Santa Ana, Harbor y Pasadena en cuatro niveles. Se convirtió en un símbolo de la ciudad de las autopistas."
+  },
+  {
+   "title": "El aeropuerto de la era del reactor",
+   "place": "LAX",
+   "story": "El aeropuerto del antiguo Mines Field abrió nuevas terminales para la era del reactor, en torno al Theme Building, un restaurante bajo dos grandes arcos cruzados, como un platillo volante posado en tierra. LAX llegó a ser uno de los aeropuertos más concurridos del mundo."
+  },
+  {
+   "title": "El Dodger Stadium",
+   "place": "Chavez Ravine",
+   "story": "Los Brooklyn Dodgers se habían trasladado a Los Ángeles en 1958, y su nuevo estadio se inauguró en Chavez Ravine. Para hacerle sitio, y también a un proyecto de vivienda pública que nunca se construyó, la ciudad había desalojado a las familias mexicano-estadounidenses que vivían en el barranco."
+  },
+  {
+   "title": "La revuelta de Watts",
+   "place": "Watts",
+   "story": "El 11 de agosto, un control de tráfico de la patrulla de carreteras desató seis días de disturbios en Watts y el sur de Los Ángeles, fruto de años de discriminación, segregación residencial y abusos policiales. Los incendios se extendieron por el distrito, murieron 34 personas y se envió a la Guardia Nacional. Una comisión estatal concluyó que la zona carecía de empleo, escuelas y transporte."
+  },
+  {
+   "title": "Torres en Bunker Hill",
+   "place": "Bunker Hill",
+   "story": "Una vez suprimido el límite de altura en 1957, la ciudad derribó las casas victorianas de Bunker Hill, y torres de vidrio y granito se alzaron sobre la colina y a lo largo de Flower Street. En 1974, el Aon Center, de 262 m, se convirtió en la más alta. El año anterior, Tom Bradley había sido elegido primer alcalde negro de la ciudad, cargo que ocupó veinte años."
+  },
+  {
+   "title": "Vuelven los Juegos Olímpicos",
+   "place": "El Coliseo",
+   "story": "Los Ángeles fue la única ciudad candidata a los Juegos, y el comité de Peter Ueberroth los organizó con dinero privado, patrocinadores y televisión, aprovechando sedes antiguas como el Coliseo. Aunque el bloque soviético no acudió, participaron 140 naciones. En la ceremonia de apertura, un hombre llegó volando con un cinturón cohete, y los Juegos terminaron con beneficios."
+  },
+  {
+   "title": "La Library Tower",
+   "place": "Bunker Hill",
+   "story": "La Library Tower, de 310 m, hoy U.S. Bank Tower, se alzó junto a la Biblioteca Central, que le vendió los derechos aéreos para reconstruirse tras un incendio. Coronada por una cúspide de vidrio iluminada de noche, era el edificio más alto al oeste del Misisipi y estaba construida para resistir un gran terremoto."
+  },
+  {
+   "title": "De vuelta a los raíles",
+   "place": "7th Street/Metro Center",
+   "story": "Veintinueve años después del último Red Car, la Metro Blue Line se inauguró desde el centro hasta Long Beach, en gran parte sobre la antigua ruta del Pacific Electric. En 1993 le siguió un metro, la Red Line, y desde entonces no ha dejado de crecer una red de tren ligero y metro."
+  },
+  {
+   "title": "Los disturbios de 1992",
+   "place": "Sur de Los Ángeles",
+   "story": "Un jurado absolvió a cuatro policías que habían sido filmados golpeando a Rodney King, un conductor negro. Durante seis días, los disturbios recorrieron el sur de Los Ángeles y más allá; murieron más de 60 personas y ardieron más de mil edificios, muchos de ellos tiendas de coreano-estadounidenses. King pidió por televisión: “¿No podemos llevarnos todos bien?”."
+  },
+  {
+   "title": "El terremoto de Northridge",
+   "place": "Northridge",
+   "story": "A las 4:31 de la madrugada del 17 de enero, un terremoto de magnitud 6,7 sacudió el subsuelo del valle de San Fernando. Cayeron puentes de autopistas, se rompieron e incendiaron tuberías de gas y gran parte de la ciudad se quedó sin luz. Murieron 57 personas, y fue uno de los desastres más costosos de la historia de Estados Unidos."
+  },
+  {
+   "title": "El Getty Center",
+   "place": "Brentwood",
+   "story": "El campus museístico de Richard Meier, revestido de travertino italiano rugoso, abrió en lo alto de una colina sobre la autopista de San Diego, al que se llega en un pequeño tranvía de ladera. Alberga la colección de arte del magnate del petróleo J. Paul Getty, y en los días claros sus jardines se asoman sobre la ciudad hasta el océano."
+  },
+  {
+   "title": "El Walt Disney Concert Hall",
+   "place": "Grand Avenue",
+   "story": "La sala de conciertos de Frank Gehry se inauguró en Bunker Hill, con sus velas curvas de acero inoxidable envolviendo un cálido auditorio de madera famoso por su acústica. Se convirtió en la sede de la Filarmónica de Los Ángeles y en un nuevo emblema del centro."
+  },
+  {
+   "title": "El Wilshire Grand Center",
+   "place": "Downtown",
+   "story": "El Wilshire Grand Center, de 335 m, con su corona en forma de vela y su aguja iluminadas de noche, se convirtió en el edificio más alto al oeste del Misisipi. Un cambio en la normativa contra incendios le permitió acabar en una aguja, y no en las azoteas planas con helipuerto que todas las torres de Los Ángeles estaban obligadas a tener desde 1974."
+  },
+  {
+   "title": "Los incendios de enero",
+   "place": "Pacific Palisades y Altadena",
+   "story": "Tras meses sin lluvia, los vientos de Santa Ana, con rachas de cerca de 160 km/h, empujaron incendios forestales por las laderas de Pacific Palisades y Altadena el 7 de enero. Juntos, los incendios de Palisades y Eaton destruyeron más de 16 000 edificios y murieron unas 30 personas; fue el incendio más destructivo de la historia de la región."
+  },
+  {
+   "title": "Los Ángeles hoy",
+   "place": "Los Ángeles",
+   "story": "Casi 3,9 millones de personas viven en la ciudad y unos 10 millones en el condado de Los Ángeles, el más poblado de Estados Unidos, y hablan más de cien lenguas. El pueblo junto al río se ha convertido en una capital del cine, de la música y del comercio transpacífico, y se prepara para acoger los Juegos Olímpicos por tercera vez en 2028."
+  }
+ ]
+}

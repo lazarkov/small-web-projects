@@ -106,3 +106,6 @@ export const TOKYO = {
     { year: 2025, title: 'Tokyo today', place: 'Greater Tokyo', lon: 139.75, lat: 35.68, article: 'Greater Tokyo Area', story: 'About 37 million people live in Greater Tokyo, long counted the largest metropolitan area in the world, linked by the busiest rail network on Earth.', view: [139.75, 35.68, 3500, 250, 35] },
   ],
 };
+
+/** The shape scripts/build-city-history.mjs reads: META (index fields), EVENTS, LEADERS. */
+export const { events: EVENTS, leaders: LEADERS, ...META } = TOKYO;

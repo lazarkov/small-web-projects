@@ -1,0 +1,435 @@
+{
+ "leaders": [
+  [
+   "Alfred der Große",
+   "König der Angelsachsen, der London wiederherstellte"
+  ],
+  [
+   "Æthelred, Lord der Mercier",
+   "Herr über London unter Alfred und Eduard"
+  ],
+  [
+   "Eduard der Bekenner",
+   "König von England"
+  ],
+  [
+   "Harald II.",
+   "König von England"
+  ],
+  [
+   "Wilhelm I.",
+   "König von England"
+  ],
+  [
+   "Wilhelm II.",
+   "König von England"
+  ],
+  [
+   "Heinrich I.",
+   "König von England"
+  ],
+  [
+   "Stephen",
+   "König von England"
+  ],
+  [
+   "Heinrich II.",
+   "König von England"
+  ],
+  [
+   "Henry fitz Ailwin",
+   "Erster Bürgermeister von London"
+  ],
+  [
+   "Richard I.",
+   "König von England"
+  ],
+  [
+   "Johann Ohneland",
+   "König von England"
+  ],
+  [
+   "Heinrich III.",
+   "König von England"
+  ],
+  [
+   "Eduard I.",
+   "König von England"
+  ],
+  [
+   "Eduard II.",
+   "König von England"
+  ],
+  [
+   "Eduard III.",
+   "König von England"
+  ],
+  [
+   "Richard II.",
+   "König von England"
+  ],
+  [
+   "Richard Whittington",
+   "Bürgermeister von London (1397, 1406 und 1419)"
+  ],
+  [
+   "Heinrich IV.",
+   "König von England"
+  ],
+  [
+   "Heinrich V.",
+   "König von England"
+  ],
+  [
+   "Heinrich VI.",
+   "König von England"
+  ],
+  [
+   "Eduard IV.",
+   "König von England"
+  ],
+  [
+   "Richard III.",
+   "König von England"
+  ],
+  [
+   "Heinrich VII.",
+   "König von England"
+  ],
+  [
+   "Heinrich VIII.",
+   "König von England"
+  ],
+  [
+   "Eduard VI.",
+   "König von England"
+  ],
+  [
+   "Maria I.",
+   "Königin von England"
+  ],
+  [
+   "Elisabeth I.",
+   "Königin von England"
+  ],
+  [
+   "Jakob I.",
+   "König von England und Schottland"
+  ],
+  [
+   "Karl I.",
+   "König von England und Schottland"
+  ],
+  [
+   "Oliver Cromwell",
+   "Lordprotektor"
+  ],
+  [
+   "Karl II.",
+   "König von England und Schottland"
+  ],
+  [
+   "Jakob II.",
+   "König von England und Schottland"
+  ],
+  [
+   "Wilhelm III. und Maria II.",
+   "König und Königin von England und Schottland"
+  ],
+  [
+   "Anne",
+   "Königin von Großbritannien ab 1707"
+  ],
+  [
+   "Georg I.",
+   "König von Großbritannien"
+  ],
+  [
+   "Georg II.",
+   "König von Großbritannien"
+  ],
+  [
+   "Georg III.",
+   "König von Großbritannien (ab 1801 des Vereinigten Königreichs)"
+  ],
+  [
+   "Georg IV.",
+   "König des Vereinigten Königreichs"
+  ],
+  [
+   "Wilhelm IV.",
+   "König des Vereinigten Königreichs"
+  ],
+  [
+   "Victoria",
+   "Königin des Vereinigten Königreichs"
+  ],
+  [
+   "Eduard VII.",
+   "König des Vereinigten Königreichs"
+  ],
+  [
+   "Georg V.",
+   "König des Vereinigten Königreichs"
+  ],
+  [
+   "Herbert Morrison",
+   "Vorsitzender des London County Council"
+  ],
+  [
+   "Georg VI.",
+   "König des Vereinigten Königreichs"
+  ],
+  [
+   "Elisabeth II.",
+   "Königin des Vereinigten Königreichs"
+  ],
+  [
+   "Ken Livingstone",
+   "Vorsitzender des Greater London Council"
+  ],
+  [
+   "Ken Livingstone",
+   "Bürgermeister von London"
+  ],
+  [
+   "Boris Johnson",
+   "Bürgermeister von London"
+  ],
+  [
+   "Sadiq Khan",
+   "Bürgermeister von London"
+  ],
+  [
+   "Charles III.",
+   "König des Vereinigten Königreichs"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Die Römer gründen Londinium",
+   "place": "Londinium",
+   "story": "Wenige Jahre nach der römischen Eroberung Britanniens im Jahr 43 n. Chr. schlugen Soldaten eine Brücke über die Themse, dort, wo Kieshügel über die Sümpfe ragten und die Gezeiten noch hinaufreichten. Am Nordende der Brücke wuchs eine Handelsstadt aus Holz- und Lehmhäusern, und Schiffe aus dem ganzen Reich machten an ihren Kais fest."
+  },
+  {
+   "title": "Boudicca brennt Londinium nieder",
+   "place": "Londinium",
+   "story": "Boudicca, Königin der Icener, führte einen großen Aufstand der Britannier gegen die römische Herrschaft. Der Statthalter Suetonius hielt die junge Stadt für nicht zu verteidigen und zog ab, und Boudiccas Heer brannte sie bis auf den Grund nieder; eine Schicht roter Asche liegt noch heute unter der City. Londinium wurde innerhalb weniger Jahre wieder aufgebaut."
+  },
+  {
+   "title": "Die Hauptstadt des römischen Britanniens",
+   "place": "Cornhill",
+   "story": "In Stein wiederaufgebaut, wurde Londinium zur größten Stadt Britanniens und zum Sitz der Statthalter, mit vielleicht 30.000 Einwohnern. Auf dem Cornhill standen ein Forum und eine Basilika, größer als alle nördlich der Alpen; dazu kamen Thermen, Tempel, ein Statthalterpalast am Fluss und ein Kastell für die Garnison. Heute steht der Leadenhall Market über der Basilika."
+  },
+  {
+   "title": "Das Amphitheater",
+   "place": "Guildhall",
+   "story": "Eine ovale Arena mit Steinmauern ersetzte neben dem Kastell eine ältere aus Holz und bot rund 7.000 Menschen Platz für Schauspiele und Spiele. Jahrhundertelang vergessen, wurde sie 1988 unter dem Hof der Guildhall entdeckt, wo ihr Umriss heute mit dunklem Stein markiert ist."
+  },
+  {
+   "title": "Die London Wall",
+   "place": "Die City",
+   "story": "Um 200 umgaben die Römer die Stadt mit einer etwa 3 km langen und 6 m hohen Steinmauer, vom Gelände des Towers bis Blackfriars, mit Toren, deren Namen bis heute fortleben: Aldgate, Bishopsgate, Ludgate, Newgate. Mehr als tausend Jahre lang markierte sie die Grenzen der City of London."
+  },
+  {
+   "title": "Die Römer ziehen ab",
+   "place": "Londinium",
+   "story": "Als das Reich schwächer wurde, hörte Rom auf, Britannien zu verteidigen, und der Handel auf der Themse erstarb. Binnen ein, zwei Generationen stand die ummauerte Stadt fast leer, und ihre Steinbauten zerfielen langsam zu Ruinen."
+  },
+  {
+   "title": "Die erste St Paul’s",
+   "place": "Ludgate Hill",
+   "story": "Mellitus, ein von Papst Gregor dem Großen aus Rom entsandter Missionar, wurde der erste Bischof von London, und König Æthelberht von Kent baute ihm auf dem Ludgate Hill eine dem heiligen Paulus geweihte Kirche. Seitdem steht auf dem Hügel eine Kathedrale."
+  },
+  {
+   "title": "Lundenwic",
+   "place": "Aldwych und Covent Garden",
+   "story": "Die Sachsen siedelten nicht in den römischen Ruinen, sondern westlich davon entlang des Strand, wo man Boote auf den Strand ziehen konnte. Lundenwic, „die Londoner Handelsstadt“, wurde einer der geschäftigsten Häfen Nordeuropas; der Name lebt in Aldwych fort, „der alte Handelsplatz“, und ihre Häuser und Werkstätten wurden unter Covent Garden ausgegraben."
+  },
+  {
+   "title": "Alfred stellt London wieder her",
+   "place": "Die City",
+   "story": "Nach Wikingerüberfällen nahm König Alfred der Große London ein und siedelte die Bewohner zurück hinter die alten römischen Mauern, die instand gesetzt wurden. Die neue befestigte Stadt, Lundenburh, erhielt Straßen, die zu neuen Kais in Queenhithe und Billingsgate hinabführten."
+  },
+  {
+   "title": "Westminster Abbey",
+   "place": "Westminster",
+   "story": "König Eduard der Bekenner baute auf Thorney Island, flussaufwärts der City, neben seinem Palast eine große romanische Abteikirche. Sie wurde am 28. Dezember 1065 geweiht, wenige Tage vor seinem Tod; Heinrich III. ließ sie ab 1245 im gotischen Stil neu errichten. Westminster wurde zum Sitz der königlichen Regierung."
+  },
+  {
+   "title": "Wilhelm wird gekrönt",
+   "place": "Westminster Abbey",
+   "story": "Nach seinem Sieg bei Hastings wurde Wilhelm von der Normandie am Weihnachtstag 1066 in der neuen Abtei zum König von England gekrönt. Fast jeder englische Monarch seither wurde dort gekrönt. Wilhelm verlieh der City eine Urkunde, die die Corporation bis heute aufbewahrt."
+  },
+  {
+   "title": "Der Tower of London",
+   "place": "Tower Hill",
+   "story": "Um die Londoner einzuschüchtern, begann Wilhelm in der Südostecke der römischen Mauer einen mächtigen Bergfried aus hellem Caen-Stein. Der 27 m hohe White Tower war um 1100 fertig; spätere Könige umgaben ihn mit Mauern und einem Graben, und er diente als Palast, Festung, Gefängnis, Münzstätte und Schatzkammer."
+  },
+  {
+   "title": "Die alte London Bridge",
+   "place": "Die Themse",
+   "story": "Die 1176 begonnene Steinbrücke Peters von Colechurch wurde nach 33 Jahren vollendet. Auf ihren neunzehn schmalen Bögen standen Häuser und Läden mit bis zu sieben Stockwerken, eine Kapelle und ein Torhaus. Bis 1750 war sie die einzige Brücke über die Themse im Zentrum Londons."
+  },
+  {
+   "title": "Die alte St Paul’s Cathedral",
+   "place": "Ludgate Hill",
+   "story": "Nach mehr als zwei Jahrhunderten Bauzeit wurde die gotische Kathedrale auf dem Ludgate Hill vollendet, eine der längsten Kirchen Europas, mit einer rund 150 m hohen Turmspitze. Ihr Langhaus, „Paul’s Walk“, wurde zum Ort, an dem man sich traf, Geschäfte machte und Neuigkeiten hörte."
+  },
+  {
+   "title": "Der Schwarze Tod",
+   "place": "London",
+   "story": "Die Pest erreichte London im Herbst 1348 und tötete in den folgenden anderthalb Jahren vielleicht die Hälfte der Einwohner. In Smithfield und East Smithfield wurden neue Friedhöfe angelegt, und London brauchte mehr als ein Jahrhundert, um sich zu erholen. Auf dem Friedhof von Smithfield wurde später das Kartäuserkloster Charterhouse gegründet."
+  },
+  {
+   "title": "Das Globe Theatre",
+   "place": "Bankside, Southwark",
+   "story": "Shakespeares Truppe baute das offene Globe in Bankside, außerhalb der Reichweite der Behörden der City, zwischen Bärenhatz-Arenen und Gasthäusern. Viele seiner größten Stücke wurden dort uraufgeführt. 1997 eröffnete in der Nähe ein Nachbau."
+  },
+  {
+   "title": "Die Pulververschwörung",
+   "place": "Palace of Westminster",
+   "story": "Katholische Verschwörer versteckten Fässer mit Schießpulver in einem Keller unter dem House of Lords, um König Jakob I. bei der Parlamentseröffnung in die Luft zu sprengen. Guy Fawkes wurde kurz nach Mitternacht am 5. November bei ihrer Bewachung gefasst; die Londoner zündeten zur Feier Freudenfeuer an, wie sie es bis heute jedes Jahr tun."
+  },
+  {
+   "title": "Die Große Pest",
+   "place": "London",
+   "story": "Der letzte große Pestausbruch in England tötete etwa 100.000 Londoner, ein Viertel der Stadt. Der Hof und die Wohlhabenden flohen; befallene Häuser wurden verschlossen und mit einem roten Kreuz markiert, und die wöchentlichen Sterbelisten zählten die Toten Pfarrei für Pfarrei."
+  },
+  {
+   "title": "Der Große Brand von London",
+   "place": "Pudding Lane",
+   "story": "In den frühen Morgenstunden des Sonntags, 2. September, brach im Haus eines Bäckers in der Pudding Lane ein Feuer aus. Von einem kräftigen Ostwind durch die Holzhäuser getrieben, wütete es vier Tage lang und zerstörte 13.200 Häuser, 87 Kirchen und die alte St Paul’s – den größten Teil der City innerhalb der Mauern. Es wurden nur wenige Tote verzeichnet, doch Zehntausende verloren ihr Zuhause."
+  },
+  {
+   "title": "Das Monument",
+   "place": "Fish Street Hill",
+   "story": "Christopher Wren und Robert Hooke errichteten nahe der Stelle, an der das Feuer ausbrach, eine kannelierte Steinsäule, gekrönt von einer vergoldeten Flammenurne. Sie ist 61 m hoch – genau die Entfernung zum Standort des Bäckerhauses in der Pudding Lane –, und 311 Stufen führen zu ihrer Aussichtsgalerie."
+  },
+  {
+   "title": "Der große Frostmarkt",
+   "place": "Die Themse",
+   "story": "Im härtesten Winter seit Beginn der Aufzeichnungen fror die Themse oberhalb der engen Bögen der London Bridge zwei Monate lang zu. Eine Budengasse, die „Blanket Fair“, zog sich über das Eis, mit Tavernen, Druckerpressen, Kutschfahrten, Kegelbahnen und einem auf dem Fluss gebratenen Ochsen. Der Tagebuchschreiber John Evelyn beschrieb sie am 24. Januar."
+  },
+  {
+   "title": "Die Bank of England",
+   "place": "Threadneedle Street",
+   "story": "Eine Gruppe von Kaufleuten der City lieh König Wilhelm III. 1,2 Millionen Pfund für den Krieg gegen Frankreich und erhielt dafür die Konzession als Bank of England. Sie zog 1734 in die Threadneedle Street, und die City wuchs zum Finanzzentrum der Welt heran."
+  },
+  {
+   "title": "Wrens St Paul’s Cathedral",
+   "place": "Ludgate Hill",
+   "story": "Fünfunddreißig Jahre nach der Grundsteinlegung wurde Christopher Wrens Kathedrale für vollendet erklärt; ihre große Kuppel erhob sich 111 m über die wiederaufgebaute City. Wren baute außerdem 51 Kirchen der City neu, deren weiße Türme zwei Jahrhunderte lang die Kuppel umstanden."
+  },
+  {
+   "title": "Die Westminster Bridge",
+   "place": "Westminster",
+   "story": "Die zweite Brücke über die Themse im Zentrum Londons wurde am 18. November 1750 nach elf Jahren Bauzeit eröffnet, gegen den Protest der Fährleute, die Menschen über den Fluss ruderten. Die georgianische Stadt breitete sich über sie nach Süden bis Lambeth aus."
+  },
+  {
+   "title": "Die West India Docks",
+   "place": "Isle of Dogs",
+   "story": "Auf der Isle of Dogs öffnete das erste der großen geschlossenen Hafenbecken Londons, gegen Diebe ummauert, für Zucker, Rum und Kaffee aus Westindien. Im Lauf des Jahrhunderts folgten die London, St Katharine, Surrey und Royal Docks und machten London zum größten Hafen der Welt."
+  },
+  {
+   "title": "Die neue London Bridge",
+   "place": "Die Themse",
+   "story": "John Rennies Granitbrücke mit fünf Bögen wurde knapp flussaufwärts der mittelalterlichen eröffnet, die 1832 abgerissen wurde. Ohne die Pfeiler der alten Brücke floss die Flut ungehindert, und die Themse fror in London nicht mehr zu. Rennies Brücke steht heute in Lake Havasu City, Arizona."
+  },
+  {
+   "title": "Die Weltausstellung",
+   "place": "Hyde Park",
+   "story": "Königin Victoria eröffnete die erste Weltausstellung in Joseph Paxtons Kristallpalast, einem 564 m langen Glashaus, das in wenigen Monaten im Hyde Park errichtet wurde. Sechs Millionen Besucher kamen, um die Wunder der Industrie zu sehen; mit dem Gewinn wurden die Museen in South Kensington finanziert. Der Palast wurde in Sydenham wiederaufgebaut und brannte 1936 ab."
+  },
+  {
+   "title": "Big Ben",
+   "place": "Palace of Westminster",
+   "story": "Nachdem 1834 ein Feuer den alten Palace of Westminster zerstört hatte, bauten Charles Barry und Augustus Pugin einen neuen gotischen Palast am Fluss. 1859 läutete zum ersten Mal die große Glocke seines Uhrturms, Big Ben; der Turm wurde 2012 in Elizabeth Tower umbenannt."
+  },
+  {
+   "title": "Die erste U-Bahn",
+   "place": "Paddington bis Farringdon",
+   "story": "Die Metropolitan Railway eröffnete unter der New Road zwischen Paddington und Farringdon die erste U-Bahn der Welt. Ihre Dampfzüge fuhren in Tunneln in offener Bauweise, und am ersten Tag fuhren 38.000 Fahrgäste mit."
+  },
+  {
+   "title": "Das Victoria Embankment",
+   "place": "Victoria Embankment",
+   "story": "Nach dem „Großen Gestank“ von 1858, als der Geruch der abwassergefüllten Themse die Abgeordneten aus dem Parlament trieb, baute Joseph Bazalgette 132 km gemauerte Abwasserkanäle. Seine über den Schlamm des Nordufers hinausgebaute Uferstraße trug einen Hauptsammler, die District Railway und eine neue Straße von Westminster nach Blackfriars."
+  },
+  {
+   "title": "Die erste Tube",
+   "place": "King William Street bis Stockwell",
+   "story": "Die City and South London Railway eröffnete die erste elektrische Tiefbahn der Welt, in eisenverkleideten Röhren, die unter der Themse durch den Londoner Ton gebohrt wurden. Die Tube breitete sich in den folgenden Jahrzehnten über ganz London aus und zog die Vororte immer weiter hinaus."
+  },
+  {
+   "title": "Die Tower Bridge",
+   "place": "Tower Hill",
+   "story": "Die Klappbrücke von Horace Jones und John Wolfe Barry wurde am 30. Juni 1894 eröffnet; ihr Stahlgerüst war passend zum benachbarten Tower mit gotischem Stein verkleidet. Dampfmaschinen hoben die Fahrbahn an, um hohe Schiffe zum Pool of London durchzulassen."
+  },
+  {
+   "title": "Der Blitz",
+   "place": "Die Docks und das East End",
+   "story": "Am Samstag, dem 7. September 1940, begann die deutsche Luftwaffe London zu bombardieren und setzte die Docks in Brand. 57 Nächte in Folge wurde die Stadt bombardiert; die Londoner suchten Schutz in U-Bahn-Stationen und Gärten, und bis Mai 1941 waren in London rund 20.000 Menschen gestorben. Eine Million Wohnungen wurden beschädigt oder zerstört."
+  },
+  {
+   "title": "St Paul’s überlebt",
+   "place": "Ludgate Hill",
+   "story": "In der Nacht des 29. Dezember entfachten Brandbomben rund um die Kathedrale den „Zweiten Großen Brand von London“. Freiwillige Brandwachen retteten St Paul’s, und ein Foto ihrer Kuppel, die aus dem Rauch aufragt, wurde zum Symbol für das Durchhaltevermögen der Stadt."
+  },
+  {
+   "title": "Das Festival of Britain",
+   "place": "South Bank",
+   "story": "Sechs Jahre nach dem Krieg zeigte ein nationales Festival auf zerbombtem Gelände an der South Bank modernes britisches Design und britische Wissenschaft. Der Dome of Discovery und das zigarrenförmige Skylon, das in der Luft zu schweben schien, wurden ein Jahr später abgebaut; die Royal Festival Hall steht noch heute."
+  },
+  {
+   "title": "Greater London",
+   "place": "London",
+   "story": "Der London County Council, der die Innenstadt seit 1889 verwaltet hatte, wich dem Greater London Council, der 32 Bezirke und die City auf 1.572 km² umfasste. Dieselben Jahre brachten neue Türme: Der Post Office Tower ragte 177 m über Fitzrovia auf."
+  },
+  {
+   "title": "Das Barbican",
+   "place": "Barbican",
+   "story": "Auf im Blitz plattgemachtem Gelände baute die City das Barbican: Betonterrassen, einen See und drei 123 m hohe Wohntürme, damals unter den höchsten Europas. Sein Kulturzentrum, 1982 von der Queen eröffnet, vollendete eines der großen Werke des britischen Brutalismus."
+  },
+  {
+   "title": "Canary Wharf",
+   "place": "Isle of Dogs",
+   "story": "Zwischen 1967 und 1981 schlossen Londons Docks eines nach dem anderen, als die Schifffahrt auf Container und nach Tilbury umzog. Auf den West India Docks entstand ein neues Geschäftsviertel, angeführt vom 235 m hohen One Canada Square, damals das höchste Gebäude Großbritanniens, ab 1987 angebunden durch die fahrerlose Docklands Light Railway."
+  },
+  {
+   "title": "Das Millennium",
+   "place": "Die Themse",
+   "story": "Um Mitternacht explodierten Feuerwerke entlang der Themse von der Tower Bridge bis Westminster. Die Stadt feierte das neue Jahrtausend mit dem Millennium Dome in Greenwich, dem 135 m hohen London Eye an der South Bank und der Millennium Bridge zur Tate Modern."
+  },
+  {
+   "title": "Die Gurke",
+   "place": "30 St Mary Axe",
+   "story": "Norman Fosters 180 m hoher Turm aus rautenförmig gemustertem Glas eröffnete auf dem Gelände der Baltic Exchange, die 1992 durch eine Terrorbombe beschädigt worden war. Als „die Gurke“ (the Gherkin) bekannt, begründete er eine neue Gruppe von Hochhäusern in der City."
+  },
+  {
+   "title": "Die Anschläge vom 7. Juli",
+   "place": "Tavistock Square",
+   "story": "Während des morgendlichen Berufsverkehrs griffen vier Selbstmordattentäter drei U-Bahn-Züge und einen Bus an und töteten 52 Menschen. London machte weiter; im Hyde Park steht ein Denkmal aus 52 Stahlpfeilern."
+  },
+  {
+   "title": "The Shard",
+   "place": "London Bridge",
+   "story": "Renzo Pianos 310 m hohe Glasspitze wurde neben dem Bahnhof London Bridge eingeweiht, damals das höchste Gebäude Westeuropas. Sie überblickt die Stelle, an der die Brücke von Londinium zum ersten Mal den Fluss überquerte."
+  },
+  {
+   "title": "Die Olympischen Spiele in London",
+   "place": "Queen Elizabeth Olympic Park, Stratford",
+   "story": "Nach 1908 und 1948 war London die erste Stadt, die die modernen Olympischen Spiele zum dritten Mal ausrichtete. Der Olympiapark entstand auf altem Industriegelände am Fluss Lea in Stratford, und die Spiele wurden am 27. Juli mit Danny Boyles Zeremonie eröffnet."
+  },
+  {
+   "title": "Die Elizabeth line",
+   "place": "Paddington bis Abbey Wood",
+   "story": "Nach 13 Jahren Bauzeit wurden die Crossrail-Tunnel unter der Londoner Innenstadt als Elizabeth line eröffnet; sie verbinden Reading und Heathrow im Westen mit Shenfield und Abbey Wood im Osten. Binnen eines Jahres war sie die meistgenutzte Bahnstrecke Großbritanniens."
+  },
+  {
+   "title": "London heute",
+   "place": "Greater London",
+   "story": "Rund 9 Millionen Menschen leben in Greater London, einer der vielfältigsten Städte der Welt, in der etwa 300 Sprachen gesprochen werden. Der Verlauf der Römermauer, die mittelalterlichen Straßen und Wrens Kuppel prägen die Stadt noch immer zwischen ihren Glastürmen."
+  }
+ ]
+}

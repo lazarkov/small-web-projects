@@ -656,6 +656,76 @@
    "intro": "Una línea de tiempo interactiva de la historia de Alemania: las tribus germánicas y Roma, Carlomagno y el Sacro Imperio Romano Germánico, la Reforma y la guerra de los Treinta Años, Prusia y Federico el Grande, la unificación bajo Bismarck, la Primera Guerra Mundial, la República de Weimar, la Alemania nazi y la Segunda Guerra Mundial, el Muro de Berlín y la reunificación. Sus emperadores, reyes y cancilleres aparecen a lo largo de sus años en el poder."
   }
  },
+ "tokyo": {
+  "title": "Historia de Tokio",
+  "summary": "Del castillo de Ōta Dōkan y Edo, la capital de los Tokugawa, a los incendios, el terremoto, la guerra, los Juegos Olímpicos y la mayor metrópolis del mundo, en 3D.",
+  "span": "1457 – hoy",
+  "seo": {
+   "titleTag": "Historia de Tokio: la ciudad en 3D, de Edo a hoy",
+   "description": "Mira crecer Tokio en 3D: del castillo de Edo y la ciudad Tokugawa a la era Meiji, el terremoto de 1923, la guerra, los Juegos de 1964 y el Skytree de hoy.",
+   "intro": "Una historia interactiva de Tokio en 3D. Empieza con el castillo que Ōta Dōkan construyó en 1457 sobre una ensenada pantanosa y sigue a Edo, la capital de los Tokugawa y una ciudad de un millón de habitantes, a través de incendios, terremotos y guerras hasta la megaciudad de 37 millones de personas."
+  }
+ },
+ "new-york": {
+  "title": "Historia de Nueva York",
+  "summary": "De la isla lenape de Manahatta y la Nueva Ámsterdam neerlandesa al perfil de Manhattan: Nueva York crece a lo largo de cuatro siglos, en 3D.",
+  "span": "1624 – hoy",
+  "seo": {
+   "titleTag": "Historia de Nueva York: la ciudad en 3D, de Nueva Ámsterdam a hoy",
+   "description": "Mira crecer Nueva York en 3D: de la Nueva Ámsterdam neerlandesa en la punta de Manhattan al puerto, la metrópolis de inmigrantes y los rascacielos de hoy.",
+   "intro": "Una historia interactiva de Nueva York en 3D. Empieza en 1624 con la factoría neerlandesa de Nueva Ámsterdam, en la punta de Manahatta, la isla de los lenape, y sigue al puerto del canal de Erie, la ciudad de inmigrantes y sus puentes, y la carrera de los rascacielos hasta la ciudad de 8,5 millones de habitantes de hoy."
+  }
+ },
+ "paris": {
+  "title": "Historia de París",
+  "summary": "De la isla de los parisios y la Lutecia romana a Notre-Dame, la Revolución, los bulevares de Haussmann, la Torre Eiffel y la ciudad de hoy: París en 3D.",
+  "span": "52 a. C. – hoy",
+  "seo": {
+   "titleTag": "Historia de París: la ciudad en 3D, de Lutecia a hoy",
+   "description": "Mira crecer París en 3D: de la Lutecia romana en la Île de la Cité a Notre-Dame y la ciudad medieval amurallada, la Revolución, los bulevares de Haussmann, la Torre Eiffel y el París de hoy.",
+   "intro": "Una historia interactiva de París en 3D. Empieza en el 52 a. C. con la conquista romana de Lutecia, el poblado de los parisios en una isla del Sena, y sigue a la capital de los reyes francos y franceses, sus murallas, su catedral y sus palacios, a través de revoluciones, la reforma de Haussmann, dos guerras mundiales y el incendio de Notre-Dame hasta la ciudad de 2,1 millones de habitantes en el corazón de una región de 12 millones."
+  }
+ },
+ "shanghai": {
+  "title": "Historia de Shanghái",
+  "summary": "De una ciudad amurallada de condado junto al Huangpu al puerto del tratado, el Bund y las torres de Pudong: Shanghái crece a lo largo de siete siglos, en 3D.",
+  "span": "1291 – hoy",
+  "seo": {
+   "titleTag": "Historia de Shanghái: la ciudad en 3D, de la Ciudad Vieja a hoy",
+   "description": "Mira crecer Shanghái en 3D: de la ciudad amurallada de condado junto al Huangpu al puerto del tratado y el Bund, hasta los rascacielos de Pudong de hoy.",
+   "intro": "Una historia interactiva de Shanghái en 3D, de una ciudad de condado junto al río Huangpu a una de las mayores ciudades de la Tierra: la ciudad amurallada y el Jardín Yu, las concesiones extranjeras y los bancos del Bund, la guerra y la revolución, y las torres de Lujiazui alzándose sobre los campos de Pudong."
+  }
+ },
+ "san-francisco": {
+  "title": "Historia de San Francisco",
+  "summary": "Del presidio y la misión españoles a la fiebre del oro, el terremoto y el incendio de 1906, el Golden Gate, el Verano del Amor y las torres de hoy: San Francisco en 3D.",
+  "span": "1776 – hoy",
+  "seo": {
+   "titleTag": "Historia de San Francisco: la ciudad en 3D, de 1776 a hoy",
+   "description": "Mira crecer San Francisco en 3D: del presidio español y la Misión Dolores a la fiebre del oro, los tranvías de cable, el terremoto de 1906, el Golden Gate, el Verano del Amor y los rascacielos de hoy.",
+   "intro": "Una historia interactiva de San Francisco en 3D. Empieza en 1776, cuando soldados y frailes españoles fundaron un presidio junto al Golden Gate y una misión entre los ohlone yelamu, y sigue a la pequeña ensenada de Yerba Buena a través de la fiebre del oro, los tranvías de cable y las casas victorianas de sus colinas, el terremoto y el incendio de 1906, los grandes puentes, el Verano del Amor y el auge tecnológico hasta la ciudad de hoy."
+  }
+ },
+ "los-angeles": {
+  "title": "Historia de Los Ángeles",
+  "summary": "Del pueblo español junto al río a los ferrocarriles, el auge del petróleo, Hollywood, las autopistas y la metrópolis de hoy: Los Ángeles en 3D.",
+  "span": "1781 – hoy",
+  "seo": {
+   "titleTag": "Historia de Los Ángeles: la ciudad en 3D, de 1781 a hoy",
+   "description": "Mira crecer Los Ángeles en 3D: del pueblo español junto al río a los ranchos, los ferrocarriles, las torres petrolíferas y los estudios de Hollywood, las autopistas y los rascacielos del centro.",
+   "intro": "Una historia interactiva de Los Ángeles en 3D. Empieza en 1781, cuando 44 pobladores llegados de México fundaron un pueblo agrícola junto al río, cerca de la aldea tongva de Yaanga, y sigue al pueblo ganadero de los ranchos a través del auge del ferrocarril, las torres petrolíferas, el acueducto y los estudios de Hollywood hasta las autopistas, dos Juegos Olímpicos, los terremotos e incendios y la extensa metrópolis de hoy."
+  }
+ },
+ "london": {
+  "title": "Historia de Londres",
+  "summary": "De la Londinium romana junto al Támesis a la City medieval, el Gran Incendio, la capital victoriana, el Blitz y las torres de hoy: Londres en 3D.",
+  "span": "47 d. C. – hoy",
+  "seo": {
+   "titleTag": "Historia de Londres: la ciudad en 3D, de Londinium a hoy",
+   "description": "Mira crecer Londres en 3D: de la Londinium romana junto al Támesis a la City medieval, el Gran Incendio y la San Pablo de Wren, la capital victoriana, el Blitz y los rascacielos de hoy.",
+   "intro": "Una historia interactiva de Londres en 3D. Empieza con la ciudad romana de Londinium, fundada hacia el año 47 d. C. junto a un nuevo puente sobre el Támesis, y sigue a la City amurallada y al Westminster real a través de la peste, el Gran Incendio, los muelles y ferrocarriles de la mayor ciudad del mundo y el Blitz, hasta las torres de la City y Canary Wharf y una capital de casi nueve millones de habitantes."
+  }
+ },
  "france": {
   "title": "Historia de Francia",
   "summary": "De la Massalia griega y la Galia romana, pasando por Carlomagno, Juana de Arco, Versalles, la Revolución y Napoleón, a dos guerras mundiales y la Quinta República, con sus reyes, emperadores y presidentes.",
@@ -1031,16 +1101,6 @@
    "titleTag": "Historia de España: cronología y mapa de Hispania a hoy",
    "description": "Historia de España en un globo 3D: la Hispania romana, al-Ándalus, la Reconquista, 1492, la Armada, el Siglo de Oro, la Guerra Civil, Franco y la democracia.",
    "intro": "Sigue la historia de España en un globo 3D, con sus reinos y su imperio cambiando a lo largo de los siglos: la Hispania romana y el acueducto de Segovia, los visigodos, la conquista musulmana de 711 y el Califato de Córdoba, Covadonga y la Reconquista, el Cid, las Navas de Tolosa y la Alhambra, los Reyes Católicos, la caída de Granada y el viaje de Colón de 1492, Carlos V y un imperio donde nunca se ponía el sol, la Armada Invencible, Cervantes, Velázquez y el Siglo de Oro, los Borbones, Goya y la guerra contra Napoleón, la pérdida de América, la Segunda República y la Guerra Civil española, la dictadura de Franco, la Transición a la democracia y los Juegos Olímpicos de Barcelona, con sus reyes, califas, dictadores y presidentes del Gobierno."
-  }
- },
- "tokyo": {
-  "title": "Historia de Tokio",
-  "summary": "Del castillo de Ōta Dōkan y Edo, la capital de los Tokugawa, a los incendios, el terremoto, la guerra, los Juegos Olímpicos y la mayor metrópolis del mundo, en 3D.",
-  "span": "1457 – hoy",
-  "seo": {
-   "titleTag": "Historia de Tokio: la ciudad en 3D, de Edo a hoy",
-   "description": "Mira crecer Tokio en 3D: del castillo de Edo y la ciudad Tokugawa a la era Meiji, el terremoto de 1923, la guerra, los Juegos de 1964 y el Skytree de hoy.",
-   "intro": "Una historia interactiva de Tokio en 3D. Empieza con el castillo que Ōta Dōkan construyó en 1457 sobre una ensenada pantanosa y sigue a Edo, la capital de los Tokugawa y una ciudad de un millón de habitantes, a través de incendios, terremotos y guerras hasta la megaciudad de 37 millones de personas."
   }
  }
 }

@@ -15,7 +15,7 @@
 // translated and the structure (keys, order, array lengths) unchanged.
 // scripts/build-i18n.mjs turns them into public/data/<lang>/.
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,10 +57,21 @@ for (const f of [...sourceFiles(join(ROOT, 'src')), join(ROOT, 'scripts', 'seo-p
 }
 // The sciences' names (a discovery's field, a scientist's), shown through t().
 for (const p of ['public/data/science/discoveries.json', 'public/data/science/people.json']) for (const x of read(p)) if (x.field) ui.add(x.field);
-// Tokyo's map labels (wards, districts, landmarks, rivers), shown through t() by its label layer.
-for (const m of readFileSync(join(ROOT, 'src', 'tokyo', 'layers', 'labels.ts'), 'utf8').matchAll(/\bname: '([^']+)'/g)) ui.add(m[1]);
-for (const x of read('public/data/tokyo/districts.json')) ui.add(x.name);
-for (const r of read('public/data/tokyo/land.json').rivers ?? []) if (r.name) ui.add(r.name);
+// The cities' map labels (wards, districts, landmarks, rivers), shown through t() by the label layer:
+// names in the engine's label layer and any src/cities/<id>/labels*.ts, and each city's districts.json
+// and land.json rivers (skipped while a city has no data yet).
+const CITY_IDS = [...readFileSync(join(ROOT, 'src', 'timelines', 'meta.ts'), 'utf8').match(/CITY_IDS = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const readIf = (p) => (existsSync(join(ROOT, p)) ? read(p) : null);
+const labelFiles = [join(ROOT, 'src', 'city', 'layers', 'labels.ts')];
+for (const id of CITY_IDS) {
+  const dir = join(ROOT, 'src', 'cities', id);
+  if (existsSync(dir)) for (const f of readdirSync(dir)) if (/^labels.*\.ts$/.test(f)) labelFiles.push(join(dir, f));
+}
+for (const f of labelFiles) if (existsSync(f)) for (const m of readFileSync(f, 'utf8').matchAll(/\bname: '([^']+)'/g)) ui.add(m[1]);
+for (const id of CITY_IDS) {
+  for (const x of readIf(`public/data/${id}/districts.json`) ?? []) if (x.name) ui.add(x.name);
+  for (const r of readIf(`public/data/${id}/land.json`)?.rivers ?? []) if (r.name) ui.add(r.name);
+}
 write('ui.json', Object.fromEntries([...ui].filter(Boolean).sort().map((s) => [s, s])));
 
 // ------------------------------------------------------------ timeline metadata
@@ -84,10 +95,11 @@ for (const m of metaMod.ALL_META) {
 write('meta.json', meta);
 
 // ------------------------------------------------------------ content
-for (const h of [...read('src/timelines/history-index.json'), read('src/timelines/tokyo-index.json')]) {
-  const d = read(`public/data/history/${h.id}.json`);
+for (const h of [...read('src/timelines/history-index.json'), ...CITY_IDS.map((id) => ({ id }))]) {
+  const d = readIf(`public/data/history/${h.id}.json`);
+  if (!d) continue;
   write(`history/${h.id}.json`, {
-    leaders: d.leaders.map(([name, role]) => [name, role]),
+    leaders: (d.leaders ?? []).map(([name, role]) => [name, role]),
     events: d.events.map((e) => ({ title: e.title, place: e.place, story: e.story })),
   });
 }

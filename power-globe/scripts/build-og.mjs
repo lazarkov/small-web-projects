@@ -7,7 +7,8 @@
 //                   globe, used for og:image and twitter:image
 //
 // Needs a build (`npm run build`) and Chrome; run with `npm run og`, then
-// build again so the pages point at the new images.
+// build again so the pages point at the new images. `--only=history-of-paris,history-of-london` renders just those
+// previews (and skips the icons).
 
 import { spawn } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -30,6 +31,12 @@ async function slugs() {
   const sitemap = await readFile(join(ROOT, 'dist', 'sitemap.xml'), 'utf8');
   const index = JSON.parse(await readFile(join(ROOT, 'src', 'timelines', 'history-index.json'), 'utf8'));
   for (const h of index) if (h.seo) VIEW_LON[h.seo.slug] = h.view[0];
+  // The cities in 3D: each one's meta in src/timelines/<id>-index.json (ids from CITY_IDS in meta.ts).
+  const metaSrc = await readFile(join(ROOT, 'src', 'timelines', 'meta.ts'), 'utf8');
+  for (const [, id] of metaSrc.match(/CITY_IDS = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)) {
+    const c = JSON.parse(await readFile(join(ROOT, 'src', 'timelines', `${id}-index.json`), 'utf8').catch(() => 'null'));
+    if (c?.seo && c.view) VIEW_LON[c.seo.slug] = c.view[0];
+  }
   const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname.split('/').filter(Boolean)[0])
     .filter(Boolean)
@@ -39,6 +46,7 @@ async function slugs() {
     .filter((s, i, all) => all.indexOf(s) === i);
   return [['home', 'power-of-nations/', -70], ...pages.map((s) => [s, `${s}/`, VIEW_LON[s] ?? 0])];
 }
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const BG = '#0d0d0d';
 const LANGS = new Set(['es', 'it', 'de', 'ru', 'uk', 'hi', 'zh', 'sh', 'ja']);
 
@@ -76,7 +84,7 @@ async function icons(browser) {
 async function previews(browser) {
   const dir = join(ROOT, 'public', 'og');
   await mkdir(dir, { recursive: true });
-  for (const [slug, path, lon] of await slugs()) {
+  for (const [slug, path, lon] of (await slugs()).filter(([s]) => !ONLY || ONLY.includes(s))) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     const noon = new Date(Date.UTC(2025, 5, 21, 12) - (lon / 15) * 3600e3);
     await page.clock.install({ time: noon });
@@ -106,7 +114,7 @@ async function main() {
   try {
     await sleep(2500);
     const browser = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle', '--ignore-gpu-blocklist'] });
-    await icons(browser);
+    if (!ONLY) await icons(browser);
     await previews(browser);
     await browser.close();
   } finally {

@@ -666,6 +666,66 @@
    "intro": "An interactive 3D history of Tokyo. It starts with the castle Ōta Dōkan built above a marshy inlet in 1457 and follows the Tokugawa capital of Edo, a city of a million people, through fire, earthquake and war to the megacity of 37 million."
   }
  },
+ "new-york": {
+  "title": "History of New York",
+  "summary": "From the Lenape island of Manahatta and Dutch New Amsterdam to the skyline of Manhattan - New York City grows through four centuries, in 3D.",
+  "span": "1624 – today",
+  "seo": {
+   "titleTag": "History of New York: Interactive 3D City Timeline from New Amsterdam",
+   "description": "Watch New York grow in 3D, from Dutch New Amsterdam at the tip of Manhattan through the port city and the immigrant metropolis to the skyline of today.",
+   "intro": "An interactive 3D history of New York City. It starts with the Dutch trading post of New Amsterdam at the tip of the Lenape island of Manahatta in 1624 and follows the port of the Erie Canal, the city of immigrants and its bridges, and the race of the skyscrapers to the city of 8.5 million people today."
+  }
+ },
+ "paris": {
+  "title": "History of Paris",
+  "summary": "From the Parisii’s island and Roman Lutetia to Notre-Dame, the Revolution, Haussmann’s boulevards, the Eiffel Tower and the city of today - Paris in 3D.",
+  "span": "52 BC – today",
+  "seo": {
+   "titleTag": "History of Paris: Interactive 3D City Timeline from Lutetia to Today",
+   "description": "Watch Paris grow in 3D, from Roman Lutetia on the Île de la Cité through Notre-Dame and the walled medieval city, the Revolution and Haussmann’s boulevards to the Eiffel Tower and the Paris of today.",
+   "intro": "An interactive 3D history of Paris. It starts with the Roman conquest of Lutetia, the island town of the Parisii on the Seine, in 52 BC and follows the capital of the Frankish and French kings, its walls, cathedral and palaces, through revolutions, Haussmann’s rebuilding, two world wars and the fire of Notre-Dame to the city of 2.1 million at the heart of a region of 12 million."
+  }
+ },
+ "shanghai": {
+  "title": "History of Shanghai",
+  "summary": "From a walled county town on the Huangpu to the treaty port, the Bund and the towers of Pudong - Shanghai grows through seven centuries, in 3D.",
+  "span": "1291 – today",
+  "seo": {
+   "titleTag": "History of Shanghai: Interactive 3D City Timeline from the Old City",
+   "description": "Watch Shanghai grow in 3D, from the walled county town on the Huangpu through the treaty port and the Bund to the skyline of Pudong today.",
+   "intro": "An interactive 3D history of Shanghai, from a county town on the Huangpu River to one of the largest cities on Earth: the walled city and Yu Garden, the foreign settlements and the banks of the Bund, war and revolution, and the towers of Lujiazui rising on the farmland of Pudong."
+  }
+ },
+ "san-francisco": {
+  "title": "History of San Francisco",
+  "summary": "From the Spanish presidio and mission to the Gold Rush, the 1906 earthquake and fire, the Golden Gate Bridge, the Summer of Love and the towers of today - San Francisco in 3D.",
+  "span": "1776 – today",
+  "seo": {
+   "titleTag": "History of San Francisco: Interactive 3D City Timeline from 1776 to Today",
+   "description": "Watch San Francisco grow in 3D, from the Spanish presidio and Mission Dolores through the Gold Rush, the cable cars and the 1906 earthquake and fire to the Golden Gate Bridge, the Summer of Love and the skyline of today.",
+   "intro": "An interactive 3D history of San Francisco. It starts in 1776, when Spanish soldiers and friars founded a presidio by the Golden Gate and a mission among the Yelamu Ohlone, and follows the little cove of Yerba Buena through the Gold Rush, the cable cars and Victorians on its hills, the earthquake and fire of 1906, the great bridges, the Summer of Love and the tech boom to the city of today."
+  }
+ },
+ "los-angeles": {
+  "title": "History of Los Angeles",
+  "summary": "From the Spanish pueblo by the river to the railroads, the oil boom, Hollywood, the freeways and the metropolis of today - Los Angeles in 3D.",
+  "span": "1781 – today",
+  "seo": {
+   "titleTag": "History of Los Angeles: Interactive 3D City Timeline from 1781 to Today",
+   "description": "Watch Los Angeles grow in 3D, from the Spanish pueblo by the river through the ranchos, the railroads, the oil derricks and the Hollywood studios to the freeways, the towers of downtown and the city of today.",
+   "intro": "An interactive 3D history of Los Angeles. It starts in 1781, when 44 settlers from Mexico founded a farming pueblo by the river near the Tongva village of Yaanga, and follows the cattle town of the ranchos through the railroad boom, the oil derricks, the aqueduct and the Hollywood studios to the freeways, two Olympic Games, the earthquakes and fires, and the sprawling metropolis of today."
+  }
+ },
+ "london": {
+  "title": "History of London",
+  "summary": "From Roman Londinium on the Thames to the medieval City, the Great Fire, the Victorian capital, the Blitz and the towers of today - London in 3D.",
+  "span": "AD 47 – today",
+  "seo": {
+   "titleTag": "History of London: Interactive 3D City Timeline from Londinium to Today",
+   "description": "Watch London grow in 3D, from Roman Londinium by the Thames through the medieval City, the Great Fire and Wren’s St Paul’s to the Victorian capital, the Blitz and the skyline of today.",
+   "intro": "An interactive 3D history of London. It starts with the Roman town of Londinium, founded by a new bridge over the Thames around AD 47, and follows the walled City and royal Westminster through plague, the Great Fire, the docks and railways of the largest city in the world, and the Blitz, to the towers of the City and Canary Wharf and a capital of almost nine million people."
+  }
+ },
  "france": {
   "title": "History of France",
   "summary": "From Greek Massalia and Roman Gaul through Charlemagne, Joan of Arc, Versailles, the Revolution and Napoleon to two world wars and the Fifth Republic - with its kings, emperors and presidents.",

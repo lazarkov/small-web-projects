@@ -1,0 +1,290 @@
+{
+ "leaders": [
+  [
+   "Chen Yi",
+   "Sindaco"
+  ],
+  [
+   "Ke Qingshi",
+   "Sindaco"
+  ],
+  [
+   "Cao Diqiu",
+   "Sindaco"
+  ],
+  [
+   "Zhang Chunqiao",
+   "Presidente del Comitato rivoluzionario"
+  ],
+  [
+   "Su Zhenhua",
+   "Presidente del Comitato rivoluzionario"
+  ],
+  [
+   "Peng Chong",
+   "Sindaco"
+  ],
+  [
+   "Wang Daohan",
+   "Sindaco"
+  ],
+  [
+   "Jiang Zemin",
+   "Sindaco"
+  ],
+  [
+   "Zhu Rongji",
+   "Sindaco"
+  ],
+  [
+   "Huang Ju",
+   "Sindaco"
+  ],
+  [
+   "Xu Kuangdi",
+   "Sindaco"
+  ],
+  [
+   "Chen Liangyu",
+   "Sindaco"
+  ],
+  [
+   "Han Zheng",
+   "Sindaco"
+  ],
+  [
+   "Yang Xiong",
+   "Sindaco"
+  ],
+  [
+   "Ying Yong",
+   "Sindaco"
+  ],
+  [
+   "Gong Zheng",
+   "Sindaco"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Shanghai diventa capoluogo di contea",
+   "place": "La Città Vecchia",
+   "story": "La città mercato sullo Huangpu, con il suo ufficio doganale per il commercio marittimo, divenne sotto la dinastia Yuan capoluogo di una propria contea: l'inizio della città di Shanghai. Il suo nome significa «sul mare»."
+  },
+  {
+   "title": "Il tempio di Longhua e la sua pagoda",
+   "place": "Longhua",
+   "story": "A sud-ovest della città sorgevano il tempio buddista di Longhua, il più antico della regione, e la sua pagoda di sette piani in mattoni e legno, ricostruita nel 977. Per seicento anni la pagoda di 40 m fu la costruzione più alta per miglia e miglia nel delta pianeggiante."
+  },
+  {
+   "title": "Lo Huangpu diventa il fiume",
+   "place": "Lo Huangpu",
+   "story": "Il fiume Wusong, l'antico emissario del lago Tai, si stava insabbiando. Il funzionario Ming Xia Yuanji fece scavare canali che deviarono le acque nello Huangpu, che divenne il fiume profondo del porto di Shanghai e la via verso il mare."
+  },
+  {
+   "title": "Le mura della città",
+   "place": "La Città Vecchia",
+   "story": "Dopo che i pirati detti wokou avevano più volte saccheggiato e incendiato la città priva di mura, gli abitanti costruirono in tre mesi una cinta di 4,5 km, con sei porte e un fossato. La forma circolare è ancora ricalcata dalle vie Renmin e Zhonghua."
+  },
+  {
+   "title": "Il Giardino Yu",
+   "place": "La Città Vecchia",
+   "story": "Pan Yunduan, funzionario Ming, iniziò per i genitori un giardino classico di rocce, stagni e padiglioni accanto al tempio del Dio della città. Gli ci vollero quasi vent'anni; il ponte a zigzag e il padiglione sul lago divennero la casa da tè della città vecchia."
+  },
+  {
+   "title": "Xu Guangqi",
+   "place": "Xujiahui",
+   "story": "Xu Guangqi, un letterato di Shanghai, fu battezzato cristiano e con il gesuita Matteo Ricci tradusse Euclide in cinese. Il villaggio della sua famiglia a ovest della città, Xujiahui, divenne un centro di studi dei gesuiti, con un osservatorio e una biblioteca."
+  },
+  {
+   "title": "La dogana del Jiangnan",
+   "place": "Lo Huangpu",
+   "story": "L'imperatore Qing riaprì la costa al commercio, e a Shanghai fu istituito un ufficio doganale per il Jiangsu. Giunche del Fujian, del Guangdong e dello Shandong affollavano lo Huangpu sotto le mura, commerciando tessuti di cotone, seta, legumi e zucchero."
+  },
+  {
+   "title": "La casa da tè Huxinting",
+   "place": "Giardino Yu",
+   "story": "I mercanti di cotone costruirono un padiglione sullo stagno del vecchio Giardino Yu, raggiungibile con un ponte a zigzag. Nel 1855 divenne una casa da tè, la più antica della città."
+  },
+  {
+   "title": "La guerra dell'oppio arriva a Shanghai",
+   "place": "Wusong",
+   "story": "A giugno le navi da guerra britanniche ridussero al silenzio i forti di Wusong, dove lo Huangpu incontra lo Yangtze, e occuparono Shanghai per alcuni giorni. Ad agosto il trattato di Nanchino pose fine alla prima guerra dell'oppio e aprì al commercio straniero cinque porti cinesi, tra cui Shanghai."
+  },
+  {
+   "title": "Si apre il porto del trattato",
+   "place": "Il Bund",
+   "story": "Il 17 novembre Shanghai si aprì al commercio straniero. Ai mercanti britannici fu assegnato un terreno fangoso lungo il fiume a nord della città murata, dove costruirono magazzini e uffici su un'alzaia: l'inizio del Bund."
+  },
+  {
+   "title": "La Concessione francese",
+   "place": "La Concessione francese",
+   "story": "Il console francese Charles de Montigny ottenne una concessione propria tra l'insediamento britannico e la città murata. Nel XX secolo si estese verso ovest diventando un quartiere di ville, platani e vicoli."
+  },
+  {
+   "title": "Le Piccole Spade prendono la città",
+   "place": "La Città Vecchia",
+   "story": "Una società segreta, le Piccole Spade, conquistò la città murata e la tenne per diciassette mesi. Migliaia di profughi fuggirono nell'insediamento straniero, che cominciò a permettere ai cinesi di abitarvi e a governarsi tramite un consiglio municipale."
+  },
+  {
+   "title": "L'Insediamento internazionale",
+   "place": "Hongkou",
+   "story": "L'insediamento britannico e quello americano oltre il Suzhou Creek, a Hongkou, si fusero nell'Insediamento internazionale, amministrato da un proprio Consiglio municipale. I francesi rimasero separati. Durante la guerra dei Taiping i profughi fecero crescere la città."
+  },
+  {
+   "title": "La prima ferrovia della Cina",
+   "place": "Da Zhabei a Wusong",
+   "story": "Mercanti britannici aprirono una linea a scartamento ridotto da Shanghai a Wusong, la prima ferrovia della Cina a trasportare passeggeri. Il governo Qing la comprò e la smantellò un anno dopo; le ferrovie tornarono nel 1898, e fino a Nanchino nel 1908."
+  },
+  {
+   "title": "La luce elettrica",
+   "place": "Il Bund",
+   "story": "Il 26 luglio la Shanghai Electric Company accese 15 lampade ad arco lungo il Bund e Nanjing Road, alimentate da una piccola centrale: furono i primi lampioni elettrici della Cina, appena tre anni dopo la lampadina di Edison."
+  },
+  {
+   "title": "Il Garden Bridge",
+   "place": "Suzhou Creek",
+   "story": "Un ponte a travatura d'acciaio, il Garden Bridge, sostituì il ponte di legno a pedaggio alla foce del Suzhou Creek, collegando il Bund a Hongkou. Fu il primo ponte interamente in acciaio della Cina."
+  },
+  {
+   "title": "I tram",
+   "place": "Nanjing Road",
+   "story": "I tram elettrici cominciarono a correre dal Bund lungo Nanjing Road fino al tempio di Jing'an. I grandi magazzini, Sincere (1917), Wing On (1918), Sun Sun e Da Sun, fecero di Nanjing Road la grande via dello shopping della Cina."
+  },
+  {
+   "title": "La cattedrale di Sant'Ignazio",
+   "place": "Xujiahui",
+   "story": "I gesuiti completarono a Xujiahui una cattedrale gotica di mattoni rossi, con due guglie alte 57 m. Per un quarto di secolo fu l'edificio più alto di Shanghai."
+  },
+  {
+   "title": "Cadono le mura",
+   "place": "La Città Vecchia",
+   "story": "Dopo la rivoluzione che pose fine alla dinastia Qing, le mura furono abbattute e il fossato riempito per ricavarne una circonvallazione per i tram. Sopravvivono solo il padiglione Dajing e un breve tratto di mura."
+  },
+  {
+   "title": "Nasce il Partito comunista",
+   "place": "Xintiandi",
+   "story": "Tredici delegati si riunirono in una casa a shikumen di un vicolo della Concessione francese per il primo congresso del Partito comunista cinese. La casa di mattoni grigi con le cornici di pietra al portale è oggi un museo."
+  },
+  {
+   "title": "Le banche del Bund",
+   "place": "Il Bund",
+   "story": "La Hongkong and Shanghai Bank inaugurò sul Bund la sua sede neoclassica con cupola, considerata l'edificio più bello tra Suez e lo stretto di Bering. Accanto sorsero la Dogana con la sua torre dell'orologio (1927) e la Sassoon House (1929)."
+  },
+  {
+   "title": "Il Movimento del 30 maggio",
+   "place": "Nanjing Road",
+   "story": "La polizia dell'Insediamento aprì il fuoco su studenti che protestavano su Nanjing Road contro l'uccisione di un operaio cinese in una filanda giapponese. Gli spari scatenarono scioperi e boicottaggi contro il dominio straniero in tutta la Cina."
+  },
+  {
+   "title": "La Sassoon House",
+   "place": "Il Bund",
+   "story": "La Sassoon House di Victor Sassoon, con il Cathay Hotel e il suo tetto a piramide verde, aprì all'angolo tra Nanjing Road e il Bund. Noël Coward vi scrisse Vite private. Oggi è il Fairmont Peace Hotel."
+  },
+  {
+   "title": "L'incidente del 28 gennaio",
+   "place": "Zhabei",
+   "story": "Le forze giapponesi attaccarono il quartiere cinese di Zhabei, a nord degli insediamenti. La 19ª Armata di strada cinese resistette per cinque settimane; la Commercial Press e la sua grande biblioteca bruciarono. A maggio fu firmato un cessate il fuoco con una mediazione internazionale."
+  },
+  {
+   "title": "Il Park Hotel",
+   "place": "Nanjing Road",
+   "story": "Il Park Hotel di mattoni scuri di László Hudec, alto 84 m, aprì di fronte all'ippodromo. Fu l'edificio più alto dell'Asia fino al 1963 e di Shanghai fino al 1983. Lo stesso anno sorse il Broadway Mansions accanto al Garden Bridge."
+  },
+  {
+   "title": "La battaglia di Shanghai",
+   "place": "Zhabei",
+   "story": "Ad agosto la guerra arrivò in città. Per tre mesi gli eserciti cinesi combatterono le forze giapponesi a Zhabei, a Hongkou e lungo lo Huangpu; gli ultimi difensori tennero il magazzino Sihang sul Suzhou Creek, sotto gli occhi degli insediamenti. Gran parte della città cinese fu distrutta."
+  },
+  {
+   "title": "Un rifugio per gli esuli ebrei",
+   "place": "Tilanqiao, Hongkou",
+   "story": "Per Shanghai non serviva il visto, e circa 20.000 profughi ebrei dalla Germania nazista e dall'Austria vi trovarono riparo. Dal 1943 i giapponesi li confinarono in un quartiere di Hongkou intorno a Tilanqiao, dove la maggior parte sopravvisse alla guerra."
+  },
+  {
+   "title": "Gli insediamenti vengono occupati",
+   "place": "Il Bund",
+   "story": "L'8 dicembre, poche ore dopo Pearl Harbor, le truppe giapponesi entrarono nell'Insediamento internazionale. Nel 1943 la Gran Bretagna e gli Stati Uniti rinunciarono ai loro diritti a Shanghai; gli insediamenti stranieri finirono per sempre dopo la guerra."
+  },
+  {
+   "title": "La liberazione",
+   "place": "Il Bund",
+   "story": "Il 27 maggio l'Esercito popolare di liberazione prese Shanghai. I soldati dormirono sui marciapiedi di Nanjing Road piuttosto che entrare nelle case. Chen Yi divenne sindaco di una città di cinque milioni di abitanti, la più grande della Cina."
+  },
+  {
+   "title": "I nuovi villaggi operai",
+   "place": "Caoyang",
+   "story": "A Caoyang, a ovest della città, fu costruito il primo nuovo villaggio operaio: file di palazzine basse con scuole e negozi per le famiglie delle fabbriche lungo il Suzhou Creek. Ne seguirono centinaia in tutta la città."
+  },
+  {
+   "title": "Il Palazzo dell'amicizia sino-sovietica",
+   "place": "Jing'an",
+   "story": "Un palazzo staliniano con una guglia dorata, il Palazzo dell'amicizia sino-sovietica, fu costruito in dieci mesi sul giardino della tenuta Hardoon. Oggi è lo Shanghai Exhibition Centre."
+  },
+  {
+   "title": "La Rivoluzione culturale",
+   "place": "Piazza del Popolo",
+   "story": "Shanghai era la roccaforte dei radicali poi chiamati la Banda dei Quattro. Nella «Tempesta di gennaio» del 1967 gli operai ribelli strapparono il potere al governo cittadino; seguirono anni di persecuzioni e disordini fino al 1976."
+  },
+  {
+   "title": "Il Comunicato di Shanghai",
+   "place": "Jinjiang Hotel",
+   "story": "Alla fine della visita di Richard Nixon in Cina, gli Stati Uniti e la Cina firmarono un comunicato congiunto al Jinjiang Hotel, nella vecchia Concessione francese, aprendo la strada alle relazioni tra i due paesi."
+  },
+  {
+   "title": "Pudong",
+   "place": "Lujiazui",
+   "story": "Il 18 aprile il governo annunciò lo sviluppo di Pudong, i campi e i magazzini sulla sponda dello Huangpu opposta al Bund, come zona speciale. A dicembre la Borsa di Shanghai aprì nell'Astor House Hotel. Lujiazui divenne una foresta di gru."
+  },
+  {
+   "title": "Il ponte Nanpu",
+   "place": "Lo Huangpu",
+   "story": "Aprì il primo ponte sullo Huangpu in città, un ponte strallato con una campata di 423 m, raggiunto da una grande rampa a spirale. Due anni dopo il ponte Yangpu, più a valle, batté il record mondiale per la sua categoria."
+  },
+  {
+   "title": "La Oriental Pearl Tower",
+   "place": "Lujiazui",
+   "story": "La torre televisiva di 468 m, con le sue sfere rosa su tre colonne, fu completata sulla punta di Lujiazui. Era la struttura più alta della Cina e divenne l'emblema della nuova Shanghai."
+  },
+  {
+   "title": "La metropolitana",
+   "place": "Piazza del Popolo",
+   "story": "La linea 1 della metropolitana di Shanghai aprì da Xinzhuang alla stazione ferroviaria di Shanghai. Trent'anni dopo la rete conta venti linee e più di 800 km di binari, la più lunga del mondo."
+  },
+  {
+   "title": "La Jin Mao Tower",
+   "place": "Lujiazui",
+   "story": "La Jin Mao Tower di 420 m, con i suoi rientri ispirati a una pagoda cinese, aprì a Lujiazui con un albergo ai piani alti intorno a un atrio di 33 piani. Lo stesso anno aprì sul mare l'aeroporto internazionale di Pudong."
+  },
+  {
+   "title": "Il Maglev",
+   "place": "Longyang Road",
+   "story": "Il primo treno commerciale a levitazione magnetica del mondo iniziò il servizio regolare da Longyang Road all'aeroporto di Pudong: 30 km in meno di otto minuti, fino a 431 km/h."
+  },
+  {
+   "title": "Lo Shanghai World Financial Center",
+   "place": "Lujiazui",
+   "story": "Lo Shanghai World Financial Center di 492 m, soprannominato «l'apribottiglie» per l'apertura trapezoidale in cima, divenne l'edificio più alto della Cina."
+  },
+  {
+   "title": "L'Expo 2010",
+   "place": "Il sito dell'Expo",
+   "story": "«Better City, Better Life»: la più grande esposizione universale di sempre attirò 73 milioni di visitatori in vecchi cantieri navali e fabbriche su entrambe le rive dello Huangpu. Il padiglione rosso della Cina, una corona di mensole in legno, è ancora in piedi."
+  },
+  {
+   "title": "La Shanghai Tower",
+   "place": "Lujiazui",
+   "story": "La Shanghai Tower di 632 m, una spirale di vetro avvolta intorno a un nucleo di giardini pensili, fu completata accanto alla Jin Mao e al World Financial Center. È l'edificio più alto della Cina e il secondo più alto del mondo."
+  },
+  {
+   "title": "Shanghai Disneyland",
+   "place": "Chuansha, Pudong",
+   "story": "Il primo parco Disney della Cina continentale aprì su terreni agricoli a Pudong, a 20 km da Lujiazui, con una propria linea della metropolitana e un castello al centro."
+  },
+  {
+   "title": "Shanghai oggi",
+   "place": "Il Bund e Lujiazui",
+   "story": "A Shanghai vivono circa 25 milioni di persone, ed è il porto container più trafficato della Terra. Di notte le banche del Bund e le torri di Lujiazui si illuminano sulle due rive dello Huangpu: il vecchio porto del trattato di fronte alla nuova città."
+  }
+ ]
+}

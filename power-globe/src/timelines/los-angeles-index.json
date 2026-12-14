@@ -1,0 +1,252 @@
+{
+ "id": "los-angeles",
+ "title": "History of Los Angeles",
+ "span": "1781 – today",
+ "summary": "From the Spanish pueblo by the river to the railroads, the oil boom, Hollywood, the freeways and the metropolis of today - Los Angeles in 3D.",
+ "keywords": "los angeles la california history city tongva yaanga pueblo plaza olvera street avila adobe mission san gabriel rancho californio railroad oil doheny derricks red cars pacific electric venice canals port san pedro aqueduct mulholland hollywood studios city hall olympics 1932 1984 coliseum griffith observatory union station freeway four level interchange dodger stadium watts northridge earthquake getty center disney hall wilshire grand metro wildfires palisades skyline",
+ "view": [
+  -118.239,
+  34.056,
+  3
+ ],
+ "seo": {
+  "slug": "history-of-los-angeles",
+  "titleTag": "History of Los Angeles: Interactive 3D City Timeline from 1781 to Today",
+  "description": "Watch Los Angeles grow in 3D, from the Spanish pueblo by the river through the ranchos, the railroads, the oil derricks and the Hollywood studios to the freeways, the towers of downtown and the city of today.",
+  "about": {
+   "name": "History of Los Angeles",
+   "wikipedia": "https://en.wikipedia.org/wiki/History_of_Los_Angeles"
+  },
+  "intro": "An interactive 3D history of Los Angeles. It starts in 1781, when 44 settlers from Mexico founded a farming pueblo by the river near the Tongva village of Yaanga, and follows the cattle town of the ranchos through the railroad boom, the oil derricks, the aqueduct and the Hollywood studios to the freeways, two Olympic Games, the earthquakes and fires, and the sprawling metropolis of today."
+ },
+ "panel": {
+  "population": [
+   [
+    1781,
+    44
+   ],
+   [
+    1790,
+    141
+   ],
+   [
+    1800,
+    315
+   ],
+   [
+    1820,
+    650
+   ],
+   [
+    1830,
+    770
+   ],
+   [
+    1840,
+    1250
+   ],
+   [
+    1850,
+    1610
+   ],
+   [
+    1860,
+    4385
+   ],
+   [
+    1870,
+    5728
+   ],
+   [
+    1880,
+    11183
+   ],
+   [
+    1887,
+    40000
+   ],
+   [
+    1890,
+    50395
+   ],
+   [
+    1900,
+    102479
+   ],
+   [
+    1910,
+    319198
+   ],
+   [
+    1920,
+    576673
+   ],
+   [
+    1930,
+    1238048
+   ],
+   [
+    1940,
+    1504277
+   ],
+   [
+    1950,
+    1970358
+   ],
+   [
+    1960,
+    2479015
+   ],
+   [
+    1970,
+    2816061
+   ],
+   [
+    1980,
+    2966850
+   ],
+   [
+    1990,
+    3485398
+   ],
+   [
+    2000,
+    3694820
+   ],
+   [
+    2010,
+    3792621
+   ],
+   [
+    2020,
+    3898747
+   ],
+   [
+    2025,
+    3880000
+   ]
+  ],
+  "area": [
+   [
+    1781,
+    0.1
+   ],
+   [
+    1800,
+    0.2
+   ],
+   [
+    1830,
+    0.4
+   ],
+   [
+    1850,
+    1
+   ],
+   [
+    1870,
+    2
+   ],
+   [
+    1880,
+    4
+   ],
+   [
+    1890,
+    15
+   ],
+   [
+    1900,
+    30
+   ],
+   [
+    1910,
+    80
+   ],
+   [
+    1920,
+    180
+   ],
+   [
+    1930,
+    400
+   ],
+   [
+    1940,
+    480
+   ],
+   [
+    1950,
+    650
+   ],
+   [
+    1960,
+    850
+   ],
+   [
+    1970,
+    950
+   ],
+   [
+    1990,
+    1000
+   ],
+   [
+    2025,
+    1010
+   ]
+  ],
+  "tallest": [
+   [
+    1781,
+    5,
+    "The pueblo’s adobe chapel"
+   ],
+   [
+    1822,
+    12,
+    "The Plaza Church"
+   ],
+   [
+    1904,
+    53,
+    "Braly Building (Continental Building)"
+   ],
+   [
+    1928,
+    138,
+    "Los Angeles City Hall"
+   ],
+   [
+    1968,
+    157,
+    "Union Bank Plaza"
+   ],
+   [
+    1969,
+    189,
+    "611 Place"
+   ],
+   [
+    1972,
+    213,
+    "City National Plaza"
+   ],
+   [
+    1974,
+    262,
+    "Aon Center"
+   ],
+   [
+    1989,
+    310,
+    "U.S. Bank Tower"
+   ],
+   [
+    2017,
+    335,
+    "Wilshire Grand Center"
+   ]
+  ]
+ }
+}

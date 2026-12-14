@@ -1,0 +1,414 @@
+{
+ "leaders": [
+  [
+   "José Joaquín Moraga",
+   "Kommandant, Gründer des Presidio"
+  ],
+  [
+   "Francisco Palóu",
+   "Gründungspriester der Mission Dolores"
+  ],
+  [
+   "Francisco de Haro",
+   "Erster Alcalde von Yerba Buena"
+  ],
+  [
+   "Washington Allon Bartlett",
+   "Alcalde (benannte den Ort in San Francisco um)"
+  ],
+  [
+   "John W. Geary",
+   "Alcalde, dann erster Bürgermeister"
+  ],
+  [
+   "Charles James Brenham",
+   "Bürgermeister"
+  ],
+  [
+   "Stephen Randall Harris",
+   "Bürgermeister"
+  ],
+  [
+   "Charles James Brenham",
+   "Bürgermeister"
+  ],
+  [
+   "Cornelius Kingsland Garrison",
+   "Bürgermeister"
+  ],
+  [
+   "Stephen Palfrey Webb",
+   "Bürgermeister"
+  ],
+  [
+   "James Van Ness",
+   "Bürgermeister"
+  ],
+  [
+   "Ephraim Willard Burr",
+   "Präsident des Board of Supervisors"
+  ],
+  [
+   "Henry F. Teschemacher",
+   "Präsident des Board of Supervisors"
+  ],
+  [
+   "Henry P. Coon",
+   "Präsident des Board of Supervisors"
+  ],
+  [
+   "Frank McCoppin",
+   "Bürgermeister"
+  ],
+  [
+   "Thomas H. Selby",
+   "Bürgermeister"
+  ],
+  [
+   "William Alvord",
+   "Bürgermeister"
+  ],
+  [
+   "James Otis",
+   "Bürgermeister"
+  ],
+  [
+   "Andrew Jackson Bryant",
+   "Bürgermeister"
+  ],
+  [
+   "Isaac Smith Kalloch",
+   "Bürgermeister"
+  ],
+  [
+   "Maurice Carey Blake",
+   "Bürgermeister"
+  ],
+  [
+   "Washington Bartlett",
+   "Bürgermeister"
+  ],
+  [
+   "Edward B. Pond",
+   "Bürgermeister"
+  ],
+  [
+   "George Henry Sanderson",
+   "Bürgermeister"
+  ],
+  [
+   "Levi Richard Ellert",
+   "Bürgermeister"
+  ],
+  [
+   "Adolph Sutro",
+   "Bürgermeister"
+  ],
+  [
+   "James D. Phelan",
+   "Bürgermeister"
+  ],
+  [
+   "Eugene Schmitz",
+   "Bürgermeister"
+  ],
+  [
+   "Edward Robeson Taylor",
+   "Bürgermeister"
+  ],
+  [
+   "P. H. McCarthy",
+   "Bürgermeister"
+  ],
+  [
+   "James Rolph",
+   "Bürgermeister"
+  ],
+  [
+   "Angelo Rossi",
+   "Bürgermeister"
+  ],
+  [
+   "Roger Lapham",
+   "Bürgermeister"
+  ],
+  [
+   "Elmer Robinson",
+   "Bürgermeister"
+  ],
+  [
+   "George Christopher",
+   "Bürgermeister"
+  ],
+  [
+   "John Shelley",
+   "Bürgermeister"
+  ],
+  [
+   "Joseph Alioto",
+   "Bürgermeister"
+  ],
+  [
+   "George Moscone",
+   "Bürgermeister"
+  ],
+  [
+   "Dianne Feinstein",
+   "Bürgermeisterin"
+  ],
+  [
+   "Art Agnos",
+   "Bürgermeister"
+  ],
+  [
+   "Frank Jordan",
+   "Bürgermeister"
+  ],
+  [
+   "Willie Brown",
+   "Bürgermeister"
+  ],
+  [
+   "Gavin Newsom",
+   "Bürgermeister"
+  ],
+  [
+   "Ed Lee",
+   "Bürgermeister"
+  ],
+  [
+   "Mark Farrell",
+   "Bürgermeister"
+  ],
+  [
+   "London Breed",
+   "Bürgermeisterin"
+  ],
+  [
+   "Daniel Lurie",
+   "Bürgermeister"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Anza am Golden Gate",
+   "place": "Das Golden Gate",
+   "story": "Jahrtausendelang lebten die Yelamu, ein Volk der Ohlone, in kleinen Dörfern an der Bucht, fischten und sammelten Muscheln, Eicheln und Samen. Im März 1776 erklomm Juan Bautista de Anza, der Siedler auf dem Landweg aus Mexiko heranführte, die weiße Klippe an der Einfahrt der Bucht und wählte sie für ein Fort, dazu einen Platz an einer Lagune im Landesinneren für eine Mission."
+  },
+  {
+   "title": "Mission Dolores",
+   "place": "Mission Dolores",
+   "story": "Pater Francisco Palóu las fünf Tage vor der Unabhängigkeitserklärung die erste Messe an der Laguna de los Dolores. Die dem heiligen Franziskus geweihte Mission zog die Ohlone der Bucht an, von denen viele an eingeschleppten Krankheiten starben. Ihre 1791 vollendete Adobekirche ist das älteste Gebäude der Stadt."
+  },
+  {
+   "title": "Das Presidio",
+   "place": "Das Presidio",
+   "story": "Leutnant José Joaquín Moraga gründete das Presidio, ein ummauertes Geviert aus Adobe und Holz, den nördlichsten Außenposten des spanischen Weltreichs am Pazifik. Unter Spanien, Mexiko und den Vereinigten Staaten blieb es 218 Jahre lang ein Fort."
+  },
+  {
+   "title": "Yerba Buena",
+   "place": "Yerba-Buena-Bucht",
+   "story": "Unter mexikanischer Herrschaft errichtete der englische Seemann William Richardson das erste Haus, ein Zelt aus Redwood-Pfosten und einem Schiffssegel, oberhalb einer geschützten Bucht. Darum wuchs ein Handelsdorf, benannt nach der wilden Minze auf seinen Hügeln: Yerba Buena."
+  },
+  {
+   "title": "Das Sternenbanner über Yerba Buena",
+   "place": "Portsmouth Square",
+   "story": "Während des Mexikanisch-Amerikanischen Krieges ging Kapitän John B. Montgomery von der USS Portsmouth an Land und hisste ohne einen Schuss die amerikanische Flagge über der Plaza. Der Platz trägt bis heute den Namen seines Schiffes."
+  },
+  {
+   "title": "Aus Yerba Buena wird San Francisco",
+   "place": "Yerba Buena",
+   "story": "Der Alcalde des Ortes, Washington Bartlett, benannte ihn nach der Bucht um: San Francisco. In jenem Frühjahr zählte die Volkszählung 459 Einwohner, und ein Landvermesser legte die ersten Straßen in einem Raster an, das die Hügel ignorierte."
+  },
+  {
+   "title": "„Gold vom American River!“",
+   "place": "Portsmouth Square",
+   "story": "Im Januar war an Sutter’s Mill Gold gefunden worden. Im Mai ging der Kaufmann Samuel Brannan durch den Ort und hielt eine Flasche mit Goldstaub in die Höhe. Binnen Wochen waren die meisten Männer zu den Goldfeldern aufgebrochen."
+  },
+  {
+   "title": "Der Goldrausch",
+   "place": "Yerba-Buena-Bucht",
+   "story": "Schiffe aus aller Welt drängten sich in der Bucht, und ihre Mannschaften desertierten zu den Goldfeldern; Hunderte Schiffe lagen verlassen da, ein Wald aus Masten. Binnen eines Jahres wuchs der Ort aus Zelten und Hütten auf rund 25.000 Menschen, und einige der Schiffe wurden zu Läden, einem Hotel und sogar einem Gefängnis."
+  },
+  {
+   "title": "Eine Stadt in einem neuen Bundesstaat",
+   "place": "Portsmouth Square",
+   "story": "San Francisco erhielt Stadtrecht, mit John W. Geary als erstem Bürgermeister, und im September wurde Kalifornien der 31. Bundesstaat. Die Nachricht kam im Oktober per Dampfer an, und die Stadt feierte tagelang."
+  },
+  {
+   "title": "Der große Brand von 1851",
+   "place": "Portsmouth Square",
+   "story": "Die hölzerne Stadt brannte zwischen 1849 und 1851 sechsmal. Das schlimmste Feuer brach spät am 3. Mai 1851 aus, wütete die ganze Nacht und zerstörte im Herzen der Stadt rund 2.000 Gebäude. Jedes Mal wurde die Stadt wieder aufgebaut, mehr und mehr aus Ziegel und Eisen."
+  },
+  {
+   "title": "Die Bucht wird aufgeschüttet",
+   "place": "Montgomery Street",
+   "story": "Sand aus den Dünen und Hügeln wurde zwischen weit ins Wasser gebauten Kais in die Yerba-Buena-Bucht gekippt. Das Ufer rückte von der Montgomery Street mehrere Blocks nach Osten und begrub alte Schiffe unter dem späteren Financial District."
+  },
+  {
+   "title": "Der Golden Gate Park",
+   "place": "Golden Gate Park",
+   "story": "Die Stadt bestimmte einen Streifen windgepeitschter Sanddünen, die „Outside Lands“, für einen Park. William Hammond Hall und später John McLaren bepflanzten ihn mit Gras, Bäumen und Windschutzhecken, bis daraus ein grüner Park wurde, größer als der Central Park in New York."
+  },
+  {
+   "title": "Die erste Cable Car",
+   "place": "Clay Street",
+   "story": "Andrew Hallidies Cable Car fuhr am 2. August 1873 im Morgengrauen zum ersten Mal von der Jones Street die Clay Street hinab und griff dabei ein Seil, das unter der Straße lief. Bald erklommen Seilbahnlinien den Nob Hill, wo Eisenbahn- und Silbermillionäre ihre Villen bauten."
+  },
+  {
+   "title": "Das Palace Hotel",
+   "place": "Market Street",
+   "story": "Das Palace Hotel des Bankiers William Ralston öffnete an der Market Street, mit sieben Stockwerken und 755 Zimmern eines der größten Hotels der Welt, mit einem glasüberdachten Hof, in den Kutschen hineinfuhren. Ralston erlebte es nicht mehr: Seine Bank war wenige Wochen zuvor zusammengebrochen."
+  },
+  {
+   "title": "Chinatown und der Exclusion Act",
+   "place": "Chinatown",
+   "story": "Chinesische Arbeiter waren wegen des Goldes gekommen und hatten die Eisenbahnen gebaut, und Chinatown war die größte chinesische Gemeinde außerhalb Asiens. Inmitten antichinesischer Hetze in der Stadt verbot der Kongress chinesischen Arbeitern die Einreise in die Vereinigten Staaten; das Gesetz galt bis 1943."
+  },
+  {
+   "title": "Die viktorianische Stadt",
+   "place": "Alamo Square",
+   "story": "Bauherren bedeckten die westlichen Hügel mit Reihen hölzerner viktorianischer Häuser, mit Erkerfenstern und reichem Zierwerk aus den Sägewerken der Stadt. Matthew Kavanaughs Häuserzeile am Alamo Square aus den 1890er-Jahren ist heute die meistfotografierte der „Painted Ladies“."
+  },
+  {
+   "title": "Die Sutro Baths",
+   "place": "Lands End",
+   "story": "Adolph Sutro, der Millionär und inzwischen Bürgermeister, eröffnete unterhalb seines Cliff House am Ozeanufer ein riesiges glasüberdachtes Badehaus mit sieben Becken, die von den Gezeiten gefüllt wurden. Dampfzüge und Straßenbahnen brachten die Massen an den Strand."
+  },
+  {
+   "title": "Das Ferry Building",
+   "place": "The Embarcadero",
+   "story": "Am Fuß der Market Street eröffnete ein neues Fährterminal mit einem 75 m hohen Uhrturm. Vor dem Bau der Brücken überquerten täglich rund 50.000 Menschen durch es die Bucht, was es zu einem der verkehrsreichsten Terminals der Welt machte."
+  },
+  {
+   "title": "Das Erdbeben und das Feuer",
+   "place": "San Francisco",
+   "story": "Um 5:12 Uhr am Morgen des 18. April erschütterte ein schweres Erdbeben an der San-Andreas-Verwerfung die Stadt etwa eine Minute lang. Geborstene Wasserleitungen machten die Feuerwehr machtlos, und drei Tage lang wüteten Brände über 490 Häuserblocks, vom Hafen bis zur Van Ness Avenue. Etwa 3.000 Menschen starben, und mehr als die Hälfte der Stadt wurde obdachlos."
+  },
+  {
+   "title": "Die Muni",
+   "place": "Geary Street",
+   "story": "Bürgermeister James Rolph steuerte die erste Straßenbahn der Municipal Railway die Geary Street hinauf, die erste öffentliche Nahverkehrslinie einer amerikanischen Großstadt. Die Stadt war in sechs Jahren wieder aufgebaut worden."
+  },
+  {
+   "title": "Die Panama-Pazifik-Ausstellung",
+   "place": "Die Marina",
+   "story": "Um den Panamakanal und ihre eigene Wiedergeburt zu feiern, baute die Stadt auf aufgeschüttetem Marschland an der Bucht eine Weltausstellung. Fast 19 Millionen Besucher kamen; nachts beleuchteten Scheinwerfer den Tower of Jewels, behängt mit 100.000 funkelnden geschliffenen Glassteinen. Nur Bernard Maybecks Palace of Fine Arts blieb erhalten."
+  },
+  {
+   "title": "Das Rathaus",
+   "place": "Civic Center",
+   "story": "Das alte Rathaus war 1906 eingestürzt. Das neue von Arthur Brown Jr. öffnete im Civic Center, mit einer Kuppel, die höher ist als die des Kapitols in Washington."
+  },
+  {
+   "title": "Coit Tower",
+   "place": "Telegraph Hill",
+   "story": "Auf dem Telegraph Hill entstand ein kannelierter Betonturm, bezahlt von Lillie Hitchcock Coit, die die Feuerwehrleute der Stadt geliebt hatte. Im Inneren malten Künstler für ein Kunstprogramm des New Deal Wandbilder vom Leben in Kalifornien."
+  },
+  {
+   "title": "Alcatraz",
+   "place": "Alcatraz Island",
+   "story": "Das alte Inselgefängnis der Armee in der Bucht wurde zu einem Bundesgefängnis für die gefährlichsten Häftlinge, darunter Al Capone. Kalte Strömungen machten eine Flucht nahezu unmöglich; 1963 wurde es geschlossen."
+  },
+  {
+   "title": "Der Hafenarbeiterstreik",
+   "place": "The Embarcadero",
+   "story": "Hafenarbeiter unter Harry Bridges bestreikten die Häfen der Westküste. Nach einem Tag voller Zusammenstöße mit der Polizei am Hafen riefen die Gewerkschaften der Stadt einen viertägigen Generalstreik aus. Die Hafenarbeiter setzten gewerkschaftliche Vermittlungsstellen durch."
+  },
+  {
+   "title": "Die Bay Bridge",
+   "place": "Yerba Buena Island",
+   "story": "Zwischen San Francisco und Oakland wurde die längste Brücke der Welt eröffnet: zwei Hängebrückenabschnitte, ein Tunnel durch Yerba Buena Island und eine Auslegerbrücke zum Ostufer. Bis 1958 fuhren Züge des Key System darüber."
+  },
+  {
+   "title": "Die Golden Gate Bridge",
+   "place": "Das Golden Gate",
+   "story": "Joseph Strauss’ Brücke überspannte das Golden Gate; ihre 1.280 m lange Hauptspannweite war die längste der Welt. Am Eröffnungstag gingen 200.000 Menschen zu Fuß hinüber, und sie wurde in „International Orange“ gestrichen, um im Nebel aufzufallen."
+  },
+  {
+   "title": "Treasure Island",
+   "place": "Treasure Island",
+   "story": "Neben Yerba Buena Island wurde aus ausgebaggertem Sand eine flache Insel in der Bucht aufgeschüttet, für eine Weltausstellung zu Ehren der beiden neuen Brücken. Sie sollte der Flughafen der Stadt werden; stattdessen übernahm sie im Krieg die Marine."
+  },
+  {
+   "title": "Die Charta der Vereinten Nationen",
+   "place": "War Memorial, Civic Center",
+   "story": "Delegierte von fünfzig Nationen tagten zwei Monate lang im War Memorial Opera House, während der Krieg in Europa endete. Am 26. Juni unterzeichneten sie im benachbarten Veterans Building die Charta der Vereinten Nationen."
+  },
+  {
+   "title": "Die Beats und „Howl“",
+   "place": "North Beach",
+   "story": "Lawrence Ferlinghetti vom Buchladen City Lights in North Beach wurde angeklagt, weil er Allen Ginsbergs Gedicht „Howl“ veröffentlicht hatte. Der Richter befand, es sei nicht obszön, und die Cafés von North Beach wurden zur Heimat der Beat Generation."
+  },
+  {
+   "title": "Der Embarcadero Freeway",
+   "place": "The Embarcadero",
+   "story": "Entlang des Hafens wurde eine doppelstöckige Schnellstraße gebaut, die das Ferry Building von der Market Street abschnitt. Empörte Anwohner stoppten in der „Freeway-Revolte“ die übrigen geplanten Schnellstraßen der Stadt."
+  },
+  {
+   "title": "Der Summer of Love",
+   "place": "Haight-Ashbury",
+   "story": "Nach dem Human Be-In im Golden Gate Park im Januar kamen rund 100.000 junge Menschen nach Haight-Ashbury, wegen der Musik, des Protests und einer neuen Gegenkultur. Grateful Dead und Jefferson Airplane spielten im Viertel."
+  },
+  {
+   "title": "Die Besetzung von Alcatraz",
+   "place": "Alcatraz Island",
+   "story": "Neunundachtzig indigene Aktivisten, die sich Indians of All Tribes nannten, landeten auf der leeren Gefängnisinsel und beanspruchten sie unter Berufung auf einen Vertrag. Sie blieben 19 Monate, und der Protest trug dazu bei, die Politik der Bundesregierung gegenüber den Stämmen zu ändern."
+  },
+  {
+   "title": "Die Transamerica Pyramid",
+   "place": "Financial District",
+   "story": "William Pereiras 260 m hohe Pyramide, anfangs viel kritisiert, entstand auf dem Gelände des alten Montgomery Block. Sie wurde zum Symbol der neuen Hochhaus-Skyline der Stadt, der „Manhattanisierung“, gegen die viele Bewohner kämpften."
+  },
+  {
+   "title": "BART unter der Bucht",
+   "place": "Embarcadero bis West Oakland",
+   "story": "Züge des neuen Bay Area Rapid Transit fuhren erstmals durch die Transbay Tube, die abschnittsweise in einen Graben auf dem Grund der Bucht verlegt worden war. Sie verband die U-Bahn unter der Market Street mit Oakland und der East Bay."
+  },
+  {
+   "title": "Moscone und Milk",
+   "place": "Rathaus",
+   "story": "Harvey Milk aus dem Castro, einer der ersten offen schwulen gewählten Amtsträger des Landes, und Bürgermeister George Moscone wurden im Rathaus von einem ehemaligen Stadtrat ermordet. In jener Nacht zogen Zehntausende mit Kerzen vom Castro zum Rathaus."
+  },
+  {
+   "title": "Das Loma-Prieta-Erdbeben",
+   "place": "Die Marina",
+   "story": "Um 17:04 Uhr am 17. Oktober, kurz vor Beginn eines Spiels der World Series im Candlestick Park, erschütterte ein Erdbeben südlich der Stadt die Bucht. In der auf Aufschüttungen gebauten Marina sanken Häuser ein und brannten, ein Teil der Bay Bridge stürzte ein, und die Stadt lag in jener Nacht im Dunkeln. In der Region starben 63 Menschen."
+  },
+  {
+   "title": "Der Hafen öffnet sich wieder",
+   "place": "The Embarcadero",
+   "story": "Das Erdbeben hatte den Embarcadero Freeway beschädigt, und die Stadt riss ihn ab. Die Uferzone wurde zu einem palmengesäumten Boulevard mit Straßenbahn, und das Ferry Building wurde als Lebensmittelmarkt restauriert."
+  },
+  {
+   "title": "Der Dotcom-Boom",
+   "place": "South of Market",
+   "story": "Internet-Start-ups füllten die alten Lagerhäuser in South of Market, die Mieten stiegen rasant, und der neue Pacific Bell Park öffnete an der Bucht. Die Blase platzte 2000/01, doch der nächste Tech-Boom machte die Stadt zur Heimat von Firmen wie Twitter, Uber und Salesforce."
+  },
+  {
+   "title": "Hochzeiten im Rathaus",
+   "place": "Rathaus",
+   "story": "Bürgermeister Gavin Newsom ließ die Stadt Heiratslizenzen an gleichgeschlechtliche Paare ausstellen, und rund 4.000 Paare heirateten binnen eines Monats im Rathaus, bevor die Gerichte es stoppten. Die gleichgeschlechtliche Ehe wurde 2013 in Kalifornien und 2015 im ganzen Land Gesetz."
+  },
+  {
+   "title": "The Bay Lights",
+   "place": "Die Bay Bridge",
+   "story": "Leo Villareals 25.000 LED-Lichter an den Kabeln des Westabschnitts der Bay Bridge wurden eingeschaltet, in ständig wechselnden Mustern, die von der Stadt aus zu sehen sind. Im Herbst ersetzte der neue Ostabschnitt, eine Hängebrücke mit einem einzigen Pylon, die 1989 beschädigte Auslegerbrücke."
+  },
+  {
+   "title": "Salesforce Tower",
+   "place": "Transbay",
+   "story": "Der 326 m hohe Salesforce Tower wurde zum höchsten Gebäude der Stadt, neben dem neuen Salesforce Transit Center mit seinem Dachpark. Nachts spielt ein LED-Kunstwerk über seine Spitze."
+  },
+  {
+   "title": "Zu Hause bleiben",
+   "place": "San Francisco",
+   "story": "San Francisco und fünf Countys der Bay Area erließen die erste Ausgangsbeschränkung der Vereinigten Staaten gegen COVID-19. Straßen und Büros leerten sich, und das Arbeiten von zu Hause hielt viele von ihnen jahrelang ruhig."
+  },
+  {
+   "title": "San Francisco heute",
+   "place": "San Francisco",
+   "story": "Rund 830.000 Menschen leben auf den 49 Quadratmeilen (etwa 121 km²) hügeliger Stadtfläche, rund 7,5 Millionen in der Bay Area ringsum. Der Hafen des Goldrauschs ist zu einem Weltzentrum der Technologie geworden und in jüngster Zeit der künstlichen Intelligenz."
+  }
+ ]
+}

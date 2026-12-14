@@ -1,0 +1,285 @@
+{
+ "id": "new-york",
+ "title": "History of New York",
+ "span": "1624 – today",
+ "summary": "From the Lenape island of Manahatta and Dutch New Amsterdam to the skyline of Manhattan - New York City grows through four centuries, in 3D.",
+ "keywords": "new york nyc manhattan new amsterdam dutch brooklyn history city skyscrapers empire state building world trade center statue of liberty harbor brooklyn bridge erie canal central park",
+ "view": [
+  -74.011,
+  40.706,
+  3
+ ],
+ "seo": {
+  "slug": "history-of-new-york",
+  "titleTag": "History of New York: Interactive 3D City Timeline from New Amsterdam",
+  "description": "Watch New York grow in 3D, from Dutch New Amsterdam at the tip of Manhattan through the port city and the immigrant metropolis to the skyline of today.",
+  "about": {
+   "name": "History of New York",
+   "wikipedia": "https://en.wikipedia.org/wiki/History_of_New_York_City"
+  },
+  "intro": "An interactive 3D history of New York City. It starts with the Dutch trading post of New Amsterdam at the tip of the Lenape island of Manahatta in 1624 and follows the port of the Erie Canal, the city of immigrants and its bridges, and the race of the skyscrapers to the city of 8.5 million people today."
+ },
+ "panel": {
+  "population": [
+   [
+    1624,
+    30
+   ],
+   [
+    1630,
+    300
+   ],
+   [
+    1656,
+    1000
+   ],
+   [
+    1664,
+    1500
+   ],
+   [
+    1698,
+    4937
+   ],
+   [
+    1731,
+    8622
+   ],
+   [
+    1756,
+    13046
+   ],
+   [
+    1771,
+    21863
+   ],
+   [
+    1776,
+    25000
+   ],
+   [
+    1783,
+    12000
+   ],
+   [
+    1790,
+    33131
+   ],
+   [
+    1800,
+    60515
+   ],
+   [
+    1810,
+    96373
+   ],
+   [
+    1820,
+    123706
+   ],
+   [
+    1830,
+    202589
+   ],
+   [
+    1840,
+    312710
+   ],
+   [
+    1850,
+    515547
+   ],
+   [
+    1860,
+    813669
+   ],
+   [
+    1870,
+    942292
+   ],
+   [
+    1880,
+    1206299
+   ],
+   [
+    1890,
+    1515301
+   ],
+   [
+    1898,
+    3350000
+   ],
+   [
+    1900,
+    3437202
+   ],
+   [
+    1910,
+    4766883
+   ],
+   [
+    1920,
+    5620048
+   ],
+   [
+    1930,
+    6930446
+   ],
+   [
+    1940,
+    7454995
+   ],
+   [
+    1950,
+    7891957
+   ],
+   [
+    1960,
+    7781984
+   ],
+   [
+    1970,
+    7894862
+   ],
+   [
+    1980,
+    7071639
+   ],
+   [
+    1990,
+    7322564
+   ],
+   [
+    2000,
+    8008278
+   ],
+   [
+    2010,
+    8175133
+   ],
+   [
+    2020,
+    8804190
+   ],
+   [
+    2025,
+    8480000
+   ]
+  ],
+  "area": [
+   [
+    1624,
+    0.05
+   ],
+   [
+    1653,
+    0.3
+   ],
+   [
+    1664,
+    0.4
+   ],
+   [
+    1700,
+    0.7
+   ],
+   [
+    1776,
+    2.5
+   ],
+   [
+    1800,
+    4
+   ],
+   [
+    1825,
+    8
+   ],
+   [
+    1850,
+    20
+   ],
+   [
+    1875,
+    45
+   ],
+   [
+    1900,
+    140
+   ],
+   [
+    1930,
+    450
+   ],
+   [
+    1960,
+    700
+   ],
+   [
+    1990,
+    770
+   ],
+   [
+    2025,
+    780
+   ]
+  ],
+  "tallest": [
+   [
+    1846,
+    86,
+    "Trinity Church"
+   ],
+   [
+    1890,
+    94,
+    "New York World Building"
+   ],
+   [
+    1899,
+    119,
+    "Park Row Building"
+   ],
+   [
+    1908,
+    187,
+    "Singer Building"
+   ],
+   [
+    1909,
+    213,
+    "Metropolitan Life Insurance Company Tower"
+   ],
+   [
+    1913,
+    241,
+    "Woolworth Building"
+   ],
+   [
+    1930,
+    319,
+    "Chrysler Building"
+   ],
+   [
+    1931,
+    381,
+    "Empire State Building"
+   ],
+   [
+    1972,
+    417,
+    "World Trade Center (North Tower)"
+   ],
+   [
+    2001,
+    381,
+    "Empire State Building"
+   ],
+   [
+    2014,
+    541,
+    "One World Trade Center"
+   ]
+  ]
+ }
+}

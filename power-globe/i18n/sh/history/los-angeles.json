@@ -1,0 +1,446 @@
+{
+ "leaders": [
+  [
+   "Felipe de Neve",
+   "Guverner Kalifornija, osnivač puebla"
+  ],
+  [
+   "Hose Visente Feliks",
+   "Komisionado puebla"
+  ],
+  [
+   "Ejbel Sterns",
+   "Prvi alkalde pod Meksikom"
+  ],
+  [
+   "Pio Piko",
+   "Guverner Gornje Kalifornije (prestonica u Los Anđelesu)"
+  ],
+  [
+   "Stiven K. Foster",
+   "Alkalde pod američkom vlašću"
+  ],
+  [
+   "Alfijus P. Hodžis",
+   "Prvi gradonačelnik"
+  ],
+  [
+   "Bendžamin D. Vilson",
+   "Gradonačelnik"
+  ],
+  [
+   "Džon G. Nikols",
+   "Gradonačelnik"
+  ],
+  [
+   "Antonio F. Koronel",
+   "Gradonačelnik"
+  ],
+  [
+   "Stiven K. Foster",
+   "Gradonačelnik"
+  ],
+  [
+   "Tomas Foster",
+   "Gradonačelnik"
+  ],
+  [
+   "Stiven K. Foster",
+   "Gradonačelnik"
+  ],
+  [
+   "Džon G. Nikols",
+   "Gradonačelnik"
+  ],
+  [
+   "Damijen Maršeso",
+   "Gradonačelnik"
+  ],
+  [
+   "Henri Melus",
+   "Gradonačelnik"
+  ],
+  [
+   "Damijen Maršeso",
+   "Gradonačelnik"
+  ],
+  [
+   "Hose Maskarel",
+   "Gradonačelnik"
+  ],
+  [
+   "Kristobal Agilar",
+   "Gradonačelnik"
+  ],
+  [
+   "Džoel Terner",
+   "Gradonačelnik"
+  ],
+  [
+   "Kristobal Agilar",
+   "Gradonačelnik"
+  ],
+  [
+   "Džejms R. Tobermen",
+   "Gradonačelnik"
+  ],
+  [
+   "Prudan Bodri",
+   "Gradonačelnik"
+  ],
+  [
+   "Frederik A. Makdugal",
+   "Gradonačelnik"
+  ],
+  [
+   "Džejms R. Tobermen",
+   "Gradonačelnik"
+  ],
+  [
+   "Kameron E. Tom",
+   "Gradonačelnik"
+  ],
+  [
+   "Edvard F. Spens",
+   "Gradonačelnik"
+  ],
+  [
+   "Vilijam H. Vorkmen",
+   "Gradonačelnik"
+  ],
+  [
+   "Džon Brajson",
+   "Gradonačelnik"
+  ],
+  [
+   "Henri T. Hazard",
+   "Gradonačelnik"
+  ],
+  [
+   "Tomas E. Rouan",
+   "Gradonačelnik"
+  ],
+  [
+   "Frenk Rejder",
+   "Gradonačelnik"
+  ],
+  [
+   "Meredit P. Snajder",
+   "Gradonačelnik"
+  ],
+  [
+   "Fred Iton",
+   "Gradonačelnik"
+  ],
+  [
+   "Meredit P. Snajder",
+   "Gradonačelnik"
+  ],
+  [
+   "Oven Makalir",
+   "Gradonačelnik"
+  ],
+  [
+   "Artur K. Harper",
+   "Gradonačelnik"
+  ],
+  [
+   "Vilijam D. Stivens",
+   "Gradonačelnik"
+  ],
+  [
+   "Džordž Aleksander",
+   "Gradonačelnik"
+  ],
+  [
+   "Henri H. Rouz",
+   "Gradonačelnik"
+  ],
+  [
+   "Čarls E. Sebastijan",
+   "Gradonačelnik"
+  ],
+  [
+   "Frederik T. Vudmen",
+   "Gradonačelnik"
+  ],
+  [
+   "Meredit P. Snajder",
+   "Gradonačelnik"
+  ],
+  [
+   "Džordž E. Krajer",
+   "Gradonačelnik"
+  ],
+  [
+   "Džon K. Porter",
+   "Gradonačelnik"
+  ],
+  [
+   "Frenk L. Šo",
+   "Gradonačelnik"
+  ],
+  [
+   "Flečer Bauron",
+   "Gradonačelnik"
+  ],
+  [
+   "Noris Poulson",
+   "Gradonačelnik"
+  ],
+  [
+   "Sem Jorti",
+   "Gradonačelnik"
+  ],
+  [
+   "Tom Bredli",
+   "Gradonačelnik"
+  ],
+  [
+   "Ričard Riordan",
+   "Gradonačelnik"
+  ],
+  [
+   "Džejms Han",
+   "Gradonačelnik"
+  ],
+  [
+   "Antonio Viljaraigosa",
+   "Gradonačelnik"
+  ],
+  [
+   "Erik Garseti",
+   "Gradonačelnik"
+  ],
+  [
+   "Karen Bas",
+   "Gradonačelnica"
+  ],
+  [
+   "Nitja Raman",
+   "Gradonačelnica"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Portolina ekspedicija na reci",
+   "place": "Reka Los Anđeles",
+   "story": "Hiljadama godina u kotlini su živeli Tongve, a njihovo selo Janga stajalo je blizu reke, gde je danas centar grada. Dana 2. avgusta 1769. španska ekspedicija koju je predvodio Gaspar de Portola ulogorila se na obali reke. Njen fratar Huan Krespi hvalio je zelenu, dobro navodnjenu dolinu kao lepo mesto za naselje i nazvao reku po Gospi od anđela."
+  },
+  {
+   "title": "Misija San Gabrijel",
+   "place": "San Gabrijel",
+   "story": "Franjevački fratri osnovali su misiju na istoku doline, četvrtu u Kaliforniji. Tongve koji su dovedeni da tu žive i rade počeli su da se nazivaju Gabrijelenjo, a mnogi su umrli od bolesti koje su doneli Španci. Njena kamena crkva, završena 1805, i danas stoji."
+  },
+  {
+   "title": "Osnivanje puebla",
+   "place": "Plaza",
+   "story": "Četrdeset četiri naseljenika, jedanaest porodica regrutovanih u Sonori i Sinaloi, većinom indijanskog, afričkog i španskog porekla, osnovali su El Pueblo de la Reina de los Ángeles po planu guvernera Felipea de Nevea. Oko četvrtastog trga izmerili su placeve za kuće i polja, koja je navodnjavao kanal iz reke, zanja madre, da bi gajili hranu za vojnike Kalifornije."
+  },
+  {
+   "title": "Ranča",
+   "place": "Ranč San Pedro",
+   "story": "Španska kruna dodelila je oko 300 km² zemlje, od reke do mora kod San Pedra, penzionisanom vojniku Huanu Hoseu Domingesu - jedan od prvih ranča u Kaliforniji. Narednih decenija cela kotlina podeljena je na velike ranče, gde su hiljade grla stoke pasle radi koža i loja, kojima se trgovalo s brodovima u zalivu San Pedro."
+  },
+  {
+   "title": "Kuća Avila",
+   "place": "Olvera strit",
+   "story": "Fransisko Avila, rančer i bivši alkalde puebla, sagradio je na trgu dugu kuću od ćerpiča, sa zidovima debelim skoro metar i krovom zaptivenim katranom iz bituminoznih jama. To je najstarija sačuvana kuća u gradu, u uličici koja je postala Olvera strit."
+  },
+  {
+   "title": "Meksiko i crkva na Plazi",
+   "place": "Plaza",
+   "story": "Stigla je vest da je Meksiko izvojevao nezavisnost od Španije, i pueblo je postao meksički. Tog decembra meštani su osveštali svoju crkvu od ćerpiča na trgu, sagrađenu radom domorodaca iz misije. Obnovljena i proširena, i danas je živa parohijska crkva."
+  },
+  {
+   "title": "Prestonica Pija Pika",
+   "place": "Plaza",
+   "story": "Pio Piko, Kalifornijac mešovitog porekla i jedan od velikih vlasnika ranča, postao je poslednji meksički guverner Gornje Kalifornije. Los Anđeles, tada najveći grad u Kaliforniji, učinio je prestonicom umesto Montereja."
+  },
+  {
+   "title": "Ugovor iz Kauenge",
+   "place": "Kampo de Kauenga",
+   "story": "U Meksičko-američkom ratu američke snage zauzele su grad 1846, izgubile ga u ustanku Kalifornijaca i ponovo ga osvojile u januaru 1847. U jednoj kući na ranču u prolazu Kauenga kalifornijski general Andres Piko i Džon K. Fremont potpisali su ugovor kojim su okončane borbe u Kaliforniji."
+  },
+  {
+   "title": "Američki grad",
+   "place": "Plaza",
+   "story": "Pet meseci pre nego što je Kalifornija postala savezna država Los Anđeles je dobio status grada, a tog jula Alfijus Hodžis postao je njegov prvi gradonačelnik. Popis je izbrojao 1.610 ljudi u grubom stočarskom gradu ravnih krovova od ćerpiča, s vinogradima i voćnjacima duž reke."
+  },
+  {
+   "title": "Piko haus",
+   "place": "Plaza",
+   "story": "Pio Piko prodao je jedan od svojih ranča da bi na trgu sagradio najraskošniji hotel u Južnoj Kaliforniji: tri sprata malterisane cigle oko unutrašnjeg dvorišta, s gasnim svetlom i kadama. Hotel je obeležio prelazak grada s ćerpiča na ciglu."
+  },
+  {
+   "title": "Pokolj Kineza",
+   "place": "Kalje de los Negros",
+   "story": "Pošto je jedan belac ubijen u pucnjavi između suparničkih kineskih grupa, rulja od oko 500 ljudi sručila se na malu kinesku četvrt kraj trga i linčovala 18 kineskih muškaraca i dečaka. Bio je to jedan od najgorih masovnih linčovanja u američkoj istoriji, a gotovo niko nije kažnjen. Uličica je otad nestala pod gradskim ulicama."
+  },
+  {
+   "title": "Stiže železnica",
+   "place": "Rečna stanica",
+   "story": "Kratka pruga vodila je od luke u Vilmingtonu još od 1869, a Los Anđeles je platio Sauthern pasifiku veliku subvenciju da njegovu prugu dovede na jug kroz planine. Dana 5. septembra 1876. zlatni ekser u kanjonu Soledad povezao je grad sa San Franciskom i transkontinentalnom železnicom, a vozovi su stizali na stanicu kraj reke severno od trga."
+  },
+  {
+   "title": "Procvat osamdesetih",
+   "place": "Centar grada",
+   "story": "Železnica Santa Fe stigla je u Los Anđeles 1885. i započela rat cenama karata sa Sauthern pasifikom; jednog dana 1886. karta od reke Misuri koštala je jedan dolar. Pridošlice su nagrnule, špekulanti su po kotlini iscrtali desetine novih gradova, a placevi su menjali vlasnike nekoliko puta dnevno, sve dok balon nije pukao 1888."
+  },
+  {
+   "title": "Nafta!",
+   "place": "Vestlejk",
+   "story": "Gotovo bez para, istraživači Edvard L. Doheni i Čarls Kenfild ručno su iskopali okno na mestu gde je katran izbijao iz zemlje zapadno od centra i naišli na naftu. Za nekoliko godina stotine bušotinskih tornjeva zakrčile su dvorišta i ulice kraja, a do 1895. polje je davalo više od polovine kalifornijske nafte."
+  },
+  {
+   "title": "Crveni vagoni",
+   "place": "Šesta i Mejn",
+   "story": "Pasifik elektrik Henrija E. Hantingtona otvorio je 4. jula 1902. međugradsku liniju do Long Biča. Njegovi veliki crveni vagoni prerasli su u najveću električnu železnicu na svetu, s više od 1.600 km pruga do 1920-ih, a duž linija širom kotline nicali su novi gradovi i predgrađa."
+  },
+  {
+   "title": "Venecija Amerike",
+   "place": "Venis",
+   "story": "Duvanski milioner Abot Kini prokopao je kanale kroz močvare kraj plaže i 4. jula 1905. otvorio svoje letovalište Venecija Amerike, s gondolijerima dovedenim iz Italije, ulicama s arkadama i zabavnim gatom. Većina kanala je 1929. zatrpana i popločana, ali je nekoliko stambenih ostalo."
+  },
+  {
+   "title": "Luka Los Anđeles",
+   "place": "Zaliv San Pedro",
+   "story": "Posle duge borbe protiv Sauthern pasifika, koji je hteo luku u Santa Monici, država je sagradila lukobran u San Pedru, a 9. decembra 1907. grad je osnovao lučku upravu. Da bi stigao do mora, pripojio je uski pojas dug 26 km, „pertlu“, a zatim se 1909. spojio sa San Pedrom i Vilmingtonom."
+  },
+  {
+   "title": "Prvi holivudski studio",
+   "place": "Sanset i Gauer",
+   "story": "Dana 27. oktobra 1911. kompanija Nestor otvorila je prvi filmski studio u Holivudu, u staroj krčmi na uglu Sanseta i Gauera; selo se godinu dana ranije pripojilo Los Anđelesu. Za nekoliko godina studiji su ispunili kraj, privučeni suncem, jeftinom zemljom i pustinjama, planinama i morem na dan vožnje."
+  },
+  {
+   "title": "Akvadukt",
+   "place": "Kaskade, Silmar",
+   "story": "Akvadukt Vilijama Malholanda doveo je vodu 375 km iz doline Ouens, samo gravitacijom, preko pustinje Mohave i kroz planine. Dana 5. novembra 1913, dok se voda obrušavala niz Kaskade u dolinu San Fernando, rekao je okupljenima: „Evo je. Uzmite je.“ Farme doline Ouens su presušile; Los Anđeles je mogao da raste."
+  },
+  {
+   "title": "Dolina San Fernando ulazi u grad",
+   "place": "Van Najs",
+   "story": "Voda iz akvadukta mogla se koristiti samo u gradu, pa su poljoprivredni gradići doline San Fernando glasali za pripajanje Los Anđelesu, čime se njegova površina više nego udvostručila. Narednih petnaest godina grad je pripojio još desetine oblasti, sve dok se nije protegao od planina do mora kod Venisa i luke."
+  },
+  {
+   "title": "Kinesko pozorište Grauman",
+   "place": "Holivudski bulevar",
+   "story": "Sid Grauman otvorio je svoje Kinesko pozorište na Holivudskom bulevaru premijerom filma Sesila B. Demila Kralj kraljeva. Zvezde od tada utiskuju dlanove i stopala u svež cement njegovog predvorja. Holivud je sada snimao većinu svetskih filmova, a te jeseni stigli su zvučni filmovi."
+  },
+  {
+   "title": "Gradska većnica",
+   "place": "Sivik centar",
+   "story": "Svečano je otvorena gradska većnica visoka 138 m, sa stepenastom kulom koju krasi piramida po uzoru na Mauzolej u Halikarnasu. Njen beton mešan je s peskom iz svih okruga Kalifornije i vodom iz njenih 21 misije. Uz ograničenje visine od 150 stopa bila je jedina zgrada kojoj je dozvoljeno da bude viša, i ostala je najviša u gradu 40 godina."
+  },
+  {
+   "title": "Olimpijske igre",
+   "place": "Kolizej",
+   "story": "U jeku Velike depresije Igre su otvorene u Kolizeju, proširenom na više od 100.000 mesta. Došli su sportisti iz 37 zemalja; muškarci su stanovali u prvom olimpijskom selu, naselju kućica na Bolduin Hilsu, pobednici su prvi put stajali na postolju, a Teksašanka Bejb Didrikson osvojila je dve zlatne medalje."
+  },
+  {
+   "title": "Opservatorija Grifit",
+   "place": "Maunt Holivud",
+   "story": "Na grebenu parka koji je Grifit Dž. Grifit poklonio gradu otvorena je bela opservatorija s bakarnim kupolama, besplatna za sve, s javnim teleskopom i planetarijumom. S njene terase pruža se pogled na celu kotlinu, od centra do mora."
+  },
+  {
+   "title": "Velika poplava",
+   "place": "Reka Los Anđeles",
+   "story": "Danima obilne kiše u martu 1938. poslale su poplave niz planine San Gabrijel; reka je odnela mostove, kuće i farme, a u regionu je poginulo više od sto ljudi. Inženjerijski korpus vojske potom je obložio reku betonom i pretvorio je u kanal sve do mora."
+  },
+  {
+   "title": "Junion stejšn",
+   "place": "Junion stejšn",
+   "story": "Poslednja od velikih američkih železničkih stanica otvorena je pored stare Plaze; njena kula u stilu misija i dvorane obložene pločicama spajaju španski, maurski i art deko stil. Za tri dana došlo je pola miliona ljudi da je vidi. Sagrađena je na mestu stare Kineske četvrti, čiji su stanovnici bili iseljeni."
+  },
+  {
+   "title": "Prvi autoput",
+   "place": "Arojo Seko",
+   "story": "Autoput Arojo Seko otvoren je duž suvog rečnog korita od centra do Pasadene, kao prvi autoput na zapadu Sjedinjenih Država, na vreme za Paradu ruža. Za trideset godina autoputevi su ispresecali celu kotlinu, a automobil je oblikovao način na koji je grad rastao."
+  },
+  {
+   "title": "Mali Tokio se prazni",
+   "place": "Mali Tokio",
+   "story": "Posle Perl Harbura vlada je naredila da se svi japanskog porekla uklone sa Zapadne obale. U proleće 1942. porodice Malog Tokija, najveće japansko-američke zajednice u zemlji, poslate su u logore u unutrašnjosti, a mnoge su izgubile domove i radnje. Sjedinjene Države su se 1988. izvinile i isplatile obeštećenje."
+  },
+  {
+   "title": "Fabrike aviona",
+   "place": "Berbank",
+   "story": "Tokom rata fabrike Daglasa, Lokida, Nort amerikena i Nortropa oko Los Anđelesa izgradile su velik deo američkih ratnih aviona. Lokidova fabrika kraj aerodroma u Berbanku bila je skrivena ispod maskirne mreže oslikane tako da liči na predgrađe s poljima i kućama. Stotine hiljada ljudi došle su zbog posla, a mnogi su ostali."
+  },
+  {
+   "title": "Petlja na četiri nivoa",
+   "place": "Centar grada",
+   "story": "Na severnom rubu centra završena je prva vertikalna petlja na svetu, koja na četiri nivoa vodi autoputeve Holivud, Santa Ana, Harbor i Pasadena jedan iznad drugog. Postala je simbol grada autoputeva."
+  },
+  {
+   "title": "Aerodrom mlaznog doba",
+   "place": "LAX",
+   "story": "Aerodrom na nekadašnjem Majns fildu otvorio je nove terminale za mlazno doba, oko Tematske zgrade, restorana ispod dva velika ukrštena luka nalik sletelom letećem tanjiru. LAX je izrastao u jedan od najprometnijih aerodroma na svetu."
+  },
+  {
+   "title": "Dodžer stadion",
+   "place": "Čavez Revin",
+   "story": "Bruklin Dodžersi preselili su se u Los Anđeles 1958, a njihov novi stadion otvoren je u klancu Čavez Revin. Da bi napravio mesto za njega, i za projekat socijalnog stanovanja koji nikada nije izgrađen, grad je iselio meksičko-američke porodice koje su živele u klancu."
+  },
+  {
+   "title": "Pobuna u Votsu",
+   "place": "Vots",
+   "story": "Dana 11. avgusta zaustavljanje vozila od strane saobraćajne policije pokrenulo je šest dana nemira u Votsu i Južnom Los Anđelesu, nastalih iz godina diskriminacije, segregacije u stanovanju i policijskog nasilja. Požari su goreli širom kraja, poginule su 34 osobe, a poslata je Nacionalna garda. Državna komisija utvrdila je da oblasti nedostaju poslovi, škole i prevoz."
+  },
+  {
+   "title": "Kule na Banker Hilu",
+   "place": "Banker Hil",
+   "story": "Kada je 1957. ukinuto ograničenje visine, grad je uklonio viktorijanske kuće s Banker Hila, a na njemu i duž Flauer strita podigle su se kule od stakla i granita. Godine 1974. Eon centar od 262 m postao je najviši među njima. Godinu dana ranije Tom Bredli postao je prvi crni gradonačelnik grada, na dvadeset godina."
+  },
+  {
+   "title": "Olimpijada se vraća",
+   "place": "Kolizej",
+   "story": "Los Anđeles je bio jedini grad kandidat za Igre, a komitet Pitera Juberota organizovao ih je privatnim novcem, uz sponzore i televiziju, koristeći stare objekte kao što je Kolizej. Iako je sovjetski blok izostao, došlo je 140 zemalja. Na ceremoniji otvaranja jedan čovek je doleteo s raketnim pojasom, a Igre su završene s dobitkom."
+  },
+  {
+   "title": "Library tauer",
+   "place": "Banker Hil",
+   "story": "Library tauer od 310 m, danas U.S. Bank tauer, podigao se pored Centralne biblioteke, koja mu je prodala pravo na vazdušni prostor da bi se obnovila posle požara. Sa staklenim vrhom koji noću svetli, bio je najviša zgrada zapadno od Misisipija i građen da izdrži jak zemljotres."
+  },
+  {
+   "title": "Ponovo na šinama",
+   "place": "7th Street/Metro Center",
+   "story": "Dvadeset devet godina posle poslednjeg crvenog vagona otvorena je Plava linija metroa od centra do Long Biča, velikim delom na staroj trasi Pasifik elektrika. Podzemna Crvena linija usledila je 1993, a mreža lakog šinskog prevoza i metroa od tada stalno raste."
+  },
+  {
+   "title": "Nemiri 1992.",
+   "place": "Južni Los Anđeles",
+   "story": "Porota je oslobodila četvoricu policajaca snimljenih dok tuku Rodnija Kinga, crnog vozača. Šest dana nemiri su zahvatali Južni Los Anđeles i šire; poginulo je više od 60 ljudi i izgorelo preko hiljadu zgrada, mnoge od njih radnje korejskih Amerikanaca. King je na televiziji pozvao: „Zar ne možemo svi da se slažemo?“"
+  },
+  {
+   "title": "Zemljotres u Nortridžu",
+   "place": "Nortridž",
+   "story": "U 4.31 ujutru 17. januara zemljotres jačine 6,7 pogodio je dolinu San Fernando. Mostovi autoputeva su se srušili, gasovodi su pucali i zapalili se, a veliki deo grada ostao je bez struje. Poginulo je 57 ljudi, i to je bila jedna od najskupljih katastrofa u američkoj istoriji."
+  },
+  {
+   "title": "Geti centar",
+   "place": "Brentvud",
+   "story": "Muzejski kompleks Ričarda Majera, obložen grubim italijanskim travertinom, otvoren je na vrhu brda iznad autoputa San Dijego, a do njega vodi mali tramvaj uz padinu. U njemu je umetnička zbirka naftnog magnata Dž. Pola Getija, a za vedrih dana iz njegovih vrtova vidi se grad sve do okeana."
+  },
+  {
+   "title": "Koncertna dvorana Volt Dizni",
+   "place": "Grand avenija",
+   "story": "Koncertna dvorana Frenka Gerija otvorena je na Banker Hilu; njena zakrivljena jedra od nerđajućeg čelika obavijaju toplu drvenu salu čuvenu po zvuku. Postala je dom Losanđeleske filharmonije i novi simbol centra grada."
+  },
+  {
+   "title": "Vilšir grand centar",
+   "place": "Centar grada",
+   "story": "Vilšir grand centar od 335 m, s krunom u obliku jedra i šiljkom koji noću svetle, postao je najviša zgrada zapadno od Misisipija. Izmena protivpožarnih propisa dozvolila mu je da se završi šiljkom, a ne ravnim krovom s helidromom kakav je od 1974. morala da ima svaka kula u Los Anđelesu."
+  },
+  {
+   "title": "Januarski požari",
+   "place": "Pasifik Palisejds i Altadena",
+   "story": "Posle meseci bez kiše vetrovi santa ana, s naletima od skoro 160 km/h, 7. januara su sterali šumske požare niz padine Pasifik Palisejdsa i Altadene. Požari Palisejds i Iton zajedno su uništili više od 16.000 zgrada, a poginulo je oko 30 ljudi; bio je to najrazorniji požar u istoriji regiona."
+  },
+  {
+   "title": "Los Anđeles danas",
+   "place": "Los Anđeles",
+   "story": "Skoro 3,9 miliona ljudi živi u gradu, a oko 10 miliona u okrugu Los Anđeles, najmnogoljudnijem okrugu u Sjedinjenim Državama, i govore više od sto jezika. Pueblo kraj reke postao je prestonica filma, muzike i trgovine preko Pacifika, i sprema se da 2028. treći put bude domaćin Olimpijskih igara."
+  }
+ ]
+}

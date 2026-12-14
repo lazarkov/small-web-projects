@@ -3598,7 +3598,7 @@ body.scene-playing .army-labels {
 }
 
 /* ===================================================================== Tokyo
-   The city view's interface (src/tokyo/panel.ts, ui-*.ts, layers/labels.ts):
+   The city view's interface (src/city/panel.ts, ui-*.ts, layers/labels.ts):
    the "Tokyo in {year}" panel, the names on the city, and its controls. */
 
 /* ----- the panel: label left, value right, a line of detail, a sparkline */

@@ -1,0 +1,414 @@
+{
+ "leaders": [
+  [
+   "José Joaquín Moraga",
+   "Comandante, fundador del Presidio"
+  ],
+  [
+   "Francisco Palóu",
+   "Sacerdote fundador de la Misión Dolores"
+  ],
+  [
+   "Francisco de Haro",
+   "Primer alcalde de Yerba Buena"
+  ],
+  [
+   "Washington Allon Bartlett",
+   "Alcalde (rebautizó el pueblo como San Francisco)"
+  ],
+  [
+   "John W. Geary",
+   "Alcalde del pueblo y luego primer alcalde de la ciudad"
+  ],
+  [
+   "Charles James Brenham",
+   "Alcalde"
+  ],
+  [
+   "Stephen Randall Harris",
+   "Alcalde"
+  ],
+  [
+   "Charles James Brenham",
+   "Alcalde"
+  ],
+  [
+   "Cornelius Kingsland Garrison",
+   "Alcalde"
+  ],
+  [
+   "Stephen Palfrey Webb",
+   "Alcalde"
+  ],
+  [
+   "James Van Ness",
+   "Alcalde"
+  ],
+  [
+   "Ephraim Willard Burr",
+   "Presidente de la Junta de Supervisores"
+  ],
+  [
+   "Henry F. Teschemacher",
+   "Presidente de la Junta de Supervisores"
+  ],
+  [
+   "Henry P. Coon",
+   "Presidente de la Junta de Supervisores"
+  ],
+  [
+   "Frank McCoppin",
+   "Alcalde"
+  ],
+  [
+   "Thomas H. Selby",
+   "Alcalde"
+  ],
+  [
+   "William Alvord",
+   "Alcalde"
+  ],
+  [
+   "James Otis",
+   "Alcalde"
+  ],
+  [
+   "Andrew Jackson Bryant",
+   "Alcalde"
+  ],
+  [
+   "Isaac Smith Kalloch",
+   "Alcalde"
+  ],
+  [
+   "Maurice Carey Blake",
+   "Alcalde"
+  ],
+  [
+   "Washington Bartlett",
+   "Alcalde"
+  ],
+  [
+   "Edward B. Pond",
+   "Alcalde"
+  ],
+  [
+   "George Henry Sanderson",
+   "Alcalde"
+  ],
+  [
+   "Levi Richard Ellert",
+   "Alcalde"
+  ],
+  [
+   "Adolph Sutro",
+   "Alcalde"
+  ],
+  [
+   "James D. Phelan",
+   "Alcalde"
+  ],
+  [
+   "Eugene Schmitz",
+   "Alcalde"
+  ],
+  [
+   "Edward Robeson Taylor",
+   "Alcalde"
+  ],
+  [
+   "P. H. McCarthy",
+   "Alcalde"
+  ],
+  [
+   "James Rolph",
+   "Alcalde"
+  ],
+  [
+   "Angelo Rossi",
+   "Alcalde"
+  ],
+  [
+   "Roger Lapham",
+   "Alcalde"
+  ],
+  [
+   "Elmer Robinson",
+   "Alcalde"
+  ],
+  [
+   "George Christopher",
+   "Alcalde"
+  ],
+  [
+   "John Shelley",
+   "Alcalde"
+  ],
+  [
+   "Joseph Alioto",
+   "Alcalde"
+  ],
+  [
+   "George Moscone",
+   "Alcalde"
+  ],
+  [
+   "Dianne Feinstein",
+   "Alcaldesa"
+  ],
+  [
+   "Art Agnos",
+   "Alcalde"
+  ],
+  [
+   "Frank Jordan",
+   "Alcalde"
+  ],
+  [
+   "Willie Brown",
+   "Alcalde"
+  ],
+  [
+   "Gavin Newsom",
+   "Alcalde"
+  ],
+  [
+   "Ed Lee",
+   "Alcalde"
+  ],
+  [
+   "Mark Farrell",
+   "Alcalde"
+  ],
+  [
+   "London Breed",
+   "Alcaldesa"
+  ],
+  [
+   "Daniel Lurie",
+   "Alcalde"
+  ]
+ ],
+ "events": [
+  {
+   "title": "Anza en el Golden Gate",
+   "place": "El Golden Gate",
+   "story": "Durante miles de años, los yelamu, un pueblo ohlone, vivieron junto a la bahía en pequeñas aldeas, pescando y recolectando mariscos, bellotas y semillas. En marzo de 1776, Juan Bautista de Anza, que guiaba a colonos por tierra desde México, subió al acantilado blanco de la boca de la bahía y lo eligió para un fuerte, y un lugar junto a una laguna, tierra adentro, para una misión."
+  },
+  {
+   "title": "La Misión Dolores",
+   "place": "Misión Dolores",
+   "story": "Fray Francisco Palóu dijo la primera misa junto a la laguna de los Dolores cinco días antes de la Declaración de Independencia. La misión, dedicada a san Francisco, atrajo a los ohlone de la bahía, muchos de los cuales murieron de enfermedades nuevas. Su iglesia de adobe, terminada en 1791, es el edificio más antiguo de la ciudad."
+  },
+  {
+   "title": "El Presidio",
+   "place": "El Presidio",
+   "story": "El teniente José Joaquín Moraga fundó el Presidio, un recinto cuadrado amurallado de adobe y madera, el puesto más septentrional del Imperio español en el Pacífico. Siguió siendo un fuerte bajo España, México y Estados Unidos durante 218 años."
+  },
+  {
+   "title": "Yerba Buena",
+   "place": "Ensenada de Yerba Buena",
+   "story": "Bajo el dominio mexicano, el marinero inglés William Richardson levantó la primera casa, una tienda de postes de secuoya y una vela de barco, sobre una ensenada resguardada de la bahía. A su alrededor creció un pueblo comercial que tomó el nombre de la menta silvestre de sus colinas: Yerba Buena."
+  },
+  {
+   "title": "Las barras y estrellas sobre Yerba Buena",
+   "place": "Portsmouth Square",
+   "story": "Durante la guerra entre México y Estados Unidos, el capitán John B. Montgomery, del USS Portsmouth, desembarcó e izó la bandera estadounidense sobre la plaza sin disparar un tiro. La plaza aún lleva el nombre de su barco."
+  },
+  {
+   "title": "Yerba Buena pasa a llamarse San Francisco",
+   "place": "Yerba Buena",
+   "story": "El alcalde del pueblo, Washington Bartlett, lo rebautizó con el nombre de la bahía: San Francisco. Esa primavera, el censo contó 459 habitantes, y un agrimensor trazó sus primeras calles en una cuadrícula que ignoraba las colinas."
+  },
+  {
+   "title": "“¡Oro del río American!”",
+   "place": "Portsmouth Square",
+   "story": "En enero se había encontrado oro en el aserradero de Sutter. En mayo, el comerciante Samuel Brannan recorrió el pueblo alzando una botella de polvo de oro. En pocas semanas, la mayoría de los hombres se había marchado a los yacimientos."
+  },
+  {
+   "title": "La fiebre del oro",
+   "place": "Ensenada de Yerba Buena",
+   "story": "Barcos de todo el mundo se agolparon en la ensenada y sus tripulaciones desertaron hacia los campos auríferos; cientos de barcos quedaron abandonados, un bosque de mástiles. En un año, el pueblo de tiendas y chabolas creció hasta unas 25 000 personas, y algunos barcos se convirtieron en almacenes, en un hotel e incluso en una cárcel."
+  },
+  {
+   "title": "Una ciudad en un nuevo estado",
+   "place": "Portsmouth Square",
+   "story": "San Francisco se constituyó como ciudad, con John W. Geary como primer alcalde, y en septiembre California se convirtió en el estado número 31. La noticia llegó en vapor en octubre y la ciudad lo celebró durante días."
+  },
+  {
+   "title": "El gran incendio de 1851",
+   "place": "Portsmouth Square",
+   "story": "La ciudad de madera ardió seis veces entre 1849 y 1851. El peor incendio estalló a última hora del 3 de mayo de 1851 y ardió toda la noche, destruyendo unos 2000 edificios en el corazón de la ciudad. Cada vez se reconstruyó, cada vez más con ladrillo y hierro."
+  },
+  {
+   "title": "Rellenar la ensenada",
+   "place": "Montgomery Street",
+   "story": "La arena de las dunas y colinas se vertió en la ensenada de Yerba Buena, entre muelles que se adentraban mucho en el agua. La orilla se desplazó varias manzanas al este de Montgomery Street y sepultó viejos barcos bajo lo que se convirtió en el Distrito Financiero."
+  },
+  {
+   "title": "El parque Golden Gate",
+   "place": "Parque Golden Gate",
+   "story": "La ciudad reservó para un parque una franja de dunas azotadas por el viento, las “Outside Lands”. William Hammond Hall y después John McLaren la plantaron de césped, árboles y cortavientos hasta convertirla en un parque verde mayor que el Central Park de Nueva York."
+  },
+  {
+   "title": "El primer tranvía de cable",
+   "place": "Clay Street",
+   "story": "El tranvía de cable de Andrew Hallidie bajó por primera vez por Clay Street desde Jones al amanecer del 2 de agosto de 1873, agarrado a un cable que corría bajo la calle. Las líneas de cable pronto subieron a Nob Hill, donde los millonarios del ferrocarril y de la plata construyeron sus mansiones."
+  },
+  {
+   "title": "El Palace Hotel",
+   "place": "Market Street",
+   "story": "El Palace Hotel del banquero William Ralston abrió en Market Street; con siete plantas y 755 habitaciones era uno de los mayores hoteles del mundo, con un patio cubierto de vidrio al que entraban los carruajes. Ralston no vivió para verlo: su banco había quebrado semanas antes."
+  },
+  {
+   "title": "Chinatown y la Ley de Exclusión",
+   "place": "Chinatown",
+   "story": "Los trabajadores chinos habían llegado por el oro y construido los ferrocarriles, y Chinatown era la mayor comunidad china fuera de Asia. En plena agitación antichina en la ciudad, el Congreso prohibió la entrada de trabajadores chinos en Estados Unidos; la ley duró hasta 1943."
+  },
+  {
+   "title": "La ciudad victoriana",
+   "place": "Alamo Square",
+   "story": "Los constructores cubrieron las colinas del oeste de hileras de casas victorianas de madera, con miradores y adornos labrados en los aserraderos de la ciudad. La hilera de Matthew Kavanaugh en Alamo Square, construida en la década de 1890, es hoy la más fotografiada de las “Painted Ladies”."
+  },
+  {
+   "title": "Los baños Sutro",
+   "place": "Lands End",
+   "story": "Adolph Sutro, el millonario que entonces era alcalde, abrió en la costa del océano, bajo su Cliff House, un inmenso balneario con techo de vidrio y siete piscinas llenadas por las mareas. Trenes de vapor y tranvías llevaban a las multitudes hasta la playa."
+  },
+  {
+   "title": "El Ferry Building",
+   "place": "The Embarcadero",
+   "story": "Al pie de Market Street se inauguró una nueva terminal de transbordadores con una torre del reloj de 75 m. Antes de los puentes, unas 50 000 personas al día cruzaban la bahía a través de ella, lo que la convertía en una de las terminales más concurridas del mundo."
+  },
+  {
+   "title": "El terremoto y el incendio",
+   "place": "San Francisco",
+   "story": "A las 5:12 de la mañana del 18 de abril, un gran terremoto en la falla de San Andrés sacudió la ciudad durante cerca de un minuto. Las tuberías de agua rotas dejaron indefensos a los bomberos, y los incendios ardieron tres días en 490 manzanas, desde el puerto hasta Van Ness Avenue. Murieron unas 3000 personas y más de la mitad de la ciudad se quedó sin hogar."
+  },
+  {
+   "title": "El Muni",
+   "place": "Geary Street",
+   "story": "El alcalde James Rolph condujo el primer tranvía del Municipal Railway por Geary Street, la primera línea de transporte de propiedad pública de una gran ciudad de Estados Unidos. La ciudad se había reconstruido en seis años."
+  },
+  {
+   "title": "La Exposición Panamá-Pacífico",
+   "place": "The Marina",
+   "story": "Para celebrar el canal de Panamá y su propio renacer, la ciudad construyó una exposición universal sobre marismas rellenadas junto a la bahía. Acudieron casi 19 millones de visitantes; de noche, los focos iluminaban la Torre de las Joyas, cubierta con 100 000 gemas de cristal tallado. Solo se conservó el Palacio de Bellas Artes de Bernard Maybeck."
+  },
+  {
+   "title": "El Ayuntamiento",
+   "place": "Civic Center",
+   "story": "El antiguo ayuntamiento se había derrumbado en 1906. El nuevo, de Arthur Brown Jr., se inauguró en el Civic Center con una cúpula más alta que la del Capitolio de Washington."
+  },
+  {
+   "title": "La Coit Tower",
+   "place": "Telegraph Hill",
+   "story": "En Telegraph Hill se alzó una torre estriada de hormigón, pagada por Lillie Hitchcock Coit, que había adorado a los bomberos de la ciudad. En su interior, varios artistas pintaron murales de la vida en California para un programa artístico del New Deal."
+  },
+  {
+   "title": "Alcatraz",
+   "place": "Isla de Alcatraz",
+   "story": "La vieja prisión militar de la isla, en la bahía, se convirtió en una penitenciaría federal para los presos más peligrosos, entre ellos Al Capone. Las corrientes frías hacían casi imposible la fuga; cerró en 1963."
+  },
+  {
+   "title": "La huelga portuaria",
+   "place": "The Embarcadero",
+   "story": "Los estibadores, encabezados por Harry Bridges, se declararon en huelga en los puertos de la costa oeste. Tras un día de enfrentamientos con la policía en el puerto, los sindicatos de la ciudad convocaron una huelga general de cuatro días. Los estibadores lograron oficinas de contratación sindicales."
+  },
+  {
+   "title": "El Bay Bridge",
+   "place": "Isla de Yerba Buena",
+   "story": "Se inauguró entre San Francisco y Oakland el puente más largo del mundo: dos tramos colgantes, un túnel a través de la isla de Yerba Buena y un voladizo hasta la orilla este. Los trenes del Key System lo cruzaron hasta 1958."
+  },
+  {
+   "title": "El puente Golden Gate",
+   "place": "El Golden Gate",
+   "story": "El puente de Joseph Strauss salvó el Golden Gate con un vano principal de 1280 m, el más largo del mundo. El día de la inauguración lo cruzaron a pie 200 000 personas, y se pintó de “naranja internacional” para destacar entre la niebla."
+  },
+  {
+   "title": "Treasure Island",
+   "place": "Treasure Island",
+   "story": "Con arena dragada se construyó en la bahía una isla llana junto a la isla de Yerba Buena, para una exposición universal que celebraba los dos nuevos puentes. Iba a ser el aeropuerto de la ciudad; en cambio, la marina la ocupó durante la guerra."
+  },
+  {
+   "title": "La Carta de las Naciones Unidas",
+   "place": "War Memorial, Civic Center",
+   "story": "Delegados de cincuenta naciones se reunieron durante dos meses en la War Memorial Opera House mientras terminaba la guerra en Europa. El 26 de junio firmaron la Carta de las Naciones Unidas en el Veterans Building contiguo."
+  },
+  {
+   "title": "Los beats y “Aullido”",
+   "place": "North Beach",
+   "story": "Lawrence Ferlinghetti, de la librería City Lights de North Beach, fue juzgado por publicar el poema “Aullido”, de Allen Ginsberg. El juez dictaminó que no era obsceno, y los cafés de North Beach se convirtieron en el hogar de la generación beat."
+  },
+  {
+   "title": "La autopista del Embarcadero",
+   "place": "The Embarcadero",
+   "story": "Se construyó a lo largo del puerto una autopista de dos pisos que separó el Ferry Building de Market Street. Los vecinos, indignados, frenaron las demás autopistas previstas en la ciudad en la llamada “revuelta de las autopistas”."
+  },
+  {
+   "title": "El Verano del Amor",
+   "place": "Haight-Ashbury",
+   "story": "Tras el Human Be-In en el parque Golden Gate en enero, unos 100 000 jóvenes llegaron a Haight-Ashbury en busca de música, protesta y una nueva contracultura. Grateful Dead y Jefferson Airplane tocaban en el barrio."
+  },
+  {
+   "title": "La ocupación de Alcatraz",
+   "place": "Isla de Alcatraz",
+   "story": "Ochenta y nueve activistas nativos americanos, que se hacían llamar Indios de Todas las Tribus, desembarcaron en la isla-prisión vacía y la reclamaron en virtud de un tratado. Permanecieron 19 meses, y la protesta ayudó a cambiar la política federal hacia las tribus."
+  },
+  {
+   "title": "La Transamerica Pyramid",
+   "place": "Distrito Financiero",
+   "story": "La pirámide de 260 m de William Pereira, muy criticada al principio, se alzó en el solar del antiguo Montgomery Block. Se convirtió en el símbolo del nuevo horizonte de torres de la ciudad, la “manhattanización” contra la que lucharon muchos vecinos."
+  },
+  {
+   "title": "El BART bajo la bahía",
+   "place": "De Embarcadero a West Oakland",
+   "story": "Los trenes del nuevo Bay Area Rapid Transit empezaron a circular por el Transbay Tube, colocado por secciones en una zanja en el fondo de la bahía. Unía el metro de Market Street con Oakland y la East Bay."
+  },
+  {
+   "title": "Moscone y Milk",
+   "place": "Ayuntamiento",
+   "story": "Harvey Milk, del Castro, uno de los primeros cargos electos abiertamente gais del país, y el alcalde George Moscone fueron asesinados en el ayuntamiento por un exsupervisor. Esa noche, decenas de miles de personas marcharon con velas desde el Castro hasta el ayuntamiento."
+  },
+  {
+   "title": "El terremoto de Loma Prieta",
+   "place": "The Marina",
+   "story": "A las 17:04 del 17 de octubre, cuando iba a empezar la Serie Mundial en el Candlestick Park, un terremoto al sur de la ciudad sacudió la bahía. En la Marina, construida sobre relleno, las casas se hundieron y ardieron, se desplomó una parte del Bay Bridge y la ciudad quedó a oscuras esa noche. Murieron 63 personas en la región."
+  },
+  {
+   "title": "El puerto vuelve a abrirse",
+   "place": "The Embarcadero",
+   "story": "El terremoto había dañado la autopista del Embarcadero, y la ciudad la derribó. El puerto se convirtió en un bulevar bordeado de palmeras con tranvía, y el Ferry Building se restauró como mercado gastronómico."
+  },
+  {
+   "title": "El auge de las puntocom",
+   "place": "South of Market",
+   "story": "Las empresas emergentes de internet llenaron los viejos almacenes de South of Market, los alquileres se dispararon y el nuevo Pacific Bell Park abrió junto a la bahía. La burbuja estalló en 2000-01, pero el siguiente auge tecnológico convirtió la ciudad en sede de empresas como Twitter, Uber y Salesforce."
+  },
+  {
+   "title": "Bodas en el Ayuntamiento",
+   "place": "Ayuntamiento",
+   "story": "El alcalde Gavin Newsom hizo que la ciudad expidiera licencias de matrimonio a parejas del mismo sexo, y unas 4000 parejas se casaron en el ayuntamiento en un mes antes de que los tribunales lo detuvieran. El matrimonio igualitario se hizo ley en California en 2013 y en todo el país en 2015."
+  },
+  {
+   "title": "The Bay Lights",
+   "place": "El Bay Bridge",
+   "story": "Se encendieron las 25 000 luces LED de Leo Villareal en los cables del tramo oeste del Bay Bridge, con patrones siempre cambiantes visibles desde la ciudad. Ese otoño, el nuevo tramo este, un puente colgante de una sola torre, sustituyó al voladizo dañado en 1989."
+  },
+  {
+   "title": "La Salesforce Tower",
+   "place": "Transbay",
+   "story": "La Salesforce Tower, de 326 m, se convirtió en el edificio más alto de la ciudad, junto al nuevo Salesforce Transit Center con su parque en la azotea. De noche, una obra de arte LED se proyecta sobre su corona."
+  },
+  {
+   "title": "Confinamiento en casa",
+   "place": "San Francisco",
+   "story": "San Francisco y cinco condados de la bahía dictaron la primera orden de confinamiento domiciliario de Estados Unidos contra la COVID-19. Calles y oficinas se vaciaron, y el teletrabajo mantuvo muchas de ellas en calma durante años."
+  },
+  {
+   "title": "San Francisco hoy",
+   "place": "San Francisco",
+   "story": "Unas 830 000 personas viven en las 49 millas cuadradas (127 km²) de colinas de la ciudad, y unos 7,5 millones en el área de la bahía que la rodea. El puerto de la fiebre del oro se ha convertido en un centro mundial de la tecnología y, últimamente, de la inteligencia artificial."
+  }
+ ]
+}
