@@ -122,19 +122,24 @@ export interface Logo {
   sparkles: Pt[];
 }
 
-const cache = new Map<number, Logo>();
+/** A line of the mark: a word and where it sits, in x-height units. The first line is pink, the second cyan. */
+export interface LogoLine { word: string; x: number; y: number; }
 
-/** The logo rasterised with `unit` px per x-height (about 20-30). */
-export function logo(unit = 24): Logo {
-  const hit = cache.get(unit);
+const WORDMARK: LogoLine[] = [
+  { word: 'steam', x: 0, y: 0.7 },
+  { word: 'punk', x: 0.8, y: 2.24 },
+];
+
+const cache = new Map<string, Logo>();
+
+/** The logo rasterised with `unit` px per x-height (about 20-30). `lines` swaps the words (e.g. the favicon's "sp"). */
+export function logo(unit = 24, lines: LogoLine[] = WORDMARK): Logo {
+  const key = lines === WORDMARK ? String(unit) : unit + JSON.stringify(lines);
+  const hit = cache.get(key);
   if (hit) return hit;
   const U = unit;
   const rnd = prng(0x5713a + U);
   const SLANT = 0.3;
-  const lines: { word: string; x: number; y: number }[] = [
-    { word: 'steam', x: 0, y: 0.7 },
-    { word: 'punk', x: 0.8, y: 2.24 },
-  ];
   const hw = U * 0.12;
   const XS = 1.12;
   const pad = Math.ceil(U * 0.5) + 8;
@@ -296,6 +301,6 @@ export function logo(unit = 24): Logo {
   }
   o.putImageData(img, 0, 0);
   const res = { canvas: out, sparkles };
-  cache.set(unit, res);
+  cache.set(key, res);
   return res;
 }
