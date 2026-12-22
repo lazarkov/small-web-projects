@@ -58,6 +58,12 @@ Last updated 2026-12-22.
   - It allows Analytics-based verification for a URL-prefix property.
   - Firebase finds that tag and reuses it, so nothing is loaded or counted twice.
 
+## 2b. Bing Webmaster Tools
+
+- **Verification:** the `msvalidate.01` meta tag in `index.html` `<head>`. Keep it, or the verification lapses.
+- **Sitemap:** submit `https://steampunk.wtf/sitemap.xml` there too.
+- **IndexNow:** `npm run indexnow` notifies Bing directly.
+
 ## 3. Analytics (GA4 via Firebase)
 
 - **Setup:** GA4 measurement ID `G-MZQGTM8B7K`, Firebase project `timelines-e5e84` (shared with timelines and invaders-of-space, with its own web app). The Firebase config is public by design.
