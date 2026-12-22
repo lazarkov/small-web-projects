@@ -8,7 +8,10 @@ Last updated 2026-12-22.
 - **Repo:** the `steam-punk/` folder of `lazarkov/small-web-projects` (it has no git repo of its own). Vite + TypeScript + three.js.
 - **Deploy:** Vercel, with this folder as the project's root directory.
   - `vercel.json` sets the build and the cache headers.
-  - The old Vercel project for the whole `small-web-projects` repo was deleted, so steam-punk needs its own project, pointed at the steampunk.wtf domain.
+  - Vercel project `steam-punk` (team lazarkovs-projects), root directory `steam-punk`.
+  - **Domain:** steampunk.wtf, bought through Vercel on 2026-12-22, so Vercel runs its DNS (`vercel dns ls steampunk.wtf`).
+  - **www:** www.steampunk.wtf permanently redirects (308) to https://steampunk.wtf/, the canonical address.
+  - **New domains:** a fresh domain can take up to an hour to resolve on networks that looked it up before it existed. The .wtf zone caches "doesn't exist" for 3600 s.
 - **Build:** `npm run build` writes `dist/`.
 - **Testing:** test the built site with `npx vite preview --port <free port> --strictPort`.
 
@@ -48,12 +51,12 @@ Last updated 2026-12-22.
 
 ## 2. Search Console
 
-- **Property:** add `https://steampunk.wtf/` (or `sc-domain:steampunk.wtf` with a DNS record).
-- **Verification:** through Google Analytics.
-  - The page loads `gtag/js?id=G-MZQGTM8B7K&l=dataLayer` in `<head>`.
+- **Property:** Domain property `sc-domain:steampunk.wtf`. It covers www and the plain domain.
+- **Verification:** verified on 2026-12-22 with a DNS TXT record (`google-site-verification=…`) in Vercel DNS. Keep that record, or Google drops the verification.
+- **After verifying:** submit `https://steampunk.wtf/sitemap.xml` under Sitemaps.
+- **Google tag:** `<head>` also loads `gtag/js?id=G-MZQGTM8B7K&l=dataLayer`.
+  - It allows Analytics-based verification for a URL-prefix property.
   - Firebase finds that tag and reuses it, so nothing is loaded or counted twice.
-  - If verification fails, use Search Console's HTML file method: put the `googleXXXX.html` file into `public/`.
-- **After verifying:** submit the sitemap.
 
 ## 3. Analytics (GA4 via Firebase)
 
