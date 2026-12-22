@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Overpass downloads; `npm run map` re-fetches them. The processed map in public/data/ is committed.
+data/raw/

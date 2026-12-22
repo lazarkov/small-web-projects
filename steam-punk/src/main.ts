@@ -1,0 +1,313 @@
+import { QUALITY } from './game/gear';
+import './style.css';
+
+import {
+  Color, ColorManagement, DirectionalLight, HemisphereLight, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer,
+} from 'three';
+
+import { Sfx } from './audio';
+import { Game } from './game/game';
+import { buildGraphs } from './graph';
+import { Grid } from './grid';
+import { Input } from './input';
+import { loadMap } from './map';
+import { PAL } from './palette';
+import { ActorRenderer } from './render/actors';
+import { ArmyRenderer } from './render/army';
+import { buildCity } from './render/city';
+import { Fx } from './render/fx';
+import { Markers } from './render/markers';
+import { cityUniforms } from './render/materials';
+import { Hud } from './ui/hud';
+import { Minimap } from './ui/minimap';
+import { ShopMenu } from './ui/shop';
+import { WorldMap } from './ui/worldmap';
+import { SkillTree } from './ui/skilltree';
+import { Inventory } from './ui/inventory';
+import { qualifies, saveScore } from './ui/scores';
+import { Screens } from './ui/screens';
+import { CharCreator } from './ui/creator';
+import { applyAvatar, clearAvatar, loadAvatar, saveAvatar, TAUNTS } from './game/avatar';
+
+// Colours are authored as display hex values; keep them exactly as written.
+ColorManagement.enabled = false;
+
+const app = document.getElementById('app')!;
+const screens = new Screens(app);
+const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+
+async function boot(): Promise<void> {
+  screens.loading(0, 'LOADING SHIBUYA');
+  const map = await loadMap(`${import.meta.env.BASE_URL}data/shibuya.json`, (f) => screens.loading(f * 0.5, 'LOADING SHIBUYA'));
+  screens.loading(0.55, 'PAVING THE STREETS'); await nextFrame();
+  const grid = new Grid(map);
+  const { drive, walk, degree } = buildGraphs(map);
+  screens.loading(0.7, 'RAISING THE TOWERS'); await nextFrame();
+
+  const dpr = Math.min(devicePixelRatio, 1.5);
+  const renderer = new WebGLRenderer({ antialias: dpr < 1.25, powerPreference: 'high-performance', stencil: false });
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = LinearSRGBColorSpace;
+  renderer.setClearColor(new Color(PAL.bg));
+  app.prepend(renderer.domElement);
+
+  const scene = new Scene();
+  scene.add(new HemisphereLight('#ffffff', '#8a8478', 2.4));
+  const sun = new DirectionalLight('#fff4e8', 1.6);
+  sun.position.set(-0.35, 0.8, 0.5);
+  scene.add(sun);
+  const city = buildCity(map, grid, degree);
+  scene.add(city);
+  screens.loading(0.95, 'STOKING THE BOILERS'); await nextFrame();
+
+  // A long lens from high up: little perspective stretch, so nearby rooftops keep their scale.
+  const camera = new PerspectiveCamera(26, innerWidth / innerHeight, 4, 1200);
+  const actors = new ActorRenderer(scene);
+  const army = new ArmyRenderer(scene);
+  const fx = new Fx(scene);
+  const markers = new Markers(scene);
+  const sfx = new Sfx();
+  const input = new Input();
+  const game = new Game(map, grid, walk, drive, fx, sfx, input);
+  const hud = new Hud(app);
+  hud.show(false);
+  const minimap = new Minimap(app, map, grid);
+  const shopMenu = new ShopMenu(app);
+  const worldMap = new WorldMap(app);
+  const skillTree = new SkillTree(app);
+  const inventory = new Inventory(app);
+  const creator = new CharCreator(app);
+  creator.onBlip = () => sfx.tick();
+  minimap.show(false);
+  // Interiors live in the same scene, far outside the district; the city is hidden while inside.
+  scene.add(game.indoor.root);
+  const bgCity = new Color(PAL.bg), bgIndoor = new Color('#0b0714');
+  let wasInside = false;
+  // Door transitions: a black sheet over the canvas, driven by game.fade.
+  const fade = document.createElement('div');
+  fade.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5';
+  app.appendChild(fade);
+
+  addEventListener('resize', () => {
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  });
+  addEventListener('keydown', () => sfx.unlock(), { once: true });
+  addEventListener('pointerdown', () => sfx.unlock(), { once: true });
+
+  // ---------------------------------------------------------------- screen flow
+  type Mode = 'title' | 'create' | 'play' | 'paused' | 'over';
+  let mode: Mode = 'title';
+  /** A run is in progress behind the title (quit from pause): RESUME goes back into it. */
+  let runActive = false;
+  /** Where the creator was opened from: the title (then a new game starts) or the pause menu (edit, keep playing). */
+  let createFrom: 'title' | 'pause' = 'title';
+  let resetArmed = false;
+  type Item = { id: 'resume' | 'new' | 'continue' | 'reset' | 'edit' | 'quit'; label: string };
+  let titleSel = 0, pauseSel = 0;
+  const titleItems = (): Item[] => {
+    const items: Item[] = [];
+    if (runActive) items.push({ id: 'resume', label: 'RESUME' });
+    items.push({ id: 'new', label: 'NEW GAME' });
+    const saved = loadAvatar();
+    if (saved) items.push({ id: 'continue', label: `CONTINUE AS ${saved.name} · LV ${game.progress.level}` });
+    items.push({ id: 'reset', label: resetArmed ? 'SURE? ENTER WIPES ALL' : 'RESET PROGRESS' });
+    return items;
+  };
+  const PAUSE_ITEMS: Item[] = [{ id: 'resume', label: 'RESUME' }, { id: 'edit', label: 'EDIT FIGHTER' }, { id: 'quit', label: 'QUIT TO TITLE' }];
+  const showTitle = () => { const it = titleItems(); titleSel = Math.min(titleSel, it.length - 1); screens.title(it.map((x) => x.label), titleSel); };
+  const showPause = () => screens.paused(PAUSE_ITEMS.map((x) => x.label), pauseSel);
+  /** Up/down on a menu; returns the new selection. */
+  const navigate = (sel: number, n: number) => {
+    if (input.hit('ArrowUp', 'KeyW')) { sfx.tick(); return (sel + n - 1) % n; }
+    if (input.hit('ArrowDown', 'KeyS')) { sfx.tick(); return (sel + 1) % n; }
+    return sel;
+  };
+  game.attract();
+  showTitle();
+
+  const resume = () => { game.phase = 'play'; mode = 'play'; screens.hide(); hud.show(true); minimap.show(true); };
+  const startGame = () => {
+    sfx.unlock(); sfx.coin();
+    runActive = true;
+    game.start(); mode = 'play'; screens.hide(); hud.show(true); minimap.show(true);
+    game.msg(`${game.avatar.name}: "${TAUNTS[game.avatar.taunt] ?? TAUNTS[8]}"`, '#fff27a', false);
+  };
+  const openCreator = (from: 'title' | 'pause') => {
+    createFrom = from; mode = 'create'; screens.hide(); hud.show(false); minimap.show(false);
+    creator.show(loadAvatar() ?? (from === 'pause' ? game.avatar : null), from === 'pause' ? 'BACK TO THE GAME!' : 'START THE GAME!');
+    sfx.coin();
+  };
+  /** Back to the title. `keepRun`: the run stays frozen behind it so RESUME can return. */
+  const toTitle = (keepRun = false) => {
+    game.overlay = null; mode = 'title'; hud.show(false); minimap.show(false);
+    runActive = keepRun;
+    if (keepRun) game.phase = 'paused'; else game.attract();
+    titleSel = 0; resetArmed = false; showTitle();
+  };
+  const handleKeys = () => {
+    // Not while typing a fighter's name.
+    if (mode !== 'create') {
+      if (input.hit('KeyV')) sfx.toggleMute();
+      if (input.hit('KeyN')) sfx.toggleMusic();
+      if (input.hit('KeyF')) showFps = !showFps;
+    }
+    switch (mode) {
+      case 'title': {
+        const items = titleItems();
+        const sel = navigate(titleSel, items.length);
+        if (sel !== titleSel) { titleSel = sel; resetArmed = false; showTitle(); }
+        if (input.hit('KeyC')) { sfx.unlock(); openCreator('title'); break; }
+        if (!input.hit('Enter', 'Space', 'NumpadEnter')) break;
+        sfx.unlock();
+        const it = items[titleSel];
+        if (it.id === 'resume') resume();
+        else if (it.id === 'new') openCreator('title');
+        else if (it.id === 'continue') { game.avatar = loadAvatar() ?? game.avatar; startGame(); }
+        else if (it.id === 'reset') {
+          if (!resetArmed) { resetArmed = true; sfx.denied(); showTitle(); }
+          else {
+            game.progress.reset(); clearAvatar(); resetArmed = false; sfx.explosion();
+            if (runActive) { runActive = false; game.attract(); }
+            titleSel = 0; showTitle();
+          }
+        }
+        break;
+      }
+      case 'create': {
+        const r = creator.handle(input);
+        if (r === 'start') {
+          const a = creator.avatar; saveAvatar(a); game.avatar = a; creator.hide();
+          if (createFrom === 'pause') {
+            // New look mid-run: re-dress the player and re-derive the hidden stats, keep everything else.
+            applyAvatar(game.player, a); game.progress.recompute(); resume();
+          } else startGame();
+        } else if (r === 'cancel') {
+          creator.hide();
+          if (createFrom === 'pause') { mode = 'paused'; hud.show(true); minimap.show(true); showPause(); }
+          else toTitle(runActive);
+        }
+        break;
+      }
+      case 'play':
+        // Overlays: M world map, K skill tree, I character and bags (Esc or the same key closes). Not while shopping.
+        if (game.phase === 'play' && !game.shop) {
+          if (input.hit('KeyM')) { game.overlay = game.overlay === 'map' ? null : 'map'; break; }
+          if (input.hit('KeyK')) { game.overlay = game.overlay === 'skills' ? null : 'skills'; break; }
+          if (input.hit('KeyI')) { game.overlay = game.overlay === 'inventory' ? null : 'inventory'; break; }
+          if (game.overlay && input.hit('Escape')) { game.overlay = null; break; }
+        }
+        if (game.overlay) break;
+        if (input.hit('KeyP', 'Escape') && game.phase === 'play') { game.phase = 'paused'; mode = 'paused'; pauseSel = 0; showPause(); }
+        else if (game.phase === 'over') {
+          runActive = false;
+          hud.show(false); minimap.show(false);
+          // The score goes on the table under the fighter's name, no initials to type.
+          mode = 'over';
+          if (qualifies(game.score)) { const r = saveScore(game.avatar.name, game.score); screens.gameOver(game.score, game.avatar.name, r.top, r.rank); }
+          else screens.gameOver(game.score, game.avatar.name);
+        }
+        break;
+      case 'paused': {
+        const sel = navigate(pauseSel, PAUSE_ITEMS.length);
+        if (sel !== pauseSel) { pauseSel = sel; showPause(); }
+        if (input.hit('KeyP', 'Escape')) { resume(); break; }
+        if (input.hit('Enter', 'Space', 'NumpadEnter')) {
+          const id = PAUSE_ITEMS[pauseSel].id;
+          if (id === 'resume') resume();
+          else if (id === 'edit') openCreator('pause');
+          else toTitle(true);
+        }
+        break;
+      }
+      case 'over':
+        if (input.hit('Enter', 'Space', 'NumpadEnter')) toTitle(false);
+        break;
+    }
+  };
+
+  // ---------------------------------------------------------------- loop
+  let camX = 0, camZ = 40, camH = 80;
+  let showFps = false;
+  let frames = 0, fpsT = 0, fps = 0;
+  let last = performance.now();
+  let acc = 0;
+  const STEP = 1 / 60;
+
+  const frame = (now: number) => {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    frames++; fpsT += dt;
+    if (fpsT >= 0.5) { fps = Math.round(frames / fpsT); frames = 0; fpsT = 0; }
+
+    // Keys pressed this frame are seen by the first simulation step, then cleared.
+    acc += dt;
+    let steps = 0;
+    while (acc >= STEP && steps < 5) {
+      if (steps === 0) handleKeys();
+      game.update(STEP);
+      input.endFrame();
+      acc -= STEP;
+      steps++;
+    }
+    if (acc > STEP) acc = 0;
+
+    // Camera: fixed angle, follows the player, zooms out with speed and looks ahead of the car.
+    const p = game.player;
+    let tx = game.focusX, tz = game.focusZ;
+    if (p.car && game.phase !== 'attract') { tx += p.car.vx * 0.55; tz += p.car.vz * 0.55; }
+    // Through a door: jump the camera instead of flying it across town.
+    if (Math.abs(tx - camX) + Math.abs(tz - camZ) > 150) { camX = tx; camZ = tz; camH = game.viewR * 1.3; }
+    const k = Math.min(1, dt * (game.phase === 'attract' ? 1 : 5));
+    camX += (tx - camX) * k;
+    camZ += (tz - camZ) * k;
+    camH += (game.viewR * 1.3 - camH) * Math.min(1, dt * 2);
+    const sh = game.shake * 0.5;
+    camera.position.set(camX + (Math.random() - 0.5) * sh, camH, camZ + camH * 0.36 + (Math.random() - 0.5) * sh);
+    camera.lookAt(camX, 0, camZ - 1.5);
+
+    const inside = !!game.interior;
+    if (inside !== wasInside) {
+      wasInside = inside;
+      city.visible = !inside;
+      renderer.setClearColor(inside ? bgIndoor : bgCity);
+    }
+    fade.style.opacity = game.fade > 0.001 ? game.fade.toFixed(3) : '0';
+
+    cityUniforms.uCam.value.copy(camera.position);
+    if (game.phase === 'attract') cityUniforms.uPlayer.value.set(camX, 0, camZ);
+    else if (!inside) cityUniforms.uPlayer.value.set(p.car ? p.car.x : p.x, 0, p.car ? p.car.z : p.z);
+    cityUniforms.uClip.value = Math.min(camH * 0.6, 52);
+    cityUniforms.uSee.value = p.car ? 20 : 12;
+    cityUniforms.uTime.value = game.time;
+
+    actors.update(game.chars, game.cars, p, game.time, game); fx.chars = game.chars;
+    army.update(game.army, game.time, inside);
+    fx.pickups(game.pickups, game.time);
+    fx.loot(game.progress.gear.loot, QUALITY.map((q) => q.color), inside, game.time);
+    markers.update(game, now / 1000);
+    fx.update(dt, renderer.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360)));
+    const driving = mode === 'play' && p.car && p.car.driver === p;
+    const siren = game.cars.some((c) => c.active && c.siren && Math.hypot(c.x - camX, c.z - camZ) < 90);
+    sfx.update(driving ? Math.hypot(p.car!.vx, p.car!.vz) : null, siren && mode !== 'paused', mode === 'play');
+    renderer.render(scene, camera);
+    if (mode === 'play' || mode === 'paused') { hud.update(game, camera, showFps ? fps : null); minimap.update(game); }
+    shopMenu.update(game);
+    worldMap.update(game);
+    skillTree.update(game);
+    inventory.update(game);
+  };
+  requestAnimationFrame(frame);
+  // Console handle for tinkering: `game.player.hp = 100`, `game.heat = 900`...
+  (window as unknown as { game: Game }).game = game;
+  // Test menu (` or F9): dev server only, never in a production build.
+  if (import.meta.env.DEV) void import('./dev/devmenu').then((m) => m.installDevMenu(game));
+}
+
+boot().catch((err) => {
+  console.error(err);
+  screens.loading(0, `ERROR: ${String(err.message ?? err).toUpperCase()}`);
+});

@@ -1,0 +1,22 @@
+{
+  "name": "steam-punk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "STEAM PUNK - an 80s arcade crime romp through Shibuya, Tokyo",
+  "scripts": {
+    "map": "node scripts/build-map.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.171.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,41 @@
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+:root {
+  --pink: #ff7ad9;
+  --cyan: #6af2ff;
+  --yellow: #fff27a;
+  --mint: #8affc1;
+  --lilac: #c7a6ff;
+  --peach: #ffb38a;
+  --ink: #1b0f3a;
+  --bg: #2a1b4d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: 'Press Start 2P', monospace; color: #fff; -webkit-font-smoothing: none; user-select: none; }
+canvas { display: block; position: fixed; inset: 0; }
+#app { position: fixed; inset: 0; }
+
+/* Scanlines and a soft vignette: CSS only, costs the GPU next to nothing. */
+#crt {
+  pointer-events: none; position: fixed; inset: 0; z-index: 50;
+  background:
+    repeating-linear-gradient(0deg, rgba(20, 6, 40, 0.13) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(20, 6, 40, 0.45) 100%);
+}
+
+/* ---------------------------------------------------------------- pixel UI
+   Every UI layer is a low-res canvas scaled by an integer factor (see src/ui/pixel.ts). */
+canvas.pixel-layer {
+  position: fixed; left: 0; top: 0; right: auto; bottom: auto;
+  image-rendering: crisp-edges; image-rendering: pixelated;
+  pointer-events: none;
+}
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+#screens { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+#screens:not(.screen) { display: none; }
