@@ -57,6 +57,11 @@ export class Screens {
 
   /** When R went down on the title (0 = not held), and when progress was last wiped. */
   private resetHeld = 0;
+  /** A short line shown at the bottom of any screen (e.g. LINK COPIED) until `until` (seconds). */
+  private noteText = ''; private noteUntil = 0;
+
+  /** Shows a short message at the bottom of the current screen for a few seconds. */
+  note(text: string): void { this.noteText = text; this.noteUntil = performance.now() / 1000 + 3; this.dirty = true; }
   private resetDone = -99;
 
   /** The title's reset progress, 0..1, and the wipe itself once it reaches 1. */
@@ -168,10 +173,18 @@ export class Screens {
           const pw = 158, ph = 14 + 10 * 9 + 6;
           this.scoresPanel(c, Math.round((W - pw) / 2), y, pw, ph, m.scores, m.rank, now);
           if (blink) textC(c, FONT, 'PRESS ENTER', W / 2, y + ph + 10, C.yellow);
+          textC(c, TINY, 'S: SHARE YOUR SCORE', W / 2, y + ph + 24, C.lilac);
         }
         break;
       }
       default: break;
+    }
+    if (this.noteText && now < this.noteUntil) {
+      const w = FONT.width(this.noteText) + 12, x = Math.round((W - w) / 2), y = H - 26;
+      c.fillStyle = INK; c.fillRect(x - 1, y - 1, w + 2, 15);
+      c.fillStyle = C.lilac; c.fillRect(x, y, w, 13);
+      c.fillStyle = INK; c.fillRect(x + 1, y + 1, w - 2, 11);
+      textC(c, FONT, this.noteText, W / 2, y + 3, C.mint);
     }
   }
 

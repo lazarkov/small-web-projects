@@ -91,6 +91,7 @@ Last updated 2026-12-22.
   | City | `car_enter` / `car_exit` (`car`, `law_car`), `building_enter` / `building_exit` (`seconds`), `district_discover`, `shop_buy` |
   | Weapons and gear | `weapon_get`, `gear_loot` (`quality`, `slot`, `equipped`), `gear_equip`, `gear_unequip`, `gear_scrap` |
   | Map | `overlay_open`, `map_waypoint`, `map_waypoint_reached`, `map_locked_area` |
+  | Sharing | `share` (`method`: share_sheet/clipboard, `content_type`: pause/game_over), `share_cancel`, `share_failed`. Shared links carry `utm_source=share&utm_medium=<where>` |
   | Errors | `exception`, `load_error`, `webgl_unavailable`, `webgl_context_lost` / `webgl_context_restored`, `stale_reload` |
 
 - **Where events come from:**

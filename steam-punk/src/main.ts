@@ -2,6 +2,7 @@ import { QUALITY } from './game/gear';
 import './style.css';
 import { initAnalytics, setScreen, track, trackErrors, watchGame } from './analytics';
 import { versioned } from './versioned';
+import { shareGame, shareNote } from './share';
 
 import {
   Color, ColorManagement, DirectionalLight, HemisphereLight, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer,
@@ -116,7 +117,7 @@ async function boot(): Promise<void> {
   let resetArmed = false;
   /** What the title asked for: a new fighter or continuing the saved one (for analytics). */
   let startKind: 'new' | 'continue' = 'new';
-  type Item = { id: 'resume' | 'new' | 'continue' | 'reset' | 'edit' | 'quit'; label: string };
+  type Item = { id: 'resume' | 'new' | 'continue' | 'reset' | 'edit' | 'share' | 'quit'; label: string };
   let titleSel = 0, pauseSel = 0;
   const titleItems = (): Item[] => {
     const items: Item[] = [];
@@ -127,7 +128,11 @@ async function boot(): Promise<void> {
     items.push({ id: 'reset', label: resetArmed ? 'SURE? ENTER WIPES ALL' : 'RESET PROGRESS' });
     return items;
   };
-  const PAUSE_ITEMS: Item[] = [{ id: 'resume', label: 'RESUME' }, { id: 'edit', label: 'EDIT FIGHTER' }, { id: 'quit', label: 'QUIT TO TITLE' }];
+  const PAUSE_ITEMS: Item[] = [{ id: 'resume', label: 'RESUME' }, { id: 'edit', label: 'EDIT FIGHTER' }, { id: 'share', label: 'SHARE THE GAME' }, { id: 'quit', label: 'QUIT TO TITLE' }];
+  /** Share sheet or clipboard, then a line on screen saying what happened. */
+  const share = (text: string, from: string) => {
+    void shareGame(text, from).then((r) => { const n = shareNote(r); if (n) screens.note(n); });
+  };
   const showTitle = () => { const it = titleItems(); titleSel = Math.min(titleSel, it.length - 1); screens.title(it.map((x) => x.label), titleSel); };
   const showPause = () => screens.paused(PAUSE_ITEMS.map((x) => x.label), pauseSel);
   /** Up/down on a menu; returns the new selection. */
@@ -236,11 +241,13 @@ async function boot(): Promise<void> {
           const id = PAUSE_ITEMS[pauseSel].id;
           if (id === 'resume') resume();
           else if (id === 'edit') openCreator('pause');
+          else if (id === 'share') share(`I'm level ${game.progress.level} in STEAM PUNK, a free top-down Tokyo crime game you play in the browser. Come and play:`, 'pause');
           else toTitle(true);
         }
         break;
       }
       case 'over':
+        if (input.hit('KeyS')) share(`I scored ${game.score.toLocaleString('en-US')} in STEAM PUNK (level ${game.progress.level}), a free top-down Tokyo crime game. Can you beat it?`, 'game_over');
         if (input.hit('Enter', 'Space', 'NumpadEnter')) toTitle(false);
         break;
     }
