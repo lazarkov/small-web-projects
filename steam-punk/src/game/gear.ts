@@ -13,6 +13,7 @@ import { rand } from '../util';
 import type { Game } from './game';
 import type { Stats } from './progress';
 import { KIND } from './types';
+import { itemParams, track } from '../analytics';
 
 export const SLOTS = ['HEAD', 'NECK', 'CHEST', 'HANDS', 'WAIST', 'LEGS', 'FEET', 'RING'] as const;
 export const SLOT = { head: 0, neck: 1, chest: 2, hands: 3, waist: 4, legs: 5, feet: 6, ring: 7 } as const;
@@ -218,9 +219,11 @@ export class Gear {
         this.worn[it.slot] = it;
         if (old) { const f = this.bags.indexOf(null); if (f >= 0) this.bags[f] = old; else g.earn(scrapValue(old), l.x, l.z); }
         g.msg(`EQUIPPED ${it.name}`, QUALITY[it.q].color, it.q >= Q.epic);
+        track('gear_loot', { ...itemParams(it), equipped: true });
       } else {
         this.bags[free] = it;
         g.msg(`LOOT: ${it.name}`, QUALITY[it.q].color, it.q >= Q.epic);
+        track('gear_loot', { ...itemParams(it), equipped: false });
       }
       g.popups.push({ x: l.x, z: l.z, text: `[${it.name}]`, color: QUALITY[it.q].color, t: 0 });
       g.fx.emit(PFX.spark, l.x, 1, l.z, 10 + it.q * 8);
@@ -238,6 +241,7 @@ export class Gear {
     if (!it) return;
     this.bags[bag] = this.worn[it.slot];
     this.worn[it.slot] = it;
+    track('gear_equip', itemParams(it));
     this.touch(g);
   }
 
@@ -248,6 +252,7 @@ export class Gear {
     if (!it || f < 0) return false;
     this.bags[f] = it;
     this.worn[slot] = null;
+    track('gear_unequip', itemParams(it));
     this.touch(g);
     return true;
   }
@@ -259,6 +264,7 @@ export class Gear {
     this.bags[bag] = null;
     const v = scrapValue(it);
     g.money += v;
+    track('gear_scrap', { ...itemParams(it), yen: v });
     this.touch(g);
     return v;
   }

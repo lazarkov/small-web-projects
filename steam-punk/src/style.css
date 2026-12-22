@@ -39,3 +39,6 @@ canvas.pixel-layer {
 #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
 #screens { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
 #screens:not(.screen) { display: none; }
+
+/* What the game is, in words, for search engines and screen readers: kept off screen. */
+.about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

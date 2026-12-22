@@ -1,0 +1,14 @@
+{
+  "name": "STEAM PUNK",
+  "short_name": "STEAM PUNK",
+  "description": "A free top-down 80s arcade crime game in Shibuya, Tokyo.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2a1b4d",
+  "theme_color": "#2a1b4d",
+  "icons": [
+    { "src": "favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

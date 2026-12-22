@@ -4,6 +4,7 @@ import type { Poi } from '../game/progress';
 import { C, FONT, INK, panel, sprite, text, textC, TINY } from './pixel';
 import { sharedDistrict } from './minimap';
 import { BAY, DISTRICTS, EXPRESSWAYS, LANDMARKS, PARKS, RAIL, RIVERS, STATIONS, TOWERS } from './tokyo-map-data';
+import { track } from '../analytics';
 
 /**
  * Full-screen map of greater Tokyo (key M, game.overlay === 'map'; the sim is frozen meanwhile).
@@ -339,6 +340,7 @@ export class WorldMap {
     }
     const d = DISTRICTS.find((d) => Math.hypot(d.x - wx, d.z - wz) < d.r);
     this.say(d ? `${d.name}: CHAPTER ${d.chapter} - LOCKED` : 'OUTSIDE CHAPTER 1 - LOCKED');
+    track('map_locked_area', { district: d?.name ?? 'outside', chapter: d?.chapter });
     g.sfx.denied();
   }
 

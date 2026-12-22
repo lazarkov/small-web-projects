@@ -1,0 +1,23 @@
+# STEAM PUNK
+
+> A free top-down 80s arcade crime game that runs in the browser, set in Shibuya and Harajuku, Tokyo, built from real OpenStreetMap data. Play at https://steampunk.wtf/
+
+Free, no sign-up, no download. Desktop browser with a keyboard (WebGL needed). Progress is saved in the browser.
+
+## What you do
+
+- Create a fighter (look, build, hair, pose) in a pixel-art character creator.
+- Walk, sprint, punch and shoot through the streets; steal steam-powered cars and drift through traffic; step inside shops, bars, stations and towers.
+- Take jobs for XP and yen: deliveries, street races, cash runs, car thefts, getaways and gang fights.
+- Level up and spend skill points in a skill tree, including fist combos learned as street moves (cross, front kick, roundhouse, spinning kick, steam uppercut).
+- Loot gear in five qualities (common to legendary) for eight body slots; it raises attack, defence, stamina and agility.
+- Escape a wanted level of five stars: street cops, then riot police with vans, then the army with tanks and helicopters.
+- Weapons: knife, pistols, an SMG, assault rifles, a shotgun, a sniper rifle, grenades and a rocket launcher.
+
+## Controls
+
+WASD or arrows move and drive, Shift sprints, Space punches and shoots, E enters cars and buildings, Q or Tab switches weapon, M opens the city map, K the skill tree, I the gear screen, P pauses.
+
+## Pages
+
+- [Play STEAM PUNK](https://steampunk.wtf/): the game itself (single page).

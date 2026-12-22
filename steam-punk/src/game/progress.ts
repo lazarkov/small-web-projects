@@ -23,6 +23,7 @@ import { applySkills, SKILLS } from './skills';
 import { applyGear, Gear } from './gear';
 import { applyPhysique } from './avatar';
 import { KIND, WEAPON, WEAPONS } from './types';
+import { noteTakedown, track } from '../analytics';
 
 export const MAX_LEVEL = 50;
 
@@ -280,7 +281,7 @@ export class Progress {
       this.lastX = g.interior ? NaN : x; this.lastZ = z;
       // A clicked map waypoint (not a job's) clears when you get there.
       const w = this.waypoint;
-      if (w && w.poi !== 'job' && Math.abs(x - w.x) < 7 && Math.abs(z - w.z) < 7) { g.msg(`ARRIVED: ${w.label}`, PAL.neon[1], false); this.waypoint = null; }
+      if (w && w.poi !== 'job' && Math.abs(x - w.x) < 7 && Math.abs(z - w.z) < 7) { g.msg(`ARRIVED: ${w.label}`, PAL.neon[1], false); track('map_waypoint_reached', { target: w.label }); this.waypoint = null; }
     }
     this.saveT += dt;
     if (this.dirty && this.saveT > 4) this.save();
@@ -290,6 +291,7 @@ export class Progress {
 
   /** The player killed (dead) or knocked down a character of `kind`. */
   onKill(kind: number, x: number, z: number, dead: boolean): void {
+    noteTakedown(dead);
     if (dead) {
       const xp = kind === KIND.soldier ? 16 : kind === KIND.swat ? 14 : kind === KIND.yakuza || kind === KIND.biker ? 12 : kind === KIND.cop ? 8 : 2;
       this.addXp(xp, x, z);

@@ -20,6 +20,7 @@ import { startWalk } from './chars';
 import type { Game } from './game';
 import type { Poi, Progress } from './progress';
 import { AI, CAR, CARS, KIND, ST, type Car } from './types';
+import { track } from '../analytics';
 
 export type JobKind = 'delivery' | 'cash' | 'gang' | 'race' | 'steal' | 'escape';
 
@@ -537,6 +538,7 @@ export class Missions {
     this.run = null;
     this.endObjective();
     g.msg('JOB COMPLETE!', '#5dff7a', true);
+    track('job_complete', { job: j.name, job_kind: j.kind, job_level: j.level, yen: j.yen, xp: j.xp, seconds_left: Math.round(run.left) });
     g.sfx.kaching();
     g.earn(j.yen, p.x + 1, p.z, 'JOB');
     pr.jobs[j.kind] = (pr.jobs[j.kind] ?? 0) + 1;
@@ -552,7 +554,8 @@ export class Missions {
   /** A running job fails (WASTED, BUSTED, out of time…). */
   fail(why: string): void {
     if (!this.run) return;
-    const g = this.g;
+    const g = this.g, j = this.run.job;
+    track('job_fail', { job: j.name, job_kind: j.kind, job_level: j.level, reason: why });
     this.run = null;
     this.endObjective();
     g.msg('JOB FAILED', '#ff4f7a', true);

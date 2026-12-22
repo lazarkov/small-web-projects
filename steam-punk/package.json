@@ -9,9 +9,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
     "three": "^0.171.0"
   },
   "devDependencies": {

@@ -88,6 +88,14 @@ npm run map        # re-fetch OSM and rebuild public/data/shibuya.json (cached i
 - **Score**: chain mayhem within 3.5 s for a multiplier up to x8. Extra life every 50,000. Top ten
   arcade table under your fighter's name, saved automatically at game over (localStorage).
 
+## Analytics and SEO
+
+Google Analytics runs through Firebase (`src/analytics.ts`). Nothing is sent in `npm run dev`; add `?analytics=debug` to send events anyway.
+
+The site lives at https://steampunk.wtf/. Its SEO is in `index.html` and in `public/`: robots.txt, sitemap.xml, llms.txt, the manifest, the share image and the IndexNow key. After a deploy that changes the page's text, run `npm run indexnow`.
+
+The full handbook, with every event, Search Console, caching and the checklists, is [docs/SEO-ANALYTICS.md](docs/SEO-ANALYTICS.md).
+
 ## Performance
 
 Performance was the main design constraint:

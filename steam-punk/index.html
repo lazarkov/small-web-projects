@@ -3,17 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>STEAM PUNK - Tokyo</title>
-    <meta name="description" content="An 80s arcade crime romp through Shibuya, Tokyo. Walk, punch, steal steam-powered cars and outrun the cops." />
+    <title>STEAM PUNK: Free Top-Down Tokyo Crime Game in Your Browser</title>
+    <meta
+      name="description"
+      content="An 80s arcade crime romp through Shibuya and Harajuku, Tokyo. Fight, steal steam-powered cars, run jobs, level up, loot gear and outrun the cops. Free in your browser."
+    />
+    <link rel="canonical" href="https://steampunk.wtf/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#2a1b4d" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Google tag, loaded once here so Search Console can verify ownership through Analytics.
+         Firebase Analytics (src/analytics.ts) finds and reuses it; it sends nothing on its own. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZQGTM8B7K&amp;l=dataLayer"></script>
+
     <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" href="./fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- Sharing: Open Graph and X/Twitter cards. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="STEAM PUNK" />
+    <meta property="og:title" content="STEAM PUNK: Tokyo Street Crime, Arcade Style" />
+    <meta
+      property="og:description"
+      content="A free top-down crime game in your browser. Fight through Shibuya, steal steam-powered cars, run jobs, level up and outrun the cops, the riot police and the army."
+    />
+    <meta property="og:url" content="https://steampunk.wtf/" />
+    <meta property="og:image" content="https://steampunk.wtf/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The STEAM PUNK title screen: a neon chrome logo over a top-down Shibuya, Tokyo, with high scores and controls" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="STEAM PUNK: Tokyo Street Crime, Arcade Style" />
+    <meta name="twitter:description" content="A free top-down crime game in your browser. Fight through Shibuya, steal steam-powered cars, level up and outrun the cops." />
+    <meta name="twitter:image" content="https://steampunk.wtf/og.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "STEAM PUNK",
+        "url": "https://steampunk.wtf/",
+        "image": "https://steampunk.wtf/og.jpg",
+        "description": "A free top-down 80s arcade crime game in the browser, set in Shibuya and Harajuku, Tokyo, built from real map data. Create a fighter, punch and shoot your way through the streets, steal steam-powered cars, take jobs, earn XP and skill points, learn fist combos, loot and wear gear, and escape a wanted level that climbs from street cops to riot police to the army with tanks and helicopters.",
+        "genre": ["Action", "Open world", "Arcade", "Crime"],
+        "gamePlatform": ["Web browser", "Desktop"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
+    <!-- What the game is, in words: the game itself is drawn on a canvas.
+         Read by search engines and screen readers; kept off screen. -->
+    <main class="about">
+      <h1>STEAM PUNK: a top-down crime game in Tokyo</h1>
+      <p>
+        STEAM PUNK is a free 80s arcade crime game you play in your browser. Seen from above, the streets of Shibuya and
+        Harajuku in Tokyo are built from real map data: the scramble crossing, the side streets, the towers, the shops and
+        the people. Create your fighter, then walk, sprint, punch and shoot your way through the city, steal steam-powered
+        cars, drift through traffic and step inside the buildings.
+      </p>
+      <h2>Level up, learn combos, wear your loot</h2>
+      <p>
+        Take jobs for XP and yen: deliveries, street races, cash runs, car thefts, getaways and gang fights. Every level brings skill points for the
+        skill tree, where you learn street moves from a jab and cross to a spinning kick and the steam uppercut. Enemies
+        drop gear in five qualities, from common to legendary: wear it to raise your attack, defence, stamina and agility.
+      </p>
+      <h2>Outrun the law</h2>
+      <p>
+        Cause trouble and the wanted stars climb: street cops first, then riot police and their vans, and at five stars
+        the army with tanks and helicopters. Shake them off to earn XP, or go out fighting and get your name on the high
+        score table. Play with the keyboard on desktop: WASD to move and drive, Space to punch and shoot, E to enter.
+      </p>
+    </main>
     <div id="app"></div>
     <div id="crt"></div>
+    <noscript><p style="color:#fff;font-family:monospace;padding:24px">STEAM PUNK needs JavaScript and WebGL to play.</p></noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

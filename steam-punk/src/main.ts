@@ -1,5 +1,7 @@
 import { QUALITY } from './game/gear';
 import './style.css';
+import { initAnalytics, setScreen, track, trackErrors, watchGame } from './analytics';
+import { versioned } from './versioned';
 
 import {
   Color, ColorManagement, DirectionalLight, HemisphereLight, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer,
@@ -36,9 +38,14 @@ const app = document.getElementById('app')!;
 const screens = new Screens(app);
 const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
 
+trackErrors();
+void initAnalytics();
+setScreen('loading');
+
 async function boot(): Promise<void> {
+  const t0 = performance.now();
   screens.loading(0, 'LOADING SHIBUYA');
-  const map = await loadMap(`${import.meta.env.BASE_URL}data/shibuya.json`, (f) => screens.loading(f * 0.5, 'LOADING SHIBUYA'));
+  const map = await loadMap(versioned(`${import.meta.env.BASE_URL}data/shibuya.json`), (f) => screens.loading(f * 0.5, 'LOADING SHIBUYA'));
   screens.loading(0.55, 'PAVING THE STREETS'); await nextFrame();
   const grid = new Grid(map);
   const { drive, walk, degree } = buildGraphs(map);
@@ -51,6 +58,8 @@ async function boot(): Promise<void> {
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.setClearColor(new Color(PAL.bg));
   app.prepend(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost', () => track('webgl_context_lost'));
+  renderer.domElement.addEventListener('webglcontextrestored', () => track('webgl_context_restored'));
 
   const scene = new Scene();
   scene.add(new HemisphereLight('#ffffff', '#8a8478', 2.4));
@@ -105,6 +114,8 @@ async function boot(): Promise<void> {
   /** Where the creator was opened from: the title (then a new game starts) or the pause menu (edit, keep playing). */
   let createFrom: 'title' | 'pause' = 'title';
   let resetArmed = false;
+  /** What the title asked for: a new fighter or continuing the saved one (for analytics). */
+  let startKind: 'new' | 'continue' = 'new';
   type Item = { id: 'resume' | 'new' | 'continue' | 'reset' | 'edit' | 'quit'; label: string };
   let titleSel = 0, pauseSel = 0;
   const titleItems = (): Item[] => {
@@ -127,12 +138,14 @@ async function boot(): Promise<void> {
   };
   game.attract();
   showTitle();
+  track('app_loaded', { load_ms: Math.round(performance.now() - t0), returning: !!loadAvatar(), level: game.progress.level });
 
-  const resume = () => { game.phase = 'play'; mode = 'play'; screens.hide(); hud.show(true); minimap.show(true); };
+  const resume = () => { track('game_resume', { from: mode }); game.phase = 'play'; mode = 'play'; screens.hide(); hud.show(true); minimap.show(true); };
   const startGame = () => {
     sfx.unlock(); sfx.coin();
     runActive = true;
     game.start(); mode = 'play'; screens.hide(); hud.show(true); minimap.show(true);
+    track('game_start', { start: startKind, level: game.progress.level, skills: game.progress.owned.size });
     game.msg(`${game.avatar.name}: "${TAUNTS[game.avatar.taunt] ?? TAUNTS[8]}"`, '#fff27a', false);
   };
   const openCreator = (from: 'title' | 'pause') => {
@@ -142,6 +155,7 @@ async function boot(): Promise<void> {
   };
   /** Back to the title. `keepRun`: the run stays frozen behind it so RESUME can return. */
   const toTitle = (keepRun = false) => {
+    if (mode === 'paused') track('quit_to_title', { level: game.progress.level, score: game.score });
     game.overlay = null; mode = 'title'; hud.show(false); minimap.show(false);
     runActive = keepRun;
     if (keepRun) game.phase = 'paused'; else game.attract();
@@ -150,8 +164,8 @@ async function boot(): Promise<void> {
   const handleKeys = () => {
     // Not while typing a fighter's name.
     if (mode !== 'create') {
-      if (input.hit('KeyV')) sfx.toggleMute();
-      if (input.hit('KeyN')) sfx.toggleMusic();
+      if (input.hit('KeyV')) { sfx.toggleMute(); track('sound_toggle', { what: 'all' }); }
+      if (input.hit('KeyN')) { sfx.toggleMusic(); track('sound_toggle', { what: 'music' }); }
       if (input.hit('KeyF')) showFps = !showFps;
     }
     switch (mode) {
@@ -159,16 +173,17 @@ async function boot(): Promise<void> {
         const items = titleItems();
         const sel = navigate(titleSel, items.length);
         if (sel !== titleSel) { titleSel = sel; resetArmed = false; showTitle(); }
-        if (input.hit('KeyC')) { sfx.unlock(); openCreator('title'); break; }
+        if (input.hit('KeyC')) { sfx.unlock(); startKind = 'new'; openCreator('title'); break; }
         if (!input.hit('Enter', 'Space', 'NumpadEnter')) break;
         sfx.unlock();
         const it = items[titleSel];
         if (it.id === 'resume') resume();
-        else if (it.id === 'new') openCreator('title');
-        else if (it.id === 'continue') { game.avatar = loadAvatar() ?? game.avatar; startGame(); }
+        else if (it.id === 'new') { startKind = 'new'; openCreator('title'); }
+        else if (it.id === 'continue') { startKind = 'continue'; game.avatar = loadAvatar() ?? game.avatar; startGame(); }
         else if (it.id === 'reset') {
           if (!resetArmed) { resetArmed = true; sfx.denied(); showTitle(); }
           else {
+            track('progress_reset', { level: game.progress.level });
             game.progress.reset(); clearAvatar(); resetArmed = false; sfx.explosion();
             if (runActive) { runActive = false; game.attract(); }
             titleSel = 0; showTitle();
@@ -180,11 +195,14 @@ async function boot(): Promise<void> {
         const r = creator.handle(input);
         if (r === 'start') {
           const a = creator.avatar; saveAvatar(a); game.avatar = a; creator.hide();
+          // The look only, never the name.
+          track('character_create', { from: createFrom, sex: a.sex, height: a.height, build: a.build, muscle: a.muscle, hair: a.hair, face: a.face, detail: a.detail, pose: a.pose });
           if (createFrom === 'pause') {
             // New look mid-run: re-dress the player and re-derive the hidden stats, keep everything else.
             applyAvatar(game.player, a); game.progress.recompute(); resume();
           } else startGame();
         } else if (r === 'cancel') {
+          track('character_cancel', { from: createFrom });
           creator.hide();
           if (createFrom === 'pause') { mode = 'paused'; hud.show(true); minimap.show(true); showPause(); }
           else toTitle(runActive);
@@ -200,13 +218,13 @@ async function boot(): Promise<void> {
           if (game.overlay && input.hit('Escape')) { game.overlay = null; break; }
         }
         if (game.overlay) break;
-        if (input.hit('KeyP', 'Escape') && game.phase === 'play') { game.phase = 'paused'; mode = 'paused'; pauseSel = 0; showPause(); }
+        if (input.hit('KeyP', 'Escape') && game.phase === 'play') { track('game_pause'); game.phase = 'paused'; mode = 'paused'; pauseSel = 0; showPause(); }
         else if (game.phase === 'over') {
           runActive = false;
           hud.show(false); minimap.show(false);
           // The score goes on the table under the fighter's name, no initials to type.
           mode = 'over';
-          if (qualifies(game.score)) { const r = saveScore(game.avatar.name, game.score); screens.gameOver(game.score, game.avatar.name, r.top, r.rank); }
+          if (qualifies(game.score)) { const r = saveScore(game.avatar.name, game.score); track('high_score', { score: game.score, rank: r.rank + 1 }); screens.gameOver(game.score, game.avatar.name, r.top, r.rank); }
           else screens.gameOver(game.score, game.avatar.name);
         }
         break;
@@ -299,6 +317,8 @@ async function boot(): Promise<void> {
     worldMap.update(game);
     skillTree.update(game);
     inventory.update(game);
+    setScreen(mode === 'play' ? game.overlay ?? (game.shop ? 'shop' : game.interior ? 'indoors' : 'play') : mode);
+    watchGame(game, dt);
   };
   requestAnimationFrame(frame);
   // Console handle for tinkering: `game.player.hp = 100`, `game.heat = 900`...
@@ -307,7 +327,40 @@ async function boot(): Promise<void> {
   if (import.meta.env.DEV) void import('./dev/devmenu').then((m) => m.installDevMenu(game));
 }
 
-boot().catch((err) => {
-  console.error(err);
-  screens.loading(0, `ERROR: ${String(err.message ?? err).toUpperCase()}`);
+// After a deploy, an open tab may ask for code files that no longer exist (new hashed names): reload once.
+const STALE = /dynamically imported module|Importing a module script failed|error loading dynamically imported|Unable to preload CSS|Failed to fetch|Load failed|NetworkError/i;
+const STALE_KEY = 'steampunk:stale-reload';
+function reloadOnceIfStale(err: unknown): boolean {
+  const description = String((err as Error)?.message ?? err);
+  if (!STALE.test(description)) return false;
+  try {
+    if (sessionStorage.getItem(STALE_KEY)) return false;
+    sessionStorage.setItem(STALE_KEY, '1');
+  } catch {
+    return false;
+  }
+  track('stale_reload', { description });
+  setTimeout(() => location.reload(), 300);
+  return true;
+}
+addEventListener('vite:preloadError', (e) => {
+  if (reloadOnceIfStale((e as Event & { payload?: unknown }).payload)) e.preventDefault();
 });
+
+boot()
+  .then(() => {
+    try { sessionStorage.removeItem(STALE_KEY); } catch { /* storage blocked */ }
+  })
+  .catch((err) => {
+    if (reloadOnceIfStale(err)) return;
+    console.error(err);
+    const description = String(err?.message ?? err);
+    // The browser refused 3D (hardware acceleration off, a blocklisted GPU, too many 3D tabs): say so plainly.
+    if (/WebGL|webglcontext|context lost/i.test(description)) {
+      track('webgl_unavailable', { description });
+      screens.loading(0, 'ERROR: NO 3D. TURN ON HARDWARE ACCELERATION');
+      return;
+    }
+    track('load_error', { description });
+    screens.loading(0, `ERROR: ${description.toUpperCase()}`);
+  });

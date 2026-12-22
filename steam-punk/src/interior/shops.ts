@@ -1,6 +1,7 @@
 import type { Game, ShopItem } from '../game/game';
 import { WEAPON, WEAPONS } from '../game/types';
 import { ENTRY } from '../map';
+import { track } from '../analytics';
 
 /**
  * What each kind of counter sells, and what buying it does. Item ids: `hp:N` heals N, `full` heals
@@ -141,6 +142,7 @@ export function buy(g: Game, item: ShopItem): boolean {
   if (why) { g.msg(why, '#ff6a6a', false); g.sfx.denied(); return false; }
   if (!g.spend(item.price)) return false;
   apply(g, item);
+  track('shop_buy', { item: item.name, price: item.price, shop: g.interior?.name, money_left: g.money });
   g.progress.onShop(item.price, g.player.x, g.player.z);
   g.msg(`${item.name} -${item.price} YEN`, item.color, false);
   g.sfx.kaching();
