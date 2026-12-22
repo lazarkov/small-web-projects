@@ -87,11 +87,11 @@ Last updated 2026-12-22.
 - **Where events come from:**
   - **`watchGame`** compares the game's state with the previous frame and covers levels, stars, cars, buildings, overlays, skills, jobs started, weapons, lives, districts, waypoints, deaths and game over.
   - **The other events** are sent where they happen: in `main.ts`, `missions.ts`, `shops.ts`, `gear.ts`, `progress.ts` and `worldmap.ts`.
-- **Custom dimensions:** to be done. Register the useful params as event-scoped custom dimensions in GA (Admin → Custom definitions), or they won't show in reports:
-  - `screen`, `level`, `wanted`, `stars`, `cause`
-  - `job_kind`, `quality`, `slot`, `skill`, `branch`, `car`, `building`, `district`, `weapon`, `item`, `reason`, `start`
-
-  They only have data from the day they're registered.
+- **Custom dimensions** were registered 2026-12-22 as event-scoped dimensions in GA property `properties/566235562`. They have data only from that date.
+  - **Registered:** `screen`, `level`, `wanted`, `stars`, `cause`, `job_kind`, `reason`, `start`, `quality`, `slot`, `skill`, `car`, `building`, `district`, `weapon`.
+  - **Shared limit:** the property is shared with timelines and earth-invaders. Event-scoped custom dimensions there are capped at 50 in total, and 19 are in use.
+  - **Display names** can only contain letters, numbers, underscores and spaces.
+  - **API access:** registering them through the Admin API needs the `analytics.edit` scope in the local gcloud login. See the timelines handbook, section 4.
 - **Stale deploys:** after a deploy, an open tab can ask for code files that no longer exist. `main.ts` reloads once (`stale_reload`), with a sessionStorage guard against loops.
 
 ## 4. Vercel: hosting, cost and requests
