@@ -3,6 +3,7 @@ import './style.css';
 import { initAnalytics, setScreen, track, trackErrors, watchGame } from './analytics';
 import { versioned } from './versioned';
 import { shareGame, shareNote } from './share';
+import { isWebGLError, LITE, NoWebGL, retryLite, showNo3D, webgl2Works } from './no3d';
 
 import {
   Color, ColorManagement, DirectionalLight, HemisphereLight, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer,
@@ -45,6 +46,8 @@ setScreen('loading');
 
 async function boot(): Promise<void> {
   const t0 = performance.now();
+  // No 3D at all: say so before downloading the city.
+  if (!webgl2Works()) throw new NoWebGL('WebGL 2 unavailable (checked before loading)');
   screens.loading(0, 'LOADING SHIBUYA');
   const map = await loadMap(versioned(`${import.meta.env.BASE_URL}data/shibuya.json`), (f) => screens.loading(f * 0.5, 'LOADING SHIBUYA'));
   screens.loading(0.55, 'PAVING THE STREETS'); await nextFrame();
@@ -52,8 +55,9 @@ async function boot(): Promise<void> {
   const { drive, walk, degree } = buildGraphs(map);
   screens.loading(0.7, 'RAISING THE TOWERS'); await nextFrame();
 
-  const dpr = Math.min(devicePixelRatio, 1.5);
-  const renderer = new WebGLRenderer({ antialias: dpr < 1.25, powerPreference: 'high-performance', stencil: false });
+  // ?lite: the retry after 3D failed to start - the lightest settings.
+  const dpr = LITE ? 1 : Math.min(devicePixelRatio, 1.5);
+  const renderer = new WebGLRenderer({ antialias: !LITE && dpr < 1.25, powerPreference: LITE ? 'low-power' : 'high-performance', stencil: false });
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = LinearSRGBColorSpace;
@@ -362,10 +366,12 @@ boot()
     if (reloadOnceIfStale(err)) return;
     console.error(err);
     const description = String(err?.message ?? err);
-    // The browser refused 3D (hardware acceleration off, a blocklisted GPU, too many 3D tabs): say so plainly.
-    if (/WebGL|webglcontext|context lost/i.test(description)) {
-      track('webgl_unavailable', { description });
-      screens.loading(0, 'ERROR: NO 3D. TURN ON HARDWARE ACCELERATION');
+    // The browser refused 3D (hardware acceleration off, a blocklisted GPU, too many 3D tabs):
+    // one retry at low settings, then a screen that says what to do (src/no3d.ts).
+    if (isWebGLError(err)) {
+      if (retryLite(err)) return;
+      screens.hide();
+      showNo3D(err, { name: 'STEAM PUNK', image: `${import.meta.env.BASE_URL}og.jpg` });
       return;
     }
     track('load_error', { description });

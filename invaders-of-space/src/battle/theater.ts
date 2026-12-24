@@ -1,3 +1,4 @@
+import { LITE } from '../no3d';
 import {
   AdditiveBlending,
   AmbientLight,
@@ -84,7 +85,8 @@ export class Theater {
   /** Energy bars over every unit, filled in by the battle each frame. */
   readonly bars = new Bars();
   private readonly composer: EffectComposer;
-  private readonly lite = matchMedia(MOBILE_QUERY).matches;
+  /** Phones, and the retry after 3D failed to start (?lite): lighter settings. */
+  private readonly lite = LITE || matchMedia(MOBILE_QUERY).matches;
   private planet = new Group();
   private spinning: Mesh[] = [];
   private earths: GlobeEarth[] = [];
@@ -113,7 +115,7 @@ export class Theater {
   private t = 0;
 
   constructor(host: HTMLElement) {
-    this.renderer = new WebGLRenderer({ antialias: !this.lite });
+    this.renderer = new WebGLRenderer({ antialias: !this.lite, powerPreference: LITE ? 'low-power' : 'default' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.lite ? 1.5 : 2));
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.domElement.className = 'theater-canvas';

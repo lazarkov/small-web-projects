@@ -42,3 +42,72 @@ canvas.pixel-layer {
 
 /* What the game is, in words, for search engines and screen readers: kept off screen. */
 .about { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- no 3D
+   Shown instead of the game when the browser won't start 3D (src/no3d.ts). */
+.no3d {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 16px 32px;
+  background: var(--no3d-bg);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  user-select: text;
+}
+.no3d-inner {
+  width: min(560px, 100%);
+  margin: auto 0;
+}
+.no3d h1 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--no3d-accent);
+}
+.no3d p,
+.no3d li {
+  font-size: 11px;
+  line-height: 1.9;
+}
+.no3d ul {
+  margin: 0 0 22px;
+  padding-left: 18px;
+}
+.no3d li + li {
+  margin-top: 8px;
+}
+.no3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.no3d button {
+  font: inherit;
+  font-size: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--no3d-accent);
+  background: var(--no3d-accent);
+  color: var(--no3d-bg);
+  cursor: pointer;
+}
+.no3d button.no3d-secondary {
+  background: transparent;
+  color: var(--no3d-accent);
+}
+.no3d button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.no3d img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  image-rendering: auto;
+}
+.no3d { --no3d-bg: #2a1b4d; --no3d-accent: #fff27a; }

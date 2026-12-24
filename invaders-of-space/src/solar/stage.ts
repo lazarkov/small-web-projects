@@ -1,3 +1,4 @@
+import { LITE } from '../no3d';
 import {
   AdditiveBlending,
   type InstancedMesh,
@@ -152,8 +153,8 @@ export class SolarStage {
   paused = false;
 
   constructor(private readonly host: HTMLElement) {
-    this.renderer = new WebGLRenderer({ antialias: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer = new WebGLRenderer({ antialias: !LITE, powerPreference: LITE ? 'low-power' : 'default' });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1 : 2));
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.domElement.className = 'solar-canvas';
     host.append(this.renderer.domElement);
