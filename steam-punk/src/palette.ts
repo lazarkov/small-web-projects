@@ -5,6 +5,11 @@
  */
 export const PAL = {
   bg: '#1d2129',
+  /** The rainy neon night (after Threejs-Punk): sky and haze, and the colours of the light on the street. */
+  night: {
+    bg: '#07060f', haze: '#1d1930',
+    lamp: '#ffb35a', lampCool: '#bcd4ff', shop: '#ffbf80', vend: '#9fd8ff', station: '#d8ecff',
+  },
   /** Fog and the ground beyond the map edge: Tokyo haze. */
   beyond: '#7c838c',
   /** Everything not otherwise mapped between buildings: pale concrete paving. */

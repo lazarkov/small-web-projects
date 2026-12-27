@@ -1,4 +1,4 @@
-import { AK, RC, type CityMap } from './map';
+import { AK, isBridge, RC, type CityMap } from './map';
 
 /** What covers a 0.5 m cell of the district. */
 export const CELL = { ground: 0, building: 1, road: 2, water: 3, park: 4, foot: 5, rail: 6, outside: 7 } as const;
@@ -39,11 +39,25 @@ export class Grid {
       r.v.forEach((v, i) => { pts[i * 2] = V[v * 2]; pts[i * 2 + 1] = V[v * 2 + 1]; });
       this.strokeLine(pts, r.w, t, t === CELL.foot ? [CELL.road] : undefined);
     }
-    // Buildings that float over a street (minH) leave the ground under them open.
+    // Bridges leave the ground under them open. Other lifted buildings are solid, except where a main
+    // road runs under them (the station over Meiji-dori): an underpass, not a way through the building.
+    const lifted: CityMap['buildings'] = [];
     for (const b of map.buildings) {
-      if (b.minH && b.minH > 2.5) continue;
+      if (isBridge(b)) continue;
       this.fillRing(b.ring, CELL.building);
       if (b.holes) for (const h of b.holes) this.fillRing(h, CELL.ground);
+      if (b.minH && b.minH > 2.5) lifted.push(b);
+    }
+    if (lifted.length) {
+      const was = this.cells.slice();
+      for (const b of lifted) this.fillRing(b.ring, CELL.outside + 1);
+      for (const r of map.roads) {
+        if (r.elevated || r.cls > RC.tertiary) continue;
+        const pts = new Float32Array(r.v.length * 2);
+        r.v.forEach((v, i) => { pts[i * 2] = V[v * 2]; pts[i * 2 + 1] = V[v * 2 + 1]; });
+        this.strokeLine(pts, r.w, CELL.road, undefined, CELL.outside + 1);
+      }
+      for (let i = 0; i < this.cells.length; i++) if (this.cells[i] === CELL.outside + 1) this.cells[i] = was[i];
     }
   }
 
@@ -79,7 +93,7 @@ export class Grid {
     return 1;
   }
 
-  private fillRing(ring: Float32Array, t: number): void {
+  private fillRing(ring: Float32Array, t: number, keep?: number[]): void {
     const n = ring.length / 2;
     let zmin = Infinity, zmax = -Infinity;
     for (let i = 0; i < n; i++) { zmin = Math.min(zmin, ring[i * 2 + 1]); zmax = Math.max(zmax, ring[i * 2 + 1]); }
@@ -100,13 +114,13 @@ export class Grid {
       for (let q = 0; q + 1 < xs.length; q += 2) {
         const i0 = Math.max(0, Math.ceil((xs[q] - this.x0) / RES - 0.5));
         const i1 = Math.min(this.w - 1, Math.floor((xs[q + 1] - this.x0) / RES - 0.5));
-        for (let i = i0; i <= i1; i++) this.cells[row + i] = t;
+        for (let i = i0; i <= i1; i++) if (!keep || !keep.includes(this.cells[row + i])) this.cells[row + i] = t;
       }
     }
   }
 
-  /** Stamps a polyline of width w; `keep` lists cell types the stroke must not overwrite. */
-  private strokeLine(pts: Float32Array, w: number, t: number, keep?: number[]): void {
+  /** Stamps a polyline of width w; `keep` lists cell types the stroke must not overwrite, `only` the one it may. */
+  private strokeLine(pts: Float32Array, w: number, t: number, keep?: number[], only?: number): void {
     const r = w / 2, r2 = r * r;
     for (let s = 0; s + 3 < pts.length; s += 2) {
       const ax = pts[s], az = pts[s + 1], bx = pts[s + 2], bz = pts[s + 3];
@@ -122,6 +136,7 @@ export class Grid {
           if (ex * ex + ez * ez > r2) continue;
           const k = j * this.w + i;
           if (keep && keep.includes(this.cells[k])) continue;
+          if (only !== undefined && this.cells[k] !== only) continue;
           this.cells[k] = t;
         }
       }

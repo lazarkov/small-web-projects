@@ -3,6 +3,7 @@ import { Color } from 'three';
 import { RC, type CityMap } from '../map';
 import { hash1, ringArea } from '../util';
 import { SURF, type ChunkAt, type GeoBuilder } from './geo-builder';
+import { addGlint, addLight } from './lighting';
 
 /** Local frame from lon/lat (the same projection scripts/build-map.mjs uses). */
 const LX = (lon: number) => (lon - 139.70055) * 111320 * Math.cos((35.6595 * Math.PI) / 180);
@@ -90,6 +91,10 @@ function screenOn(map: CityMap, chunk: ChunkAt, i: number, tx: number, tz: numbe
   // A dark frame box standing proud of the wall, the screen on its face.
   g.box(cx + e.nx * 0.25, cz + e.nz * 0.25, y0 - 0.4, y1 + 0.4, w / 2 + 0.4, 0.25, ang, new Color('#2b2d31'));
   g.panel(cx + e.nx * 0.52, cz + e.nz * 0.52, y0, y1, w, e.nx, e.nz, new Color('#ffffff'), SURF.screen + seed * 0.98);
+  // The giant screens light the crossing: a wide wash on the street in front, and their reflection.
+  const glow = new Color(seed < 0.5 ? '#8fd8ff' : '#ff9ad8');
+  for (const o of [-0.3, 0.3]) addLight(cx + e.dx * w * o + e.nx * (w * 0.5 + 4), cz + e.dz * w * o + e.nz * (w * 0.5 + 4), w * 0.75 + 6, glow, 0.45);
+  addGlint(cx + e.nx * 0.6, cz + e.nz * 0.6, (y0 + y1) / 2, w * Math.abs(e.nz) + 2, glow, 1.2);
 }
 
 /** Shibuya 109, Hachiko, the Scramble's giant screens and Meiji Jingu's great torii, merged into the chunks. */

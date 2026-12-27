@@ -1,6 +1,7 @@
-import { Color, DoubleSide, ShaderMaterial, Vector3 } from 'three';
+import { Color, DoubleSide, ShaderMaterial, Vector3, Vector4, type Texture } from 'three';
 
 import { PAL } from '../palette';
+import { COLS, NWORDS, SLOTS, TEX_ROWS } from './signs';
 
 /** Uniforms every city material shares; the camera rig updates them once per frame. */
 export const cityUniforms = {
@@ -9,13 +10,62 @@ export const cityUniforms = {
   uClip: { value: 40 },
   uSee: { value: 7 },
   uTime: { value: 0 },
-  uFog: { value: new Color(PAL.beyond) },
+  uFog: { value: new Color(PAL.night.haze) },
   uCap: { value: new Color(PAL.cap) },
+  /** 1 = rainy neon night (the look), 0 = the old daytime city. */
+  uNight: { value: 1 },
+  /** How wet the streets are (puddles, ripples, reflections). */
+  uWet: { value: 1 },
+  /** Light pools from lamps, signs and cars (lighting.ts): a top-down texture and the rect it covers. */
+  uLight: { value: null as Texture | null },
+  uLightRect: { value: new Vector4(0, 0, 1, 1) },
+  /** Reflections of those lights in wet ground (same rect). */
+  uGlint: { value: null as Texture | null },
+  /** Lightning: 0 most of the time, a flicker up to 1 when it strikes. */
+  uFlash: { value: 0 },
+  /** Japanese sign lettering (signs.ts). */
+  uSigns: { value: null as Texture | null },
 };
 
 const FOG = /* glsl */ `
   float dist = length(vWorld - uCam);
-  c = mix(c, uFog, smoothstep(uCam.y * 1.9, uCam.y * 3.6, dist));
+  c = mix(c, uFog, smoothstep(uCam.y * 1.6, uCam.y * 3.4, dist) * 0.85);
+`;
+
+/** Night helpers: the light-pool lookup and rain ripples. */
+const NIGHT = /* glsl */ `
+  uniform float uNight;
+  uniform float uWet;
+  uniform sampler2D uLight;
+  uniform sampler2D uGlint;
+  uniform vec4 uLightRect;
+  uniform float uFlash;
+  // Moonlit dark, and a cold flood of it when lightning strikes.
+  #define NIGHT_AMB (vec3(0.125, 0.125, 0.19) + uFlash * vec3(0.6, 0.65, 0.9))
+  vec3 lightAt(vec2 xz) {
+    vec2 uv = (xz - uLightRect.xy) * uLightRect.zw; uv.y = 1.0 - uv.y; // the light camera looks down with north at the top
+    vec2 e = smoothstep(0.0, 0.05, uv) * smoothstep(1.0, 0.95, uv);
+    return texture2D(uLight, uv).rgb * e.x * e.y;
+  }
+  vec3 glintAt(vec2 xz) {
+    vec2 uv = (xz - uLightRect.xy) * uLightRect.zw; uv.y = 1.0 - uv.y; // the light camera looks down with north at the top
+    vec2 e = smoothstep(0.0, 0.05, uv) * smoothstep(1.0, 0.95, uv);
+    return texture2D(uGlint, uv).rgb * e.x * e.y;
+  }
+  // Rain rings: each cell drops one ring at a time, at its own spot and moment, that spreads and fades.
+  float ripples(vec2 p, float t) {
+    vec2 i0 = floor(p);
+    float s = 0.0;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+      vec2 c = i0 + vec2(float(x), float(y));
+      float ph = fract(t * 0.85 + hash(c * 1.37 + 4.1));
+      vec2 o = c + 0.15 + 0.7 * vec2(hash(c + 7.3 + floor(t * 0.85 + hash(c * 1.37 + 4.1))), hash(c + 1.9));
+      float d = length(p - o);
+      float ring = 1.0 - smoothstep(0.0, 0.06 + 0.05 * ph, abs(d - ph * 1.05));
+      s += ring * (1.0 - ph) * (1.0 - ph);
+    }
+    return s;
+  }
 `;
 
 const HASH = /* glsl */ `
@@ -75,11 +125,27 @@ export function solidMaterial(): ShaderMaterial {
       uniform float uTime;
       uniform vec3 uFog;
       uniform vec3 uCap;
+      uniform sampler2D uSigns;
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying vec3 vColor;
       varying vec4 vFac;
       ${HASH}
+      ${NIGHT}
+
+      // One character of a sign word from the lettering atlas: x = sharp tube, y = soft halo.
+      // word: row, ci: character, q: 0..1 inside the cell (y up). Outside the word: nothing.
+      // The sign atlas: ${SLOTS} words side by side per row, ${COLS} cells each; word = offer * 3 + k.
+      float wordLen(float word) {
+        vec2 uv = vec2((mod(word, ${SLOTS}.0) * ${COLS}.0 + 0.5) / ${SLOTS * COLS}.0, 1.0 - (floor(word / ${SLOTS}.0) + 0.5) / ${TEX_ROWS}.0);
+        return floor(textureLod(uSigns, uv, 0.0).b * 255.0 / 25.0 + 0.5);
+      }
+      vec2 glyph(float word, float ci, vec2 q) {
+        if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) return vec2(0.0);
+        return texture2D(uSigns, vec2((mod(word, ${SLOTS}.0) * ${COLS}.0 + ci + q.x) / ${SLOTS * COLS}.0, 1.0 - (floor(word / ${SLOTS}.0) + 1.0 - q.y) / ${TEX_ROWS}.0)).rg;
+      }
+      // A building's word: its offer (-1: none, pick any) and which of the offer's three words.
+      float offerWord(float offer, float k, float r) { return offer < -0.5 ? floor(r * ${NWORDS}.0) : offer * 3.0 + k; }
 
       // Real sign-board colours: white, red, yellow, blue, green, black, orange, pink, cyan.
       vec3 signCol(float k) {
@@ -252,17 +318,19 @@ export function solidMaterial(): ShaderMaterial {
       void main() {
         if (vWorld.y > uClip) discard;
 
-        // Cut-out: whatever hides the ground within uSee metres of the player, on the camera's side of
-        // them, is removed above knee height (a dithered rim softens the edge). The cut walls show their
-        // insides as a flat cap, which reads as a GTA-style cutaway rather than a hole.
+        // See-through: whatever hides the ground within uSee metres of the player, on the camera's side
+        // of them, turns to a faint dithered ghost above knee height, so the player shows through it
+        // while it still reads as a whole building (no cut-open rooms). Its insides are never drawn.
         if (vWorld.y > 2.5 && vWorld.z > uPlayer.z - 3.0) {
           vec3 rd = vWorld - uCam;
           vec2 gp = uCam.xz + rd.xz * (uCam.y / max(0.001, -rd.y));
           float d = length(gp - uPlayer.xz);
           if (d < uSee) {
+            if (!gl_FrontFacing) discard;
             vec2 f = floor(gl_FragCoord.xy);
-            float bayer = mod(f.x + f.y * 2.0, 4.0) / 4.0 + mod(f.y, 2.0) * 0.125;
-            if (d < uSee * 0.8 || bayer > (d - uSee * 0.8) / (uSee * 0.2)) discard;
+            vec2 a = floor(f * 0.5);
+            float b4 = fract(dot(a, vec2(0.5, a.y * 0.75))) * 0.25 + fract(dot(f, vec2(0.5, f.y * 0.75)));
+            if (b4 >= mix(0.2, 1.0, smoothstep(uSee * 0.65, uSee, d))) discard;
           }
         }
 
@@ -273,6 +341,9 @@ export function solidMaterial(): ShaderMaterial {
           float bt = floor(vFac.w + 0.01);
           bool isWall = bt < 0.5 || (bt > 3.5 && bt < 5.5) || (bt > 10.5 && bt < 11.5) || (bt > 8.5 && bt < 9.5 && vFac.z > 5.0);
           float bh = mod(vFac.z, 1000.0), bv = vFac.y, bu = vFac.x;
+          // A wall's inside shows only as the parapet's inner face on the roof (or a cut tower top):
+          // never rooms through a gap, which read as an empty shell.
+          if (isWall && !(bv > bh + 0.05) && !(bh > uClip + 0.2)) discard;
           vec3 c;
           if (!isWall) c = vColor * 0.8; // a cut tree crown, sign or rooftop box: reads as its own top
           else if (bv > bh + 0.05) c = vColor * 0.7;
@@ -292,6 +363,9 @@ export function solidMaterial(): ShaderMaterial {
             if (fy > 0.92) c = vec3(0.46, 0.45, 0.43);
             if (fy < 0.05) c *= 0.7;
           }
+          // Night: rooms inside are lamp-lit and warm; the clipped concrete is in the dark.
+          bool cut = isWall && bh > uClip + 0.2 && !(bv > bh + 0.05);
+          c = mix(c, cut ? c * NIGHT_AMB * 1.3 : c * vec3(0.72, 0.62, 0.55), uNight);
           ${FOG}
           gl_FragColor = vec4(c, 1.0);
           return;
@@ -304,6 +378,9 @@ export function solidMaterial(): ShaderMaterial {
         vec3 N = normalize(vNormal);
         float light = 0.62 + 0.38 * max(dot(N, normalize(vec3(-0.35, 0.8, 0.5))), 0.0);
         vec3 c = vColor;
+        // At night: 1 where a surface makes its own light (a lit window, a shop inside), and how wet it is.
+        float selfLit = 0.0, wet = 0.0;
+        bool hdr = false;
 
         if (type > 11.5 && type < 12.5) {
           float kind = mod(vFac.z, 10.0), bh = floor(vFac.z / 10.0 + 0.01);
@@ -324,6 +401,42 @@ export function solidMaterial(): ShaderMaterial {
             }
           }
           c = floorPlan(lp, kind, sq, vColor, section);
+          selfLit = 0.0;
+        } else if (type > 15.5) {
+          // A tree crown at night: leaf grain, a cool sky sheen on top, warm lamp light from below.
+          float leaf = 0.8 + 0.35 * vnoise(vWorld.xz * 2.1 + vWorld.y * 1.3 + seed * 17.0);
+          vec3 L = lightAt(vWorld.xz);
+          c = vColor * leaf * (NIGHT_AMB * 1.9 + vec3(0.05, 0.06, 0.1) * max(0.0, N.y) + L * (0.55 + 0.35 * (1.0 - N.y)));
+          hdr = true;
+        } else if (type > 14.5) {
+          // A neon word sign: dark backing, a border tube, the word in glowing characters.
+          // Rounded: interpolation hands 12 over as 11.9999 on some pixels, which picked another word.
+          float word = mod(floor(vFac.z + 0.5), 128.0);
+          bool vert = mod(vFac.z, 256.0) > 127.5;
+          bool pict = vFac.z > 255.5;
+          vec3 nc = neonCol(seed);
+          float n = pict ? 1.0 : wordLen(word);
+          vec2 uv = vFac.xy;
+          float along = vert ? 1.0 - uv.y : uv.x, across = vert ? uv.x : uv.y;
+          float asp = vert ? 1.0 : n;
+          // Characters sit in a row of n cells with a margin all round.
+          float m = 0.12;
+          float a = (along - m / asp) / (1.0 - 2.0 * m / asp) * n;
+          float ci = floor(a);
+          vec2 q = vert ? vec2((across - m) / (1.0 - 2.0 * m), 1.0 - fract(a)) : vec2(fract(a), (across - m) / (1.0 - 2.0 * m));
+          vec2 gl = ci >= 0.0 && ci < n ? glyph(word, ci, q) : vec2(0.0);
+          vec2 e = min(uv, 1.0 - uv) * (vert ? vec2(1.0, 1.0) : vec2(n, 1.0));
+          float border = smoothstep(0.035, 0.015, abs(min(e.x, e.y) - 0.045));
+          float fl = mix(0.25, 1.0, step(0.04, hash(vec2(seed * 91.0, floor(uTime * 7.0)))));
+          float pulse = 0.9 + 0.1 * sin(uTime * 2.3 + seed * 40.0);
+          vec3 border2 = neonCol(fract(seed * 7.13));
+          c = vec3(0.025, 0.02, 0.04) + nc * (gl.x * 3.2 + gl.y * 0.9) * fl * pulse + border2 * border * 2.4 * pulse;
+          hdr = true;
+        } else if (type > 13.5) {
+          // A neon tube along a roof edge or a sign cap: flat HDR colour, slow pulse, the odd dead stretch.
+          float alive = step(0.08, hash(vec2(floor(vFac.x * 0.25), sq)));
+          c = vColor * (2.6 + 0.5 * sin(uTime * 1.7 + seed * 30.0)) * mix(0.15, 1.0, alive);
+          hdr = true;
         } else if (type > 12.5) {
           // Steam: a dithered, rolling plume.
           float n = vnoise(vWorld.xz * 1.4 + vec2(uTime * 0.5, -uTime * 0.8)) * 0.55 + vnoise(vec2(vWorld.y * 1.6 - uTime * 1.9, seed * 40.0)) * 0.45;
@@ -331,14 +444,18 @@ export function solidMaterial(): ShaderMaterial {
           float bayer = mod(f.x + f.y * 2.0, 4.0) / 4.0 + mod(f.y, 2.0) * 0.125;
           if (n < 0.3 + bayer * 0.4) discard;
           c = vColor * (0.82 + 0.25 * n);
+          // Night: steam glows with whatever light is under it.
+          c = mix(c, c * (NIGHT_AMB * 0.9 + lightAt(vWorld.xz) * 0.9) + vec3(0.03, 0.02, 0.05), uNight);
+          hdr = true;
         } else if (type < 0.5 || (type > 3.5 && type < 5.5) || (type > 10.5 && type < 11.5)) {
           // Walls. 0: generic (sparse windows on side walls), 4: curtain wall glass, 5: a street frontage
           // with shopfronts and a sign band, 11: a small house.
-          // aFac.z is the building height, +1000 on a wall that faces a street.
+          // aFac.z is the building height, +1000 on a wall that faces a street, + 2000 x (offer + 1).
           float u = vFac.x, v = vFac.y, h = mod(vFac.z, 1000.0);
+          float offer = floor(vFac.z / 2000.0 + 0.0001) - 1.0;
           bool glass = type > 3.5 && type < 4.5;
           bool shop = type > 4.5 && type < 5.5;
-          bool front = shop || vFac.z > 999.0;
+          bool front = shop || mod(vFac.z, 2000.0) > 999.0;
           bool house = type > 10.5;
           float style = hash(vec2(sq, 11.0));
           float fh = glass ? 3.8 : house ? 2.8 : shop ? 3.5 : (style < 0.5 ? 3.0 : 3.4);
@@ -363,6 +480,7 @@ export function solidMaterial(): ShaderMaterial {
                   inside *= 0.78 + 0.35 * goods;
                   inside = mix(inside, signCol(hash(vec2(bay + 9.0, sq))), 0.25 * step(0.7, goods));
                   c = inside * (fx < 0.08 || fx > 0.92 ? 0.35 : 1.05);
+                  selfLit = 1.0;
                 }
               } else c = vec3(0.25, 0.26, 0.28);
             } else if (v > 2.95 && v < 3.85) {
@@ -370,13 +488,21 @@ export function solidMaterial(): ShaderMaterial {
               vec3 bc = signCol(k);
               float lum = dot(bc, vec3(0.33));
               vec3 tc = lum > 0.6 ? signCol(hash(vec2(bay, 41.0)) * 0.6 + 0.2) : vec3(0.98, 0.97, 0.92);
-              float g = glyphs(vec2(u * 2.4, (v - 3.08) * 2.6 + 0.5), bay + sq) * step(3.08, v) * step(v, 3.72) * step(0.08, fx) * step(fx, 0.92);
+              // What the shop sells, centred on its bay: the building's main word on most bays.
+              float r3 = hash(vec2(bay, sq + 0.3));
+              float word = offerWord(offer, r3 < 0.55 ? 0.0 : r3 < 0.8 ? 1.0 : 2.0, r3);
+              float n = wordLen(word), cw = min(0.62, (bayW - 0.4) / n);
+              float lx = fx * bayW - (bayW - n * cw) * 0.5;
+              vec2 gl = glyph(word, floor(lx / cw), vec2(fract(lx / cw), (v - 3.4) / (cw * 1.05) + 0.5));
+              float g = lx > 0.0 && lx < n * cw ? gl.x : 0.0;
               c = mix(bc, tc, g) * 1.12;
-              if (k > 0.82) {
+              selfLit = 1.0;
+              if (k > 0.7) {
                 // A neon one.
                 vec3 nc = neonCol(hash(vec2(bay, 5.0)));
                 float fl = step(0.05, hash(vec2(bay + sq, floor(uTime * 8.0))));
-                c = mix(vec3(0.06), nc * (1.2 + 0.2 * sin(uTime * 4.0 + k * 30.0)) * mix(0.4, 1.0, fl), g + 0.12);
+                c = vec3(0.04, 0.03, 0.06) + nc * (3.0 * g + 0.8 * (lx > 0.0 && lx < n * cw ? gl.y : 0.0)) * (0.9 + 0.1 * sin(uTime * 4.0 + k * 30.0)) * mix(0.3, 1.0, fl);
+                hdr = true;
               }
               light = 1.0;
             }
@@ -393,47 +519,81 @@ export function solidMaterial(): ShaderMaterial {
             float floorI = floor(vv / fh);
             vec3 sky = mix(vec3(0.2, 0.24, 0.29), vec3(0.47, 0.54, 0.6), clamp(v / 60.0 + fy * 0.25, 0.0, 1.0));
             bool win = false;
-            float bayW = 2.6, wx = 0.0;
+            // The window inside its bay and floor: x0..x1, y0..y1 (0..1), for frames, blinds and units.
+            float bayW = 2.6, x0 = 0.2, x1 = 0.8, y0 = 0.3, y1 = 0.82;
+            if (glass) { bayW = 1.5; x0 = 0.05; x1 = 1.0; y0 = 0.13; y1 = 1.0; }
+            else if (house) { bayW = 2.3; x0 = 0.28; x1 = 0.74; y0 = 0.32; y1 = 0.8; }
+            else if (style < 0.4 || !front) { }
+            else if (style < 0.7) { bayW = 3.6; x0 = 0.05; x1 = 1.0; y0 = 0.36; y1 = 0.92; }
+            else { bayW = 1.8; x0 = 0.06; x1 = 1.0; y0 = 0.32; y1 = 0.9; }
+            float bay = floor(u / bayW), fx = fract(u / bayW);
+            vec2 wq = vec2((fx - x0) / (x1 - x0), (fy - y0) / (y1 - y0));
+            bool inWin = wq.x > 0.0 && wq.x < 1.0 && wq.y > 0.0 && wq.y < 1.0;
             if (glass) {
-              bayW = 1.5;
-              float fx = fract(u / bayW);
-              win = fx > 0.05 && fy > 0.13;
+              win = inWin;
               c = mix(c * 0.85, sky * 0.9 + c * 0.25, step(0.13, fy));
               if (!win) c = c * 0.7;
-              c *= 0.92 + 0.12 * hash(vec2(floor(u / bayW), floorI) + sq);
+              c *= 0.92 + 0.12 * hash(vec2(bay, floorI) + sq);
             } else if (house) {
-              bayW = 2.3;
-              float fx = fract(u / bayW);
-              win = fx > 0.28 && fx < 0.74 && fy > 0.32 && fy < 0.8 && hash(vec2(floor(u / bayW), floorI + sq)) > 0.4;
+              win = inWin && hash(vec2(bay, floorI + sq)) > 0.4;
             } else if (style < 0.4 || !front) {
               // Punched windows, apartments. Side walls get many blank bays.
-              float fx = fract(u / bayW);
-              float keep = front ? 0.12 : 0.55;
-              win = fx > 0.2 && fx < 0.8 && fy > 0.3 && fy < 0.82 && hash(vec2(floor(u / bayW), sq + 5.0)) > keep;
+              win = inWin && hash(vec2(bay, sq + 5.0)) > (front ? 0.12 : 0.55);
             } else if (style < 0.7) {
               // Balconies: a parapet band, dark sliding windows behind, partition walls.
-              bayW = 3.6;
-              float fx = fract(u / bayW);
               if (fy < 0.34) c = c * 1.06 + 0.02;
-              else if (fy < 0.92 && fx > 0.05) { win = true; }
+              else if (inWin) win = true;
               if (fy < 0.36 && fy > 0.3) c *= 0.75;
             } else {
               // Office ribbon windows with mullions.
-              bayW = 1.8;
-              float fx = fract(u / bayW);
-              win = fy > 0.32 && fy < 0.9 && fx > 0.06;
+              win = inWin;
               if (!front && hash(vec2(floor(u / 9.0), sq)) < 0.45) win = false;
+            }
+            // Night facade detail: rain streaks down the concrete, a ledge at every floor slab catching
+            // the street light, drain pipes, air-conditioner units under some windows.
+            if (!glass) {
+              c *= mix(1.0, 0.82 + 0.18 * vnoise(vec2(u * 2.3, v * 0.12 + sq)), uNight);
+              if (fy < 0.06 && !house) c = mix(c, c * 1.7 + vec3(0.02, 0.015, 0.03), uNight);
+              if (fy > 0.06 && fy < 0.09 && !house) c *= mix(1.0, 0.55, uNight);
+              float pipe = hash(vec2(bay, sq + 13.0));
+              if (pipe < 0.12 && abs(fx - 0.04) < 0.025) c = mix(c, vec3(0.16, 0.15, 0.17), uNight);
+              if (!win && !house && front && hash(vec2(bay, floorI + sq * 3.0)) < 0.3 && fy > 0.1 && fy < y0 - 0.02 && fx > 0.52 && fx < 0.86) {
+                vec2 aq = vec2((fx - 0.52) / 0.34, (fy - 0.1) / (y0 - 0.12));
+                vec3 unit = vec3(0.55, 0.56, 0.58) * (0.85 + 0.15 * aq.y);
+                float fan = length((aq - vec2(0.36, 0.5)) * vec2(1.0, 0.75));
+                if (fan < 0.28) unit *= 0.45 + 0.3 * step(0.5, fract(atan(aq.y - 0.5, aq.x - 0.36) * 1.3 + uTime * 2.0));
+                c = mix(c, unit * 0.5, uNight);
+              }
             }
             if (win && !glass) c = sky;
             if (win) {
-              float lit = hash(vec2(floor(u / bayW) + sq * 53.0, floorI));
-              vec3 warm = vec3(1.0, 0.86, 0.6), cool = vec3(0.86, 0.92, 0.95);
-              if (lit > 0.84) c = (style > 0.7 || glass ? cool : warm) * (0.9 + 0.1 * hash(vec2(lit, 3.0)));
-              else if (lit > 0.76 && !glass) c = vec3(0.7, 0.64, 0.55) * 0.85;
+              float lit = hash(vec2(bay + sq * 53.0, floorI));
+              // Offices mostly go dark at night; homes and hotels light up.
+              float th = mix(0.84, glass || style > 0.7 ? 0.74 : 0.58, uNight);
+              if (lit > th) {
+                // Warm homes, cold offices, the odd pink or violet room, a TV's blue flicker.
+                float r = hash(vec2(lit, 3.0));
+                vec3 room = (style > 0.7 || glass) ? vec3(0.78, 0.9, 1.0) : r < 0.55 ? vec3(1.0, 0.72, 0.42) : r < 0.78 ? vec3(1.0, 0.86, 0.62) : r < 0.9 ? vec3(1.0, 0.5, 0.75) : vec3(0.65, 0.55, 1.0);
+                if (hash(vec2(lit, 7.0)) < 0.1 * uNight) room = vec3(0.35, 0.55, 1.0) * (0.75 + 0.25 * step(0.3, hash(vec2(lit, floor(uTime * 6.0)))));
+                // Lamp at the top of the room, darker toward the sill.
+                room *= 0.55 + 0.45 * smoothstep(0.0, 1.0, wq.y);
+                float cover = hash(vec2(lit, 11.0));
+                if (!glass && cover < 0.3) room *= 0.6 + 0.4 * step(0.45, fract(wq.y * 9.0));
+                else if (!glass && cover < 0.55) room *= mix(0.35, 1.0, step(0.28, wq.x) * step(wq.x, 0.72));
+                c = room * mix(1.0, glass || style > 0.7 ? 0.6 : 0.85, uNight);
+                selfLit = 1.0;
+              } else if (lit > 0.76 && !glass) c = vec3(0.7, 0.64, 0.55) * 0.85;
+              else c = mix(c, c * 0.35 + vec3(0.01, 0.012, 0.03), uNight);
+              // Frames and a mullion down the middle.
+              if (!glass) {
+                vec2 fe = min(wq, 1.0 - wq) * vec2(bayW * (x1 - x0), fh * (y1 - y0));
+                if (min(fe.x, fe.y) < 0.07 || abs(wq.x - 0.5) * bayW * (x1 - x0) < 0.035) c = mix(c, vec3(0.08, 0.08, 0.1), 0.85);
+              }
             }
             // Far away the window grid is finer than a pixel: fade to its average so it never shimmers.
             float aa = smoothstep(0.2, 0.55, max(fwidth(u / bayW), fwidth(vv / fh)));
             c = mix(c, mix(c0, sky, glass ? 0.7 : 0.4), aa);
+            selfLit *= 1.0 - aa * 0.7;
           }
           if (house ? v > h - 0.45 : (v > h + 0.7 || (v > h - 0.45 && v < h))) c *= 1.08;
           c *= light;
@@ -445,26 +605,38 @@ export function solidMaterial(): ShaderMaterial {
           c *= 0.97 + 0.05 * hash(floor(xz / 3.0));
           c *= 1.0 - 0.09 * gridLine(xz / 3.0, 0.015);
           c *= light;
+          // Rain on the slab: dark wet patches and rings.
+          float pud = smoothstep(0.5, 0.75, vnoise(xz * 0.2 + 3.0));
+          wet = uWet * mix(0.25, 0.8, pud) * step(0.9, N.y);
+          c *= 1.0 - 0.3 * wet;
+          vec2 rq = xz * 1.3;
+          float raa = 1.0 - smoothstep(0.2, 0.5, length(fwidth(rq)));
+          c += ripples(rq, uTime) * wet * raa * vec3(0.08, 0.09, 0.14) * uNight;
         } else if (type < 2.5) {
-          // Vertical sign towers: stacked boards, each its own shop, a column of characters on each;
-          // some are dark boxes with neon lettering.
-          float h = vFac.z;
-          float d = h - vFac.y;
-          float ph = 2.0 + 1.4 * hash(vec2(sq, 1.0));
-          float idx = floor(d / ph);
-          float py = fract(d / ph);
-          float k = hash(vec2(sq, idx));
+          // Vertical sign towers: one tall board spelling what the building sells, letter under letter,
+          // its pictogram on top; most are dark boxes with neon letters and a border tube.
+          float h = mod(vFac.z, 1000.0), offer = floor(vFac.z / 1000.0 + 0.0001) - 1.0;
+          float d = h - vFac.y, len = h - 3.9;
           float u = vFac.x;
-          bool neon = k > 0.7;
-          vec3 bc = neon ? vec3(0.05, 0.05, 0.07) : signCol(hash(vec2(idx, sq + 3.0)));
-          vec3 tc = neon ? mix(vColor, neonCol(hash(vec2(idx, sq))), 0.5) * 1.5 : dot(bc, vec3(0.33)) > 0.6 ? signCol(hash(vec2(idx, sq + 8.0)) * 0.55 + 0.2) : vec3(1.0);
-          float col = floor(u * 4.0), row = floor(d / 0.24);
-          float g = step(0.5, col) * step(col, 2.5) * step(mod(row, 4.0), 2.5) * step(0.42, hash(vec2(col, row) + idx * 13.0 + sq))
-            * step(0.1, py) * step(py, 0.9);
-          c = mix(bc, tc, g);
-          if (py < 0.04 || py > 0.96) c = vec3(0.12);
-          float flick = neon ? mix(0.35, 1.0, step(0.05, hash(vec2(sq + idx, floor(uTime * 9.0))))) : 1.0;
-          c *= (1.1 + 0.1 * sin(uTime * 3.0 + seed * 20.0 + idx)) * flick;
+          bool neon = hash(vec2(sq, 2.0)) > 0.35;
+          float word = offerWord(offer, hash(vec2(sq, 4.0)) < 0.7 ? 0.0 : 1.0, hash(vec2(sq, 5.0)));
+          float n = wordLen(word);
+          float cs = min(1.1, (len - 0.5) / n);
+          float a = (d - 0.25 - (len - 0.5 - cs * n) * 0.5) / cs;
+          // Box faces run right to left: flip x.
+          vec2 gl = a > 0.0 && a < n ? glyph(word, floor(a), vec2((0.5 - u) * 1.24 / cs * 0.95 + 0.5, 1.0 - fract(a))) : vec2(0.0);
+          vec3 nc = neonCol(hash(vec2(sq, 7.0)));
+          vec3 bc = neon ? vec3(0.03, 0.025, 0.05) : signCol(hash(vec2(sq, 3.0)));
+          vec3 tc = neon ? nc : dot(bc, vec3(0.33)) > 0.6 ? signCol(hash(vec2(sq, 8.0)) * 0.55 + 0.2) : vec3(1.0);
+          float glow = 0.9 + 0.1 * sin(uTime * 3.0 + seed * 20.0);
+          float flick = neon ? mix(0.3, 1.0, step(0.04, hash(vec2(sq, floor(uTime * 9.0))))) : 1.0;
+          if (neon) c = bc + tc * (gl.x * 3.2 + gl.y * 1.0) * glow * flick;
+          else c = mix(bc, tc, gl.x) * 1.5 * glow;
+          float edge = min(min(u, 1.0 - u) * 1.24, min(d, len - d));
+          if (edge < 0.07) c = neon ? neonCol(fract(seed * 7.13)) * 2.2 * flick : vec3(0.12);
+          // The top of the tower, seen from above: a glowing cap.
+          if (N.y > 0.5) c = (neon ? tc : bc) * 2.2 * flick;
+          hdr = true;
         } else if (type < 3.5) {
           c *= light;
         } else if (type < 6.5 || (type > 9.5 && type < 10.5)) {
@@ -503,8 +675,26 @@ export function solidMaterial(): ShaderMaterial {
         // anything that glows, which keeps neon and screens punchy).
         bool lit = type < 1.5 || (type > 2.5 && type < 5.5) || (type > 8.5 && type < 9.5) || (type > 10.5 && type < 12.5);
         if (lit) c *= mix(vec3(0.9, 0.94, 1.05), vec3(1.05, 1.01, 0.94), smoothstep(0.62, 1.0, light));
+        // Night: lit surfaces fall to a violet moonlit dark plus the street light that reaches them (wall
+        // bottoms catch the pools on the pavement); windows, shops and signs make their own light.
+        if (!hdr) {
+          vec3 nc;
+          if (lit) {
+            // Walls catch the pools at their foot; low tops (tree crowns, awnings, kiosks, low roofs)
+            // catch the lamps standing over them.
+            vec3 L = abs(N.y) < 0.5 ? lightAt(vWorld.xz + N.xz * 1.5) * exp(-vWorld.y / 5.0) * 1.3
+              : N.y > 0.5 ? lightAt(vWorld.xz) * 0.7 * exp(-max(0.0, vWorld.y - 2.0) / 6.0) : vec3(0.0);
+            nc = mix(c * (NIGHT_AMB + L), c * 1.3, selfLit);
+            // Floor plans under a see-through building: a dark ground floor.
+            if (type > 11.5 && type < 12.5) nc = c * 0.12 + L * c * 0.5;
+          } else {
+            float gk = type < 2.5 ? 2.4 : type < 6.5 ? 1.7 : type < 7.5 ? 2.6 : type < 8.5 ? 2.0 : 0.85;
+            nc = c * gk;
+          }
+          c = mix(c, nc, uNight);
+        }
         ${FOG}
-        gl_FragColor = vec4(c, 1.0);
+        gl_FragColor = vec4(c, 1.0 - wet * uNight);
       }
     `,
   });
@@ -536,6 +726,7 @@ export function groundMaterial(): ShaderMaterial {
       varying vec3 vColor;
       varying float vMat;
       ${HASH}
+      ${NIGHT}
       void main() {
         vec3 c = vColor;
         vec2 xz = vWorld.xz;
@@ -574,8 +765,27 @@ export function groundMaterial(): ShaderMaterial {
         } else if (m == 8.0) {
           c *= 0.85 + 0.2 * vnoise(xz * 0.8);
         }
+        // Night and rain: hard ground is wet, darkest and glossiest in the puddles; light pools from
+        // lamps, signs and headlights spread over it and shine off the water; rings where drops land.
+        float wet = 0.0;
+        if (uNight > 0.001) {
+          float puddle = smoothstep(0.52, 0.7, vnoise(xz * 0.09) * 0.65 + vnoise(xz * 0.37 + 5.0) * 0.35);
+          float soft = (m == 4.0 || m == 8.0) ? 0.12 : 1.0;
+          wet = uWet * (m == 3.0 ? 1.0 : soft * mix(0.4, 1.0, puddle));
+          vec3 L = lightAt(xz);
+          vec3 lit = c * mix(1.0, 0.55, wet) * (NIGHT_AMB + L * 1.6);
+          lit += L * wet * 0.3;
+          // Mirror images of the lights in the wet, wobbling with the rain.
+          vec2 wob = vec2((vnoise(xz * vec2(2.2, 0.5) + vec2(0.0, uTime * 1.3)) - 0.5) * 0.7, 0.0);
+          lit += glintAt(xz + wob) * wet * (0.35 + 0.65 * puddle);
+          vec2 rq = xz * 1.25;
+          float raa = 1.0 - smoothstep(0.2, 0.5, length(fwidth(rq)));
+          lit += ripples(rq, uTime) * wet * raa * (vec3(0.05, 0.06, 0.1) + L * 0.6);
+          c = mix(c, lit, uNight);
+          wet *= uNight;
+        }
         ${FOG}
-        gl_FragColor = vec4(c, 1.0);
+        gl_FragColor = vec4(c, 1.0 - wet);
       }
     `,
   });
@@ -599,6 +809,7 @@ export function wireMaterial(): ShaderMaterial {
       uniform float uClip;
       uniform float uSee;
       uniform vec3 uFog;
+      uniform float uNight;
       varying vec3 vWorld;
       void main() {
         if (vWorld.y > uClip) discard;
@@ -607,7 +818,7 @@ export function wireMaterial(): ShaderMaterial {
           vec2 gp = uCam.xz + rd.xz * (uCam.y / max(0.001, -rd.y));
           if (length(gp - uPlayer.xz) < uSee * 0.7) discard;
         }
-        vec3 c = vec3(0.13, 0.13, 0.14);
+        vec3 c = vec3(0.13, 0.13, 0.14) * (1.0 - 0.6 * uNight);
         ${FOG}
         gl_FragColor = vec4(c, 1.0);
       }

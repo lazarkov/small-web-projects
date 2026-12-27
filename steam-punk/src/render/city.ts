@@ -7,7 +7,9 @@ import { PAL } from '../palette';
 import { hash1, pointInRing, ringArea, rng } from '../util';
 import { GeoBuilder, GMAT, INTERIOR, SURF, type Chunk } from './geo-builder';
 import { buildLandmarks, landmarkStyles, scrambleNode } from './landmarks';
+import { addGlint, addLight } from './lighting';
 import { groundMaterial, solidMaterial } from './materials';
+import { offerFor, WORD_LEN } from './signs';
 import { buildDoors, buildProps } from './props';
 
 const CHUNK = 200;
@@ -203,9 +205,16 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
       }
     }
   }
-  // The Scramble Crossing: the junction nearest the origin gets its famous diagonals.
+  // The Scramble Crossing: the junction nearest the origin gets its famous diagonals, and the glare
+  // of the shopfronts and screens round it (the brightest spot in Shibuya, never a dark plaza).
   const scr = scrambleNode(map, degree);
   if (scr) {
+    const flood = [C('#dfe8ff'), C('#ffc7a0'), C('#ff9ad8'), C('#8fd8ff')];
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2 + 0.3;
+      addLight(scr.x + Math.cos(a) * 24, scr.z + Math.sin(a) * 24, 16, flood[k % 4], 0.38);
+    }
+    addLight(scr.x, scr.z, 22, flood[0], 0.3);
     const g = chunk(scr.x, scr.z).ground;
     g.gmat = GMAT.paint;
     for (const ang of [Math.PI / 4 + 0.15, -Math.PI / 4 + 0.15]) {
@@ -246,7 +255,9 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
   const neonCols = PAL.neon.map(C);
   const accentCols = PAL.facadeAccents.map(C), floorCols = PAL.floors.map(C);
   const brass = C(PAL.brass), brassDark = C('#6b4a22'), steamCol = C('#f4f1ec');
+  const shopLight = C(PAL.night.shop), signBack = C('#1a1820');
   type Edge = { ax: number; az: number; dx: number; dz: number; nx: number; nz: number; len: number };
+  const spots = signSpots();
   const fronts: Edge[] = [];
   const isStreet = (x: number, z: number) => { const c = grid.at(x, z); return c === CELL.road || c === CELL.foot; };
   for (let bi = 0; bi < map.buildings.length; bi++) {
@@ -283,6 +294,8 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
     if (lm?.roof) roof = lm.roof;
     const shopOK = !b.out && !houseLike && b.kind !== BK.shrine && b.kind !== BK.school
       && (b.kind === BK.commercial || b.kind === BK.station || bz > 0.05 || (b.h > 12 && s2 < 0.5));
+    // What it sells, if anything: drives every sign on it.
+    const offer = shopOK || b.entry ? offerFor(b, hash1(bi * 71 + 9)) : -1;
     const g = chunk(b.cx, b.cz).solid;
     const R0 = rng(bi * 17 + 5);
     const ccw = ringArea(r) > 0;
@@ -292,6 +305,7 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
     const flatRoof = !(houseLike && n === 4) && b.kind !== BK.shrine && !lm?.bare;
     const wallTop = flatRoof ? b.h + 0.9 : b.h;
     fronts.length = 0;
+    let signs = 0;
     let longest: Edge | null = null;
     let u = 0;
     for (let i = 0; i < n; i++) {
@@ -309,9 +323,46 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
       let surf: number = tower ? SURF.glass : houseLike ? SURF.house : front && shopOK ? SURF.shop : SURF.wall;
       if (b.kind === BK.shrine) surf = SURF.plain;
       if (lm?.surf !== undefined) surf = lm.surf;
-      const hEnc = surf === SURF.wall && front ? b.h + 1000 : b.h;
-      g.wall(ax, az, bx, bz2, y0, wallTop, nx, nz, base, u, u + len, hEnc, surf + s * 0.98);
-      if (surf === SURF.shop && front && len > 3.2 && y0 === 0) awnings(g, e, R0);
+      const hEnc = (surf === SURF.wall && front ? b.h + 1000 : b.h) + 2000 * (offer + 1);
+      // u runs left to right as you face the wall, so shop names read the right way round.
+      const ltr = dx * nz - dz * nx >= 0;
+      g.wall(ax, az, bx, bz2, y0, wallTop, nx, nz, base, ltr ? u : -u, ltr ? u + len : -u - len, hEnc, surf + s * 0.98);
+      if (surf === SURF.shop && front && len > 3.2 && y0 === 0) {
+        awnings(g, e, R0);
+        // Fronts the camera looks at get a sign tipped back over the pavement, readable from above.
+        if (offer >= 0 && nz > 0.55 && len > 4.5 && b.h > 5 && signs < 2) {
+          // Big letters or none: a frontage too short for the word gets the pictogram alone.
+          const word = offer * 3 + (signs === 0 ? 0 : 1 + Math.floor(hash1(bi * 7 + i) * 2));
+          let cs = Math.min(1.7, 1.25 + hash1(bi * 3 + i) * 0.45, (len - 1) / (WORD_LEN[word] + 0.3));
+          const pict = cs < 1.1;
+          if (pict) cs = Math.min(2.2, len - 1);
+          const cells = pict ? 1 : WORD_LEN[word];
+          const w = cs * (cells + 0.3), h = cs / 0.76, lean = 0.95;
+          const tt = Math.min(len - w / 2 - 0.3, Math.max(w / 2 + 0.3, len * (0.3 + hash1(bi * 5 + i) * 0.4)));
+          const out = Math.sin(lean) * h + 0.05;
+          const sx = ax + dx * tt + nx * out, sz = az + dz * tt + nz * out;
+          // It must hang over open street along its whole width, not into the building next door.
+          // OSM splits a straight frontage into several edges, and maps many buildings twice (outline and
+          // parts): keep every sign clear of the others, or two in one plane flicker into noise.
+          const free = [-0.5, 0, 0.5].every((f) => [0, Math.max(0, out - 0.6)].every((o) =>
+            grid.at(sx + nz * w * f - nx * o, sz - nx * w * f - nz * o) !== CELL.building))
+            && spots.clear(sx, sz, w);
+          if (free) {
+            signs++;
+            spots.add(sx, sz, w);
+            const seed = hash1(bi * 67 + i) * 0.98;
+            g.tiltSign(sx, sz, 4.0, w, h, lean, signBack, pict ? offer * 3 + 256 : word, SURF.sign + seed, nx, nz);
+            const nc = neonCols[neonIndex(seed)];
+            addLight(sx + nx * 1.5, sz + nz * 1.5, 5.5, nc, 0.55);
+            addGlint(sx, sz, 4.4, w * Math.abs(nz) + 0.5, nc, 1.6);
+          }
+        }
+        // Lit shopfronts spill warm light over the pavement.
+        for (let t = 2; t < len - 1; t += 5) {
+          addLight(ax + dx * t + nx * 2.4, az + dz * t + nz * 2.4, 4.8, shopLight, 0.4);
+          addGlint(ax + dx * t + nx * 0.3, az + dz * t + nz * 0.3, 3.4, Math.min(4, len) * Math.abs(nz) + 0.6, shopLight, 0.9);
+        }
+      }
       u += len;
     }
     // Roof: pitched on small houses, flat concrete slabs elsewhere.
@@ -384,44 +435,61 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
       }
     }
     if (houseLike || b.kind === BK.shrine || b.kind === BK.school || lm?.bare) continue;
-    // Busy streets: vertical sign towers, facade billboards, rooftop billboards.
+    // Night neon seen from above: tubes along the parapets over the street, and word signs on the
+    // roof, leaning back to face the camera.
+    if (shopOK && !b.out && flatRoof && b.h > 6 && hash1(bi * 41 + 7) < 0.35 + bz * 0.9) {
+      const tc = neonCols[Math.floor(hash1(bi * 43 + 1) * neonCols.length)];
+      for (const e of fronts) {
+        if (e.len < 3) continue;
+        const mx = e.ax + e.dx * e.len / 2 - e.nx * 0.12, mz = e.az + e.dz * e.len / 2 - e.nz * 0.12;
+        g.box(mx, mz, wallTop, wallTop + 0.14, e.len / 2, 0.08, Math.atan2(e.dz, e.dx), tc, SURF.tube + hash1(bi * 47) * 0.98);
+      }
+    }
+    if (offer >= 0 && !b.out && flatRoof && b.h > 7 && b.h < 40 && area > 90 && hash1(bi * 53 + 3) < 0.25 + bz * 0.7) {
+      // The offer's lead word with its pictogram, or now and then the pictogram alone, big.
+      const pict = hash1(bi * 59 + 2) < 0.3;
+      const word = offer * 3;
+      const n = pict ? 1 : WORD_LEN[word];
+      const cs = (pict ? 3 : 1.4) + hash1(bi * 61) * 1.2;
+      const w = cs * (n + 0.3), h = cs / 0.76, lean = 0.85;
+      const depth = Math.sin(lean) * h;
+      for (const oz of [rad * 0.7, rad * 0.35, 0]) {
+        const cx = b.cx, cz = b.cz + oz + depth / 2;
+        if (!(pointInRing(cx - w / 2, cz, r) && pointInRing(cx + w / 2, cz, r) && pointInRing(cx - w / 2, cz - depth, r) && pointInRing(cx + w / 2, cz - depth, r))) continue;
+        const y0 = b.h + 0.9;
+        for (const ox of [-w * 0.4, w * 0.4]) {
+          g.box(cx + ox, cz - 0.1, b.h, y0 + 0.05, 0.07, 0.07, 0, frame);
+          g.box(cx + ox, cz - depth + 0.15, b.h, y0 + Math.cos(lean) * h, 0.07, 0.07, 0, frame);
+        }
+        g.tiltSign(cx, cz, y0, w, h, lean, signBack, word + (pict ? 256 : 0), SURF.sign + hash1(bi * 67 + 5) * 0.98);
+        break;
+      }
+    }
+    // Busy streets: vertical sign towers (flat billboards are gone: seen this steeply they squash into
+    // noise; the tipped-back signs replace them).
     const usable = fronts.filter((e) => e.len > 4);
+    // Blade signs stand out from the wall: only readable on walls seen side-on (east or west).
+    const sideOn = usable.filter((e) => Math.abs(e.nz) < 0.55);
     if (!usable.length || bz <= 0) continue;
     if (b.h > 9 && shopOK) {
       // Narrow zakkyo buildings always carry at least one vertical kanban, like the real side streets.
-      const count = Math.max(Math.min(4, Math.floor(bz * 3.6 + s2 * 1.2)), area < 260 && b.h > 11 && s < 0.75 ? 1 : 0);
-      for (let k = 0; k < count; k++) {
-        const e = usable[k % usable.length];
-        const t = 1 + ((Math.floor(k / usable.length) + 0.5 + (hash1(bi * 5 + k) - 0.5) * 0.6) / Math.ceil(count / usable.length)) * (e.len - 2);
+      // At most two, so the busy streets stay readable.
+      const count = Math.max(Math.min(2, Math.floor(bz * 2.4 + s2 * 0.8)), area < 260 && b.h > 11 && s < 0.75 ? 1 : 0);
+      for (let k = 0; k < (sideOn.length ? count : 0); k++) {
+        const e = sideOn[k % sideOn.length];
+        const t = 1 + ((Math.floor(k / sideOn.length) + 0.5 + (hash1(bi * 5 + k) - 0.5) * 0.6) / Math.ceil(count / sideOn.length)) * (e.len - 2);
         const neon = neonCols[Math.floor(hash1(bi * 5 + k * 3) * neonCols.length)];
         const top = Math.min(b.h - 0.5, 4 + 5 + hash1(bi * 9 + k) * 13);
         if (top < 7) continue;
-        g.box(e.ax + e.dx * t + e.nx * 0.75, e.az + e.dz * t + e.nz * 0.75, 3.9, top, 0.62, 0.17, Math.atan2(e.nz, e.nx), neon, SURF.neon + hash1(bi * 3 + k) * 0.98);
+        const kx = e.ax + e.dx * t + e.nx * 0.75, kz = e.az + e.dz * t + e.nz * 0.75;
+        if (!spots.clear(kx, kz, 1.6)) continue;
+        spots.add(kx, kz, 1.6);
+        g.box(e.ax + e.dx * t + e.nx * 0.75, e.az + e.dz * t + e.nz * 0.75, 3.9, top, 0.62, 0.17, Math.atan2(e.nz, e.nx), neon, SURF.neon + hash1(bi * 3 + k) * 0.98, undefined, top + 1000 * (offer + 1));
+        addLight(e.ax + e.dx * t + e.nx * 2.2, e.az + e.dz * t + e.nz * 2.2, 6, neon, 0.6);
+        addGlint(e.ax + e.dx * t + e.nx * 0.75, e.az + e.dz * t + e.nz * 0.75, (3.9 + top) / 2, 1.3, neon, 2.4);
       }
     }
-    if (bz > 0.2 && b.h > 14 && s2 < bz * 0.8) {
-      const e = usable[Math.floor(s * usable.length)];
-      const w = Math.min(e.len * 0.6, 12);
-      const hgt = Math.min(7, w * (0.5 + s * 0.4));
-      const y0 = 5.5 + s2 * Math.max(0, b.h - hgt - 8);
-      if (w > 3 && y0 + hgt < b.h - 0.5) {
-        const t = e.len * (0.3 + s * 0.4);
-        g.panel(e.ax + e.dx * t + e.nx * 0.06, e.az + e.dz * t + e.nz * 0.06, y0, y0 + hgt, w, e.nx, e.nz, base, SURF.board + hash1(bi * 11) * 0.98);
-      }
-    }
-    if (bz > 0.3 && b.h > 7 && b.h < 42 && area > 140 && R() < 0.35 + bz * 0.2) {
-      const e = usable[0];
-      const w = Math.min(e.len * 0.7, 10);
-      const t = e.len / 2;
-      const cx = e.ax + e.dx * t - e.nx * 1.6, cz = e.az + e.dz * t - e.nz * 1.6;
-      if (w > 3.5 && pointInRing(cx, cz, r)) {
-        const y0 = b.h + 1.3, y1 = y0 + Math.min(4.5, w * 0.45);
-        const ea = Math.atan2(e.dz, e.dx);
-        for (const o of [-w * 0.35, w * 0.35]) g.box(cx + e.dx * o - e.nx * 0.4, cz + e.dz * o - e.nz * 0.4, b.h, y0 + 0.2, 0.1, 0.1, ea, frame);
-        g.box(cx, cz, y0, y1, w / 2 + 0.1, 0.08, ea, frame);
-        g.panel(cx + e.nx * 0.1, cz + e.nz * 0.1, y0 + 0.1, y1 - 0.1, w, e.nx, e.nz, base, SURF.board + hash1(bi * 23) * 0.98);
-      }
-    }
+
   }
 
   stage('buildings');
@@ -430,9 +498,10 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
   const plant = (x: number, z: number, R: () => number, big: number, street: boolean) => {
     const g = chunk(x, z).solid;
     const k = R();
-    const col = treeCols[k < 0.02 ? 4 : street && k < 0.08 ? 5 : Math.floor(R() * 4)];
+    // Lifted from the daylight palette, or the crowns sink to black holes in the night grade.
+    const col = treeCols[k < 0.02 ? 4 : street && k < 0.08 ? 5 : Math.floor(R() * 4)].clone().multiplyScalar(1.8);
     const rad = (1.6 + R() * 1.6) * big;
-    g.blob(x, 3 + R() * 2.5 * big, z, rad, rad * 1.5, col);
+    g.blob(x, 3 + R() * 2.5 * big, z, rad, rad * 1.5, col, SURF.foliage + R() * 0.98);
   };
   const TR = rng(77);
   for (let i = 0; i < map.trees.length; i += 2) {
@@ -491,6 +560,33 @@ export function buildCity(map: CityMap, grid: Grid, degree: Uint8Array): Group {
   for (const m of group.children) m.matrixAutoUpdate = false;
   console.info(`city: ${chunks.size} chunks, ${(tris / 1e6).toFixed(2)}M triangles, ${map.props.length} props (${stages.join(', ')})`);
   return group;
+}
+
+/** Signs placed so far, binned by 16 m cell: clear() says whether a new one of width w fits at (x, z). */
+function signSpots() {
+  const bins = new Map<number, number[]>();
+  const key = (i: number, j: number) => i * 100003 + j;
+  return {
+    clear(x: number, z: number, w: number): boolean {
+      const ci = Math.floor(x / 16), cj = Math.floor(z / 16);
+      for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
+        const b = bins.get(key(i, j));
+        if (b) for (let q = 0; q < b.length; q += 3) if (Math.hypot(b[q] - x, b[q + 1] - z) < (b[q + 2] + w) / 2 + 0.6) return false;
+      }
+      return true;
+    },
+    add(x: number, z: number, w: number): void {
+      const k = key(Math.floor(x / 16), Math.floor(z / 16));
+      let b = bins.get(k);
+      if (!b) bins.set(k, (b = []));
+      b.push(x, z, w);
+    },
+  };
+}
+
+/** The palette entry the shader's neonCol(seed) picks, so a sign's light matches its tubes. */
+function neonIndex(k: number): number {
+  return k < 0.18 ? 0 : k < 0.36 ? 1 : k < 0.52 ? 2 : k < 0.68 ? 3 : k < 0.84 ? 4 : 5;
 }
 
 /** Shop awnings along one street frontage: a few coloured canvas strips over the pavement, 2.55 m up. */

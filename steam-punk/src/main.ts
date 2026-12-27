@@ -21,7 +21,11 @@ import { ArmyRenderer } from './render/army';
 import { buildCity } from './render/city';
 import { Fx } from './render/fx';
 import { Markers } from './render/markers';
+import { Lighting } from './render/lighting';
 import { cityUniforms } from './render/materials';
+import { Post } from './render/post';
+import { Rain } from './render/rain';
+import { signAtlas } from './render/signs';
 import { Hud } from './ui/hud';
 import { Minimap } from './ui/minimap';
 import { ShopMenu } from './ui/shop';
@@ -57,22 +61,36 @@ async function boot(): Promise<void> {
 
   // ?lite: the retry after 3D failed to start - the lightest settings.
   const dpr = LITE ? 1 : Math.min(devicePixelRatio, 1.5);
-  const renderer = new WebGLRenderer({ antialias: !LITE && dpr < 1.25, powerPreference: LITE ? 'low-power' : 'high-performance', stencil: false });
+  // The night look draws through post (bloom, wet reflections, grade); ?lite draws straight to screen.
+  const usePost = !LITE;
+  const renderer = new WebGLRenderer({ antialias: !usePost && !LITE && dpr < 1.25, powerPreference: LITE ? 'low-power' : 'high-performance', stencil: false });
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = LinearSRGBColorSpace;
-  renderer.setClearColor(new Color(PAL.bg));
+  renderer.setClearColor(new Color(PAL.night.bg));
   app.prepend(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost', () => track('webgl_context_lost'));
   renderer.domElement.addEventListener('webglcontextrestored', () => track('webgl_context_restored'));
 
   const scene = new Scene();
-  scene.add(new HemisphereLight('#ffffff', '#8a8478', 2.4));
+  // People, cars and interiors use these; outside at night they are a cool moonlit dim, indoors the
+  // old bright daylight values come back.
+  const hemi = new HemisphereLight('#ffffff', '#8a8478', 2.4);
+  scene.add(hemi);
   const sun = new DirectionalLight('#fff4e8', 1.6);
   sun.position.set(-0.35, 0.8, 0.5);
   scene.add(sun);
+  const setLights = (night: boolean) => {
+    hemi.color.set(night ? '#9aa4ff' : '#ffffff'); hemi.groundColor.set(night ? '#2a1c3a' : '#8a8478'); hemi.intensity = night ? 1.5 : 2.4;
+    sun.color.set(night ? '#b8c4ff' : '#fff4e8'); sun.intensity = night ? 0.7 : 1.6;
+  };
+  setLights(true);
+  cityUniforms.uSigns.value = signAtlas();
   const city = buildCity(map, grid, degree);
   scene.add(city);
+  const lighting = new Lighting();
+  const post = usePost ? new Post(renderer, dpr < 1.25) : null;
+  const rain = new Rain(scene, LITE ? 1500 : 4000);
   screens.loading(0.95, 'STOKING THE BOILERS'); await nextFrame();
 
   // A long lens from high up: little perspective stretch, so nearby rooftops keep their scale.
@@ -96,15 +114,18 @@ async function boot(): Promise<void> {
   minimap.show(false);
   // Interiors live in the same scene, far outside the district; the city is hidden while inside.
   scene.add(game.indoor.root);
-  const bgCity = new Color(PAL.bg), bgIndoor = new Color('#0b0714');
+  const bgCity = new Color(PAL.night.bg), bgIndoor = new Color('#0b0714');
   let wasInside = false;
+  let boltT = 12 + Math.random() * 20, bolt = 99;
   // Door transitions: a black sheet over the canvas, driven by game.fade.
   const fade = document.createElement('div');
   fade.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5';
   app.appendChild(fade);
 
+  fx.onLight = (x, z, hex, radius, life) => lighting.flash(x, z, new Color(hex), radius, life);
   addEventListener('resize', () => {
     renderer.setSize(innerWidth, innerHeight);
+    post?.setSize(innerWidth, innerHeight, renderer.getPixelRatio());
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   });
@@ -303,6 +324,7 @@ async function boot(): Promise<void> {
       wasInside = inside;
       city.visible = !inside;
       renderer.setClearColor(inside ? bgIndoor : bgCity);
+      setLights(!inside);
     }
     fade.style.opacity = game.fade > 0.001 ? game.fade.toFixed(3) : '0';
 
@@ -310,7 +332,7 @@ async function boot(): Promise<void> {
     if (game.phase === 'attract') cityUniforms.uPlayer.value.set(camX, 0, camZ);
     else if (!inside) cityUniforms.uPlayer.value.set(p.car ? p.car.x : p.x, 0, p.car ? p.car.z : p.z);
     cityUniforms.uClip.value = Math.min(camH * 0.6, 52);
-    cityUniforms.uSee.value = p.car ? 20 : 12;
+    cityUniforms.uSee.value = p.car ? 15 : 9;
     cityUniforms.uTime.value = game.time;
 
     actors.update(game.chars, game.cars, p, game.time, game); fx.chars = game.chars;
@@ -318,11 +340,26 @@ async function boot(): Promise<void> {
     fx.pickups(game.pickups, game.time);
     fx.loot(game.progress.gear.loot, QUALITY.map((q) => q.color), inside, game.time);
     markers.update(game, now / 1000);
-    fx.update(dt, renderer.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360)));
+    const pxScale = renderer.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    fx.update(dt, pxScale);
+    rain.visible = !inside;
+    rain.update(game.time, camera.position, camX, camZ, 1 / pxScale);
     const driving = mode === 'play' && p.car && p.car.driver === p;
     const siren = game.cars.some((c) => c.active && c.siren && Math.hypot(c.x - camX, c.z - camZ) < 90);
     sfx.update(driving ? Math.hypot(p.car!.vx, p.car!.vz) : null, siren && mode !== 'paused', mode === 'play');
-    renderer.render(scene, camera);
+    // Lightning every half minute or so: a double flicker over the city, thunder a moment later.
+    if (!inside && mode !== 'paused') {
+      boltT -= dt;
+      if (boltT <= 0) { boltT = 20 + Math.random() * 40; bolt = 0; sfx.thunder(Math.random() < 0.35); }
+    }
+    bolt += dt;
+    const flash = bolt < 0.07 ? 0.9 : bolt < 0.14 ? 0.1 : bolt < 0.22 ? 0.6 : Math.max(0, 0.6 - (bolt - 0.22) * 2.5);
+    cityUniforms.uFlash.value = inside ? 0 : flash;
+    hemi.intensity = inside ? 2.4 : 2.0 + flash * 2.5;
+    sfx.weather(1, inside);
+    if (!inside) lighting.update(renderer, camX, camZ, game.cars, game.time, dt, game.phase === 'attract' ? null : p);
+    if (post) post.render(scene, camera, game.time);
+    else renderer.render(scene, camera);
     if (mode === 'play' || mode === 'paused') { hud.update(game, camera, showFps ? fps : null); minimap.update(game); }
     shopMenu.update(game);
     worldMap.update(game);
@@ -336,6 +373,8 @@ async function boot(): Promise<void> {
   (window as unknown as { game: Game }).game = game;
   // Test menu (` or F9): dev server only, never in a production build.
   if (import.meta.env.DEV) void import('./dev/devmenu').then((m) => m.installDevMenu(game));
+  // Dev: tune the night look live from the console (`look.post.look.uniforms.uBloom.value = 1`).
+  if (import.meta.env.DEV) (window as unknown as { look: unknown }).look = { cityUniforms, post, lighting };
 }
 
 // After a deploy, an open tab may ask for code files that no longer exist (new hashed names): reload once.

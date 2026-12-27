@@ -138,4 +138,16 @@ its Overpass fetcher (`scripts/build-city-geo.mjs`) and its Tokyo tower heights
 metro scale (only 40 m+ towers and arterial roads), so the playable street level is fetched
 separately: every building, street, footpath, park and street tree in the district.
 
+## The night look
+
+The rainy neon night is modelled on [Threejs-Punk](https://github.com/ektogamat/threejs-conference)
+(MIT, (c) 2026 Anderson Mancini and Sunag), rebuilt for WebGL and a camera looking down. Only its
+techniques and tuning are used, none of its models, textures, videos or sounds:
+- `src/render/lighting.ts`: light pools from lamps, signs, shops and cars, plus their reflections, in two top-down textures.
+- `src/render/post.ts`: bloom, wet-street streaks, the grade, edge colour fringing and grain.
+- `src/render/rain.ts`: stateless GPU rain and splash rings.
+- `src/render/signs.ts`: the neon sign atlas: what each building sells, in English words with a pictogram.
+- `src/render/materials.ts`: the night grade, wet puddles and ripples.
+
 Map data (c) OpenStreetMap contributors, ODbL 1.0. Font: Press Start 2P (SIL Open Font License).
+Night look after Threejs-Punk (MIT): full notice in `THIRD_PARTY_LICENSES.md`.

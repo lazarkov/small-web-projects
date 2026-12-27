@@ -24,6 +24,12 @@ export const SURF = {
   floor: 12,
   /** A steam plume over a brass chimney: dithered, rolling with uTime. */
   steam: 13,
+  /** A neon tube (roof edges): flat HDR vertex colour with a slow pulse. */
+  tube: 14,
+  /** A neon word sign: aFac.xy = 0..1 UV, aFac.z = word (+128 when written top to bottom, +256 for the pictogram alone), seed = colour. */
+  sign: 15,
+  /** A tree crown: shaded for the night on its own (leaf grain, lamp light from below, a cool top). */
+  foliage: 16,
 } as const;
 
 /** Interior kinds for SURF.floor (aFac.z). */
@@ -91,7 +97,8 @@ export class GeoBuilder {
   }
 
   /** An oriented box: centre (cx, cz), y0..y1, half sizes (hx along `ang`, hz across), no bottom. */
-  box(cx: number, cz: number, y0: number, y1: number, hx: number, hz: number, ang: number, col: Color, type: number = SURF.plain, top?: Color): void {
+  /** A box on the ground plan; `fz` overrides the walls' aFac.z (default: the top height). */
+  box(cx: number, cz: number, y0: number, y1: number, hx: number, hz: number, ang: number, col: Color, type: number = SURF.plain, top?: Color, fz = y1): void {
     const ca = Math.cos(ang), sa = Math.sin(ang);
     const X = (u: number, v: number) => cx + u * ca - v * sa;
     const Z = (u: number, v: number) => cz + u * sa + v * ca;
@@ -101,7 +108,7 @@ export class GeoBuilder {
       const mu = (u0 + u1) / 2, mv = (v0 + v1) / 2;
       const l = Math.hypot(mu, mv) || 1;
       const nx = (mu * ca - mv * sa) / l, nz = (mu * sa + mv * ca) / l;
-      this.wall(X(u0, v0), Z(u0, v0), X(u1, v1), Z(u1, v1), y0, y1, nx, nz, col, 0, 1, y1, type);
+      this.wall(X(u0, v0), Z(u0, v0), X(u1, v1), Z(u1, v1), y0, y1, nx, nz, col, 0, 1, fz, type);
     }
     this.flat4(cs.map(([u, v]) => X(u, v)), cs.map(([u, v]) => Z(u, v)), y1, top ?? col, type);
   }
@@ -145,13 +152,36 @@ export class GeoBuilder {
     this.tri(a, c, d, nx, 0, nz);
   }
 
+  /**
+   * A sign on legs, leaning back so it faces the camera (which always looks north from the south and
+   * high up): bottom edge centred on (cx, y0, cz), w wide along x, h tall up the lean.
+   */
+  tiltSign(cx: number, cz: number, y0: number, w: number, h: number, lean: number, col: Color, word: number, type: number, fx = 0, fz = 1): void {
+    // Faces (fx, fz) tipped back by `lean` toward the sky; u runs left to right as you face it.
+    const rx = fz, rz = -fx;
+    const cl = Math.cos(lean), sl = Math.sin(lean);
+    const nx = fx * cl, ny = sl, nz = fz * cl;
+    const dy = cl * h, ex = -fx * sl * h, ez = -fz * sl * h;
+    const a = this.vert(cx - rx * w / 2, y0, cz - rz * w / 2, nx, ny, nz, col, 0, 0, word, type);
+    const b = this.vert(cx + rx * w / 2, y0, cz + rz * w / 2, nx, ny, nz, col, 1, 0, word, type);
+    const c = this.vert(cx + rx * w / 2 + ex, y0 + dy, cz + rz * w / 2 + ez, nx, ny, nz, col, 1, 1, word, type);
+    const d = this.vert(cx - rx * w / 2 + ex, y0 + dy, cz - rz * w / 2 + ez, nx, ny, nz, col, 0, 1, word, type);
+    this.tri(a, b, c, nx, ny, nz);
+    this.tri(a, c, d, nx, ny, nz);
+  }
+
   /** A low-poly blob (octahedron stretched), for tree crowns. */
   blob(cx: number, cy: number, cz: number, r: number, h: number, col: Color, type: number = SURF.plain): void {
     const ring: [number, number][] = [];
-    for (let k = 0; k < 6; k++) ring.push([cx + Math.cos((k / 6) * Math.PI * 2) * r, cz + Math.sin((k / 6) * Math.PI * 2) * r]);
+    // Eight lumpy sides (each corner pushed in or out a little), so crowns read round, not hexagonal.
+    const S = 8;
+    for (let k = 0; k < S; k++) {
+      const a = (k / S) * Math.PI * 2, j = 0.86 + 0.26 * (Math.abs(Math.sin(cx * 12.9898 + cz * 78.233 + k * 37.7) * 43758.5453) % 1);
+      ring.push([cx + Math.cos(a) * r * j, cz + Math.sin(a) * r * j]);
+    }
     const dark = _c.copy(col).multiplyScalar(0.82).clone();
-    for (let k = 0; k < 6; k++) {
-      const [ax, az] = ring[k], [bx, bz] = ring[(k + 1) % 6];
+    for (let k = 0; k < S; k++) {
+      const [ax, az] = ring[k], [bx, bz] = ring[(k + 1) % S];
       const mx = (ax + bx) / 2 - cx, mz = (az + bz) / 2 - cz;
       const l = Math.hypot(mx, mz);
       const nx = mx / l, nz = mz / l;

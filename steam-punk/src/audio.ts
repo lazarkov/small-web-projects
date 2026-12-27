@@ -10,6 +10,8 @@ export class Sfx {
   private noise!: AudioBuffer;
   private engine: { osc: OscillatorNode; gain: GainNode; filter: BiquadFilterNode } | null = null;
   private siren: { osc: OscillatorNode; gain: GainNode } | null = null;
+  /** Rain on the street: a looped hiss and patter, muffled indoors. */
+  private rain: { gain: GainNode; filter: BiquadFilterNode } | null = null;
   private musicOn = true;
   /** Indoor ambience (see setIndoor) and its sequencer clock. */
   private amb = 0;
@@ -52,6 +54,27 @@ export class Sfx {
     so.connect(sg).connect(this.sfx);
     so.start();
     this.siren = { osc: so, gain: sg };
+    // Rain: two loops of the noise buffer, a bright hiss and a softer body, through one lowpass that
+    // closes when you go indoors.
+    const rg = ctx.createGain();
+    rg.gain.value = 0;
+    const rf = ctx.createBiquadFilter();
+    rf.type = 'lowpass';
+    rf.frequency.value = 9000;
+    rf.connect(rg).connect(this.sfx);
+    for (const [type, freq, vol] of [['highpass', 2200, 0.5], ['bandpass', 700, 0.9]] as const) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noise;
+      src.loop = true;
+      const f = ctx.createBiquadFilter();
+      f.type = type;
+      f.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.value = vol;
+      src.connect(f).connect(g).connect(rf);
+      src.start(0, Math.random());
+    }
+    this.rain = { gain: rg, filter: rf };
     this.nextBeat = ctx.currentTime + 0.1;
   }
 
@@ -196,6 +219,22 @@ export class Sfx {
         default: this.nextAmb += 1;
       }
     }
+  }
+
+  /** Rain level (0..1) and whether we hear it through walls. */
+  weather(level: number, inside: boolean): void {
+    const c = this.ctx;
+    if (!c || !this.rain) return;
+    this.rain.gain.gain.setTargetAtTime(level * (inside ? 0.05 : 0.11), c.currentTime, 0.4);
+    this.rain.filter.frequency.setTargetAtTime(inside ? 500 : 9000, c.currentTime, 0.3);
+  }
+
+  /** Thunder after a lightning flash: a crack if it is close, then a long low rumble. */
+  thunder(close: boolean): void {
+    const d = close ? 0.05 : 0.6 + Math.random() * 1.4;
+    if (close) this.burst(0.35, 3000, 0.35, 1, d, 400);
+    this.burst(3.2, 380, close ? 0.7 : 0.45, 1, d + 0.1, 60);
+    this.burst(2.4, 160, 0.5, 2, d + 0.5, 40);
   }
 
   /** Per-frame: engine pitch, siren on or off, and the music sequencer. */

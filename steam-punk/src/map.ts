@@ -1,3 +1,5 @@
+import { ringArea } from './util';
+
 /**
  * The district as scripts/build-map.mjs writes it (public/data/shibuya.json), decoded into metres.
  * Frame: 1 unit = 1 m, x east, z south, y up, origin at the Scramble Crossing.
@@ -92,7 +94,7 @@ export async function loadMap(url: string, onProgress?: (f: number) => void): Pr
     text = new TextDecoder().decode(all);
   } else text = await res.text();
   const j = JSON.parse(text);
-  return {
+  return tidy({
     extent: j.extent,
     buildings: j.buildings.map((b: { p: number[]; h: number; k: number; n?: string; c?: string; rc?: string; l?: number; mh?: number; ho?: number[][]; e?: [number, number, number, number, string] }) => {
       const r = ring(b.p);
@@ -127,7 +129,31 @@ export async function loadMap(url: string, onProgress?: (f: number) => void): Pr
       roads: (j.scenery?.r ?? []).map((r: { p: number[]; w: number; c: number }) => ({ pts: ring(r.p), w: r.w / 10, cls: r.c })),
       rail: (j.scenery?.rl ?? []).map(ring),
     },
-  };
+  });
+}
+
+/** Towers above this are squashed toward it: the camera sits ~80-100 m up, so anything taller is cut off. */
+const TALL = 30, MAX_H = 44;
+export const squash = (h: number) => (h <= TALL ? h : Math.min(MAX_H, TALL + (h - TALL) * 0.3));
+
+/**
+ * A lifted building small and thin enough to be a bridge or a deck: the ground under it stays open.
+ * Bigger ones (the station over Meiji-dori, towers on stilts) are solid except where a street runs
+ * under them, so you only pass through them along a road, like an underpass.
+ */
+export const isBridge = (b: Building) => !!b.minH && b.minH > 2.5 && Math.abs(ringArea(b.ring)) <= 600 && b.h - b.minH <= 12;
+
+/**
+ * Makes the city play the way it looks: towers are squashed under the camera's cut height so their
+ * roofs, signs and lights stay on screen instead of being sliced off into dark caps.
+ */
+function tidy(m: CityMap): CityMap {
+  for (const b of m.buildings) {
+    if (b.minH) b.minH = squash(b.minH);
+    b.h = squash(b.h);
+  }
+  for (const b of m.scenery.buildings) b.h = squash(b.h);
+  return m;
 }
 
 /** Roads cars use: everything but footpaths, steps and the elevated expressway. */

@@ -1,15 +1,17 @@
 import { BufferAttribute, BufferGeometry, Color, LineSegments } from 'three';
 
-import { type Grid } from '../grid';
+import { CELL, type Grid } from '../grid';
 import { ENTRY, PROP, RC, type CityMap } from '../map';
+import { PAL } from '../palette';
 import { hash1 } from '../util';
 import { GMAT, SURF, type ChunkAt, type GeoBuilder } from './geo-builder';
 import { torii } from './landmarks';
+import { addGlint, addLight } from './lighting';
 import { wireMaterial } from './materials';
 
 const C = (h: string) => new Color(h);
 const COL = {
-  galv: C('#8f9292'), housing: C('#6e7274'), lampPole: C('#5d6166'), lampHead: C('#fff1c9'),
+  galv: C('#8f9292'), housing: C('#6e7274'), lampPole: C('#5d6166'), lampHead: C('#ffd08a'),
   concrete: C('#a3a199'), guard: C('#d9b12a'), transformer: C('#9aa1a5'), arm: C('#6b6e70'),
   vendFront: C('#eaf6ff'), vendStrip: C('#9fdcff'), vendSlot: C('#26282b'),
   wood: C('#87674a'), shelterRoof: C('#d6d9db'), shelterGlass: C('#8fa7ab'), busSign: C('#f1f1ec'),
@@ -18,6 +20,7 @@ const COL = {
   bollard: C('#5b5e62'), bollardY: C('#d6b02c'), zebra: C('#f0efe8'), frame: C('#2f3236'), dark: C('#15171a'),
   green: C('#2ad6a0'), amber: C('#ffb020'), red: C('#ff2a2a'), canopy: C('#c9ccce'), stationSign: C('#f2f5f7'),
 };
+const LAMP = C(PAL.night.lamp), LAMP_LED = C(PAL.night.lampCool), VEND_LIGHT = C(PAL.night.vend);
 const VEND = ['#eeeeea', '#eeeeea', '#c41f2a', '#c41f2a', '#1f4c9c', '#202124', '#2d7a4a', '#e86a1e', '#d9d9d4'].map(C);
 const BIKES = ['#b8bcc0', '#1c1d20', '#eeeeea', '#9a2a2a', '#2a4a7a', '#7a7a70', '#d0c090'].map(C);
 const BINS = ['#3f6fb0', '#3d7d56', '#6b6f73'].map(C);
@@ -60,11 +63,9 @@ export function buildProps(map: CityMap, grid: Grid, degree: Uint8Array, chunk: 
         g.box(x + fx * 0.15, z + fz * 0.15, 2.3, 2.9, 0.1, 0.17, p.angle, COL.housing);
         break;
       }
-      case PROP.lamp: {
-        g.box(x, z, 0, 7, 0.08, 0.08, p.angle, COL.lampPole);
-        g.box(x + fx * 0.75, z + fz * 0.75, 6.8, 6.95, 0.75, 0.12, p.angle, COL.lampHead, SURF.glow);
+      case PROP.lamp:
+        lamp(g, x, z, fx, fz, p.angle, h);
         break;
-      }
       case PROP.pole: {
         g.box(x, z, 0, 1.8, 0.17, 0.17, p.angle + Math.PI / 4, COL.guard);
         g.cyl(x, z, 1.8, 10, 0.16, 6, COL.concrete, SURF.plain, undefined, 0.12, false);
@@ -78,6 +79,8 @@ export function buildProps(map: CityMap, grid: Grid, degree: Uint8Array, chunk: 
         g.panel(x + fx * 0.39, z + fz * 0.39, 0.98, 1.72, 0.8, fx, fz, COL.vendFront, SURF.glow);
         g.panel(x + fx * 0.39, z + fz * 0.39, 0.82, 0.92, 0.8, fx, fz, COL.vendStrip, SURF.glow);
         g.panel(x + fx * 0.39, z + fz * 0.39, 0.12, 0.42, 0.6, fx, fz, COL.vendSlot, SURF.plain);
+        addLight(x + fx * 1.3, z + fz * 1.3, 3.2, VEND_LIGHT, 0.9);
+        addGlint(x + fx * 0.4, z + fz * 0.4, 1.4, 0.9, VEND_LIGHT, 1.4);
         break;
       }
       case PROP.bench:
@@ -140,9 +143,76 @@ export function buildProps(map: CityMap, grid: Grid, degree: Uint8Array, chunk: 
     }
   }
 
+  streetLamps(map, grid, chunk);
+
   // ---------------------------------------------------------------- utility poles and wires
   const wires = poleWires(map, grid, poles, chunk);
   return wires;
+}
+
+/** A street lamp: pole, head over the kerb facing (fx, fz), and its pool of light. */
+function lamp(g: GeoBuilder, x: number, z: number, fx: number, fz: number, angle: number, h: number): void {
+  g.box(x, z, 0, 7, 0.08, 0.08, angle, COL.lampPole);
+  g.box(x + fx * 0.75, z + fz * 0.75, 6.8, 6.95, 0.75, 0.12, angle, COL.lampHead, SURF.glow);
+  // Gas-amber sodium on most streets, the odd cold LED.
+  addLight(x + fx * 1.2, z + fz * 1.2, 9.5, h < 0.8 ? LAMP : LAMP_LED, 0.95);
+  addGlint(x + fx * 0.75, z + fz * 0.75, 6.9, 1.1, h < 0.8 ? LAMP : LAMP_LED, 2.2);
+}
+
+/**
+ * OSM maps only some of the street lamps, so whole streets (most of central Shibuya) were dark. Fill in
+ * lamps along every street with none mapped nearby: both kerbs, staggered, on wide roads, one side on
+ * narrow ones, never on the carriageway or inside a building.
+ */
+function streetLamps(map: CityMap, grid: Grid, chunk: ChunkAt): void {
+  // Spacing check against lamps already standing: a bin of points per 16 m cell.
+  const cell = 16;
+  const bins = new Map<number, number[]>();
+  const key = (i: number, j: number) => i * 100003 + j;
+  const add = (x: number, z: number) => {
+    const kk = key(Math.floor(x / cell), Math.floor(z / cell));
+    let b = bins.get(kk);
+    if (!b) bins.set(kk, (b = []));
+    b.push(x, z);
+  };
+  const near = (x: number, z: number, d: number) => {
+    const ci = Math.floor(x / cell), cj = Math.floor(z / cell);
+    for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
+      const b = bins.get(key(i, j));
+      if (b) for (let q = 0; q < b.length; q += 2) if (Math.hypot(b[q] - x, b[q + 1] - z) < d) return true;
+    }
+    return false;
+  };
+  for (const p of map.props) if (p.kind === PROP.lamp) add(p.x, p.z);
+  const V = map.verts;
+  let k = 0;
+  for (const r of map.roads) {
+    if (r.elevated || r.cls > RC.service || r.w < 3.5) continue;
+    const wide = r.w >= 9;
+    const every = wide ? 22 : 26;
+    let acc = every * 0.5, side = 1;
+    for (let i = 0; i + 1 < r.v.length; i++) {
+      const ax = V[r.v[i] * 2], az = V[r.v[i] * 2 + 1], bx = V[r.v[i + 1] * 2], bz = V[r.v[i + 1] * 2 + 1];
+      const len = Math.hypot(bx - ax, bz - az);
+      if (len < 0.5) continue;
+      const dx = (bx - ax) / len, dz = (bz - az) / len;
+      for (; acc < len; acc += every) {
+        for (const sd of wide ? [side, -side] : [side]) {
+          const o = r.w / 2 + 1.1;
+          const x = ax + dx * acc - dz * o * sd, z = az + dz * acc + dx * o * sd;
+          const c = grid.at(x, z);
+          if (c !== CELL.foot && c !== CELL.ground && c !== CELL.park) continue;
+          if (near(x, z, every * 0.6)) continue;
+          // The head reaches back over the street.
+          const fx = dz * sd, fz = -dx * sd;
+          add(x, z);
+          lamp(chunk(x, z).solid, x, z, fx, fz, Math.atan2(fz, fx), hash1(++k * 13 + 5));
+        }
+        side = -side;
+      }
+      acc -= len;
+    }
+  }
 }
 
 function poleWires(map: CityMap, grid: Grid, poles: number[], chunk: ChunkAt): LineSegments | null {

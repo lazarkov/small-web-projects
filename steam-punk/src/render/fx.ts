@@ -123,8 +123,13 @@ export class Fx {
     for (const m of [this.bags, this.beams]) { m.count = 0; m.frustumCulled = false; scene.add(m); }
   }
 
+  /** Gunfire and explosions light up the street (main.ts hands these to the light pass). */
+  onLight: ((x: number, z: number, hex: string, radius: number, life: number) => void) | null = null;
+
   /** Spawn n particles of a kind at (x, y, z). */
   emit(kind: number, x: number, y: number, z: number, n = 1, spread = 0.3, col?: string): void {
+    if (kind === PFX.flash) this.onLight?.(x, z, '#ffd88a', 7, 0.1);
+    else if (kind === PFX.fire && n >= 20) this.onLight?.(x, z, '#ff8a3a', 6 + spread * 3, 0.9);
     for (let k = 0; k < n; k++) {
       const i = this.next;
       this.next = (this.next + 1) % MAX_P;
