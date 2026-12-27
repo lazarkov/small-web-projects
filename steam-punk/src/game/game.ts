@@ -175,13 +175,40 @@ export class Game {
     this.popups.length = 0; this.messages.length = 0;
     for (const p of this.pickups) p.active = p.temp === 0;
     this.progress.missions.cancel(); this.progress.onRespawn();
-    this.respawnPlayer(5, 50, false);
+    // A different corner of the city every run.
+    const st = this.randomStart();
+    this.respawnPlayer(st.x, st.z, false, true);
     this.phase = 'play';
     this.populate();
-    this.msg('WELCOME TO SHIBUYA', PAL.neon[1], true);
+    this.msg(`WELCOME TO ${st.name}`, PAL.neon[1], true);
   }
 
-  private respawnPlayer(x: number, z: number, keepWeapons: boolean): void {
+  /**
+   * Where a new run begins: a random named neighbourhood inside the map (not on its fenced edge), then a
+   * random ordinary street there - no footpaths or steps, not walled in, not gang turf, not inside a
+   * wall. Falls back to the Scramble if nothing fits.
+   */
+  private randomStart(): { x: number; z: number; name: string } {
+    const [x0, z0, x1, z1] = this.map.extent;
+    const mx = (x1 - x0) * 0.12, mz = (z1 - z0) * 0.12;
+    const inside = (x: number, z: number) => x > x0 + mx && x < x1 - mx && z > z0 + mz && z < z1 - mz;
+    const areas = this.map.districts.filter((d) => inside(d.x, d.z));
+    const g = this.walk;
+    for (let tries = 0; tries < 40 && areas.length; tries++) {
+      const d = areas[Math.floor(rand() * areas.length)];
+      const edges = g.near(d.x, d.z, 0, 70, this.scratch).filter((e) => g.cls[e] < RC.foot && g.len[e] > 8);
+      for (let k = 0; k < 6 && edges.length; k++) {
+        const e = edges[Math.floor(rand() * edges.length)];
+        if (walled(this, e)) continue;
+        const [x, z] = this.sidewalkPoint(e, 0.25 + rand() * 0.5, rand() < 0.5 ? 1 : -1);
+        if (!inside(x, z) || this.turfAt(x, z) >= 0 || this.cityGrid.blocked(x, z, 0.4)) continue;
+        return { x, z, name: d.name };
+      }
+    }
+    return { x: 5, z: 50, name: 'SHIBUYA' };
+  }
+
+  private respawnPlayer(x: number, z: number, keepWeapons: boolean, exact = false): void {
     const p = this.player;
     this.progress.recompute(); // the avatar's hidden physique may have changed
     Object.assign(p, blankChar(0));
@@ -189,7 +216,7 @@ export class Game {
     p.kind = KIND.player;
     p.hp = this.progress.stats.maxHp;
     applyAvatar(p, this.avatar);
-    const e = this.walk.closest(x, z);
+    const e = exact ? -1 : this.walk.closest(x, z);
     if (e >= 0) {
       const [sx, sz] = this.sidewalkPoint(e, 0.5, 1);
       p.x = sx; p.z = sz;
