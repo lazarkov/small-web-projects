@@ -1,4 +1,5 @@
 import { MOVES } from '../game/combo';
+import { gaitPose, newPose } from '../game/gait';
 import {
   BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DynamicDrawUsage, Euler,
   InstancedMesh, Matrix4, MeshBasicMaterial, MeshLambertMaterial, OctahedronGeometry, RingGeometry, Scene, Vector3, type Material,
@@ -51,6 +52,7 @@ const SHAPES: Record<number, Shape> = {
 /** Hostiles closer than this get a ground ring and a floating diamond. */
 const THREAT_R = 40;
 
+const POSE = newPose();
 const _m = new Matrix4();
 const _base = new Matrix4();
 const _up = new Matrix4();
@@ -262,23 +264,16 @@ export class ActorRenderer {
       const flags = staff ? 0 : lookFlags(c);
       const H = lookHeight(c), B = lookBuild(c);
       const speed = Math.hypot(c.vx, c.vz);
-      const moving = !lying && speed > 0.3;
-      const running = speed > 3;
       const elder = outfit === OUTFIT.elder;
 
-      // Walk cycle: stride grows with speed; the body bobs, leans into a run and the shoulders
-      // counter-rotate against the hips.
-      // Hip swing about +-25 degrees walking, +-45 running; arms swing opposite and less.
-      const go = moving ? Math.min(1, speed / 1.4) : 0;
-      let amp = go * (running ? 0.62 : 0.42);
-      if (elder) amp *= 0.6;
-      const s = Math.sin(c.anim), co = Math.cos(c.anim);
-      const sw = s * amp;
-      const armAmp = go * (running ? 0.26 + Math.min(1, (speed - 3) / 4) * 0.22 : 0.26) * (elder ? 0.5 : 1);
-      // The body is highest as the legs pass each other, lowest as a heel strikes.
-      const bob = moving ? (Math.abs(co) - 0.5) * (running ? 0.07 : 0.025) : 0;
-      const lean = (running ? 0.16 : moving ? 0.04 : 0) + (elder ? 0.28 : 0);
-      let twist = s * go * (running ? 0.14 : 0.08);
+      // Gait (game/gait.ts): planted feet reached by leg IK, the pelvis riding over the stance leg,
+      // walk blending into a jog and a run with speed, arms swinging against the legs.
+      const sx = (1 + (B - 1) * 0.45) * PEOPLE;
+      const g = gaitPose(POSE, c.anim, lying ? 0 : speed, sx, elder ? 1 : 0, c.id);
+      const sw = g.hip[1];
+      const bob = g.drop, sway = g.sway;
+      const lean = g.lean + (elder ? 0.28 : 0);
+      let twist = g.twist;
       // Bare-handed combo moves (player): 0..1 through the strike.
       const mv = !lying && c.attackT > 0 ? c.move : 0;
       const mu = mv ? 1 - c.attackT / MOVES[mv - 1].cd : 0;
@@ -299,7 +294,7 @@ export class ActorRenderer {
       else if (mv === 5) _base.multiply(_part.makeRotationY(-mu * Math.PI * 2)); // a full turn
       else if (mv === 6) _base.multiply(_part.makeTranslation(0, Math.sin(mu * Math.PI) * 0.35, 0)); // hop into it
       _base.multiply(_part.makeScale((1 + (B - 1) * 0.45) * PEOPLE, H * PEOPLE, B * PEOPLE));
-      if (bob) _base.multiply(_part.makeTranslation(0, bob, 0));
+      if (bob || sway) _base.multiply(_part.makeTranslation(0, bob, sway));
       // Upper body pivots at the hips.
       _up.copy(_base);
       if (!lying && (lean || twist)) {
@@ -334,14 +329,13 @@ export class ActorRenderer {
       const baggy = outfit === OUTFIT.biker ? 1.3 : outfit === OUTFIT.yakuza ? 1.08 : 1;
       for (const side of [-1, 1]) {
         // Kicks: the right leg comes up to the front (front kick) or out level (roundhouse, spin).
-        const legZ = kick && side === 1 ? (mv === 3 ? 1.45 : 1.55) * ext : sw * side;
-        const legX = kick && side === 1 && mv !== 3 ? -0.5 * ext : 0;
+        const li = side === 1 ? 1 : 0;
+        const kicking = kick && side === 1;
+        const legZ = kicking ? (mv === 3 ? 1.45 : 1.55) * ext : lying ? 0 : g.hip[li];
+        const legX = kicking && mv !== 3 ? -0.5 * ext : 0;
         _m.copy(_base).multiply(_part.makeTranslation(0, 0.82, side * 0.09)).multiply(_q4(legX, 0, legZ));
-        // Knee: the shin trails behind on the back swing (more when running), straight on a kick.
-        // Knee: the swing leg folds as it comes through under the body (peak flexion mid-swing), the
-        // stance leg stays nearly straight; deeper when running.
-        const swingPhase = Math.max(0, side * co);
-        const knee = lying || (kick && side === 1) ? 0 : -(0.06 + (moving ? go * (running ? 1.15 : 0.85) * swingPhase ** 1.5 + (running ? 0.15 : 0) : 0));
+        // Knee from the IK (the swing leg folds, the stance leg nearly straight); straight on a kick.
+        const knee = lying || kicking ? 0 : Math.min(-0.04, g.knee[li]);
         _t.copy(_m).multiply(_part.makeTranslation(0, -0.4, 0)).multiply(_q4(0, 0, knee));
         if (baggy !== 1) { _m.multiply(_part.makeScale(baggy, 1, baggy)); _t.multiply(_part.makeScale(baggy, 1, baggy)); }
         const legCol = flash ? shirt : c.pants;
@@ -363,8 +357,12 @@ export class ActorRenderer {
       const gripX = longGun ? 0.2 : 0.4, gripY = longGun ? 1.16 : 1.24, gripZ = longGun ? 0.07 : 0.03;
       const parasol = (flags & FLAG.parasol) !== 0 && !lying && !c.hostile;
       for (const side of [-1, 1]) {
-        let rz = -s * side * armAmp + (moving ? 0.04 : 0);
+        const ai = side === 1 ? 1 : 0;
+        let rz = lying ? 0 : g.arm[ai] + 0.04 * g.run;
         let yaw = 0, ikElbow = -1;
+        const free = !mv && !twoHand && !(side === 1 && (aiming || punching || parasol || ranged));
+        // Running, the hands swing in towards the chest on the way forward.
+        if (free && !lying) yaw = side * g.inward * Math.max(0, Math.sin(rz) * 1.6);
         if (twoHand) {
           const tx = side === 1 ? gripX : gripX + (longGun ? 0.24 : -0.02);
           const ty = side === 1 ? gripY : gripY + 0.02, tz = side === 1 ? gripZ : gripZ - (longGun ? 0.04 : 0.05);
@@ -387,7 +385,7 @@ export class ActorRenderer {
         }
         _arm.copy(_up).multiply(_part.makeTranslation(0, 1.38, side * 0.26)).multiply(_q4(0, yaw, rz));
         // Elbow: a natural bend at rest and walking, straight when punching or aiming, fists up in a guard.
-        let elbow = 0.18 + (moving ? (running ? 1.05 + 0.12 * Math.max(0, s * side) : 0.25 + 0.15 * Math.max(0, -s * side)) : 0);
+        let elbow = g.elbow[ai];
         if (lying) elbow = 0.1;
         else if (mv) elbow = (mv === 1 && side === -1) || (mv === 2 && side === 1) ? 0.15 * (1 - ext) : mv === 6 && side === 1 ? 0.5 : 1.9;
         else if (twoHand) elbow = ikElbow;
@@ -486,7 +484,7 @@ export class ActorRenderer {
           this.bit(U, 0.152, 1.1, -0.07, 0.02, 0.6, 0.05, BIKER_TRIM);
           this.bit(U, -0.12, 1.15, 0, 0.1, 0.12, 0.2, 0x1a1a1a); // sash knot / embroidery at the back
           this.bit(U, 0, 1.64, 0, 0.27, 0.06, 0.25, band); // hachimaki
-          this.bit(U, -0.22, 1.6 - Math.abs(s) * 0.04, 0.05, 0.14, 0.04, 0.05, band); // its tails
+          this.bit(U, -0.22, 1.6 - Math.abs(g.drop) * 0.6, 0.05, 0.14, 0.04, 0.05, band); // its tails
           break;
         }
         case OUTFIT.sailor:

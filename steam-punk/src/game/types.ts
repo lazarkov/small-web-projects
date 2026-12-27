@@ -8,7 +8,7 @@ export const isLaw = (kind: number): boolean => kind === KIND.cop || kind === KI
  * Walk-cycle phase per second at a given speed (radians, one full cycle = two steps). Longer, slower
  * strides the faster you go, like a person: about 0.9 cycles/s at a stroll, 1.4 at a sprint.
  */
-export const strideRate = (speed: number): number => (speed * 7.1) / (1 + speed * 0.77);
+export { strideRate } from './gait';
 
 /** What a character is doing. */
 export const ST = { walk: 0, flee: 1, chase: 2, down: 3, dead: 4, inCar: 5, idle: 6, enter: 7 } as const;

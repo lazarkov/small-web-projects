@@ -149,5 +149,14 @@ techniques and tuning are used, none of its models, textures, videos or sounds:
 - `src/render/signs.ts`: the neon sign atlas: what each building sells, in English words with a pictogram.
 - `src/render/materials.ts`: the night grade, wet puddles and ripples.
 
+## How people move
+
+`src/game/gait.ts` gives the walk, jog and run, modelled on
+[three-procedural-locomotion](https://github.com/PabloMesquida/three-procedural-locomotion) (MIT, (c) 2026
+Pablo Mesquida), whose gait is tuned against motion capture. Each foot has its own phase and stays
+planted on the ground while the body passes over it, the legs reaching it by two-bone IK. The pelvis
+rides over the stance leg, the arms swing against the legs, and above about 2 m/s the walk blends into
+a jog with a flight phase, then a full run.
+
 Map data (c) OpenStreetMap contributors, ODbL 1.0. Font: Press Start 2P (SIL Open Font License).
-Night look after Threejs-Punk (MIT): full notice in `THIRD_PARTY_LICENSES.md`.
+Night look after Threejs-Punk (MIT) and gait after three-procedural-locomotion (MIT): full notices in `THIRD_PARTY_LICENSES.md`.
