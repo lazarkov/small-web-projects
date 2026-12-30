@@ -3,7 +3,7 @@ import './style.css';
 import { initAnalytics, setScreen, track, trackErrors, watchGame } from './analytics';
 import { versioned } from './versioned';
 import { shareGame, shareNote } from './share';
-import { isWebGLError, LITE, NoWebGL, retryLite, showNo3D, webgl2Works } from './no3d';
+import { isWebGLError, LIGHT_GL, LITE, NoWebGL, retryLite, showNo3D, showPhone, touchOnly, webgl2Works } from './no3d';
 
 import {
   Color, ColorManagement, DirectionalLight, HemisphereLight, LinearSRGBColorSpace, PerspectiveCamera, Scene, WebGLRenderer,
@@ -35,7 +35,7 @@ import { Inventory } from './ui/inventory';
 import { qualifies, saveScore } from './ui/scores';
 import { Screens } from './ui/screens';
 import { CharCreator } from './ui/creator';
-import { applyAvatar, clearAvatar, loadAvatar, saveAvatar, TAUNTS } from './game/avatar';
+import { applyAvatar, clearAvatar, loadAvatar, PRESETS, saveAvatar, TAUNTS } from './game/avatar';
 
 // Colours are authored as display hex values; keep them exactly as written.
 ColorManagement.enabled = false;
@@ -49,7 +49,13 @@ void initAnalytics();
 setScreen('loading');
 
 async function boot(): Promise<void> {
-  const t0 = performance.now();
+  let t0 = performance.now();
+  // Touch only: it needs a keyboard, so say so before downloading the city (unless they have one).
+  if (touchOnly()) {
+    screens.hide();
+    await showPhone({ name: 'STEAM PUNK', image: `${import.meta.env.BASE_URL}og.jpg` });
+    t0 = performance.now();
+  }
   // No 3D at all: say so before downloading the city.
   if (!webgl2Works()) throw new NoWebGL('WebGL 2 unavailable (checked before loading)');
   screens.loading(0, 'LOADING SHIBUYA');
@@ -63,7 +69,14 @@ async function boot(): Promise<void> {
   const dpr = LITE ? 1 : Math.min(devicePixelRatio, 1.5);
   // The night look draws through post (bloom, wet reflections, grade); ?lite draws straight to screen.
   const usePost = !LITE;
-  const renderer = new WebGLRenderer({ antialias: !usePost && !LITE && dpr < 1.25, powerPreference: LITE ? 'low-power' : 'high-performance', stencil: false });
+  let renderer: WebGLRenderer;
+  try {
+    renderer = new WebGLRenderer(LITE ? { ...LIGHT_GL } : { antialias: !usePost && dpr < 1.25, powerPreference: 'high-performance', stencil: false });
+  } catch (err) {
+    // Once more at once with the lightest settings before the reload-and-retry.
+    track('webgl_retry_light', { description: String((err as Error)?.message ?? err).slice(0, 100) });
+    renderer = new WebGLRenderer({ ...LIGHT_GL });
+  }
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = LinearSRGBColorSpace;
@@ -141,15 +154,16 @@ async function boot(): Promise<void> {
   let createFrom: 'title' | 'pause' = 'title';
   let resetArmed = false;
   /** What the title asked for: a new fighter or continuing the saved one (for analytics). */
-  let startKind: 'new' | 'continue' = 'new';
-  type Item = { id: 'resume' | 'new' | 'continue' | 'reset' | 'edit' | 'share' | 'quit'; label: string };
+  let startKind: 'new' | 'quick' | 'continue' = 'new';
+  type Item = { id: 'resume' | 'new' | 'create' | 'continue' | 'reset' | 'edit' | 'share' | 'quit'; label: string };
   let titleSel = 0, pauseSel = 0;
   const titleItems = (): Item[] => {
     const items: Item[] = [];
     if (runActive) items.push({ id: 'resume', label: 'RESUME' });
-    items.push({ id: 'new', label: 'NEW GAME' });
     const saved = loadAvatar();
     if (saved) items.push({ id: 'continue', label: `CONTINUE AS ${saved.name} · LV ${game.progress.level}` });
+    items.push({ id: 'new', label: saved ? 'NEW GAME (RANDOM FIGHTER)' : 'NEW GAME' });
+    items.push({ id: 'create', label: 'CREATE YOUR FIGHTER' });
     items.push({ id: 'reset', label: resetArmed ? 'SURE? ENTER WIPES ALL' : 'RESET PROGRESS' });
     return items;
   };
@@ -191,6 +205,58 @@ async function boot(): Promise<void> {
     if (keepRun) game.phase = 'paused'; else game.attract();
     titleSel = 0; resetArmed = false; showTitle();
   };
+  /** First use of the title menu this visit, and with what. */
+  let titleUsed = false;
+  const titleInput = (method: 'key' | 'click' | 'touch') => {
+    if (titleUsed) return;
+    titleUsed = true;
+    track('title_input', { method });
+  };
+  /** A random ready-made fighter in a random outfit, so a new player is in the game at once. */
+  const quickFighter = () => {
+    const p = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+    const a = { ...p.a };
+    saveAvatar(a);
+    return a;
+  };
+  const pickTitle = (i: number) => {
+    sfx.unlock();
+    const it = titleItems()[i];
+    if (!it) return;
+    if (it.id === 'resume') resume();
+    else if (it.id === 'new') { startKind = 'quick'; game.avatar = quickFighter(); startGame(); }
+    else if (it.id === 'create') { startKind = 'new'; openCreator('title'); }
+    else if (it.id === 'continue') { startKind = 'continue'; game.avatar = loadAvatar() ?? game.avatar; startGame(); }
+    else if (it.id === 'reset') {
+      if (!resetArmed) { resetArmed = true; sfx.denied(); showTitle(); }
+      else {
+        track('progress_reset', { level: game.progress.level });
+        game.progress.reset(); clearAvatar(); resetArmed = false; sfx.explosion();
+        if (runActive) { runActive = false; game.attract(); }
+        titleSel = 0; showTitle();
+      }
+    }
+  };
+  const pickPause = (i: number) => {
+    const id = PAUSE_ITEMS[i]?.id;
+    if (id === 'resume') resume();
+    else if (id === 'edit') openCreator('pause');
+    else if (id === 'share') share(`I'm level ${game.progress.level} in STEAM PUNK, a free top-down Tokyo crime game you play in the browser. Come and play:`, 'pause');
+    else if (id === 'quit') toTitle(true);
+  };
+  const shareScore = () => share(`I scored ${game.score.toLocaleString('en-US')} in STEAM PUNK (level ${game.progress.level}), a free top-down Tokyo crime game. Can you beat it?`, 'game_over');
+  // Mouse and touch on the screens: hover selects, click or tap picks.
+  screens.onPick = (id, pick, how) => {
+    if (mode === 'title' && typeof id === 'number') {
+      if (id !== titleSel) { titleSel = id; resetArmed = resetArmed && pick; sfx.tick(); showTitle(); }
+      if (pick) { titleInput(how); pickTitle(id); }
+    } else if (mode === 'paused' && typeof id === 'number') {
+      if (id !== pauseSel) { pauseSel = id; sfx.tick(); showPause(); }
+      if (pick) pickPause(id);
+    } else if (mode === 'over' && pick) {
+      if (id === 'share') shareScore(); else toTitle(false);
+    }
+  };
   const handleKeys = () => {
     // Not while typing a fighter's name.
     if (mode !== 'create') {
@@ -203,22 +269,9 @@ async function boot(): Promise<void> {
         const items = titleItems();
         const sel = navigate(titleSel, items.length);
         if (sel !== titleSel) { titleSel = sel; resetArmed = false; showTitle(); }
+        if (sel !== titleSel || input.hit('KeyC') || input.hit('Enter', 'Space', 'NumpadEnter')) titleInput('key');
         if (input.hit('KeyC')) { sfx.unlock(); startKind = 'new'; openCreator('title'); break; }
-        if (!input.hit('Enter', 'Space', 'NumpadEnter')) break;
-        sfx.unlock();
-        const it = items[titleSel];
-        if (it.id === 'resume') resume();
-        else if (it.id === 'new') { startKind = 'new'; openCreator('title'); }
-        else if (it.id === 'continue') { startKind = 'continue'; game.avatar = loadAvatar() ?? game.avatar; startGame(); }
-        else if (it.id === 'reset') {
-          if (!resetArmed) { resetArmed = true; sfx.denied(); showTitle(); }
-          else {
-            track('progress_reset', { level: game.progress.level });
-            game.progress.reset(); clearAvatar(); resetArmed = false; sfx.explosion();
-            if (runActive) { runActive = false; game.attract(); }
-            titleSel = 0; showTitle();
-          }
-        }
+        if (input.hit('Enter', 'Space', 'NumpadEnter')) pickTitle(titleSel);
         break;
       }
       case 'create': {
@@ -262,17 +315,11 @@ async function boot(): Promise<void> {
         const sel = navigate(pauseSel, PAUSE_ITEMS.length);
         if (sel !== pauseSel) { pauseSel = sel; showPause(); }
         if (input.hit('KeyP', 'Escape')) { resume(); break; }
-        if (input.hit('Enter', 'Space', 'NumpadEnter')) {
-          const id = PAUSE_ITEMS[pauseSel].id;
-          if (id === 'resume') resume();
-          else if (id === 'edit') openCreator('pause');
-          else if (id === 'share') share(`I'm level ${game.progress.level} in STEAM PUNK, a free top-down Tokyo crime game you play in the browser. Come and play:`, 'pause');
-          else toTitle(true);
-        }
+        if (input.hit('Enter', 'Space', 'NumpadEnter')) pickPause(pauseSel);
         break;
       }
       case 'over':
-        if (input.hit('KeyS')) share(`I scored ${game.score.toLocaleString('en-US')} in STEAM PUNK (level ${game.progress.level}), a free top-down Tokyo crime game. Can you beat it?`, 'game_over');
+        if (input.hit('KeyS')) shareScore();
         if (input.hit('Enter', 'Space', 'NumpadEnter')) toTitle(false);
         break;
     }

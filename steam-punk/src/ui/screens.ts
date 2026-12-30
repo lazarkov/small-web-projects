@@ -21,6 +21,8 @@ const TIPS = [
 const CREDIT = '(C) 2026 STEAM PUNK · MAP DATA (C) OPENSTREETMAP CONTRIBUTORS (ODBL)';
 const RANK_COLORS = [C.yellow, C.pink, C.mint];
 
+interface Spot { x: number; y: number; w: number; h: number; id: number | 'continue' | 'share' }
+
 type Mode =
   | { k: 'none' }
   | { k: 'loading'; frac: number; label: string }
@@ -53,7 +55,30 @@ export class Screens {
     addEventListener('keydown', (e) => { if (e.code === 'KeyR' && !e.repeat && this.mode.k === 'title') this.resetHeld = performance.now(); });
     addEventListener('keyup', (e) => { if (e.code === 'KeyR') this.resetHeld = 0; });
     addEventListener('blur', () => { this.resetHeld = 0; });
+    // Mouse and touch: hovering a menu row selects it, a click or tap picks it; on the game-over
+    // screen a tap anywhere continues.
+    const at = (e: PointerEvent): Spot | null => {
+      const r = this.layer.canvas.getBoundingClientRect();
+      const x = (e.clientX - r.left) / this.layer.k, y = (e.clientY - r.top) / this.layer.k;
+      for (const h of this.spots) if (x >= h.x && y >= h.y && x < h.x + h.w && y < h.y + h.h) return h;
+      return null;
+    };
+    const how = (e: PointerEvent): 'click' | 'touch' => (e.pointerType === 'mouse' ? 'click' : 'touch');
+    this.layer.canvas.addEventListener('pointermove', (e) => {
+      const h = at(e);
+      this.layer.canvas.style.cursor = h ? 'pointer' : '';
+      if (h && typeof h.id === 'number' && e.pointerType === 'mouse') this.onPick?.(h.id, false, 'click');
+    });
+    this.layer.canvas.addEventListener('pointerdown', (e) => {
+      const h = at(e);
+      if (h) { e.preventDefault(); this.onPick?.(h.id, true, how(e)); }
+    });
   }
+
+  /** Clickable spots of the current screen (logical pixels): a menu row index, or a named action. */
+  private spots: Spot[] = [];
+  /** Hover (`pick` false) or click/tap (`pick` true) on a menu row or an action. Set by main.ts. */
+  onPick: ((id: number | 'continue' | 'share', pick: boolean, how: 'click' | 'touch') => void) | null = null;
 
   /** When R went down on the title (0 = not held), and when progress was last wiped. */
   private resetHeld = 0;
@@ -82,6 +107,8 @@ export class Screens {
     this.mode = mode;
     this.root.className = cls;
     this.layer.canvas.style.display = '';
+    this.layer.canvas.style.pointerEvents = mode.k === 'loading' ? 'none' : 'auto';
+    this.layer.canvas.style.touchAction = 'manipulation';
     this.dirty = true;
     this.render();
     if (!this.raf) this.raf = requestAnimationFrame(this.loop);
@@ -121,6 +148,7 @@ export class Screens {
     this.tick = Math.floor(now * 8);
     const c = L.ctx, W = L.w, H = L.h, m = this.mode;
     c.clearRect(0, 0, W, H);
+    this.spots = [];
     const blink = Math.floor(now * 2) % 2 === 0;
     switch (m.k) {
       case 'loading': {
@@ -154,7 +182,7 @@ export class Screens {
         const pw = 246, ph = 14 + CONTROLS.length * 9 + 6;
         const px = Math.round((W - pw) / 2), py = Math.min(H - ph - 16, my + 6);
         this.controlsPanel(c, px, py, pw, ph, false);
-        textC(c, TINY, 'UP/DOWN + ENTER · P OR ESC RESUMES', W / 2, py + ph + 6, C.lilac);
+        textC(c, TINY, 'CLICK OR PRESS ENTER · P OR ESC RESUMES', W / 2, py + ph + 6, C.lilac);
         break;
       }
       case 'over': {
@@ -172,8 +200,10 @@ export class Screens {
         {
           const pw = 158, ph = 14 + 10 * 9 + 6;
           this.scoresPanel(c, Math.round((W - pw) / 2), y, pw, ph, m.scores, m.rank, now);
-          if (blink) textC(c, FONT, 'PRESS ENTER', W / 2, y + ph + 10, C.yellow);
-          textC(c, TINY, 'S: SHARE YOUR SCORE', W / 2, y + ph + 24, C.lilac);
+          if (blink) textC(c, FONT, 'CLICK OR PRESS ENTER', W / 2, y + ph + 10, C.yellow);
+          textC(c, TINY, 'S OR CLICK HERE: SHARE YOUR SCORE', W / 2, y + ph + 24, C.lilac);
+          this.spots.push({ x: W / 2 - 80, y: y + ph + 20, w: 160, h: 12, id: 'share' });
+          this.spots.push({ x: 0, y: 0, w: W, h: H, id: 'continue' });
         }
         break;
       }
@@ -198,7 +228,7 @@ export class Screens {
     }
     const panelH = 14 + 10 * 9 + 6;
     // The biggest logo that still leaves room for the subtitle, the menu, one hint line and the panels.
-    const need = 14 + 16 + items.length * 11 + 12 + panelH + 12;
+    const need = 14 + 16 + items.length * 11 + 12 + 11 + panelH + 12;
     let U = 30;
     while (U > 12 && logo(U).canvas.height - 10 + need > H) U--;
     const lg = logo(U);
@@ -226,7 +256,9 @@ export class Screens {
     c.drawImage(JP.fill(C.pink), sx, y);
     text(c, FONT, sub, sx + JP.w + 8, y + Math.round((JP.h - 8) / 2) + 1, C.cyan);
     y += Math.max(JP.h, 10) + 2;
-    y = this.menu(c, W / 2, y + 1, items, sel, blink) + 4;
+    y = this.menu(c, W / 2, y + 1, items, sel, blink) + 2;
+    textC(c, FONT, 'CLICK OR PRESS ENTER', W / 2, y, blink ? C.yellow : C.lilac);
+    y += 11;
     const rf = this.resetFrac(now);
     if (rf > 0) {
       textC(c, FONT, 'HOLD R: RESET ALL PROGRESS', W / 2, y - 2, '#ff6a6a');
@@ -252,6 +284,7 @@ export class Screens {
     y += 1;
     for (let i = 0; i < items.length; i++) {
       const on = i === sel, w = FONT.width(items[i]), ry = y + i * 11;
+      this.spots.push({ x: Math.round(cx - mw / 2), y: ry - 2, w: mw, h: 11, id: i });
       if (on) {
         c.fillStyle = 'rgba(255,79,216,0.35)'; c.fillRect(Math.round(cx - w / 2) - 14, ry - 2, w + 28, 11);
         if (blink) { text(c, FONT, '>', Math.round(cx - w / 2) - 12, ry, C.yellow); text(c, FONT, '<', Math.round(cx + w / 2) + 4, ry, C.yellow); }

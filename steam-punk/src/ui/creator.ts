@@ -1,6 +1,6 @@
 /**
  * Character creation ("CREATE YOUR FIGHTER"), shown before the first game and from the title with C.
- * Step 1 builds the body on a naked paper doll (the 18+ bits hidden under a shuffling censor mosaic):
+ * Step 1 builds the body on a paper doll in plain underwear:
  * starter, name, sex, height, build, skin, hair, hair colour, eyes, face. Step 2 picks one outfit,
  * worn whole. Keyboard via main.ts (handle), mouse via hit boxes on the layer.
  */
@@ -65,6 +65,14 @@ export class CharCreator {
     this.root.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:16;display:none';
     app.appendChild(this.root);
     this.layer = new PixelLayer(this.root, 'creator-layer');
+    // Pixel layers ignore the pointer by default (style.css); this one takes clicks and taps.
+    this.layer.canvas.style.pointerEvents = 'auto';
+    this.layer.canvas.style.touchAction = 'manipulation';
+    this.layer.canvas.addEventListener('pointermove', (e) => {
+      const r = this.layer.canvas.getBoundingClientRect();
+      const x = (e.clientX - r.left) / this.layer.k, y = (e.clientY - r.top) / this.layer.k;
+      this.layer.canvas.style.cursor = this.hits.some((h) => x >= h.x && y >= h.y && x < h.x + h.w && y < h.y + h.h) ? 'pointer' : '';
+    });
     this.layer.canvas.addEventListener('pointerdown', (e) => {
       if (!this.isOpen) return;
       const r = this.layer.canvas.getBoundingClientRect();
@@ -227,6 +235,13 @@ export class CharCreator {
       textC(c, FONT, tabs[i], x + tw / 2, 28, on ? '#ffffff' : C.dim, 1, null);
       this.hits.push({ x, y: 26, w: tw, h: 11, fn: () => { if (i === 0) this.toStep1(); else this.toStep2(); } });
     }
+    // Buttons for the mouse and touch: back out, shuffle, and start from either page.
+    this.button(c, 6, 25, '< BACK', C.lilac, () => { if (this.step === 2) this.toStep1(); else this.result = 'cancel'; });
+    this.button(c, 6, 41, 'RANDOM', C.mint, () => this.randomize());
+    {
+      const label = this.startLabel.startsWith('BACK') ? 'DONE >' : 'PLAY >', bw = FONT.width(label) + 16;
+      this.button(c, W - bw - 6, 24, label, C.pink, () => { this.result = 'start'; }, true);
+    }
 
     // The stage: spotlight, doll, name plate.
     const stageW = Math.max(130, Math.round(W * 0.4));
@@ -264,9 +279,20 @@ export class CharCreator {
     else this.drawOutfits(c, px, py, pw, ph, blink);
 
     const help = this.step === 1
-      ? 'UP/DOWN PICK · LEFT/RIGHT CHANGE · R RANDOM · ENTER NEXT · ESC TITLE'
-      : 'UP/DOWN OUTFIT, POSE, TAUNT · LEFT/RIGHT CHANGE · R RANDOM · ENTER START · ESC BACK';
+      ? 'CLICK < > TO CHANGE · OR ARROWS, R RANDOM, ENTER NEXT, ESC TITLE'
+      : 'CLICK AN OUTFIT · OR ARROWS, R RANDOM, ENTER START, ESC BACK';
     textC(c, TINY, help, W / 2, H - 9, C.dim);
+  }
+
+  /** A clickable pixel button; `big` gets a hot fill. */
+  private button(c: CanvasRenderingContext2D, x: number, y: number, label: string, col: string, fn: () => void, big = false): void {
+    const w = FONT.width(label) + (big ? 16 : 12), h = big ? 13 : 12;
+    x = Math.round(x);
+    c.fillStyle = INK; c.fillRect(x, y, w, h);
+    c.fillStyle = big ? C.hot : col; c.fillRect(x + 1, y + 1, w - 2, h - 2);
+    c.fillStyle = big ? C.hot : '#22164a'; c.fillRect(x + 2, y + 2, w - 4, h - 4);
+    textC(c, FONT, label, x + w / 2, y + (big ? 3 : 2), big ? '#ffffff' : col, 1, big ? INK : null);
+    this.hits.push({ x: x - 2, y: y - 2, w: w + 4, h: h + 4, fn });
   }
 
   private drawBody(c: CanvasRenderingContext2D, px: number, py: number, pw: number, ph: number, now: number, blink: boolean): void {
@@ -488,14 +514,13 @@ const dollCanvas = canvas(DW, DH), dollOut = canvas(DW, DH);
 let dollKey = '';
 
 /**
- * Front-view pixel doll. Naked (step 1) with a shuffling censor mosaic over the groin, and the chest
- * for female/unspecified bodies; dressed (step 2) in the avatar's outfit. Lit from the top left.
+ * Front-view pixel doll: plain white underwear (and a sports top for female/unspecified bodies) on the
+ * body step, the avatar's outfit on the outfit step. Lit from the top left.
  */
 export function drawDoll(a: Avatar, dressed: boolean, now: number): HTMLCanvasElement {
   const bob = Math.floor(now * 1.6) % 2;
   const blinkEyes = (now % 3.4) < 0.14;
-  const frame = Math.floor(now * 4);
-  const key = `${JSON.stringify(a)}|${dressed}|${bob}|${blinkEyes}|${dressed ? 0 : frame}`;
+  const key = `${JSON.stringify(a)}|${dressed}|${bob}|${blinkEyes}`;
   if (key === dollKey) return dollOut;
   dollKey = key;
   const c = ctx2d(dollCanvas);
@@ -843,7 +868,20 @@ export function drawDoll(a: Avatar, dressed: boolean, now: number): HTMLCanvasEl
     if (o.extras.includes('shades')) { R(cx - 5, ey - 1, 4, 3, '#0a0a10'); R(cx + 1, ey - 1, 4, 3, '#0a0a10'); R(cx - 1, ey - 1, 2, 1, '#0a0a10'); R(cx - 4, ey - 1, 1, 1, '#8a8aa0'); }
   }
 
-  // --- Ink outline around the figure, then the censor mosaic on top.
+  // --- Underwear on the body step: briefs, and a sports top for female/unspecified bodies.
+  if (!dressed) {
+    const uw = '#ecebf3', uD = '#b9b6cc', uL = '#ffffff';
+    for (let y = hipY - 3; y <= crotch + 5; y++) legRow(y, uw, 0.6, uL, uD);
+    R(cx - halfAt(hipY - 3) - 0.5, hipY - 3, halfAt(hipY - 3) * 2 + 1, 1, uD); // waistband
+    if (f || u) {
+      const t0 = sy + 2, t1 = sy + 2 + (f ? 6 : 5);
+      for (let y = t0; y <= t1; y++) { const h = halfAt(y) + 0.5; R(cx - h, y, h * 2, 1, uw); R(cx + h - 1, y, 1, 1, uD); R(cx - h, y, 1, 1, uL); }
+      R(cx - halfAt(t1) - 0.5, t1, halfAt(t1) * 2 + 1, 1, uD);
+      R(cx - 3, sy, 1, 2, uw); R(cx + 2, sy, 1, 2, uw); // straps
+    }
+  }
+
+  // --- Ink outline around the figure.
   const o2 = ctx2d(dollOut);
   o2.clearRect(0, 0, DW, DH);
   comicInk(c, sy + 1);
@@ -855,20 +893,5 @@ export function drawDoll(a: Avatar, dressed: boolean, now: number): HTMLCanvasEl
       || (y + 1 < DH && d[((y + 1) * DW + x) * 4 + 3]) || (y > 0 && d[((y - 1) * DW + x) * 4 + 3])) o2.fillRect(x, y, 1, 1);
   }
   o2.drawImage(dollCanvas, 0, 0);
-  if (!dressed) {
-    const tones = [shade(skin, 0.62), shade(skin, 0.78), skin, shade(skin, 1.25), shade(skin, 1.45), '#e88ab8'];
-    const mosaic = (mx: number, my: number, cols: number, rows: number) => {
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        o2.fillStyle = tones[Math.floor(hash(i, j, frame + mx) * tones.length)];
-        o2.fillRect(Math.round(mx + i * 3), Math.round(my + j * 3), 3, 3);
-      }
-    };
-    const gCols = Math.ceil((Math.min(hw, 7.5) * 2) / 3) + 1;
-    mosaic(cx - (gCols * 3) / 2, hipY - 4, gCols, 4);
-    if (f || u) {
-      const cCols = Math.ceil((sw * 2 - 2) / 3);
-      mosaic(cx - (cCols * 3) / 2, sy + 2 + (f ? 1 : 0), cCols, f ? 4 : 3);
-    }
-  }
   return dollOut;
 }

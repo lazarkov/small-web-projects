@@ -16,14 +16,77 @@ export class NoWebGL extends Error {}
 
 /** Whether this browser gives a WebGL 2 context at all (a throwaway canvas, released at once). */
 export function webgl2Works(): boolean {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
+  // Default settings first, then the lightest ones (some phones only give those).
+  for (const attrs of [undefined, LIGHT_GL]) {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2', attrs) as WebGL2RenderingContext | null;
+      if (!gl) continue;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch { /* try the next */ }
   }
+  return false;
+}
+
+/** The lightest context settings, for the retries. */
+export const LIGHT_GL = { antialias: false, powerPreference: 'default', depth: true, stencil: false, failIfMajorPerformanceCaveat: false } as const;
+
+/** A phone or tablet with only a touch screen (no mouse or trackpad, so most likely no keyboard). */
+export function touchOnly(): boolean {
+  const touch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+  return touch && !matchMedia('(any-pointer: fine)').matches;
+}
+
+/**
+ * The game needs a keyboard: on touch-only devices say so before downloading anything, with the link
+ * to copy for later. Resolves if they choose to load it anyway (a tablet with a keyboard, say).
+ */
+export function showPhone(game: { name: string; image: string }): Promise<void> {
+  const tablet = Math.min(screen.width, screen.height) >= 600;
+  track('mobile_blocked', { device: tablet ? 'tablet' : 'phone' });
+  return new Promise((resolve) => {
+    const box = document.createElement('section');
+    box.className = 'no3d';
+    const inner = document.createElement('div');
+    inner.className = 'no3d-inner';
+    const h = document.createElement('h1');
+    h.textContent = 'PLAY ON A COMPUTER';
+    const lede = document.createElement('p');
+    lede.textContent = `${game.name} plays on a computer with a keyboard. Touch controls are not here yet: copy the link and open it on your laptop or desktop.`;
+    const actions = document.createElement('div');
+    actions.className = 'no3d-actions';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'COPY LINK';
+    copy.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.search = '';
+      try {
+        if (navigator.share) await navigator.share({ title: game.name, url: url.href });
+        else { await navigator.clipboard.writeText(url.href); copy.textContent = 'COPIED'; }
+      } catch {
+        try { await navigator.clipboard.writeText(url.href); copy.textContent = 'COPIED'; } catch { copy.textContent = url.host; }
+      }
+      track('mobile_copy_link');
+    });
+    const anyway = document.createElement('button');
+    anyway.type = 'button';
+    anyway.className = 'no3d-secondary';
+    anyway.textContent = 'I HAVE A KEYBOARD';
+    anyway.addEventListener('click', () => {
+      track('mobile_play_anyway');
+      box.remove();
+      resolve();
+    });
+    actions.append(copy, anyway);
+    const pic = document.createElement('img');
+    pic.src = game.image;
+    pic.alt = `${game.name} on a computer`;
+    pic.decoding = 'async';
+    inner.append(h, lede, actions, pic);
+    box.append(inner);
+    document.body.append(box);
+  });
 }
 
 export const isWebGLError = (err: unknown): boolean =>
